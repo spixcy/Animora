@@ -1,11 +1,19 @@
 /* Animora Design Tokens — warm boutique aesthetic inspired by CozyCornerForU */
 :root {
   /* Surfaces */
-  --bg-page: #ffffff;
-  --bg-cream: #fffdf7;
+  --bg-page: #fffdf8;
+  --bg-cream: #fdf6e3;
   --bg-parchment: #f5ede0;
   --bg-parchment-deep: #ede2d0;
   --bg-ink: #1a1a12;
+
+  /* Froggy Storybook Tokens */
+  --sage-dark: #4e8550;
+  --sage-mid: #6fa86b;
+  --sage-light: #8ec47a;
+  --wood-dark: #422c1d;
+  --wood-mid: #7d5232;
+  --puddle-blue: #8fd3e8;
 
   /* Typography colors */
   --text-ink: #1a1a12;
@@ -50,10 +58,10 @@
   --radius-lg: 22px;
   --radius-pill: 9999px;
 
-  /* Layout & Spacing */
-  --container-max: min(1480px, 96vw);
+  /* Layout & Spacing — full-width responsive framing */
+  --container-max: min(1760px, 100%);
   --nav-height: 68px;
-  --section-py: 4.75rem;
+  --section-py: 4rem;
 
   /* Motion */
   --ease-cozy: cubic-bezier(0.22, 1, 0.36, 1);

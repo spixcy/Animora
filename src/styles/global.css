@@ -61,7 +61,7 @@ a {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding-inline: 2.5rem;
+  padding-inline: clamp(1.1rem, 2.75vw, 2.75rem);
 }
 
 /* Shared Cozy Typography & Surface Primitives */
