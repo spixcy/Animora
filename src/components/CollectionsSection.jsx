@@ -75,7 +75,7 @@ export function CollectionsSection({ onSelectCategory }) {
                   >
                     Explore Collection →
                   </button>
-                  <span className="collection-price">Open Source</span>
+                  <span className="collection-price">Curated Kit</span>
                 </div>
               </div>
             </article>

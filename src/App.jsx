@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AssetDetailModal } from './components/AssetDetailModal';
 import { CategorySection } from './components/CategorySection';
 import { CollectionsSection } from './components/CollectionsSection';
+import { CommunityPondCard } from './components/CommunityPondCard';
+import { CommunityView } from './components/CommunityView';
 import { ExploreView } from './components/ExploreView';
 import { FeaturedResources } from './components/FeaturedResources';
 import { Footer } from './components/Footer';
@@ -12,9 +14,10 @@ import { StudioView } from './components/StudioView';
 import { TickerBand } from './components/TickerBand';
 import { ALL_ASSETS } from './data/marketplace';
 import { copyToClipboard } from './lib/clipboard';
+import { fetchAnimoraCommunityData } from './lib/githubApi';
 import { loadAssetSource } from './lib/moduleSourceLoader';
 
-const VALID_PAGES = new Set(['home', 'explore', 'components', 'animations', 'resources', 'studio']);
+const VALID_PAGES = new Set(['home', 'explore', 'components', 'animations', 'resources', 'community', 'studio']);
 
 function getInitialPageFromHash() {
   if (typeof window === 'undefined') return 'home';
@@ -48,7 +51,26 @@ export default function App() {
   const [studioTarget, setStudioTarget] = useState(null);
   const [focusSearchCounter, setFocusSearchCounter] = useState(0);
   const [toastState, setToastState] = useState({ msg: '', visible: false });
+  const [communityData, setCommunityData] = useState(null);
+  const [loadingCommunity, setLoadingCommunity] = useState(true);
   const toastTimerRef = useRef(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchAnimoraCommunityData()
+      .then((data) => {
+        if (!cancelled) {
+          setCommunityData(data);
+          setLoadingCommunity(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setLoadingCommunity(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const showToast = useCallback((msg) => {
     if (!msg) return;
@@ -235,7 +257,21 @@ export default function App() {
             <TickerBand tone="matcha" />
 
             <CollectionsSection onSelectCategory={handleSelectCategory} />
+
+            <CommunityPondCard
+              communityData={communityData}
+              onContributeClick={() => navigateTo('community')}
+            />
           </>
+        )}
+
+        {activePage === 'community' && (
+          <CommunityView
+            communityData={communityData}
+            loadingCommunity={loadingCommunity}
+            onBackToExplore={() => navigateTo('explore', { category: 'All Assets' })}
+            onToast={showToast}
+          />
         )}
 
         {showingMarketplace && (

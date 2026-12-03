@@ -7,6 +7,7 @@ export const NAV_LINKS = [
   { label: 'Components', page: 'components', href: '#components' },
   { label: 'Animations', page: 'animations', href: '#animations' },
   { label: 'Resources', page: 'resources', href: '#resources' },
+  { label: 'Community', page: 'community', href: '#community' },
 ];
 
 // Combined live catalog: all 36 discovered HTML modules + real built-in Animora assets
