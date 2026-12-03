@@ -1,9 +1,8 @@
-import { CATEGORIES } from '../data/marketplace';
-import { CategoryGlyph } from './Icons';
+import { HOMEPAGE_CATEGORIES } from '../data/marketplace';
 
-export function CategorySection({ activeCategory, onSelectCategory }) {
+export function CategorySection({ onSelectCategory }) {
   return (
-    <section id="explore" className="category-section">
+    <section id="categories" className="category-section">
       <div className="container">
         <div className="section-header">
           <div>
@@ -13,34 +12,32 @@ export function CategorySection({ activeCategory, onSelectCategory }) {
             <h2 className="section-title">Everything for your creative corner.</h2>
           </div>
           <p className="section-subtitle">
-            Browse curated building blocks, motion kits, and illustrated details ready to drop
-            straight into your projects.
+            Browse every discovered module collection, animated toggle, typing companion, and cozy UI pattern.
           </p>
         </div>
 
         <div className="category-grid">
-          {CATEGORIES.map((cat) => {
-            const isSelected = activeCategory === cat.id;
-            return (
-              <a
-                key={cat.id}
-                href="#resources"
-                className={`category-card tone-${cat.tone} ${isSelected ? 'category-card--active' : ''}`}
-                onClick={() => onSelectCategory(isSelected ? 'All' : cat.id)}
-              >
-                <div className="category-icon-box">
-                  <CategoryGlyph id={cat.id} />
+          {HOMEPAGE_CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              className={`category-card tone-${cat.tone}`}
+              onClick={() => onSelectCategory(cat.id)}
+            >
+              <div className="category-icon-box">
+                <span style={{ fontSize: '1.45rem' }} aria-hidden="true">
+                  {cat.icon}
+                </span>
+              </div>
+              <div className="category-meta">
+                <div className="category-top-row">
+                  <h3 className="category-name">{cat.title}</h3>
+                  <span className="category-count">{cat.count}</span>
                 </div>
-                <div className="category-meta">
-                  <div className="category-top-row">
-                    <h3 className="category-name">{cat.title}</h3>
-                    <span className="category-count">{cat.count}</span>
-                  </div>
-                  <p className="category-desc">{cat.description}</p>
-                </div>
-              </a>
-            );
-          })}
+                <p className="category-desc">{cat.description}</p>
+              </div>
+            </button>
+          ))}
         </div>
       </div>
     </section>

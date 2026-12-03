@@ -1,185 +1,116 @@
+import { DISCOVERED_MODULES } from './modulesCatalog.generated.js';
+import { BUILTIN_ASSETS } from './builtinAssets.js';
+
 export const NAV_LINKS = [
-  { label: 'Home', href: '#top' },
-  { label: 'Explore', href: '#explore', highlight: true },
-  { label: 'Components', href: '#resources', category: 'UI Components' },
-  { label: 'Animations', href: '#resources', category: 'Animations' },
-  { label: 'Resources', href: '#collections' },
+  { label: 'Home', page: 'home', href: '#home' },
+  { label: 'Explore', page: 'explore', href: '#explore', highlight: true },
+  { label: 'Components', page: 'components', href: '#components' },
+  { label: 'Animations', page: 'animations', href: '#animations' },
+  { label: 'Resources', page: 'resources', href: '#resources' },
 ];
 
-export const CATEGORIES = [
-  {
-    id: 'UI Components',
-    title: 'UI Components',
-    count: '38 kits',
-    tone: 'matcha',
-    description: 'Accessible cards, tabs & cozy forms',
-  },
-  {
-    id: 'Animations',
-    title: 'Animations',
-    count: '24 packs',
-    tone: 'butter',
-    description: 'Spring transitions & playful keyframes',
-  },
-  {
-    id: 'Widgets',
-    title: 'Widgets',
-    count: '19 sets',
-    tone: 'blush',
-    description: 'Pomodoro, music & weather tiles',
-  },
-  {
-    id: 'Buttons',
-    title: 'Buttons',
-    count: '32 styles',
-    tone: 'sky',
-    description: 'Tactile pills, stickers & push states',
-  },
-  {
-    id: 'Backgrounds',
-    title: 'Backgrounds',
-    count: '28 textures',
-    tone: 'lavender',
-    description: 'Soft grain, gingham & paper grids',
-  },
-  {
-    id: 'Illustrations',
-    title: 'Illustrations',
-    count: '44 doodles',
-    tone: 'peach',
-    description: 'Hand-drawn SVGs & mascot corners',
-  },
-  {
-    id: 'Effects',
-    title: 'Effects',
-    count: '16 shaders',
-    tone: 'butter',
-    description: 'Sticker peels, sparkles & soft glows',
-  },
-  {
-    id: 'Creative Tools',
-    title: 'Creative Tools',
-    count: '12 utilities',
-    tone: 'matcha',
-    description: 'Palette mixers & shadow generators',
-  },
+// Combined live catalog: all 36 discovered HTML modules + real built-in Animora assets
+export const ALL_ASSETS = [...DISCOVERED_MODULES, ...BUILTIN_ASSETS];
+
+// Category metadata for Little Pathways sidebar & Homepage category grid (counts computed dynamically)
+export const CATEGORY_DEFINITIONS = [
+  { id: 'All Assets', title: 'All Assets', icon: '✿', tone: 'matcha', description: 'Every module, widget, and cozy piece' },
+  { id: '3D Buttons', title: '3D Buttons', icon: '🐾', tone: 'sky', description: 'Three.js character navs & sakuga buttons' },
+  { id: 'Animated Text', title: 'Animated Text', icon: '⌨️', tone: 'matcha', description: 'Typing companions perched on inputs' },
+  { id: 'Hover Effects', title: 'Hover Effects', icon: '✨', tone: 'peach', description: 'Mood strands & interactive hover craft' },
+  { id: 'Text Buttons', title: 'Text Buttons', icon: '🫧', tone: 'lavender', description: 'Caret-tracked kinetic canvas inputs' },
+  { id: 'Toggle Buttons', title: 'Toggle Buttons', icon: '🌗', tone: 'butter', description: '2D & 3D animated day/night switches' },
+  { id: 'Buttons', title: 'Buttons', icon: '🔘', tone: 'sky', description: 'Tactile pills, stickers & push states' },
+  { id: 'Cards', title: 'Cards', icon: '▤', tone: 'butter', description: 'Storybook cards & buddy profiles' },
+  { id: 'Navigation', title: 'Navigation', icon: '⌘', tone: 'matcha', description: 'Leafy tabs & soft navigation controls' },
+  { id: 'Inputs', title: 'Inputs', icon: '✎', tone: 'peach', description: 'Rounded fields, checkboxes & forms' },
+  { id: 'Loaders', title: 'Loaders', icon: '🌀', tone: 'matcha', description: 'Patient pond loaders & spinners' },
+  { id: 'Feedback', title: 'Feedback', icon: '💬', tone: 'blush', description: 'Toasts, tooltips & sleepy empty states' },
+  { id: 'Animations', title: 'Animations', icon: '✦', tone: 'butter', description: '3D Froggy diorama & spring motion' },
+  { id: 'Widgets', title: 'Widgets', icon: '☕', tone: 'blush', description: 'Pomodoro, music, mood & weather tiles' },
+  { id: 'Backgrounds', title: 'Backgrounds', icon: '🧺', tone: 'lavender', description: 'Pure-CSS gingham, dots & floral patterns' },
+  { id: 'SVGs', title: 'SVGs', icon: '❀', tone: 'peach', description: 'Crisp vector dividers & stickers' },
+  { id: 'Illustrations', title: 'Illustrations', icon: '🏷️', tone: 'peach', description: 'Studio sticker badges & doodles' },
+  { id: 'Design Tokens', title: 'Design Tokens', icon: '🎨', tone: 'butter', description: 'Warm Animora color & shadow tokens' },
 ];
 
-export const FEATURED_RESOURCES = [
-  {
-    id: 'mochi-button-pack',
-    name: 'Mochi Pill Buttons',
-    category: 'Buttons',
-    description: 'Tactile 3D push buttons with bouncy spring hover and crisp ink outlines.',
-    price: 'Free',
-    isFree: true,
-    previewType: 'buttons',
-    tone: 'butter',
-  },
-  {
-    id: 'bento-desk-widgets',
-    name: 'Morning Desk Widgets',
-    category: 'Widgets',
-    description: 'Cozy clock, lofi player, and daily mood check-in tiles for personal sites.',
-    price: '$14',
-    isFree: false,
-    previewType: 'widget',
-    tone: 'matcha',
-  },
-  {
-    id: 'paper-grain-patterns',
-    name: 'Warm Paper & Gingham',
-    category: 'Backgrounds',
-    description: 'Seamless SVG cream textures, sketchbook dot grids, and pastel picnic checks.',
-    price: '$9',
-    isFree: false,
-    previewType: 'background',
-    tone: 'blush',
-  },
-  {
-    id: 'spring-micro-motions',
-    name: 'Spring Micro-Motions',
-    category: 'Animations',
-    description: '24 lightweight CSS & React wobble, peek, and sticker-pop transitions.',
-    price: '$16',
-    isFree: false,
-    previewType: 'animation',
-    tone: 'sky',
-  },
-  {
-    id: 'kawaii-badge-stickers',
-    name: 'Studio Sticker Badges',
-    category: 'Illustrations',
-    description: 'Hand-inked tape strips, corner mascots, and editable ribbon callouts.',
-    price: 'Free',
-    isFree: true,
-    previewType: 'illustration',
-    tone: 'peach',
-  },
-  {
-    id: 'soft-card-primitives',
-    name: 'Boutique Card System',
-    category: 'UI Components',
-    description: 'Modular product cards, tabs, and soft drawer modals with zero bloat.',
-    price: '$18',
-    isFree: false,
-    previewType: 'component',
-    tone: 'lavender',
-  },
-  {
-    id: 'sparkle-hover-fx',
-    name: 'Starlight Hover Effects',
-    category: 'Effects',
-    description: 'Playful sparkle trails, glossy sheen sweeps, and subtle underline squiggles.',
-    price: '$11',
-    isFree: false,
-    previewType: 'effect',
-    tone: 'butter',
-  },
-  {
-    id: 'pastel-token-studio',
-    name: 'Pastel Token Studio',
-    category: 'Creative Tools',
-    description: 'Accessible contrast-checked color token presets for warm indie storefronts.',
-    price: 'Free',
-    isFree: true,
-    previewType: 'tool',
-    tone: 'matcha',
-  },
+export function getCategoryCounts(assets = ALL_ASSETS) {
+  const counts = { 'All Assets': assets.length };
+  for (const item of assets) {
+    counts[item.category] = (counts[item.category] || 0) + 1;
+  }
+  return counts;
+}
+
+export const CATEGORIES = CATEGORY_DEFINITIONS.filter((c) => c.id !== 'All Assets').map((cat) => {
+  const counts = getCategoryCounts();
+  return {
+    ...cat,
+    countNum: counts[cat.id] || 0,
+    count: `${counts[cat.id] || 0} ${counts[cat.id] === 1 ? 'asset' : 'assets'}`,
+  };
+});
+
+// Highlighted homepage category tiles (top 8 craft groups with real counts)
+export const HOMEPAGE_CATEGORIES = [
+  '3D Buttons',
+  'Toggle Buttons',
+  'Text Buttons',
+  'Animated Text',
+  'Hover Effects',
+  'Buttons',
+  'Widgets',
+  'Animations',
+].map((id) => CATEGORIES.find((c) => c.id === id)).filter(Boolean);
+
+// Featured drops shown on the homepage (mix of real modules + built-in classics)
+export const FEATURED_RESOURCE_IDS = [
+  '3d-buttons-pip-the-frog-sakuga-navigation-playground-2-html',
+  'toggle-buttons-2d-animated-frog-day-night-ui-toggle-switch-html',
+  'animated-text-froggy-typing-companion-html',
+  'text-buttons-bubbleui-bubble-pop-input-docs-playground-html',
+  'hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup-html',
+  'frog-three-js-froggy-3d-mascout-html',
+  'frog-bounce',
+  'little-pomodoro',
 ];
+
+export const FEATURED_RESOURCES = FEATURED_RESOURCE_IDS.map((id) =>
+  ALL_ASSETS.find((a) => a.id === id),
+).filter(Boolean);
 
 export const COLLECTIONS = [
   {
-    id: 'matcha-atelier',
-    badge: 'Staff Pick ✦',
-    subtitle: 'CURATED BUNDLE • 42 ASSETS',
-    title: 'The Morning Matcha UI Kit',
+    id: 'sakuga-critter-navs',
+    badge: 'Module Spotlight ✦',
+    subtitle: `3D INTERACTIVE COLLECTION • ${getCategoryCounts()['3D Buttons'] || 0} ASSETS`,
+    title: '3D Critter Sakuga Navs',
     description:
-      'Everything needed for a warm, personal corner storefront: creamy cards, botanical doodles, cozy toggles, and gentle spring transitions.',
-    tags: ['React & CSS', '42 Components', 'WCAG AA'],
-    priceLabel: '$29 Bundle',
+      'Three.js pill navigation bars featuring Pip the Frog, Mochi the Cat, Buzzy the Honeybee, Sunny the Puppy, and friends with spring-physics jumps.',
+    tags: ['Three.js', 'HTML/CSS/JS', 'Interactive 3D'],
+    targetCategory: '3D Buttons',
     accent: 'matcha',
     visual: 'matcha',
   },
   {
-    id: 'bouncy-motion-box',
-    badge: 'Trending Now',
-    subtitle: 'MOTION LIBRARY • 30 PRESETS',
-    title: 'Pocket Toybox Animations',
+    id: 'day-night-toggles',
+    badge: 'Fan Favorite ♡',
+    subtitle: `ANIMATED SWITCHES • ${getCategoryCounts()['Toggle Buttons'] || 0} ASSETS`,
+    title: 'Day & Night Critter Toggles',
     description:
-      'Playful sticker peels, paper-tape wobbles, and tactile micro-interactions crafted without heavy animation runtimes.',
-    tags: ['Pure CSS + SVG', 'Zero Deps', 'Reduced Motion Ready'],
-    priceLabel: '$22 Pack',
+      'Hand-crafted 2D and 3D animated switches with cursor-tracking eyes, Web Audio croaks, and smooth daylight-to-moonlight transitions.',
+    tags: ['Zero Deps (2D)', 'Keyboard Ready', 'Canvas + SVG'],
+    targetCategory: 'Toggle Buttons',
     accent: 'butter',
     visual: 'motion',
   },
 ];
 
 export const TICKER_ITEMS = [
-  'UI Components',
-  'Micro-Animations',
-  'Cozy Widgets',
-  'Handcrafted SVGs',
-  'Warm Design Tokens',
-  'Zero Bloat',
+  `${ALL_ASSETS.length} Handcrafted Assets`,
+  '3D Sakuga Buttons',
+  'Day/Night Toggles',
+  'Typing Companions',
+  'Kinetic Inputs',
+  'Visual Component Studio',
 ];

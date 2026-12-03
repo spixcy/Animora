@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!modules/|modules-code/|assets/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

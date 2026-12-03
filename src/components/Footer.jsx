@@ -1,11 +1,18 @@
 import { AnimoraLogo } from './Icons';
 
-export function Footer({ onSelectCategory }) {
+export function Footer({ onNavigate, onSelectCategory, onToast }) {
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <a href="#top" className="brand" onClick={() => onSelectCategory('All')}>
+          <a
+            href="#home"
+            className="brand"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('home');
+            }}
+          >
             <AnimoraLogo size={34} />
             <span className="brand-wordmark">
               <span className="brand-name">animora</span>
@@ -21,10 +28,26 @@ export function Footer({ onSelectCategory }) {
         <div className="footer-col">
           <h3 className="footer-heading">Explore</h3>
           <ul className="footer-list">
-            <li><a href="#top">Home</a></li>
-            <li><a href="#explore">Explore All</a></li>
-            <li><a href="#resources">Featured Drops</a></li>
-            <li><a href="#collections">Curated Kits</a></li>
+            <li>
+              <button type="button" className="footer-link-btn" onClick={() => onNavigate('home')}>
+                Home
+              </button>
+            </li>
+            <li>
+              <button type="button" className="footer-link-btn" onClick={() => onNavigate('explore')}>
+                Explore Marketplace
+              </button>
+            </li>
+            <li>
+              <button type="button" className="footer-link-btn" onClick={() => onNavigate('components')}>
+                Components
+              </button>
+            </li>
+            <li>
+              <button type="button" className="footer-link-btn" onClick={() => onNavigate('animations')}>
+                Animations
+              </button>
+            </li>
           </ul>
         </div>
 
@@ -32,53 +55,64 @@ export function Footer({ onSelectCategory }) {
           <h3 className="footer-heading">Categories</h3>
           <ul className="footer-list">
             <li>
-              <a href="#resources" onClick={() => onSelectCategory('UI Components')}>
-                UI Components
-              </a>
+              <button type="button" className="footer-link-btn" onClick={() => onSelectCategory('3D Buttons')}>
+                3D Buttons
+              </button>
             </li>
             <li>
-              <a href="#resources" onClick={() => onSelectCategory('Animations')}>
-                Animations
-              </a>
+              <button type="button" className="footer-link-btn" onClick={() => onSelectCategory('Toggle Buttons')}>
+                Toggle Buttons
+              </button>
             </li>
             <li>
-              <a href="#resources" onClick={() => onSelectCategory('Widgets')}>
-                Widgets
-              </a>
+              <button type="button" className="footer-link-btn" onClick={() => onSelectCategory('Animated Text')}>
+                Animated Text
+              </button>
             </li>
             <li>
-              <a href="#resources" onClick={() => onSelectCategory('Illustrations')}>
-                Illustrations
-              </a>
+              <button type="button" className="footer-link-btn" onClick={() => onSelectCategory('Text Buttons')}>
+                Text Buttons
+              </button>
             </li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <h3 className="footer-heading">Follow Us</h3>
-          <div className="social-row">
-            <a href="#top" className="social-circle social-circle--blush" aria-label="Instagram placeholder">
-              IG
-            </a>
-            <a href="#top" className="social-circle social-circle--sky" aria-label="Dribbble placeholder">
-              DR
-            </a>
-            <a href="#top" className="social-circle social-circle--matcha" aria-label="GitHub placeholder">
-              GH
-            </a>
-          </div>
-          <a href="#collections" className="btn btn--butter btn--sm footer-support-btn">
+          <h3 className="footer-heading">Workshop</h3>
+          <ul className="footer-list" style={{ marginBottom: '0.85rem' }}>
+            <li>
+              <button type="button" className="footer-link-btn" onClick={() => onNavigate('studio')}>
+                Open Studio
+              </button>
+            </li>
+            <li>
+              <button type="button" className="footer-link-btn" onClick={() => onNavigate('resources')}>
+                SVG &amp; Token Resources
+              </button>
+            </li>
+          </ul>
+          <button
+            type="button"
+            className="btn btn--butter btn--sm footer-support-btn"
+            onClick={() => onToast?.('Thanks for visiting the Froggy Puddle Store! 🍵')}
+          >
             Buy us a matcha ♡
-          </a>
+          </button>
         </div>
       </div>
 
       <div className="container footer-bottom">
         <span>© 2026 Animora Studio. Handcrafted with cozy care.</span>
         <div className="footer-legal">
-          <a href="#top">License</a>
-          <a href="#top">Terms</a>
-          <a href="#top">Privacy</a>
+          <button type="button" className="footer-link-btn" onClick={() => onNavigate('explore')}>
+            Marketplace
+          </button>
+          <button type="button" className="footer-link-btn" onClick={() => onNavigate('resources')}>
+            Design Tokens
+          </button>
+          <button type="button" className="footer-link-btn" onClick={() => onNavigate('studio')}>
+            Studio
+          </button>
         </div>
       </div>
     </footer>

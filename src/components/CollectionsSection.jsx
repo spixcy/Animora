@@ -11,8 +11,8 @@ function CollectionVisual({ visual }) {
             <span />
           </div>
           <div className="artwork-grid">
-            <div className="artwork-card-a">Matcha Tokens</div>
-            <div className="artwork-card-b">42 Pieces</div>
+            <div className="artwork-card-a">3D Sakuga Navs</div>
+            <div className="artwork-card-b">Pip &amp; Friends</div>
           </div>
         </div>
       </div>
@@ -22,7 +22,7 @@ function CollectionVisual({ visual }) {
   return (
     <div className="collection-artwork collection-artwork--motion" aria-hidden="true">
       <div className="artwork-stickers">
-        <span className="sticker-bubble sticker-bubble--butter">Boing ✦</span>
+        <span className="sticker-bubble sticker-bubble--butter">Day/Night ✦</span>
         <span className="sticker-bubble sticker-bubble--blush">Wobble ♡</span>
         <span className="sticker-bubble sticker-bubble--sky">Spring 60fps</span>
       </div>
@@ -30,7 +30,7 @@ function CollectionVisual({ visual }) {
   );
 }
 
-export function CollectionsSection() {
+export function CollectionsSection({ onSelectCategory }) {
   return (
     <section id="collections" className="collections-section">
       <div className="container">
@@ -42,8 +42,7 @@ export function CollectionsSection() {
             <h2 className="section-title">Curated kits you&apos;ll want to keep.</h2>
           </div>
           <p className="section-subtitle">
-            Thoughtfully paired components, palettes, and motion presets designed as complete
-            little worlds.
+            Explore themed collections from the village modules, complete with live previews and copy-ready code.
           </p>
         </div>
 
@@ -69,10 +68,14 @@ export function CollectionsSection() {
                 </div>
 
                 <div className="collection-cta-row">
-                  <a href="#resources" className={`btn btn--sm btn--${kit.accent}`}>
-                    Explore Kit →
-                  </a>
-                  <span className="collection-price">{kit.priceLabel}</span>
+                  <button
+                    type="button"
+                    className={`btn btn--sm btn--${kit.accent}`}
+                    onClick={() => onSelectCategory(kit.targetCategory)}
+                  >
+                    Explore Collection →
+                  </button>
+                  <span className="collection-price">Open Source</span>
                 </div>
               </div>
             </article>

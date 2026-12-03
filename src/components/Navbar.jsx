@@ -3,12 +3,13 @@ import { NAV_LINKS } from '../data/marketplace';
 import { AnimoraLogo, HeartIcon, MenuIcon, SearchIcon, SquiggleLine, UserIcon } from './Icons';
 
 export function Navbar({
+  activePage,
+  onNavigate,
   searchQuery,
   onSearchChange,
   wishlistCount,
-  onSelectCategory,
-  onToggleWishlistView,
-  showingWishlistOnly,
+  onOpenFavorites,
+  showingFavorites,
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -26,19 +27,24 @@ export function Navbar({
     };
   }, []);
 
-  const handleLinkClick = (item) => {
+  const handleLinkClick = (e, item) => {
+    e.preventDefault();
     setMenuOpen(false);
-    if (item.category) {
-      onSelectCategory(item.category);
-    } else if (item.label === 'Home' || item.label === 'Explore') {
-      onSelectCategory('All');
-    }
+    onNavigate(item.page);
   };
 
   return (
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="container navbar-inner">
-        <a href="#top" className="brand" onClick={() => onSelectCategory('All')}>
+        <a
+          href="#home"
+          className="brand"
+          onClick={(e) => {
+            e.preventDefault();
+            setMenuOpen(false);
+            onNavigate('home');
+          }}
+        >
           <AnimoraLogo size={36} />
           <span className="brand-wordmark">
             <span className="brand-name">animora</span>
@@ -47,17 +53,21 @@ export function Navbar({
         </a>
 
         <nav className="nav-links" aria-label="Main navigation">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className={`nav-link ${item.highlight ? 'nav-link--highlight' : ''}`}
-              onClick={() => handleLinkClick(item)}
-            >
-              <span>{item.label}</span>
-              {item.highlight && <SquiggleLine width={54} />}
-            </a>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const isActive = activePage === item.page;
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+                className={`nav-link ${item.highlight || isActive ? 'nav-link--highlight' : ''}`}
+                onClick={(e) => handleLinkClick(e, item)}
+              >
+                <span>{item.label}</span>
+                {isActive && <SquiggleLine width={54} />}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="nav-actions">
@@ -68,25 +78,41 @@ export function Navbar({
               placeholder="Search assets..."
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  onNavigate('explore');
+                }
+              }}
             />
           </label>
 
           <button
             type="button"
-            className={`icon-pill ${showingWishlistOnly ? 'icon-pill--active' : ''}`}
-            onClick={onToggleWishlistView}
-            aria-label={`Saved wishlist (${wishlistCount})`}
-            aria-pressed={showingWishlistOnly}
-            title="Filter by saved wishlist"
+            className={`icon-pill ${showingFavorites ? 'icon-pill--active' : ''}`}
+            onClick={() => {
+              setMenuOpen(false);
+              onOpenFavorites();
+            }}
+            aria-label={`Saved favorites (${wishlistCount})`}
+            aria-pressed={showingFavorites}
+            title="View saved favorites"
           >
-            <HeartIcon filled={wishlistCount > 0 || showingWishlistOnly} />
+            <HeartIcon filled={wishlistCount > 0 || showingFavorites} />
             <span className="wishlist-badge">{wishlistCount}</span>
           </button>
 
-          <a href="#collections" className="account-pill" aria-label="Creator account preview">
+          <button
+            type="button"
+            className={`account-pill ${activePage === 'studio' ? 'account-pill--active' : ''}`}
+            aria-label="Open Animora Studio"
+            onClick={() => {
+              setMenuOpen(false);
+              onNavigate('studio');
+            }}
+          >
             <UserIcon />
             <span className="account-label">Studio</span>
-          </a>
+          </button>
 
           <button
             type="button"
@@ -120,28 +146,34 @@ export function Navbar({
 
           <nav className="mobile-drawer-nav" aria-label="Mobile navigation">
             <div className="mobile-links">
-              {NAV_LINKS.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className={`mobile-link ${item.highlight ? 'mobile-link--highlight' : ''}`}
-                  onClick={() => handleLinkClick(item)}
-                >
-                  <span>{item.label}</span>
-                  {item.highlight && <SquiggleLine width={84} />}
-                </a>
-              ))}
+              {NAV_LINKS.map((item) => {
+                const isActive = activePage === item.page;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className={`mobile-link ${isActive ? 'mobile-link--highlight' : ''}`}
+                    onClick={(e) => handleLinkClick(e, item)}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && <SquiggleLine width={84} />}
+                  </a>
+                );
+              })}
             </div>
 
             <hr className="mobile-divider" />
 
-            <a
-              href="#collections"
-              className="mobile-link"
-              onClick={() => setMenuOpen(false)}
+            <button
+              type="button"
+              className="mobile-link mobile-link-btn"
+              onClick={() => {
+                setMenuOpen(false);
+                onNavigate('studio');
+              }}
             >
-              Studio
-            </a>
+              Open Studio ↗
+            </button>
 
             <label className="mobile-search" aria-label="Search UI resources">
               <SearchIcon />
@@ -150,6 +182,12 @@ export function Navbar({
                 placeholder="Search components, animations..."
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    setMenuOpen(false);
+                    onNavigate('explore');
+                  }
+                }}
               />
             </label>
           </nav>

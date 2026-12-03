@@ -3360,10 +3360,20 @@ export function mountFroggyScene(stage, callbacks = {}) {
 
   let rafId = 0;
   let disposed = false;
+  const reduceMotionQuery = typeof window !== 'undefined' && window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
 
   function transitionCameraTo(presetKey) {
     const preset = CAMERA_PRESETS[presetKey];
     if (!preset || !camera || !controls) return;
+    if (reduceMotionQuery?.matches) {
+      camera.position.copy(preset.pos);
+      controls.target.copy(preset.target);
+      controls.update();
+      appState.cameraTransition = null;
+      return;
+    }
     appState.cameraTransition = {
       startPos: camera.position.clone(),
       endPos: preset.pos.clone(),
@@ -3417,27 +3427,30 @@ export function mountFroggyScene(stage, callbacks = {}) {
 
     const dt = Math.min(clock.getDelta(), 0.05);
     const blendAlpha = 1 - Math.exp(-dt * 10.0);
+    const reduced = Boolean(reduceMotionQuery?.matches);
 
-    if (appState.clips.Store_Idle) {
-      appState.clipTime.Store_Idle += dt;
-      updateStoreIdleAnimation(appState.clipTime.Store_Idle);
-    }
-    if (appState.clips.Frog_Reader_Idle) {
-      appState.clipTime.Frog_Reader_Idle += dt;
-      const readerModes = ['read', 'pageturn', 'bounce'];
-      appState.readerMode = readerModes[Math.floor(appState.clipTime.Frog_Reader_Idle / 4.5) % readerModes.length];
-      updateReaderFrogAnimation(appState.clipTime.Frog_Reader_Idle, blendAlpha);
-    }
-    if (appState.clips.Frog_Shopkeeper_Idle) {
-      appState.clipTime.Frog_Shopkeeper_Idle += dt;
-      const shopModes = ['tidy', 'wave', 'dance'];
-      appState.shopkeeperMode = shopModes[Math.floor(appState.clipTime.Frog_Shopkeeper_Idle / 4.5) % shopModes.length];
-      updateShopkeeperFrogAnimation(appState.clipTime.Frog_Shopkeeper_Idle, blendAlpha);
-    }
+    if (!reduced) {
+      if (appState.clips.Store_Idle) {
+        appState.clipTime.Store_Idle += dt;
+        updateStoreIdleAnimation(appState.clipTime.Store_Idle);
+      }
+      if (appState.clips.Frog_Reader_Idle) {
+        appState.clipTime.Frog_Reader_Idle += dt;
+        const readerModes = ['read', 'pageturn', 'bounce'];
+        appState.readerMode = readerModes[Math.floor(appState.clipTime.Frog_Reader_Idle / 4.5) % readerModes.length];
+        updateReaderFrogAnimation(appState.clipTime.Frog_Reader_Idle, blendAlpha);
+      }
+      if (appState.clips.Frog_Shopkeeper_Idle) {
+        appState.clipTime.Frog_Shopkeeper_Idle += dt;
+        const shopModes = ['tidy', 'wave', 'dance'];
+        appState.shopkeeperMode = shopModes[Math.floor(appState.clipTime.Frog_Shopkeeper_Idle / 4.5) % shopModes.length];
+        updateShopkeeperFrogAnimation(appState.clipTime.Frog_Shopkeeper_Idle, blendAlpha);
+      }
 
-    appState.smoothMouse.lerp(appState.mouseNDC, 1 - Math.exp(-dt * 4.5));
-    parallaxGroup.rotation.y = appState.smoothMouse.x * 0.14;
-    parallaxGroup.rotation.x = appState.smoothMouse.y * 0.065;
+      appState.smoothMouse.lerp(appState.mouseNDC, 1 - Math.exp(-dt * 4.5));
+      parallaxGroup.rotation.y = appState.smoothMouse.x * 0.14;
+      parallaxGroup.rotation.x = appState.smoothMouse.y * 0.065;
+    }
 
     if (appState.cameraTransition) {
       const tr = appState.cameraTransition;

@@ -1,9 +1,41 @@
 import { useRef, useState } from 'react';
 import { FroggyDiorama } from './FroggyDiorama';
 
-export function Hero({ onJumpToAnimations }) {
+const FROG_STATES = {
+  overview: {
+    label: 'Pond Overview',
+    detail: 'Both frogs are busy at the Puddle Store — click Watch the Frogs to zoom in.',
+    emoji: '🐸',
+  },
+  reader: {
+    label: 'Reader Frog',
+    detail: 'Holding a storybook, turning pages, and bouncing gently by the pond.',
+    emoji: '📖',
+  },
+  shopkeeper: {
+    label: 'Shopkeeper Frog',
+    detail: 'Tidying shelves, waving hello, and tending the puddle shop.',
+    emoji: '🏪',
+  },
+};
+
+export function Hero({ onExploreLibrary, onOpenStudio }) {
   const dioramaRef = useRef(null);
   const [stageBgMode, setStageBgMode] = useState('hero');
+  const [activeFrog, setActiveFrog] = useState('overview');
+
+  const handleWatchFrogs = () => {
+    const nextFrog = activeFrog === 'reader' ? 'shopkeeper' : 'reader';
+    setActiveFrog(nextFrog);
+    dioramaRef.current?.focusCamera(nextFrog);
+  };
+
+  const handleResetView = () => {
+    setActiveFrog('overview');
+    dioramaRef.current?.focusCamera('hero');
+  };
+
+  const frogInfo = FROG_STATES[activeFrog];
 
   return (
     <section id="top" className={`hero-section hero-section--${stageBgMode}`}>
@@ -24,26 +56,48 @@ export function Hero({ onJumpToAnimations }) {
             <button
               type="button"
               className="froggy-btn froggy-btn--primary"
-              onClick={() => dioramaRef.current?.focusCamera('reader')}
+              onClick={handleWatchFrogs}
+              aria-label={`Watch the Frogs. Currently featured: ${frogInfo.label}. Click to switch frog.`}
             >
-              Meet the Reader Frog
+              <span>Watch the Frogs</span>
+              <span className="froggy-btn-chip" aria-hidden="true">
+                {activeFrog === 'reader' ? 'Reader' : activeFrog === 'shopkeeper' ? 'Shopkeeper' : '2 frogs'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="froggy-btn froggy-btn--butter"
+              onClick={onExploreLibrary}
+            >
+              Explore the Library →
             </button>
 
             <button
               type="button"
               className="froggy-btn froggy-btn--secondary"
-              onClick={() => dioramaRef.current?.focusCamera('shopkeeper')}
+              onClick={onOpenStudio}
             >
-              Watch Shopkeeper
+              Open Studio ↗
             </button>
+          </div>
 
-            <a
-              href="#resources"
-              className="froggy-btn froggy-btn--butter"
-              onClick={onJumpToAnimations}
-            >
-              Explore Assets →
-            </a>
+          <div className="froggy-watch-status" role="status" aria-live="polite">
+            <span className="froggy-watch-emoji" aria-hidden="true">
+              {frogInfo.emoji}
+            </span>
+            <span className="froggy-watch-text">
+              <strong>{frogInfo.label}:</strong> {frogInfo.detail}
+            </span>
+            {activeFrog !== 'overview' && (
+              <button
+                type="button"
+                className="froggy-watch-reset"
+                onClick={handleResetView}
+              >
+                Wide view
+              </button>
+            )}
           </div>
         </div>
 

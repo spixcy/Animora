@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D Animated Turtle Day/Night Toggle</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & COZY COASTAL THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --dur-mult: 1;
+      --toggle-scale: 1;
+
+      /* Day Theme: Warm Sunlit Coastal Cream & Seafoam */
+      --bg-top: #f7f4e9;
+      --bg-bottom: #e2f0ea;
+      --grid-line: rgba(66, 122, 114, 0.075);
+      --text-primary: #243835;
+      --text-secondary: #56706b;
+      --surface-bg: rgba(255, 253, 247, 0.86);
+      --surface-border: rgba(62, 112, 104, 0.16);
+      --surface-shadow: 0 18px 42px -12px rgba(34, 72, 66, 0.14), 0 2px 6px rgba(34, 72, 66, 0.05);
+      --pill-bg: rgba(255, 253, 247, 0.95);
+      --pill-border: #3a685e;
+      --accent-glow: rgba(74, 198, 178, 0.36);
+      --accent-primary: #268f7e;
+      --accent-soft: rgba(38, 143, 126, 0.13);
+      --btn-hover: rgba(42, 92, 84, 0.08);
+      --btn-active-bg: #2e5e54;
+      --btn-active-text: #f7fcfb;
+      --badge-dot: #f59e0b;
+      --widget-bg: rgba(62, 118, 108, 0.055);
+      --switch-off: rgba(62, 112, 104, 0.22);
+    }
+
+    body.night {
+      /* Night Theme: Serene Deep Ocean Midnight */
+      --bg-top: #071320;
+      --bg-bottom: #0d2236;
+      --grid-line: rgba(114, 212, 224, 0.05);
+      --text-primary: #eaf7f7;
+      --text-secondary: #8eb2bc;
+      --surface-bg: rgba(13, 30, 48, 0.8);
+      --surface-border: rgba(120, 214, 224, 0.18);
+      --surface-shadow: 0 20px 48px -10px rgba(2, 8, 16, 0.82), 0 2px 8px rgba(0, 0, 0, 0.38);
+      --pill-bg: rgba(14, 34, 54, 0.94);
+      --pill-border: rgba(120, 218, 226, 0.38);
+      --accent-glow: rgba(72, 206, 214, 0.28);
+      --accent-primary: #4cd9c8;
+      --accent-soft: rgba(76, 217, 200, 0.16);
+      --btn-hover: rgba(120, 218, 226, 0.12);
+      --btn-active-bg: #4cd9c8;
+      --btn-active-text: #061722;
+      --badge-dot: #fde047;
+      --widget-bg: rgba(120, 214, 224, 0.07);
+      --switch-off: rgba(120, 214, 224, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 46px;
+      position: relative;
+      overflow-x: hidden;
+      background-color: var(--bg-top);
+      transition: color calc(0.65s * var(--dur-mult)) ease;
+    }
+
+    /* Smooth cross-fading full-page backgrounds */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      transition: opacity calc(0.8s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .bg-day {
+      background:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(circle at 50% 16%, #fffdf4 0%, #f4f2e6 46%, #dfeee8 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      opacity: 1;
+    }
+
+    .bg-night {
+      background:
+        linear-gradient(to right, rgba(114, 212, 224, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(114, 212, 224, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 50% 18%, #14344d 0%, #0b2034 52%, #071320 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      opacity: 0;
+    }
+
+    body.night .bg-day { opacity: 0; }
+    body.night .bg-night { opacity: 1; }
+
+    /* ==========================================================================
+       2. EDITORIAL SHOWCASE LAYOUT
+       ========================================================================== */
+    .showcase-shell {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      z-index: 1;
+    }
+
+    .page-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-title {
+      font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 2px solid var(--pill-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.01em;
+      transition: background calc(0.45s * var(--dur-mult)) ease,
+                  border-color calc(0.45s * var(--dur-mult)) ease,
+                  color calc(0.45s * var(--dur-mult)) ease;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--badge-dot);
+      box-shadow: 0 0 10px var(--badge-dot);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .status-pill.is-moving .status-dot {
+      background: #2ec4b6;
+      box-shadow: 0 0 12px #2ec4b6;
+    }
+
+    .hero-card {
+      width: 100%;
+      border-radius: 28px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 26px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transition: background calc(0.55s * var(--dur-mult)) ease,
+                  border-color calc(0.55s * var(--dur-mult)) ease,
+                  box-shadow calc(0.55s * var(--dur-mult)) ease;
+    }
+
+    .hero-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      width: 100%;
+      padding: 12px 0;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      width: 350px;
+      height: 155px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      filter: blur(48px);
+      pointer-events: none;
+      z-index: 0;
+      transition: background calc(0.75s * var(--dur-mult)) ease;
+    }
+
+    .hero-scale-wrapper {
+      position: relative;
+      z-index: 2;
+      transform: scale(var(--toggle-scale));
+      transition: transform calc(0.45s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1);
+      will-change: transform;
+    }
+
+    .interaction-hint {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.5;
+      transition: color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    /* ==========================================================================
+       3. 2D ANIMATED TURTLE TOGGLE COMPONENT (320 x 124 LOGICAL SPACE)
+       ========================================================================== */
+    .turtle-toggle {
+      --w: 320px;
+      --h: 124px;
+
+      position: relative;
+      width: var(--w);
+      height: var(--h);
+      border-radius: 62px;
+      border: 3.5px solid #355e55;
+      padding: 0;
+      background: #67cad6;
+      cursor: pointer;
+      outline: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow:
+        0 16px 36px -6px rgba(32, 68, 62, 0.28),
+        0 4px 10px rgba(32, 68, 62, 0.14),
+        inset 0 4px 10px rgba(0, 0, 0, 0.14);
+      transition:
+        border-color calc(0.65s * var(--dur-mult)) ease,
+        box-shadow calc(0.65s * var(--dur-mult)) ease,
+        transform 0.14s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+
+    .turtle-toggle:focus-visible {
+      box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.92),
+        0 0 0 7px #268f7e,
+        0 16px 36px -6px rgba(32, 68, 62, 0.28);
+    }
+
+    .turtle-toggle.is-night:focus-visible {
+      box-shadow:
+        0 0 0 4px rgba(7, 19, 32, 0.94),
+        0 0 0 7px #4cd9c8,
+        0 18px 40px -4px rgba(2, 10, 20, 0.8);
+    }
+
+    .turtle-toggle:active {
+      transform: scale(0.972);
+    }
+
+    .turtle-toggle.is-night {
+      border-color: #265066;
+      box-shadow:
+        0 18px 42px -6px rgba(2, 9, 18, 0.84),
+        0 4px 18px rgba(76, 217, 200, 0.2),
+        inset 0 4px 14px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(128, 224, 224, 0.22);
+    }
+
+    /* Compact 120 x 46 replica for Live UI Usage Preview */
+    .turtle-toggle--compact {
+      --w: 120px;
+      --h: 46px;
+      border-radius: 23px;
+      border-width: 2.2px;
+      box-shadow:
+        0 6px 14px -3px rgba(32, 68, 62, 0.22),
+        inset 0 2px 5px rgba(0, 0, 0, 0.14);
+    }
+
+    .turtle-toggle--compact.is-night {
+      box-shadow:
+        0 6px 16px -3px rgba(2, 9, 18, 0.65),
+        inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .turtle-track-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .turtle-track-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Seamless High-DPI 2D Canvas Layer aligned 1:1 with SVG track */
+    .turtle-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Crisp Inner Bevel & Rim Highlight */
+    .turtle-track-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.38),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.16);
+      transition: box-shadow calc(0.65s * var(--dur-mult)) ease;
+    }
+
+    .turtle-toggle.is-night .turtle-track-rim {
+      box-shadow:
+        inset 0 2px 5px rgba(154, 232, 238, 0.22),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.48);
+    }
+
+    /* ==========================================================================
+       4. SCENIC COASTAL COVE SVG ANIMATIONS
+       ========================================================================== */
+    .sky-night-layer,
+    .water-night-layer,
+    .moon-reflection {
+      opacity: 0;
+      transition: opacity calc(0.75s * var(--dur-mult)) ease;
+    }
+    .turtle-toggle.is-night .sky-night-layer,
+    .turtle-toggle.is-night .water-night-layer,
+    .turtle-toggle.is-night .moon-reflection {
+      opacity: 1;
+    }
+
+    /* Sun (Left side in Day Mode) */
+    .sun-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(0px) scale(1);
+      opacity: 1;
+      transition:
+        transform calc(0.72s * var(--dur-mult)) cubic-bezier(0.34, 1.3, 0.64, 1),
+        opacity calc(0.5s * var(--dur-mult)) ease;
+    }
+    .turtle-toggle.is-night .sun-group {
+      transform: translateY(62px) scale(0.5);
+      opacity: 0;
+    }
+    .sun-rays {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow calc(26s * var(--dur-mult)) linear infinite;
+    }
+
+    /* Clouds */
+    .clouds-day {
+      transform: translateX(0px);
+      opacity: 1;
+      transition:
+        transform calc(0.7s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1),
+        opacity calc(0.48s * var(--dur-mult)) ease;
+    }
+    .turtle-toggle.is-night .clouds-day {
+      transform: translateX(52px);
+      opacity: 0;
+    }
+    .cloud-drift-1 { animation: cloudDriftA calc(8.5s * var(--dur-mult)) ease-in-out infinite alternate; }
+    .cloud-drift-2 { animation: cloudDriftB calc(10.5s * var(--dur-mult)) ease-in-out infinite alternate; }
+
+    /* Moon (Right side in Night Mode) */
+    .moon-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(58px) rotate(-32deg) scale(0.55);
+      opacity: 0;
+      transition:
+        transform calc(0.75s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1),
+        opacity calc(0.55s * var(--dur-mult)) ease;
+    }
+    .turtle-toggle.is-night .moon-group {
+      transform: translateY(0px) rotate(0deg) scale(1);
+      opacity: 1;
+    }
+
+    /* Stars */
+    .stars-night {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition:
+        opacity calc(0.65s * var(--dur-mult)) ease calc(0.14s * var(--dur-mult)),
+        transform calc(0.65s * var(--dur-mult)) ease;
+    }
+    .turtle-toggle.is-night .stars-night {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+    .star-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle calc(2.8s * var(--dur-mult)) ease-in-out infinite;
+    }
+    .star-twinkle.s2 { animation-delay: calc(0.7s * var(--dur-mult)); animation-duration: calc(3.4s * var(--dur-mult)); }
+    .star-twinkle.s3 { animation-delay: calc(1.3s * var(--dur-mult)); animation-duration: calc(2.4s * var(--dur-mult)); }
+    .star-twinkle.s4 { animation-delay: calc(1.9s * var(--dur-mult)); animation-duration: calc(3.8s * var(--dur-mult)); }
+
+    /* Bioluminescent Sea-Sparkles / Fireflies */
+    .fireflies-night {
+      opacity: 0;
+      transition: opacity calc(0.7s * var(--dur-mult)) ease calc(0.15s * var(--dur-mult));
+    }
+    .turtle-toggle.is-night .fireflies-night {
+      opacity: 1;
+    }
+    body.no-bio .turtle-toggle.is-night .fireflies-night {
+      opacity: 0;
+    }
+    .firefly {
+      animation: fireflyFloat calc(4.2s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .firefly.f2 { animation-duration: calc(5.4s * var(--dur-mult)); animation-delay: calc(0.7s * var(--dur-mult)); }
+    .firefly.f3 { animation-duration: calc(4.6s * var(--dur-mult)); animation-delay: calc(1.4s * var(--dur-mult)); }
+
+    /* Cove Hills, Water, Sand, Pebbles & Sea-Grass Color Transitions */
+    .cove-hill-far { fill: #96c7b4; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .cove-hill-near { fill: #6fa896; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .sand-shore { fill: #edd7b0; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .sand-rim { fill: #dfc292; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .pebble { fill: #c9ae85; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .seagrass { stroke: #4c8c6e; transition: stroke calc(0.75s * var(--dur-mult)) ease; }
+
+    .turtle-toggle.is-night .cove-hill-far { fill: #152b44; }
+    .turtle-toggle.is-night .cove-hill-near { fill: #11243a; }
+    .turtle-toggle.is-night .sand-shore { fill: #243b4d; }
+    .turtle-toggle.is-night .sand-rim { fill: #1b2f40; }
+    .turtle-toggle.is-night .pebble { fill: #355266; }
+    .turtle-toggle.is-night .seagrass { stroke: #225459; }
+
+    .grass-sway-1 {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: grassSway calc(4.2s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .grass-sway-2 {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: grassSway calc(5.1s * var(--dur-mult)) ease-in-out infinite alternate-reverse;
+    }
+
+    .water-shimmer {
+      animation: shimmerSlide calc(5.5s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes cloudDriftA {
+      from { transform: translateX(-5px); }
+      to { transform: translateX(7px); }
+    }
+    @keyframes cloudDriftB {
+      from { transform: translateX(6px); }
+      to { transform: translateX(-6px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    @keyframes fireflyFloat {
+      0% { transform: translate(0px, 0px); opacity: 0.35; }
+      50% { opacity: 0.98; }
+      100% { transform: translate(9px, -7px); opacity: 0.45; }
+    }
+    @keyframes grassSway {
+      from { transform: rotate(-6deg); }
+      to { transform: rotate(6deg); }
+    }
+    @keyframes shimmerSlide {
+      from { transform: translateX(-8px); }
+      to { transform: translateX(8px); }
+    }
+
+    /* ==========================================================================
+       5. CONTROL BAR & LAGOON STUDIO SETTINGS PREVIEW CARD
+       ========================================================================== */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 12px;
+      background: rgba(128, 128, 128, 0.08);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+    }
+
+    .ctrl-btn:hover { background: var(--btn-hover); }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn.is-active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .ctrl-btn--accent {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+    body.night .ctrl-btn--accent {
+      color: #061722;
+    }
+    .ctrl-btn--accent:hover {
+      background: var(--accent-primary);
+      opacity: 0.9;
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--surface-border);
+      margin: 0 2px;
+    }
+
+    /* Synced Live UI Usage Preview Card ("Lagoon Studio Settings") */
+    .preview-card {
+      width: 100%;
+      border-radius: 24px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .preview-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: var(--widget-bg);
+      border: 1px solid var(--surface-border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .setting-text h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .setting-text p {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    /* Sleek mini pill toggles for secondary settings rows */
+    .mini-switch {
+      position: relative;
+      width: 44px;
+      height: 26px;
+      border-radius: 999px;
+      border: none;
+      background: var(--switch-off);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.25s ease;
+    }
+    .mini-switch[aria-checked="true"] {
+      background: var(--accent-primary);
+    }
+    .mini-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .mini-switch[aria-checked="true"]::after {
+      transform: translateX(18px);
+    }
+
+    @media (max-width: 580px) {
+      .ctrl-divider { display: none; }
+      .hero-stage { min-height: 156px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Smooth cross-fading full-page backgrounds -->
+  <div class="bg-layer bg-day" aria-hidden="true"></div>
+  <div class="bg-layer bg-night" aria-hidden="true"></div>
+
+  <main class="showcase-shell">
+    <!-- Header with Live Telemetry State Pill -->
+    <header class="page-header">
+      <h1 class="page-title">2D Animated Turtle Toggle</h1>
+      <div class="status-pill" id="statusPill" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText">Awake · Sunlit Day</span>
+      </div>
+    </header>
+
+    <!-- Hero Showcase Card -->
+    <section class="hero-card" aria-label="Hero Turtle Day/Night Toggle">
+      <div class="hero-stage">
+        <div class="ambient-glow" aria-hidden="true"></div>
+        <div class="hero-scale-wrapper" id="heroScaleWrapper">
+          <div id="heroToggleMount"></div>
+        </div>
+      </div>
+
+      <p class="interaction-hint">
+        Move cursor to catch its eye · Hover while tucked to make it peek · Try <strong>0.4x Slow-Mo</strong> or <strong>Shell Boop!</strong>
+      </p>
+    </section>
+
+    <!-- Compact Interactive Control Bar -->
+    <section class="control-bar" aria-label="Showcase Controls">
+      <!-- Speed Toggle -->
+      <div class="ctrl-group" role="group" aria-label="Animation Speed">
+        <button type="button" class="ctrl-btn is-active" data-speed="1">1x Normal</button>
+        <button type="button" class="ctrl-btn" data-speed="2.5">0.4x Slow-Mo</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Size Presets -->
+      <div class="ctrl-group" role="group" aria-label="Toggle Size">
+        <button type="button" class="ctrl-btn" data-size="0.54">Standard UI</button>
+        <button type="button" class="ctrl-btn" data-size="0.78">Medium</button>
+        <button type="button" class="ctrl-btn is-active" data-size="1">Showcase Hero</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Shell Boop Action -->
+      <button type="button" class="ctrl-btn ctrl-btn--accent" id="btnShellBoop">
+        Shell Boop!
+      </button>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Sound Toggle -->
+      <button type="button" class="ctrl-btn is-active" id="btnSound" aria-pressed="true" title="Toggle procedural Web Audio">
+        <svg id="iconSound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span id="labelSound">Sound ON</span>
+      </button>
+    </section>
+
+    <!-- Synced Live UI Usage Preview Card ("Lagoon Studio Settings") -->
+    <section class="preview-card" aria-label="Lagoon Studio Settings">
+      <div class="preview-header">
+        <span>Lagoon Studio Settings</span>
+        <span class="preview-pill" id="previewBadge">Sunlit Cove</span>
+      </div>
+
+      <!-- Row 1: Synced Compact Turtle Toggle -->
+      <div class="setting-row">
+        <div class="setting-text">
+          <h3>Coastal Theme</h3>
+          <p>Bidirectionally synced compact 120×46 replica running the same 60fps Canvas engine.</p>
+        </div>
+        <div id="compactToggleMount"></div>
+      </div>
+
+      <!-- Row 2: Bioluminescent Glow -->
+      <div class="setting-row">
+        <div class="setting-text">
+          <h3>Bioluminescent Glow</h3>
+          <p>Drift teal-gold sea-sparkles across the moonlit cove during Night Mode.</p>
+        </div>
+        <button type="button" class="mini-switch" id="switchBio" role="switch" aria-checked="true" aria-label="Toggle Bioluminescent Glow"></button>
+      </div>
+
+      <!-- Row 3: Ambient Cove Audio -->
+      <div class="setting-row">
+        <div class="setting-text">
+          <h3>Ambient Cove Audio</h3>
+          <p>Procedural marimba chimes, sand-pat footsteps, and wooden shell-knock acoustics.</p>
+        </div>
+        <button type="button" class="mini-switch" id="switchAudio" role="switch" aria-checked="true" aria-label="Toggle Ambient Cove Audio"></button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       1. CONSTANTS & PAINTERLY STORYBOOK TURTLE PALETTE
+       ========================================================================== */
+    const LOGICAL_W = 320;
+    const LOGICAL_H = 124;
+    const GROUND_Y = 100;
+    const LEFT_X = 76;
+    const RIGHT_X = 246;
+
+    const TURTLE = {
+      skinTop: '#8db870',
+      skinMid: '#6f9d58',
+      skinFar: '#517942',
+      throat: '#e2e9b8',
+      blush: 'rgba(236, 134, 126, 0.45)',
+      toe: '#efe7c8',
+      shellTopDay: '#469672',
+      shellMidDay: '#2b6e55',
+      shellDeepDay: '#1b4a3b',
+      shellSeamDay: 'rgba(182, 206, 122, 0.55)',
+      shellTopNight: '#2c6b6e',
+      shellMidNight: '#1a4952',
+      shellDeepNight: '#0f2d38',
+      shellSeamNight: 'rgba(128, 214, 210, 0.36)',
+      plastron: '#ecdcb8',
+      plastronShade: '#d5be90',
+      rimShadow: '#16332a',
+      eyeCream: '#fffdf4',
+      iris: '#c4832b',
+      irisGlow: '#f2be5c',
+      pupil: '#1d2b24'
+    };
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const smoothstep = (t) => t * t * (3 - 2 * t);
+
+    /* ==========================================================================
+       2. ILLUSTRATED SVG COASTAL COVE TRACK + HIGH-DPI CANVAS MARKUP BUILDER
+       ========================================================================== */
+    function createTurtleToggleMarkup(uid, isCompact = false) {
+      const compactClass = isCompact ? 'turtle-toggle--compact' : '';
+      return `
+        <button
+          type="button"
+          class="turtle-toggle ${compactClass}"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle Coastal Day and Night Mode"
+          data-uid="${uid}"
+        >
+          <span class="turtle-track-clip" aria-hidden="true">
+            <svg class="turtle-track-svg" viewBox="0 0 320 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="${uid}-sky-day" x1="0" y1="0" x2="0" y2="92" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#5ec2d8"/>
+                  <stop offset="56%" stop-color="#a8e2ea"/>
+                  <stop offset="100%" stop-color="#fef1cf"/>
+                </linearGradient>
+                <linearGradient id="${uid}-sky-night" x1="0" y1="0" x2="0" y2="92" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#081226"/>
+                  <stop offset="56%" stop-color="#102544"/>
+                  <stop offset="100%" stop-color="#193b57"/>
+                </linearGradient>
+                <linearGradient id="${uid}-water-day" x1="0" y1="74" x2="0" y2="98" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4ecdc4"/>
+                  <stop offset="100%" stop-color="#2fa4b2"/>
+                </linearGradient>
+                <linearGradient id="${uid}-water-night" x1="0" y1="74" x2="0" y2="98" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#133d54"/>
+                  <stop offset="100%" stop-color="#0b2436"/>
+                </linearGradient>
+                <radialGradient id="${uid}-sun-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffe794" stop-opacity="0.92"/>
+                  <stop offset="100%" stop-color="#f7be52" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="${uid}-moon-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#d8f6ff" stop-opacity="0.48"/>
+                  <stop offset="100%" stop-color="#64d2d8" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Day & Night Skies -->
+              <rect width="320" height="124" fill="url(#${uid}-sky-day)"/>
+              <rect class="sky-night-layer" width="320" height="124" fill="url(#${uid}-sky-night)"/>
+
+              <!-- DAY: Rotating Golden Sun (Left) & Soft Drifting Clouds -->
+              <g class="sun-group">
+                <circle cx="68" cy="36" r="30" fill="url(#${uid}-sun-glow)"/>
+                <g class="sun-rays" stroke="#f2b53c" stroke-width="2.4" stroke-linecap="round">
+                  <line x1="68" y1="12" x2="68" y2="17"/>
+                  <line x1="68" y1="55" x2="68" y2="60"/>
+                  <line x1="44" y1="36" x2="49" y2="36"/>
+                  <line x1="87" y1="36" x2="92" y2="36"/>
+                  <line x1="51" y1="19" x2="55" y2="23"/>
+                  <line x1="81" y1="49" x2="85" y2="53"/>
+                  <line x1="85" y1="19" x2="81" y2="23"/>
+                  <line x1="55" y1="49" x2="51" y2="53"/>
+                </g>
+                <circle cx="68" cy="36" r="13" fill="#ffd966"/>
+                <circle cx="64" cy="32" r="3.2" fill="#fff7d4" opacity="0.85"/>
+              </g>
+
+              <g class="clouds-day">
+                <g class="cloud-drift-1">
+                  <path d="M142 30 C142 25 146.5 21.5 151.5 22.2 C153.5 17 160.5 15.5 165 19 C169.5 17.8 174.5 21 175 25.5 C178.5 26.5 180 30.5 177.5 33.2 C176 34.5 173.5 35 171 35 L146.5 35 C143.5 35 142 32.8 142 30 Z" fill="#fffef9" opacity="0.92"/>
+                </g>
+                <g class="cloud-drift-2">
+                  <path d="M214 52 C214 48.5 217.5 46 221.5 46.5 C223 42.8 228.5 41.8 232 44.5 C235.5 43.8 239 46.2 239.5 49.5 C242 50.5 242.8 53.5 241 55.5 L217.5 55.5 C215 55.5 214 54 214 52 Z" fill="#fffaf0" opacity="0.84"/>
+                </g>
+              </g>
+
+              <!-- NIGHT: Rising Crescent Moon (Right), Twinkling Stars & Bioluminescent Sparkles -->
+              <g class="moon-group">
+                <circle cx="250" cy="36" r="28" fill="url(#${uid}-moon-glow)"/>
+                <path d="M256 21 C246 21.5 239 30 240 40 C241 50 250 56.5 259.5 54.5 C253.2 51.6 249.4 45 250.2 37.8 C251 30.6 255.6 25 261.8 22.8 C260 21.5 258 20.9 256 21 Z" fill="#fff4c7"/>
+              </g>
+
+              <g class="stars-night" fill="#fff8d6">
+                <path class="star-twinkle s1" d="M126 20 L128 25 L133 27 L128 29 L126 34 L124 29 L119 27 L124 25 Z"/>
+                <path class="star-twinkle s2" d="M186 34 L187.5 37.5 L191 39 L187.5 40.5 L186 44 L184.5 40.5 L181 39 L184.5 37.5 Z"/>
+                <circle class="star-twinkle s3" cx="92" cy="42" r="2"/>
+                <circle class="star-twinkle s4" cx="158" cy="18" r="1.7"/>
+                <circle class="star-twinkle s2" cx="46" cy="48" r="1.6"/>
+                <circle class="star-twinkle s3" cx="212" cy="22" r="1.8"/>
+              </g>
+
+              <g class="fireflies-night">
+                <circle class="firefly f1" cx="56" cy="70" r="2.3" fill="#5eead4"/>
+                <circle class="firefly f2" cx="146" cy="66" r="2.2" fill="#fde047"/>
+                <circle class="firefly f3" cx="204" cy="72" r="2.1" fill="#5eead4"/>
+              </g>
+
+              <!-- Distant Coastal Cove Hills -->
+              <path class="cove-hill-far" d="M-10 82 Q68 54 152 72 T330 68 L330 100 L-10 100 Z"/>
+              <path class="cove-hill-near" d="M-10 84 Q96 66 196 79 T330 75 L330 100 L-10 100 Z"/>
+
+              <!-- Gentle Shimmering Aqua Lagoon Water Edge -->
+              <rect x="0" y="78" width="320" height="22" fill="url(#${uid}-water-day)"/>
+              <rect class="water-night-layer" x="0" y="78" width="320" height="22" fill="url(#${uid}-water-night)"/>
+
+              <g class="water-shimmer" opacity="0.45">
+                <rect x="26" y="83" width="34" height="2" rx="1" fill="#e0fbff"/>
+                <rect x="118" y="86" width="42" height="2" rx="1" fill="#e0fbff"/>
+                <rect x="210" y="82" width="30" height="2" rx="1" fill="#e0fbff"/>
+              </g>
+
+              <!-- Moonlit Water Reflection Shimmer -->
+              <g class="moon-reflection" fill="#bae6fd" opacity="0.45">
+                <rect x="234" y="82" width="32" height="2.6" rx="1.3"/>
+                <rect x="240" y="87" width="20" height="2.2" rx="1.1" opacity="0.7"/>
+              </g>
+
+              <!-- Warm Sandy Pebble Shoreline Trail -->
+              <path class="sand-rim" d="M-10 92 Q86 87 166 91 T330 90 L330 124 L-10 124 Z"/>
+              <path class="sand-shore" d="M-10 96 Q86 92 166 95 T330 94 L330 124 L-10 124 Z"/>
+
+              <!-- Tiny Smooth Coastal Pebbles -->
+              <g class="pebble">
+                <ellipse cx="42" cy="109" rx="5.5" ry="2.4"/>
+                <ellipse cx="128" cy="112" rx="4.2" ry="1.9"/>
+                <ellipse cx="186" cy="108" rx="6" ry="2.5"/>
+                <ellipse cx="278" cy="111" rx="4.8" ry="2"/>
+              </g>
+
+              <!-- Swaying Coastal Sea-Grass Blades -->
+              <g class="grass-sway-1">
+                <path class="seagrass" d="M24 98 Q20 84 15 74" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="seagrass" d="M30 99 Q30 87 34 78" stroke-width="2.1" stroke-linecap="round"/>
+              </g>
+              <g class="grass-sway-2">
+                <path class="seagrass" d="M294 98 Q298 84 303 74" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="seagrass" d="M288 99 Q287 87 283 79" stroke-width="2.1" stroke-linecap="round"/>
+              </g>
+            </svg>
+
+            <!-- High-DPI 60fps 2D Canvas for the Storybook Turtle & Particles -->
+            <canvas class="turtle-canvas"></canvas>
+          </span>
+
+          <!-- Crisp Inner Bevel Rim -->
+          <span class="turtle-track-rim" aria-hidden="true"></span>
+        </button>
+      `;
+    }
+
+    /* ==========================================================================
+       3. PROCEDURAL WEB AUDIO API SOUND ENGINE (ZERO EXTERNAL FILES)
+       ========================================================================== */
+    class TurtleAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      /* Tactile soft wooden/marimba switch click */
+      playSwitchClick() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.045);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.055);
+      }
+
+      /* Soft rhythmic sand-pat footstep on paw-ground contacts */
+      playSandStep(pitchOffset = 0) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140 + pitchOffset, now);
+        osc.frequency.exponentialRampToValueAtTime(58, now + 0.045);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.055);
+
+        // Soft sandy brush noise
+        const bufSize = Math.floor(this.ctx.sampleRate * 0.045);
+        const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.35));
+        }
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buf;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1250 + pitchOffset * 6, now);
+        filter.Q.value = 1.2;
+
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(0.038, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(this.ctx.destination);
+        noise.start(now);
+      }
+
+      /* Descending wooden-marimba lullaby chime + soft tuck swoosh */
+      playNightSleepChime() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + 0.02;
+        const notes = [659.25, 587.33, 493.88, 392.0]; // E5 -> D5 -> B4 -> G4
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const t = now + i * 0.085;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.07, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.34);
+        });
+      }
+
+      /* Ascending kalimba/marimba wake chime + cute soft happy chirp */
+      playDayWakeChime() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + 0.02;
+        const notes = [523.25, 659.25, 783.99]; // C5 -> E5 -> G5
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const t = now + i * 0.075;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.065, t + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.3);
+        });
+      }
+
+      /* Hollow wooden shell-knock + curious upward blip */
+      playShellBoop() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        // Hollow wooden knock (two quick taps)
+        [0, 0.09].forEach((offset, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          const base = idx === 0 ? 310 : 365;
+          osc.frequency.setValueAtTime(base, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(base * 0.62, now + offset + 0.055);
+          gain.gain.setValueAtTime(0.14, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.065);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.07);
+        });
+
+        // Curious upward blip
+        const blip = this.ctx.createOscillator();
+        const bGain = this.ctx.createGain();
+        blip.type = 'sine';
+        blip.frequency.setValueAtTime(440, now + 0.16);
+        blip.frequency.exponentialRampToValueAtTime(680, now + 0.25);
+        bGain.gain.setValueAtTime(0.001, now + 0.16);
+        bGain.gain.linearRampToValueAtTime(0.06, now + 0.18);
+        bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+        blip.connect(bGain);
+        bGain.connect(this.ctx.destination);
+        blip.start(now + 0.16);
+        blip.stop(now + 0.28);
+      }
+    }
+
+    /* ==========================================================================
+       4. HIGH-DPI 2D CANVAS STORYBOOK TURTLE RENDERING ENGINE
+       ========================================================================== */
+    class TurtleCanvasRenderer {
+      constructor(buttonEl, isCompact = false) {
+        this.btn = buttonEl;
+        this.canvas = buttonEl.querySelector('.turtle-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.isCompact = isCompact;
+
+        this.isHovered = false;
+        this.hoverPeek = 0; // 0..1 smooth hover response
+        this.particles = [];
+        this.sleepZs = [];
+        this.nextZTimer = 0.5;
+        this.nextSparkleTimer = 0.3;
+
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+      }
+
+      resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        const w = this.isCompact ? 120 : LOGICAL_W;
+        const h = this.isCompact ? 46 : LOGICAL_H;
+        this.canvas.width = Math.round(w * dpr);
+        this.canvas.height = Math.round(h * dpr);
+        this.scaleX = (w * dpr) / LOGICAL_W;
+        this.scaleY = (h * dpr) / LOGICAL_H;
+      }
+
+      spawnSandPuff(x, y, dir, isNight) {
+        for (let i = 0; i < 2; i++) {
+          this.particles.push({
+            type: 'dust',
+            x: x + (Math.random() - 0.5) * 8,
+            y: y - 1,
+            vx: -dir * (12 + Math.random() * 18),
+            vy: -(10 + Math.random() * 14),
+            r: 2.8 + Math.random() * 2.8,
+            life: 0,
+            maxLife: 0.45 + Math.random() * 0.18,
+            color: isNight ? 'rgba(130, 214, 218, 0.52)' : 'rgba(244, 226, 190, 0.88)'
+          });
+        }
+        if (Math.random() > 0.5) {
+          this.particles.push({
+            type: 'sparkle',
+            x: x + (Math.random() - 0.5) * 10,
+            y: y - 4,
+            vx: -dir * (8 + Math.random() * 14),
+            vy: -(18 + Math.random() * 16),
+            r: 3 + Math.random() * 2,
+            life: 0,
+            maxLife: 0.55,
+            color: isNight ? '#5eead4' : '#ffe680'
+          });
+        }
+      }
+
+      spawnHappySparkle(x, y) {
+        if (this.isCompact) return;
+        this.particles.push({
+          type: Math.random() > 0.45 ? 'sparkle' : 'heart',
+          x: x + (Math.random() - 0.5) * 22,
+          y: y - 28 - Math.random() * 8,
+          vx: (Math.random() - 0.5) * 10,
+          vy: -(16 + Math.random() * 12),
+          r: 3.6 + Math.random() * 1.8,
+          life: 0,
+          maxLife: 0.85,
+          color: Math.random() > 0.45 ? '#5eead4' : '#fda4af'
+        });
+      }
+
+      updateParticles(dt, sim) {
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.life += dt;
+          if (p.life >= p.maxLife) {
+            this.particles.splice(i, 1);
+            continue;
+          }
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vx *= 0.94;
+          p.vy *= 0.95;
+        }
+
+        // Smooth hover interpolation
+        const targetHover = this.isHovered ? 1 : 0;
+        this.hoverPeek += (targetHover - this.hoverPeek) * Math.min(1, dt * 8);
+
+        // Day hover happy sparkles
+        if (this.isHovered && sim.phaseLabel === 'Awake · Sunlit Day' && !this.isCompact) {
+          this.nextSparkleTimer -= dt;
+          if (this.nextSparkleTimer <= 0) {
+            this.nextSparkleTimer = 0.42;
+            this.spawnHappySparkle(sim.x + 18, GROUND_Y);
+          }
+        }
+
+        // Night sleeping floating 'z Z' letters
+        if (sim.tuck > 0.88 && sim.targetNight && !this.isCompact) {
+          this.nextZTimer -= dt;
+          if (this.nextZTimer <= 0) {
+            this.nextZTimer = 1.05;
+            this.sleepZs.push({
+              x: sim.x + 8 + (Math.random() - 0.5) * 8,
+              y: GROUND_Y - 34,
+              char: Math.random() > 0.45 ? 'Z' : 'z',
+              size: Math.random() > 0.45 ? 13 : 10,
+              life: 0,
+              maxLife: 2.3
+            });
+          }
+        }
+        for (let i = this.sleepZs.length - 1; i >= 0; i--) {
+          const z = this.sleepZs[i];
+          z.life += dt;
+          if (z.life >= z.maxLife || sim.tuck < 0.7) {
+            this.sleepZs.splice(i, 1);
+            continue;
+          }
+          z.x += 6.5 * dt;
+          z.y -= 12 * dt;
+        }
+      }
+
+      drawParticles(ctx) {
+        for (const p of this.particles) {
+          const t = p.life / p.maxLife;
+          const alpha = Math.sin(Math.min(1, t) * Math.PI);
+          ctx.save();
+          ctx.globalAlpha = clamp(alpha, 0, 1);
+          ctx.fillStyle = p.color;
+          if (p.type === 'dust') {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * (0.65 + t * 0.7), 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.type === 'sparkle') {
+            const s = p.r * (0.6 + Math.sin(t * Math.PI) * 0.6);
+            ctx.translate(p.x, p.y);
+            ctx.beginPath();
+            ctx.moveTo(0, -s);
+            ctx.quadraticCurveTo(0, 0, s, 0);
+            ctx.quadraticCurveTo(0, 0, 0, s);
+            ctx.quadraticCurveTo(0, 0, -s, 0);
+            ctx.quadraticCurveTo(0, 0, 0, -s);
+            ctx.fill();
+          } else if (p.type === 'heart') {
+            const s = p.r * 0.85;
+            ctx.translate(p.x, p.y);
+            ctx.beginPath();
+            ctx.moveTo(0, s * 0.6);
+            ctx.bezierCurveTo(-s * 1.2, -s * 0.3, -s * 0.6, -s * 1.2, 0, -s * 0.35);
+            ctx.bezierCurveTo(s * 0.6, -s * 1.2, s * 1.2, -s * 0.3, 0, s * 0.6);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Draw floating sleep 'z Z'
+        for (const z of this.sleepZs) {
+          const t = z.life / z.maxLife;
+          const alpha = Math.sin(t * Math.PI) * 0.85;
+          ctx.save();
+          ctx.globalAlpha = clamp(alpha, 0, 1);
+          ctx.fillStyle = '#c8f0f4';
+          ctx.font = `800 ${z.size}px 'SF Pro Rounded', system-ui, sans-serif`;
+          ctx.fillText(z.char, z.x, z.y);
+          ctx.restore();
+        }
+      }
+
+      /* ======================================================================
+         DRAW SINGLE CONTINUOUS ARTICULATED LEG (ZERO DISJOINTED OVALS)
+         ====================================================================== */
+      drawArticulatedLeg(ctx, rootX, rootY, swingAngle, liftAmt, tuck, isFar) {
+        if (tuck > 0.96) return;
+        const vis = 1 - tuck;
+
+        // Smooth tucking pulls leg upward into shell cavity
+        const rx = lerp(rootX, rootX * 0.65, tuck);
+        const ry = lerp(rootY, rootY - 7, tuck);
+        const legLen = 13.5 * vis;
+        const swing = swingAngle * vis;
+        const lift = liftAmt * vis;
+
+        // Knee and ankle positions driven smoothly by sinusoidal gait
+        const footX = rx + Math.sin(swing) * 8.5;
+        const footY = ry + legLen - lift * 4.5;
+        const kneeX = lerp(rx, footX, 0.52) + Math.cos(swing) * 1.8;
+        const kneeY = lerp(ry, footY, 0.48) - lift * 1.5;
+
+        ctx.save();
+        ctx.fillStyle = isFar ? TURTLE.skinFar : TURTLE.skinMid;
+
+        // Single continuous closed organic Bezier leg silhouette
+        ctx.beginPath();
+        ctx.moveTo(rx - 4.8, ry - 2);
+        ctx.quadraticCurveTo(kneeX - 5.2, kneeY, footX - 4.4, footY - 1);
+        // Rounded webbed paw bottom
+        ctx.bezierCurveTo(footX - 4.5, footY + 3.2, footX + 5.8, footY + 3.2, footX + 6.2, footY - 0.5);
+        ctx.quadraticCurveTo(kneeX + 4.4, kneeY - 0.5, rx + 4.8, ry - 2);
+        ctx.closePath();
+        ctx.fill();
+
+        // Tiny soft cream toes on near legs
+        if (!isFar && vis > 0.35) {
+          ctx.fillStyle = TURTLE.toe;
+          ctx.beginPath();
+          ctx.arc(footX + 4.6, footY + 0.8, 1.35 * vis, 0, Math.PI * 2);
+          ctx.arc(footX + 2.1, footY + 1.5, 1.25 * vis, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      /* ======================================================================
+         DRAW SEAMLESS S-CURVE NECK & HEAD (ZERO NECK-TO-HEAD SEAM!)
+         ====================================================================== */
+      drawNeckAndHead(ctx, sim, effectiveTuck, headBob, isNightBlend) {
+        const emerge = 1 - effectiveTuck;
+        if (emerge < 0.04) return;
+
+        // Smooth retraction into the shadowed front shell opening
+        const neckReach = lerp(4, 24.5, emerge);
+        const headY = lerp(-8, -17.5 + headBob, emerge);
+        const headTilt = lerp(0.18, -0.04, emerge) + (sim.isWalking ? Math.sin(sim.walkPhase * 2) * 0.04 : 0);
+
+        ctx.save();
+        ctx.translate(16, 0); // Anchored cleanly inside front shell opening
+
+        // Continuous skin gradient from neck into head
+        const skinGrad = ctx.createLinearGradient(0, headY - 12, neckReach + 12, headY + 10);
+        skinGrad.addColorStop(0, TURTLE.skinMid);
+        skinGrad.addColorStop(0.55, TURTLE.skinTop);
+        skinGrad.addColorStop(1, '#98c279');
+
+        // 1. Single continuous Bezier S-curve Neck + Rounded Head silhouette
+        ctx.fillStyle = skinGrad;
+        ctx.beginPath();
+        // Top of neck emerging from shell
+        ctx.moveTo(-4, -12);
+        ctx.bezierCurveTo(
+          neckReach * 0.35, -13,
+          neckReach * 0.55, headY - 10,
+          neckReach - 2, headY - 10.5
+        );
+        // Rounded dome of head & cute snout
+        ctx.bezierCurveTo(
+          neckReach + 8.5, headY - 11,
+          neckReach + 14.5, headY - 5,
+          neckReach + 14, headY + 1.5
+        );
+        // Gentle chin & lower S-curve throat back into shell
+        ctx.bezierCurveTo(
+          neckReach + 13, headY + 7.5,
+          neckReach + 3, headY + 8.5,
+          neckReach - 3, headY + 6.5
+        );
+        ctx.bezierCurveTo(
+          neckReach * 0.45, headY + 5.5,
+          neckReach * 0.25, -2,
+          -4, -3
+        );
+        ctx.closePath();
+        ctx.fill();
+
+        // 2. Soft Yellow-Cream Throat Shading (blended smoothly along underside)
+        ctx.fillStyle = TURTLE.throat;
+        ctx.beginPath();
+        ctx.moveTo(neckReach + 12, headY + 2.8);
+        ctx.bezierCurveTo(
+          neckReach + 8, headY + 7.2,
+          neckReach - 1, headY + 7.2,
+          neckReach - 4, headY + 5.2
+        );
+        ctx.quadraticCurveTo(neckReach * 0.4, headY + 3, 0, -3.5);
+        ctx.quadraticCurveTo(neckReach * 0.5, headY + 0.5, neckReach + 12, headY + 2.8);
+        ctx.closePath();
+        ctx.fill();
+
+        // 3. Facial Details (positioned smoothly relative to head center)
+        const hx = neckReach + 2.5;
+        const hy = headY - 1;
+
+        ctx.save();
+        ctx.translate(hx, hy);
+        ctx.rotate(headTilt);
+
+        // Subtle warm cheek blush
+        ctx.fillStyle = TURTLE.blush;
+        ctx.beginPath();
+        ctx.ellipse(2.5, 3.2, 3.2, 1.9, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Gentle curved smile
+        ctx.strokeStyle = '#334d39';
+        ctx.lineWidth = 1.45;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(5.2, 3.4);
+        ctx.quadraticCurveTo(8.5, 4.4, 11, 2.2);
+        ctx.stroke();
+
+        // Tiny nostril dot
+        ctx.fillStyle = '#3b5742';
+        ctx.beginPath();
+        ctx.arc(9.4, -1.2, 0.75, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 4. Expressive Layered Eye
+        const isPeeking = sim.tuck > 0.7 && (this.hoverPeek > 0.2 || sim.boopProgress > 0.15);
+        const isHappyHover = !sim.targetNight && !sim.isWalking && (this.hoverPeek > 0.25 || sim.boopProgress > 0.2);
+
+        if (isHappyHover) {
+          // Happy squinting curved eye on Day hover / boop
+          ctx.strokeStyle = TURTLE.pupil;
+          ctx.lineWidth = 1.9;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(3.2, -1.2, 3.2, 1.15 * Math.PI, 1.85 * Math.PI);
+          ctx.stroke();
+        } else if (sim.isBlinking || (effectiveTuck > 0.65 && !isPeeking)) {
+          // Peaceful closed sleeping eyelid
+          ctx.strokeStyle = TURTLE.pupil;
+          ctx.lineWidth = 1.8;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(3.2, -2.5, 3.2, 0.2 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        } else {
+          // Awake layered eye with live cursor tracking!
+          let px = 0.6;
+          let py = -0.2;
+          if (!sim.targetNight || isPeeking) {
+            const rect = this.btn.getBoundingClientRect();
+            const eyeScreenX = rect.left + rect.width * ((sim.x + sim.facing * 24) / LOGICAL_W);
+            const eyeScreenY = rect.top + rect.height * 0.56;
+            const dx = (sim.pointerX - eyeScreenX) * (sim.facing >= 0 ? 1 : -1);
+            const dy = sim.pointerY - eyeScreenY;
+            const angle = Math.atan2(dy, dx);
+            const dist = Math.min(Math.hypot(dx, dy) / 70, 1);
+            px = Math.cos(angle) * dist * 1.25;
+            py = Math.sin(angle) * dist * 1.15;
+          }
+
+          // Warm cream sclera
+          ctx.fillStyle = TURTLE.eyeCream;
+          ctx.beginPath();
+          ctx.arc(3.2, -2.2, 3.8, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Rich amber-hazel iris
+          ctx.fillStyle = TURTLE.iris;
+          ctx.beginPath();
+          ctx.arc(3.4 + px * 0.5, -2.2 + py * 0.5, 2.7, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Dark glossy pupil
+          ctx.fillStyle = TURTLE.pupil;
+          ctx.beginPath();
+          ctx.arc(3.5 + px, -2.2 + py, 1.65, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Crisp catchlight
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(2.4 + px * 0.4, -3.3 + py * 0.4, 0.95, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Sleepy half-lid if peeking curiously from shell
+          if (isPeeking) {
+            ctx.fillStyle = TURTLE.skinTop;
+            ctx.beginPath();
+            ctx.rect(-1, -6.5, 8.5, 3.4);
+            ctx.fill();
+          }
+        }
+
+        ctx.restore();
+        ctx.restore();
+      }
+
+      /* ======================================================================
+         DRAW UNIFIED SCULPTED SHELL (CARAPACE + SCUTES + PLASTRON + RIM)
+         ====================================================================== */
+      drawSculptedShell(ctx, isNight) {
+        // 1. Warm Cream-Sand Ribbed Plastron Underside
+        ctx.fillStyle = TURTLE.plastron;
+        ctx.beginPath();
+        ctx.moveTo(-24, -2);
+        ctx.quadraticCurveTo(0, 4.5, 24, -2);
+        ctx.quadraticCurveTo(0, -6, -24, -2);
+        ctx.closePath();
+        ctx.fill();
+
+        // Subtle plastron shade line
+        ctx.strokeStyle = TURTLE.plastronShade;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-19, -0.5);
+        ctx.quadraticCurveTo(0, 2.8, 19, -0.5);
+        ctx.stroke();
+
+        // 2. Shadowed Rim Arch under Shell Edge (seamless cavity for neck/legs/tail)
+        ctx.fillStyle = TURTLE.rimShadow;
+        ctx.beginPath();
+        ctx.ellipse(0, -4.5, 23.5, 5.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3. Sculpted Dome Carapace with Painterly Gradient
+        const shellGrad = ctx.createRadialGradient(-6, -24, 4, 0, -14, 32);
+        if (isNight) {
+          shellGrad.addColorStop(0, TURTLE.shellTopNight);
+          shellGrad.addColorStop(0.58, TURTLE.shellMidNight);
+          shellGrad.addColorStop(1, TURTLE.shellDeepNight);
+        } else {
+          shellGrad.addColorStop(0, TURTLE.shellTopDay);
+          shellGrad.addColorStop(0.58, TURTLE.shellMidDay);
+          shellGrad.addColorStop(1, TURTLE.shellDeepDay);
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(-27, -4.5);
+        ctx.bezierCurveTo(-28, -26, -15, -34, 0, -34);
+        ctx.bezierCurveTo(16, -34, 28, -25, 27, -4.5);
+        ctx.quadraticCurveTo(0, -1.5, -27, -4.5);
+        ctx.closePath();
+        ctx.fillStyle = shellGrad;
+        ctx.fill();
+
+        // Clip curved organic hexagonal scutes cleanly inside dome
+        ctx.clip();
+
+        ctx.strokeStyle = isNight ? TURTLE.shellSeamNight : TURTLE.shellSeamDay;
+        ctx.lineWidth = 1.7;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Center hexagonal scute
+        ctx.beginPath();
+        ctx.moveTo(-8, -22);
+        ctx.lineTo(0, -27);
+        ctx.lineTo(8, -22);
+        ctx.lineTo(7, -12);
+        ctx.lineTo(-7, -12);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Radiating organic scute seams
+        ctx.beginPath();
+        ctx.moveTo(0, -27); ctx.lineTo(0, -35);
+        ctx.moveTo(-8, -22); ctx.quadraticCurveTo(-18, -22, -24, -15);
+        ctx.moveTo(8, -22); ctx.quadraticCurveTo(18, -22, 24, -15);
+        ctx.moveTo(-7, -12); ctx.lineTo(-14, -4);
+        ctx.moveTo(7, -12); ctx.lineTo(14, -4);
+        ctx.stroke();
+
+        // Warm sunlit top sheen OR cool moonlit silver-teal rim light
+        if (isNight) {
+          ctx.strokeStyle = 'rgba(176, 236, 245, 0.36)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, -10, 23, 1.18 * Math.PI, 1.82 * Math.PI);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(255, 250, 212, 0.22)';
+          ctx.beginPath();
+          ctx.ellipse(-7, -25, 11, 4.5, -0.22, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Marginal shell rim lip along bottom edge
+        ctx.strokeStyle = isNight ? 'rgba(90, 178, 176, 0.35)' : 'rgba(196, 218, 148, 0.45)';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(-27, -5.2);
+        ctx.quadraticCurveTo(0, -2.2, 27, -5.2);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      /* ======================================================================
+         MASTER TURTLE RENDERER (UNIFIED ACROSS ALL STATES)
+         ====================================================================== */
+      render(sim) {
+        const ctx = this.ctx;
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        ctx.scale(this.scaleX, this.scaleY);
+
+        // Draw dust/sparkle particles behind/around paws
+        this.drawParticles(ctx);
+
+        // Compute effective tuck (boop in Day Mode does a playful quick shy tuck; hover/boop in Night Mode pokes head out!)
+        let effectiveTuck = sim.tuck;
+        if (!sim.targetNight && sim.boopProgress > 0) {
+          effectiveTuck = Math.max(effectiveTuck, Math.sin(sim.boopProgress * Math.PI) * 0.58);
+        }
+        if (sim.tuck > 0.85 && sim.targetNight) {
+          const peekAmt = Math.max(this.hoverPeek * 0.42, Math.sin(sim.boopProgress * Math.PI) * 0.52);
+          effectiveTuck = clamp(sim.tuck - peekAmt, 0.35, 1);
+        }
+
+        // Gentle breathing & walking shell rhythm
+        const breathe = Math.sin(sim.time * (sim.tuck > 0.7 ? 1.8 : 2.5)) * 0.024;
+        const walkBob = sim.isWalking ? Math.abs(Math.sin(sim.walkPhase)) * 2.4 : 0;
+        const walkPitch = sim.isWalking ? Math.sin(sim.walkPhase) * 0.045 : 0;
+        const boopShake = sim.boopProgress > 0 && sim.tuck > 0.7
+          ? Math.sin(sim.boopProgress * Math.PI * 4) * 0.045 * (1 - sim.boopProgress)
+          : 0;
+
+        // Turtle settles gently onto sand when tucked
+        const bodyLiftY = lerp(11.5, 2.5, sim.tuck) + walkBob;
+        const headBob = sim.isWalking
+          ? Math.sin(sim.walkPhase * 2) * 1.4
+          : Math.sin(sim.time * 2.5 - 0.6) * 1.1 - (this.hoverPeek * (!sim.targetNight ? 2.2 : 0));
+
+        // 1. Dynamic Ground Contact Shadow
+        const shadowRx = lerp(29, 25, sim.tuck) * (1 - walkBob * 0.02);
+        ctx.save();
+        ctx.fillStyle = sim.targetNight ? 'rgba(4, 12, 22, 0.44)' : 'rgba(54, 72, 60, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(sim.x, GROUND_Y + 1.5, shadowRx, 5.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 2. Transform into Turtle Local Space (smooth horizontal pivot via sim.facing!)
+        ctx.save();
+        ctx.translate(sim.x, GROUND_Y - bodyLiftY);
+        const safeFacing = Math.abs(sim.facing) < 0.08 ? (sim.facing >= 0 ? 0.08 : -0.08) : sim.facing;
+        ctx.scale(safeFacing * (1 + breathe * 0.6), 1 - breathe);
+        ctx.rotate(walkPitch + boopShake);
+
+        // Tetrapod diagonal walk phase angles
+        const wp = sim.walkPhase;
+        const amp = sim.isWalking ? 0.62 : 0;
+        const farBackSwing = Math.sin(wp + Math.PI) * amp;
+        const farFrontSwing = Math.sin(wp) * amp;
+        const nearBackSwing = Math.sin(wp) * amp;
+        const nearFrontSwing = Math.sin(wp + Math.PI) * amp;
+
+        const farBackLift = sim.isWalking ? Math.max(0, Math.cos(wp + Math.PI)) : 0;
+        const farFrontLift = sim.isWalking ? Math.max(0, Math.cos(wp)) : 0;
+        const nearBackLift = sim.isWalking ? Math.max(0, Math.cos(wp)) : 0;
+        const nearFrontLift = sim.isWalking ? Math.max(0, Math.cos(wp + Math.PI)) : 0;
+
+        // 3. FAR-SIDE LEGS (Darker shading for 2.5D depth)
+        this.drawArticulatedLeg(ctx, -14, -1, farBackSwing, farBackLift, sim.tuck, true);
+        this.drawArticulatedLeg(ctx, 13, -1, farFrontSwing, farFrontLift, sim.tuck, true);
+
+        // 4. TINY SMOOTH TAPERED TAIL (Wags when walking, tucks cleanly under shell)
+        if (sim.tuck < 0.92) {
+          const tailVis = 1 - sim.tuck;
+          const tailWag = Math.sin(sim.isWalking ? wp * 2 : sim.time * 3.2) * (sim.isWalking ? 0.25 : 0.08);
+          ctx.save();
+          ctx.translate(-22, -4);
+          ctx.rotate(tailWag);
+          ctx.fillStyle = TURTLE.skinMid;
+          ctx.beginPath();
+          ctx.moveTo(2, -2);
+          ctx.quadraticCurveTo(-5 * tailVis, -1, -10 * tailVis, 2.5 * tailVis);
+          ctx.quadraticCurveTo(-4 * tailVis, 4 * tailVis, 2, 2.5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 5. SEAMLESS S-CURVE NECK & HEAD
+        this.drawNeckAndHead(ctx, sim, effectiveTuck, headBob, sim.targetNight);
+
+        // 6. UNIFIED SCULPTED SHELL (Carapace + Scutes + Plastron)
+        this.drawSculptedShell(ctx, sim.targetNight);
+
+        // 7. NEAR-SIDE LEGS (Brighter olive-sage with tiny cream toes)
+        this.drawArticulatedLeg(ctx, -15, 0, nearBackSwing, nearBackLift, sim.tuck, false);
+        this.drawArticulatedLeg(ctx, 14, 0, nearFrontSwing, nearFrontLift, sim.tuck, false);
+
+        ctx.restore();
+        ctx.restore();
+      }
+    }
+
+    /* ==========================================================================
+       5. MASTER CONTINUOUS STATE MACHINE & 60FPS ANIMATION LOOP
+       ========================================================================== */
+    const audio = new TurtleAudioEngine();
+
+    document.getElementById('heroToggleMount').innerHTML = createTurtleToggleMarkup('turtle-hero', false);
+    document.getElementById('compactToggleMount').innerHTML = createTurtleToggleMarkup('turtle-mini', true);
+
+    const allToggleEls = Array.from(document.querySelectorAll('.turtle-toggle'));
+    const renderers = allToggleEls.map((el) => new TurtleCanvasRenderer(el, el.classList.contains('turtle-toggle--compact')));
+
+    const statusPill = document.getElementById('statusPill');
+    const statusText = document.getElementById('statusText');
+    const previewBadge = document.getElementById('previewBadge');
+    const rootStyle = document.documentElement.style;
+
+    const sim = {
+      targetNight: false,
+      x: LEFT_X,
+      tuck: 0,              // 0 = fully emerged, 1 = tucked snugly in shell
+      facing: 1,            // +1 = facing right, -1 = facing left (smoothly interpolated!)
+      walkPhase: 0,
+      isWalking: false,
+      lastStepIndex: -1,
+      arrivedSoundPlayed: true,
+      phaseLabel: 'Awake · Sunlit Day',
+      speedMult: 1,
+      soundOn: true,
+      bioOn: true,
+      time: 0,
+      pointerX: window.innerWidth / 2,
+      pointerY: window.innerHeight / 2,
+      isBlinking: false,
+      boopProgress: 0,
+      lastHoverSound: 0
+    };
+
+    function updateTelemetry(label, isMoving) {
+      if (sim.phaseLabel !== label) {
+        sim.phaseLabel = label;
+        statusText.textContent = label;
+      }
+      statusPill.classList.toggle('is-moving', isMoving);
+    }
+
+    function setNightMode(nextNight) {
+      if (sim.targetNight === nextNight) return;
+      sim.targetNight = nextNight;
+      sim.arrivedSoundPlayed = false;
+      audio.playSwitchClick();
+
+      document.body.classList.toggle('night', nextNight);
+      previewBadge.textContent = nextNight ? 'Moonlit Cove' : 'Sunlit Cove';
+      allToggleEls.forEach((btn) => {
+        btn.classList.toggle('is-night', nextNight);
+        btn.setAttribute('aria-checked', String(nextNight));
+      });
+
+      if (prefersReducedMotion) {
+        sim.x = nextNight ? RIGHT_X : LEFT_X;
+        sim.tuck = nextNight ? 1 : 0;
+        sim.facing = 1;
+        sim.isWalking = false;
+        sim.arrivedSoundPlayed = true;
+        updateTelemetry(nextNight ? 'Sleeping · Moonlit Night' : 'Awake · Sunlit Day', false);
+        if (nextNight) audio.playNightSleepChime();
+        else audio.playDayWakeChime();
+      }
+    }
+
+    function triggerShellBoop() {
+      sim.boopProgress = 0.001;
+      audio.playShellBoop();
+      if (!sim.targetNight && !sim.isWalking) {
+        renderers.forEach((r) => {
+          r.spawnHappySparkle(sim.x + 14, GROUND_Y);
+          r.spawnHappySparkle(sim.x - 4, GROUND_Y - 4);
+        });
+      }
+    }
+
+    // Bind Toggle & Hover Listeners
+    allToggleEls.forEach((btn, idx) => {
+      btn.addEventListener('click', () => setNightMode(!sim.targetNight));
+
+      btn.addEventListener('pointerenter', () => {
+        renderers[idx].isHovered = true;
+        if (sim.tuck > 0.85 && sim.targetNight) {
+          const now = Date.now();
+          if (now - sim.lastHoverSound > 700) {
+            sim.lastHoverSound = now;
+            audio.playShellBoop();
+          }
+        }
+      });
+
+      btn.addEventListener('pointerleave', () => {
+        renderers[idx].isHovered = false;
+      });
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      sim.pointerX = e.clientX;
+      sim.pointerY = e.clientY;
+    }, { passive: true });
+
+    // Natural randomized blinking in Day Mode
+    function scheduleBlink() {
+      setTimeout(() => {
+        if (!sim.targetNight && !sim.isWalking) {
+          sim.isBlinking = true;
+          setTimeout(() => { sim.isBlinking = false; }, 140);
+        }
+        scheduleBlink();
+      }, 2400 + Math.random() * 3400);
+    }
+    scheduleBlink();
+
+    // Main 60fps Continuous State Machine & Render Loop
+    let lastTs = performance.now();
+    function tick(now) {
+      const rawDt = Math.min((now - lastTs) / 1000, 0.05);
+      lastTs = now;
+      const dt = rawDt / sim.speedMult;
+      sim.time += dt;
+
+      const walkSpeed = 138; // logical px/sec (adorable steady turtle stride)
+      const tuckRate = 2.1;  // full tuck/emerge in ~0.48s
+      const turnRate = 5.2;  // smooth horizontal pivot without snapping
+
+      sim.isWalking = false;
+
+      if (sim.targetNight) {
+        // --- HEADING TO NIGHT MODE (Right, x = 246, tucked) ---
+        if (sim.x < RIGHT_X - 0.5) {
+          if (sim.tuck > 0.02) {
+            sim.tuck = Math.max(0, sim.tuck - dt * tuckRate);
+            updateTelemetry('Waking Up…', true);
+          } else if (sim.facing < 0.96) {
+            sim.facing = Math.min(1, sim.facing + dt * turnRate);
+            updateTelemetry('Walking Right →', true);
+          } else {
+            sim.facing = 1;
+            sim.isWalking = true;
+            const distLeft = RIGHT_X - sim.x;
+            const easeFactor = clamp(distLeft / 24, 0.35, 1);
+            sim.x = Math.min(RIGHT_X, sim.x + walkSpeed * easeFactor * dt);
+            sim.walkPhase += dt * 9.5;
+            updateTelemetry('Walking Right →', true);
+          }
+        } else {
+          sim.x = RIGHT_X;
+          if (sim.tuck < 0.995) {
+            sim.tuck = Math.min(1, sim.tuck + dt * tuckRate);
+            updateTelemetry('Tucking In…', true);
+          } else {
+            sim.tuck = 1;
+            updateTelemetry('Sleeping · Moonlit Night', false);
+            if (!sim.arrivedSoundPlayed) {
+              sim.arrivedSoundPlayed = true;
+              audio.playNightSleepChime();
+            }
+          }
+        }
+      } else {
+        // --- HEADING TO DAY MODE (Left, x = 76, awake facing right) ---
+        if (sim.x > LEFT_X + 0.5) {
+          if (sim.tuck > 0.02) {
+            sim.tuck = Math.max(0, sim.tuck - dt * tuckRate);
+            updateTelemetry('Waking Up…', true);
+          } else if (sim.facing > -0.96) {
+            sim.facing = Math.max(-1, sim.facing - dt * turnRate);
+            updateTelemetry('Walking Left ←', true);
+          } else {
+            sim.facing = -1;
+            sim.isWalking = true;
+            const distLeft = sim.x - LEFT_X;
+            const easeFactor = clamp(distLeft / 24, 0.35, 1);
+            sim.x = Math.max(LEFT_X, sim.x - walkSpeed * easeFactor * dt);
+            sim.walkPhase += dt * 9.5;
+            updateTelemetry('Walking Left ←', true);
+          }
+        } else {
+          sim.x = LEFT_X;
+          if (sim.tuck > 0.01) {
+            sim.tuck = Math.max(0, sim.tuck - dt * tuckRate);
+            updateTelemetry('Waking Up…', true);
+          } else if (sim.facing < 0.995) {
+            sim.facing = Math.min(1, sim.facing + dt * turnRate);
+            updateTelemetry('Waking Up…', true);
+          } else {
+            sim.facing = 1;
+            updateTelemetry('Awake · Sunlit Day', false);
+            if (!sim.arrivedSoundPlayed) {
+              sim.arrivedSoundPlayed = true;
+              audio.playDayWakeChime();
+            }
+          }
+        }
+      }
+
+      // Stride-synced sand-pat footsteps & dust particles
+      if (sim.isWalking) {
+        const stepIdx = Math.floor(sim.walkPhase / Math.PI);
+        if (stepIdx !== sim.lastStepIndex) {
+          sim.lastStepIndex = stepIdx;
+          audio.playSandStep((stepIdx % 2 === 0 ? 14 : -10) + Math.random() * 10);
+          const dir = sim.facing >= 0 ? 1 : -1;
+          renderers.forEach((r) => r.spawnSandPuff(sim.x - dir * 8, GROUND_Y, dir, sim.targetNight));
+        }
+      } else {
+        sim.lastStepIndex = -1;
+      }
+
+      // Update Shell Boop animation
+      if (sim.boopProgress > 0) {
+        sim.boopProgress += dt / 0.65;
+        if (sim.boopProgress >= 1) sim.boopProgress = 0;
+      }
+
+      // Update & Render all Canvas instances
+      renderers.forEach((r) => {
+        r.updateParticles(dt, sim);
+        r.render(sim);
+      });
+
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    /* ==========================================================================
+       6. CONTROL BAR & LAGOON STUDIO SETTINGS INTERACTIONS
+       ========================================================================== */
+    const btnSound = document.getElementById('btnSound');
+    const labelSound = document.getElementById('labelSound');
+    const iconSound = document.getElementById('iconSound');
+    const switchAudio = document.getElementById('switchAudio');
+    const switchBio = document.getElementById('switchBio');
+
+    function syncAudioState(nextOn) {
+      sim.soundOn = nextOn;
+      audio.enabled = nextOn;
+      btnSound.classList.toggle('is-active', nextOn);
+      btnSound.setAttribute('aria-pressed', String(nextOn));
+      switchAudio.setAttribute('aria-checked', String(nextOn));
+      labelSound.textContent = nextOn ? 'Sound ON' : 'Sound OFF';
+      iconSound.innerHTML = nextOn
+        ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`
+        : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`;
+    }
+
+    btnSound.addEventListener('click', () => syncAudioState(!sim.soundOn));
+    switchAudio.addEventListener('click', () => syncAudioState(!sim.soundOn));
+
+    switchBio.addEventListener('click', () => {
+      sim.bioOn = !sim.bioOn;
+      switchBio.setAttribute('aria-checked', String(sim.bioOn));
+      document.body.classList.toggle('no-bio', !sim.bioOn);
+    });
+
+    document.getElementById('btnShellBoop').addEventListener('click', triggerShellBoop);
+
+    const speedBtns = document.querySelectorAll('[data-speed]');
+    speedBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mult = parseFloat(btn.dataset.speed);
+        sim.speedMult = mult;
+        rootStyle.setProperty('--dur-mult', mult);
+        speedBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+
+    const sizeBtns = document.querySelectorAll('[data-size]');
+    sizeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const scale = parseFloat(btn.dataset.size);
+        rootStyle.setProperty('--toggle-scale', scale);
+        sizeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+  </script>
+</body>
+</html>

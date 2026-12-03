@@ -1,0 +1,65 @@
+name: Bug Report
+description: Report a broken component, layout issue, copy/download problem, or Studio bug in Animora.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Found a puddle splash where there shouldn't be one? Thank you for helping keep Animora tidy!
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did the bug happen?
+      options:
+        - Homepage / Froggy 3D Diorama
+        - Explore Marketplace / Little Pathways
+        - Component Detail Modal / Preview
+        - Code Tabs / Copy / ZIP Download
+        - Animora Studio
+        - Community Section
+        - Specific Module Component
+        - Build / Vercel Deployment
+    validations:
+      required: true
+
+  - type: input
+    id: component_affected
+    attributes:
+      label: Affected Component or Page URL (if applicable)
+      placeholder: e.g. Froggy Typing Companion or /#explore
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Observe error...
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, Device & Viewport
+      placeholder: e.g. Chrome 131 on Windows 11 (1440x900) or Safari on iPhone (390x844)
+    validations:
+      required: true
+
+  - type: textarea
+    id: console_logs
+    attributes:
+      label: Console Errors or Screenshots (Optional)
+      description: Paste any browser console errors or drag-and-drop screenshots below.
+      render: text

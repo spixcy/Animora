@@ -1,0 +1,94 @@
+name: Component Submission Proposal
+description: Propose a new UI component, animation, widget, or asset for Animora before or alongside a PR.
+title: "[Component]: "
+labels: ["component-submission", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome to **The Animora Community Pond**! Use this form to propose a new component or ask submission questions.
+        Please review [CONTRIBUTING.md](https://github.com/spixcy/Animora/blob/main/CONTRIBUTING.md) before submitting code.
+        Note: Animora does not currently carry a published open-source license; contribution & licensing terms are confirmed by the repository owner prior to merging external code.
+
+  - type: input
+    id: component_name
+    attributes:
+      label: Component Name
+      description: Short, clear name for your creation.
+      placeholder: e.g. Lilypad Hop Button
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Which Animora category does this creation belong to?
+      options:
+        - UI Components
+        - CSS Buttons
+        - 3D Buttons
+        - Hover Effects
+        - Animated Text
+        - Micro-Animations
+        - Toggle Components
+        - Loaders
+        - Widgets
+        - SVG Illustrations
+        - Backgrounds and Visual Effects
+        - Creative Tools
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description & Interaction Behavior
+      description: Describe what the component does, how users interact with it, and how it fits Animora's cozy aesthetic.
+      placeholder: Explain states (idle, hover, click, active), animations, and key features...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tech_stack
+    attributes:
+      label: Implementation Stack
+      options:
+        - Pure HTML + CSS (Zero JS)
+        - Vanilla HTML + CSS + JavaScript
+        - HTML5 Canvas 2D
+        - Inline SVG + CSS/JS
+        - Three.js (WebGL)
+        - React / JSX (+ standalone HTML fallback)
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: External Dependencies
+      description: List any external libraries or CDNs required, or write "None (standalone)".
+      placeholder: None (standalone)
+    validations:
+      required: true
+
+  - type: input
+    id: preview_link
+    attributes:
+      label: Live Preview / Fork Branch Link (Optional)
+      description: Link to your fork branch, CodePen, or deployed preview if available.
+      placeholder: https://github.com/<your-username>/Animora/tree/feat/my-component
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Contributor Checklist
+      options:
+        - label: I have read CONTRIBUTING.md and understand submissions are reviewed before marketplace integration.
+          required: true
+        - label: My component works standalone without Animora marketplace shell dependencies.
+          required: true
+        - label: My component supports keyboard accessibility and prefers-reduced-motion.
+          required: true
+        - label: I understand the repository owner determines licensing and integration terms prior to acceptance.
+          required: true

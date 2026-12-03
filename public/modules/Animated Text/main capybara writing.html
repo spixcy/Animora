@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capybara Typing Companion — Interactive UI Component</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Refined Developer Gallery Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-page: #FAF9F6;
+      --surface: #FFFFFF;
+      --border-subtle: #E7E4EE;
+      --border-strong: #241D48;
+      --ink-primary: #1E183B;
+      --ink-secondary: #645E7D;
+      --ink-muted: #8E87A8;
+      --shadow-lavender: #C6C2FF;
+      --capy-outline: #4A3222;
+      --capy-fur: #C4956A;
+      --capy-snout: #8E6242;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* =========================================================================
+       SAKUGA-STYLE GALLERY CARDS & CONTROLS
+       ========================================================================= */
+    .gallery-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 22px;
+      box-shadow: 0 1px 2px rgba(30, 24, 59, 0.04), 0 12px 32px -16px rgba(30, 24, 59, 0.08);
+    }
+
+    .preview-dot-canvas {
+      background-color: #FCFBF9;
+      background-image: radial-gradient(#E3DFEC 1.35px, transparent 1.35px);
+      background-size: 22px 22px;
+    }
+
+    /* Crisp Sakuga-inspired pill buttons */
+    .sakuga-pill {
+      background: #FFFFFF;
+      border: 1.5px solid #D7D2E6;
+      border-radius: 9999px;
+      color: var(--ink-primary);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  border-color 0.18s ease,
+                  box-shadow 0.18s ease,
+                  background-color 0.18s ease,
+                  color 0.18s ease;
+    }
+
+    .sakuga-pill:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 3px 0 0 var(--shadow-lavender);
+      transform: translateY(-1px);
+    }
+
+    .sakuga-pill:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 0 var(--shadow-lavender);
+    }
+
+    .sakuga-pill-primary {
+      background: var(--border-strong);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9999px;
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 0 var(--shadow-lavender);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.18s ease,
+                  background-color 0.18s ease;
+    }
+
+    .sakuga-pill-primary:hover {
+      background: #332963;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 0 var(--shadow-lavender);
+    }
+
+    .sakuga-pill-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 0 var(--shadow-lavender);
+    }
+
+    .copy-feedback-done {
+      background-color: #ECFDF5 !important;
+      border-color: #10B981 !important;
+      color: #047857 !important;
+      box-shadow: 0 3px 0 0 #A7F3D0 !important;
+    }
+
+    /* Segmented Tab Bar */
+    .segmented-tabs {
+      background: #F3F1F8;
+      border: 1px solid #E5E1F0;
+      border-radius: 14px;
+      padding: 4px;
+    }
+
+    .seg-tab-btn {
+      border-radius: 10px;
+      color: var(--ink-secondary);
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .seg-tab-btn:hover:not(.active) {
+      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .seg-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      box-shadow: 0 1px 3px rgba(30, 24, 59, 0.08), 0 0 0 1px rgba(30, 24, 59, 0.05);
+    }
+
+    /* Dark Code Container */
+    .code-viewport {
+      background: #18181B;
+      color: #E4E4E7;
+      border-radius: 14px;
+      border: 1px solid #27272A;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .code-scroll {
+      max-height: 360px;
+      overflow: auto;
+      transition: max-height 0.28s ease;
+      scrollbar-width: thin;
+      scrollbar-color: #3F3F46 #18181B;
+    }
+
+    .code-scroll.is-expanded {
+      max-height: 1600px;
+    }
+
+    .code-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .code-scroll::-webkit-scrollbar-track {
+      background: #18181B;
+    }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: #3F3F46;
+      border-radius: 9999px;
+    }
+
+    /* Prompt Box */
+    .prompt-viewport {
+      background: #FAF9F6;
+      border: 1px solid #E5E1F0;
+      border-radius: 14px;
+    }
+
+    /* Tab panel fade */
+    .tab-panel {
+      animation: panelReveal 0.2s ease-out;
+    }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       LIVE WIDGET: TEXTING BOX & CAPYBARA SVG ANIMATIONS
+       ========================================================================= */
+    .capy-textbox-shell {
+      position: relative;
+      background: #FFFFFF;
+      border: 2.5px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: 0 7px 0 0 var(--shadow-lavender), 0 14px 30px -12px rgba(36, 29, 72, 0.14);
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .capy-textbox-shell:focus-within {
+      transform: translateY(-1px);
+      box-shadow: 0 9px 0 0 var(--shadow-lavender), 0 18px 34px -10px rgba(108, 99, 255, 0.18);
+    }
+
+    #capy-textarea {
+      resize: none;
+      scrollbar-width: none;
+    }
+    #capy-textarea::-webkit-scrollbar {
+      display: none;
+    }
+
+    .capy-stage {
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
+    }
+
+    /* Transform origins for natural anatomical pivoting */
+    #capy-body-group {
+      transform-origin: 150px 158px;
+      transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #capy-ear-left {
+      transform-origin: 99px 70px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #capy-ear-right {
+      transform-origin: 201px 70px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #capy-tangerine {
+      transform-origin: 150px 56px;
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #capy-right-paw-pencil {
+      transform-origin: 120px 146px;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #capy-left-paw {
+      transform-origin: 184px 148px;
+      transition: transform 0.28s ease;
+    }
+
+    #snort-bubble-group {
+      transform-origin: 154px 104px;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #capy-eyes-sleeping,
+    #capy-eyes-awake,
+    #capy-mouth-sleeping,
+    #capy-mouth-awake,
+    #capy-mouth-surprised {
+      transition: opacity 0.14s ease;
+    }
+
+    /* --- 1. IDLE / SLEEPING STATE --- */
+    .capy-svg.state-sleeping #capy-body-group {
+      animation: capyBreathe 3.2s ease-in-out infinite;
+    }
+
+    .capy-svg.state-sleeping #capy-tangerine {
+      animation: tangerineSleepBob 3.2s ease-in-out infinite;
+    }
+
+    .capy-svg.state-sleeping #capy-ear-left {
+      transform: rotate(-7deg) translateY(2px);
+    }
+
+    .capy-svg.state-sleeping #capy-ear-right {
+      transform: rotate(7deg) translateY(2px);
+    }
+
+    .capy-svg.state-sleeping #snort-bubble-group {
+      opacity: 1;
+      animation: snortBubbleInflate 3.2s ease-in-out infinite;
+    }
+
+    .capy-svg.state-sleeping #snort-puffs {
+      animation: snortPuffFade 3.2s ease-in-out infinite;
+    }
+
+    .capy-svg.state-sleeping #zzz-1 { animation: zzzFloat 2.8s ease-out infinite 0s; }
+    .capy-svg.state-sleeping #zzz-2 { animation: zzzFloat 2.8s ease-out infinite 0.9s; }
+    .capy-svg.state-sleeping #zzz-3 { animation: zzzFloat 2.8s ease-out infinite 1.8s; }
+
+    .capy-svg.state-sleeping #capy-right-paw-pencil {
+      transform: translate(0px, 3px) rotate(-8deg);
+    }
+
+    .capy-svg.state-sleeping #capy-eyes-awake,
+    .capy-svg.state-sleeping #capy-mouth-awake,
+    .capy-svg.state-sleeping #capy-mouth-surprised,
+    .capy-svg.state-sleeping #wake-marks,
+    .capy-svg.state-sleeping #scribble-motion {
+      opacity: 0;
+    }
+
+    .capy-svg.state-sleeping #capy-eyes-sleeping,
+    .capy-svg.state-sleeping #capy-mouth-sleeping {
+      opacity: 1;
+    }
+
+    /* --- 2. WAKING UP STATE --- */
+    .capy-svg.state-waking #capy-body-group {
+      animation: capyWakePop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .capy-svg.state-waking #capy-ear-left {
+      transform: rotate(10deg) translateY(-4px);
+    }
+
+    .capy-svg.state-waking #capy-ear-right {
+      transform: rotate(-10deg) translateY(-4px);
+    }
+
+    .capy-svg.state-waking #capy-tangerine {
+      animation: tangerinePop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .capy-svg.state-waking #snort-bubble-group {
+      opacity: 0;
+      transform: scale(1.45);
+    }
+
+    .capy-svg.state-waking #bubble-pop-burst {
+      animation: popBurst 0.3s ease-out forwards;
+    }
+
+    .capy-svg.state-waking #wake-marks {
+      opacity: 1;
+      animation: wakeMarksPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .capy-svg.state-waking #capy-eyes-sleeping,
+    .capy-svg.state-waking #capy-mouth-sleeping,
+    .capy-svg.state-waking #capy-mouth-awake,
+    .capy-svg.state-waking #zzz-group,
+    .capy-svg.state-waking #snort-puffs,
+    .capy-svg.state-waking #scribble-motion {
+      opacity: 0;
+    }
+
+    .capy-svg.state-waking #capy-eyes-awake,
+    .capy-svg.state-waking #capy-mouth-surprised {
+      opacity: 1;
+    }
+
+    .capy-svg.state-waking #capy-right-paw-pencil {
+      transform: translate(4px, -6px) rotate(6deg);
+    }
+
+    /* --- 3. WRITING STATE --- */
+    .capy-svg.state-writing #capy-body-group {
+      animation: capyWriteBob var(--write-bob-speed, 0.5s) ease-in-out infinite;
+    }
+
+    .capy-svg.state-writing #capy-ear-left {
+      transform: rotate(4deg) translateY(-1px);
+    }
+
+    .capy-svg.state-writing #capy-ear-right {
+      transform: rotate(-4deg) translateY(-1px);
+    }
+
+    .capy-svg.state-writing #capy-tangerine {
+      animation: tangerineWriteBob var(--write-bob-speed, 0.5s) ease-in-out infinite;
+    }
+
+    .capy-svg.state-writing #capy-right-paw-pencil {
+      animation: pencilScribble var(--scribble-speed, 0.26s) ease-in-out infinite;
+    }
+
+    .capy-svg.state-writing #capy-left-paw {
+      transform: translateY(-1px) rotate(-2deg);
+    }
+
+    .capy-svg.state-writing #scribble-motion {
+      opacity: 1;
+      animation: motionLinesPulse var(--scribble-speed, 0.26s) ease-in-out infinite;
+    }
+
+    .capy-svg.state-writing #capy-eyes-awake,
+    .capy-svg.state-writing #capy-mouth-awake {
+      opacity: 1;
+    }
+
+    .capy-svg.state-writing #capy-eyes-sleeping,
+    .capy-svg.state-writing #capy-mouth-sleeping,
+    .capy-svg.state-writing #capy-mouth-surprised,
+    .capy-svg.state-writing #snort-bubble-group,
+    .capy-svg.state-writing #snort-puffs,
+    .capy-svg.state-writing #zzz-group,
+    .capy-svg.state-writing #wake-marks {
+      opacity: 0;
+    }
+
+    /* Natural eye blink while awake */
+    #capy-eyes-awake {
+      transform-origin: 150px 104px;
+    }
+    .capy-svg.is-blinking #capy-eyes-awake {
+      transform: scaleY(0.12);
+      transition: transform 0.08s ease-in-out;
+    }
+
+    /* Progressive notebook ink strokes */
+    .notebook-ink-line {
+      stroke-dasharray: 44;
+      stroke-dashoffset: 44;
+      transition: stroke-dashoffset 0.2s ease-out;
+    }
+
+    /* Keyframes */
+    @keyframes capyBreathe {
+      0%, 100% { transform: scaleX(1) scaleY(1) translateY(0px); }
+      50% { transform: scaleX(1.022) scaleY(0.972) translateY(2.5px); }
+    }
+
+    @keyframes tangerineSleepBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(1.5px) rotate(-3deg); }
+    }
+
+    @keyframes snortBubbleInflate {
+      0%, 100% { transform: scale(0.42) rotate(-4deg); opacity: 0.72; }
+      45% { transform: scale(1.06) rotate(3deg); opacity: 0.96; }
+      55% { transform: scale(1.1) rotate(4deg); opacity: 0.98; }
+    }
+
+    @keyframes snortPuffFade {
+      0%, 35%, 100% { opacity: 0; transform: translate(0px, 0px) scale(0.8); }
+      55% { opacity: 0.85; transform: translate(5px, -3px) scale(1); }
+      80% { opacity: 0; transform: translate(11px, -7px) scale(1.12); }
+    }
+
+    @keyframes zzzFloat {
+      0% { opacity: 0; transform: translate(0px, 8px) scale(0.6) rotate(-8deg); }
+      25% { opacity: 0.9; }
+      75% { opacity: 0.75; }
+      100% { opacity: 0; transform: translate(16px, -28px) scale(1.15) rotate(10deg); }
+    }
+
+    @keyframes capyWakePop {
+      0% { transform: scaleX(1.03) scaleY(0.95) translateY(3px); }
+      45% { transform: scaleX(0.96) scaleY(1.05) translateY(-7px); }
+      100% { transform: scaleX(1) scaleY(1) translateY(0px); }
+    }
+
+    @keyframes tangerinePop {
+      0% { transform: translateY(0px) rotate(0deg); }
+      45% { transform: translateY(-7px) rotate(9deg); }
+      75% { transform: translateY(1px) rotate(-4deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    @keyframes popBurst {
+      0% { opacity: 1; transform: scale(0.4); }
+      70% { opacity: 0.9; transform: scale(1.2); }
+      100% { opacity: 0; transform: scale(1.5); }
+    }
+
+    @keyframes wakeMarksPop {
+      0% { opacity: 0; transform: scale(0.5) translateY(6px); }
+      50% { opacity: 1; transform: scale(1.12) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0px); }
+    }
+
+    @keyframes capyWriteBob {
+      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+      50% { transform: translateY(1.8px) rotate(1.1deg); }
+    }
+
+    @keyframes tangerineWriteBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(1.2px) rotate(3deg); }
+    }
+
+    @keyframes pencilScribble {
+      0%   { transform: translate(0px, -1px) rotate(-4deg); }
+      25%  { transform: translate(7px, 2px) rotate(9deg); }
+      50%  { transform: translate(2px, 4px) rotate(-2deg); }
+      75%  { transform: translate(9px, 0px) rotate(11deg); }
+      100% { transform: translate(0px, -1px) rotate(-4deg); }
+    }
+
+    @keyframes motionLinesPulse {
+      0%, 100% { opacity: 0.35; transform: translateX(0px); }
+      50% { opacity: 0.95; transform: translateX(-2px); }
+    }
+  </style>
+</head>
+<body class="px-4 py-8 sm:px-6 sm:py-12">
+
+  <!-- Main Centered Developer Component Gallery Container (max-width: 860px) -->
+  <div class="mx-auto w-full max-w-[860px] space-y-8">
+
+    <!-- =======================================================================
+         HEADER: TITLE, SUBTITLE & QUICK "COPY AI PROMPT" PILL
+         ======================================================================= -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h1 class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#1E183B]">
+            Capybara Typing Companion
+          </h1>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-[#F3F1F8] text-[#5B527A] border border-[#E5E1F0]">
+            &lt;capybara-input&gt;
+          </span>
+        </div>
+        <p class="text-sm sm:text-[15px] text-[#645E7D] leading-relaxed max-w-2xl">
+          A cozy animated capybara perched on your text input—scribbles while you type, sleeps and snorts when idle.
+        </p>
+      </div>
+
+      <!-- Quick Copy AI Prompt Pill Button -->
+      <div class="shrink-0 self-start sm:self-center">
+        <button
+          type="button"
+          data-copy-key="aiPrompt"
+          class="sakuga-pill-primary px-4 py-2.5 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+        >
+          <svg class="copy-icon-default w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+          </svg>
+          <svg class="copy-icon-done w-4 h-4 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span class="copy-btn-label">Copy AI Prompt</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         SECTION 1 — LIVE INTERACTIVE PREVIEW CARD
+         ======================================================================= -->
+    <section aria-label="Live Interactive Preview" class="gallery-card overflow-hidden">
+
+      <!-- Preview Top Control Bar -->
+      <div class="px-4 py-3 sm:px-5 border-b border-[#ECE9F3] bg-white flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Live Status Badge -->
+        <div
+          id="status-badge"
+          role="status"
+          aria-live="polite"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FF] text-[#1E3A8A] border border-[#DBEAFE] transition-colors duration-200"
+        >
+          <!-- Moon Icon (Sleeping) -->
+          <svg id="status-icon-sleep" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <!-- Pencil Icon (Writing) -->
+          <svg id="status-icon-write" class="w-3.5 h-3.5 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          <span id="status-label">Sleeping...</span>
+        </div>
+
+        <!-- Preview Interactive Controls: Play Demo & SFX Toggle -->
+        <div class="flex items-center gap-2">
+          <button
+            id="demo-btn"
+            type="button"
+            class="sakuga-pill px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg id="demo-icon-play" class="w-3.5 h-3.5 fill-current" viewBox="0 0 16 16">
+              <path d="M3.5 2.5L13.5 8L3.5 13.5V2.5Z" />
+            </svg>
+            <svg id="demo-icon-stop" class="w-3.5 h-3.5 fill-current hidden" viewBox="0 0 16 16">
+              <rect x="3" y="3" width="10" height="10" rx="1.5" />
+            </svg>
+            <span id="demo-label">Play Demo</span>
+          </button>
+
+          <button
+            id="sound-btn"
+            type="button"
+            aria-pressed="false"
+            class="sakuga-pill px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 text-[#645E7D] cursor-pointer"
+          >
+            <svg id="sound-icon-off" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <svg id="sound-icon-on" class="w-3.5 h-3.5 hidden text-[#1E183B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <span id="sound-label">SFX Off</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dot-Grid Interactive Stage -->
+      <div class="preview-dot-canvas px-5 pt-44 pb-14 sm:px-8 sm:pt-48 sm:pb-16 flex flex-col items-center justify-center relative">
+
+        <!-- Centered Widget Unit (max-width: 420px) -->
+        <div class="relative w-full max-w-[420px]">
+
+          <!-- Perched 2D Illustrated SVG Capybara -->
+          <div class="capy-stage absolute left-1/2 -translate-x-1/2 bottom-[calc(100%-22px)] w-[238px] sm:w-[258px] z-20">
+            <svg
+              id="capy-svg"
+              class="capy-svg state-sleeping w-full h-auto overflow-visible"
+              viewBox="0 0 300 185"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <!-- Soft grounding shadow on top border of text box -->
+              <ellipse cx="150" cy="160" rx="64" ry="7" fill="#241D48" fill-opacity="0.08" />
+
+              <!-- Floating "z Z z" letters (sleeping state) -->
+              <g id="zzz-group" stroke="#4A3222" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <path id="zzz-1" d="M212 68 L224 68 L212 80 L224 80" opacity="0" />
+                <path id="zzz-2" d="M228 48 L242 48 L228 62 L242 62" opacity="0" />
+                <path id="zzz-3" d="M244 26 L260 26 L244 42 L260 42" opacity="0" />
+              </g>
+
+              <!-- Wake-up exclamation & perk marks -->
+              <g id="wake-marks" opacity="0">
+                <path d="M62 48 L67 74" stroke="#4A3222" stroke-width="5.5" stroke-linecap="round" />
+                <circle cx="69" cy="86" r="3.4" fill="#4A3222" />
+                <path d="M226 52 L236 44" stroke="#4A3222" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M234 65 L246 62" stroke="#4A3222" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M233 78 L242 82" stroke="#4A3222" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Snort puff lines -->
+              <g id="snort-puffs" opacity="0" stroke="#93C5FD" stroke-width="2.6" stroke-linecap="round">
+                <path d="M180 98 Q186 94 191 96" />
+                <path d="M184 106 Q191 105 196 108" />
+              </g>
+
+              <!-- CAPYBARA BODY, HEAD, EARS, FACE & SIGNATURE TANGERINE -->
+              <g id="capy-body-group">
+                <!-- Left Rounded Ear -->
+                <g id="capy-ear-left">
+                  <path
+                    d="M104 68 C94 53 77 62 84 79 C87 86 95 87 101 82 Z"
+                    fill="#C4956A"
+                    stroke="#4A3222"
+                    stroke-width="4.2"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="94" cy="73" r="4.2" fill="#8E6242" />
+                  <circle cx="94" cy="73" r="1.8" fill="#4A3222" />
+                </g>
+
+                <!-- Right Rounded Ear -->
+                <g id="capy-ear-right">
+                  <path
+                    d="M196 68 C206 53 223 62 216 79 C213 86 205 87 199 82 Z"
+                    fill="#C4956A"
+                    stroke="#4A3222"
+                    stroke-width="4.2"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="206" cy="73" r="4.2" fill="#8E6242" />
+                  <circle cx="206" cy="73" r="1.8" fill="#4A3222" />
+                </g>
+
+                <!-- Chubby Capybara Torso & Head -->
+                <path
+                  d="M90 156
+                     C84 140 82 114 88 94
+                     C94 72 116 58 150 58
+                     C184 58 206 72 212 94
+                     C218 114 216 140 210 156
+                     Z"
+                  fill="#C4956A"
+                  stroke="#4A3222"
+                  stroke-width="4.5"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Warm under-chin shading -->
+                <path
+                  d="M102 152 C118 144 182 144 198 152"
+                  stroke="#B08056"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  opacity="0.45"
+                />
+
+                <!-- Signature Tangerine on Head -->
+                <g id="capy-tangerine">
+                  <ellipse cx="150" cy="53" rx="14" ry="11" fill="#FF9F43" stroke="#4A3222" stroke-width="3.6" />
+                  <path d="M142 50 C143 47 146 46 148 46.5" stroke="#FFD09B" stroke-width="2.2" stroke-linecap="round" />
+                  <path
+                    d="M150 43 C150 35 159 33 160 39 C161 43 155 45 150 43 Z"
+                    fill="#6AB04C"
+                    stroke="#4A3222"
+                    stroke-width="3.2"
+                    stroke-linejoin="round"
+                  />
+                </g>
+
+                <!-- Darker Espresso-Brown Snout -->
+                <ellipse cx="150" cy="114" rx="22" ry="18" fill="#8E6242" opacity="0.52" />
+
+                <!-- Soft Rosy Blush Cheeks -->
+                <g opacity="0.72">
+                  <ellipse cx="107" cy="115" rx="7" ry="4.2" fill="#F8A5A5" />
+                  <line x1="104" y1="116.5" x2="106" y2="113.5" stroke="#F47C7C" stroke-width="1.6" stroke-linecap="round" />
+                  <line x1="109" y1="116.5" x2="111" y2="113.5" stroke="#F47C7C" stroke-width="1.6" stroke-linecap="round" />
+
+                  <ellipse cx="193" cy="115" rx="7" ry="4.2" fill="#F8A5A5" />
+                  <line x1="189" y1="116.5" x2="191" y2="113.5" stroke="#F47C7C" stroke-width="1.6" stroke-linecap="round" />
+                  <line x1="194" y1="116.5" x2="196" y2="113.5" stroke="#F47C7C" stroke-width="1.6" stroke-linecap="round" />
+                </g>
+
+                <!-- Iconic Capybara Y-Shaped Nose -->
+                <path
+                  d="M144 104 L150 109 L156 104 M150 109 L150 118"
+                  stroke="#4A3222"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Mouth: Sleeping -->
+                <g id="capy-mouth-sleeping">
+                  <ellipse cx="150" cy="123" rx="4.8" ry="5.5" fill="#F29494" stroke="#4A3222" stroke-width="3.2" />
+                </g>
+
+                <!-- Mouth: Surprised Wake-Up -->
+                <g id="capy-mouth-surprised" opacity="0">
+                  <ellipse cx="150" cy="124" rx="5.2" ry="6.2" fill="#F29494" stroke="#4A3222" stroke-width="3.2" />
+                </g>
+
+                <!-- Mouth: Focused Writing -->
+                <g id="capy-mouth-awake" opacity="0">
+                  <path d="M144 123 Q150 118 156 123" stroke="#4A3222" stroke-width="3.5" stroke-linecap="round" />
+                </g>
+
+                <!-- Eyes: Sleeping -->
+                <g id="capy-eyes-sleeping" stroke="#4A3222" stroke-width="4" stroke-linecap="round">
+                  <path d="M111 103 Q118 107 125 103" />
+                  <path d="M175 103 Q182 107 189 103" />
+                </g>
+
+                <!-- Eyes: Awake & Looking Down at Notebook -->
+                <g id="capy-eyes-awake" opacity="0">
+                  <circle cx="118" cy="103" r="5.2" fill="#4A3222" />
+                  <circle cx="116.5" cy="101.2" r="1.7" fill="#FFFFFF" />
+                  <circle cx="182" cy="103" r="5.2" fill="#4A3222" />
+                  <circle cx="180.5" cy="101.2" r="1.7" fill="#FFFFFF" />
+                </g>
+
+                <!-- Translucent Snort Bubble -->
+                <g id="snort-bubble-group">
+                  <path
+                    d="M154 103 C157 93 152 75 166 68 C179 62 192 75 186 90 C181 101 163 105 154 103 Z"
+                    fill="#BAE6FD"
+                    fill-opacity="0.78"
+                    stroke="#4A3222"
+                    stroke-width="3.2"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M164 78 C166 74 171 73 174 75" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.9" />
+                  <circle cx="163" cy="84" r="1.8" fill="#FFFFFF" opacity="0.9" />
+                </g>
+
+                <!-- Quick Bubble Pop Burst -->
+                <g id="bubble-pop-burst" opacity="0" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round" style="transform-origin: 170px 85px;">
+                  <line x1="170" y1="68" x2="170" y2="60" />
+                  <line x1="184" y1="76" x2="191" y2="70" />
+                  <line x1="186" y1="92" x2="194" y2="95" />
+                  <line x1="158" y1="74" x2="152" y2="68" />
+                </g>
+              </g>
+
+              <!-- Small Open Cream Notebook Overlapping Top Border -->
+              <g id="notebook-group">
+                <path d="M114 148 L192 148 L187 177 L109 177 Z" fill="#241D48" fill-opacity="0.1" transform="translate(2, 3)" />
+                <path d="M114 147 L190 147 L185 175 L109 175 Z" fill="#FFFDF8" stroke="#4A3222" stroke-width="3.6" stroke-linejoin="round" />
+                <g stroke="#E5DDD5" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="122" y1="155" x2="180" y2="155" />
+                  <line x1="120" y1="162" x2="178" y2="162" />
+                  <line x1="118" y1="169" x2="176" y2="169" />
+                </g>
+                <g stroke="#E08E45" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <path id="ink-line-1" class="notebook-ink-line" d="M128 155 Q133 152 138 155 T148 155 T158 155 T168 155" />
+                  <path id="ink-line-2" class="notebook-ink-line" d="M126 162 Q131 159 136 162 T146 162 T156 162 T166 162" />
+                  <path id="ink-line-3" class="notebook-ink-line" d="M124 169 Q129 166 134 169 T144 169 T154 169 T164 169" />
+                </g>
+              </g>
+
+              <!-- Left Paw Resting on Top Edge -->
+              <g id="capy-left-paw">
+                <ellipse cx="188" cy="151" rx="16" ry="11" fill="#8E6242" stroke="#4A3222" stroke-width="4" />
+                <path d="M185 156 L185 160" stroke="#4A3222" stroke-width="2.4" stroke-linecap="round" />
+              </g>
+
+              <!-- Right Paw + Wooden Yellow Pencil -->
+              <g id="capy-right-paw-pencil">
+                <g transform="rotate(-24 126 154)">
+                  <rect x="119" y="124" width="10" height="8" rx="3" fill="#F8A5A5" stroke="#4A3222" stroke-width="3.2" />
+                  <rect x="119" y="131" width="10" height="24" fill="#F6B93B" stroke="#4A3222" stroke-width="3.2" />
+                  <path d="M119 155 L129 155 L124 166 Z" fill="#FDEBD0" stroke="#4A3222" stroke-width="3.2" stroke-linejoin="round" />
+                  <path d="M122.2 162 L125.8 162 L124 166 Z" fill="#4A3222" />
+                </g>
+                <ellipse cx="114" cy="150" rx="16" ry="11" fill="#8E6242" stroke="#4A3222" stroke-width="4" />
+                <path d="M117 155 L117 159" stroke="#4A3222" stroke-width="2.4" stroke-linecap="round" />
+              </g>
+
+              <!-- Comic Scribble Motion Strokes -->
+              <g id="scribble-motion" opacity="0" stroke="#4A3222" stroke-width="2.6" stroke-linecap="round">
+                <path d="M84 142 Q79 148 83 155" />
+                <path d="M76 146 Q73 150 76 155" />
+                <path d="M216 142 Q221 148 217 155" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Crisp Rounded Texting Area -->
+          <div class="capy-textbox-shell w-full p-2.5">
+            <label for="capy-textarea" class="sr-only">Type something to wake the capybara</label>
+            <textarea
+              id="capy-textarea"
+              rows="2"
+              maxlength="240"
+              placeholder="Type something to wake the capybara..."
+              class="w-full bg-transparent px-3 py-2 text-sm sm:text-[15px] font-medium text-[#1E183B] placeholder-[#8E87A8] focus:outline-none leading-relaxed"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview Bottom Hint Bar -->
+      <div class="px-4 py-2.5 sm:px-5 border-t border-[#ECE9F3] bg-white flex flex-wrap items-center justify-between gap-2 text-xs text-[#8E87A8]">
+        <span>Pause typing for <strong class="text-[#1E183B] font-semibold">1.8s</strong> or click outside to watch it drift back to sleep.</span>
+        <span class="font-mono text-[11px] text-[#645E7D]">Zero dependencies · Pure SVG + CSS</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2 — SAKUGA-STYLE "USE IN YOUR PROJECT" EMBED & COPY HUB
+         ======================================================================= -->
+    <section aria-label="Use in your project" class="gallery-card overflow-hidden">
+
+      <!-- Section Header + 4-Tab Segmented Bar -->
+      <div class="px-4 pt-5 pb-4 sm:px-6 border-b border-[#ECE9F3] flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold tracking-tight text-[#1E183B]">
+              Use in your project
+            </h2>
+            <p class="text-xs sm:text-sm text-[#645E7D] mt-0.5">
+              Hand the ready-made prompt to your AI coding agent, or drop the exact source code straight into your codebase.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4-Tab Segmented Control -->
+        <div class="segmented-tabs grid grid-cols-2 sm:inline-flex sm:self-start gap-1" role="tablist" aria-label="Embed options">
+          <button
+            type="button"
+            role="tab"
+            id="tab-ai-prompt"
+            aria-selected="true"
+            aria-controls="panel-ai-prompt"
+            data-tab-target="panel-ai-prompt"
+            class="seg-tab-btn active px-3.5 py-2 text-xs sm:text-[13px] font-semibold cursor-pointer text-center"
+          >
+            AI Prompt
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-html-code"
+            aria-selected="false"
+            aria-controls="panel-html-code"
+            data-tab-target="panel-html-code"
+            class="seg-tab-btn px-3.5 py-2 text-xs sm:text-[13px] font-semibold cursor-pointer text-center"
+          >
+            Source Code (HTML/CSS/JS)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-react-code"
+            aria-selected="false"
+            aria-controls="panel-react-code"
+            data-tab-target="panel-react-code"
+            class="seg-tab-btn px-3.5 py-2 text-xs sm:text-[13px] font-semibold cursor-pointer text-center"
+          >
+            React / Tailwind
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-props-states"
+            aria-selected="false"
+            aria-controls="panel-props-states"
+            data-tab-target="panel-props-states"
+            class="seg-tab-btn px-3.5 py-2 text-xs sm:text-[13px] font-semibold cursor-pointer text-center"
+          >
+            Props &amp; States
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Panels Container -->
+      <div class="p-4 sm:p-6">
+
+        <!-- ===================================================================
+             TAB 1: AI PROMPT (DEFAULT ACTIVE)
+             =================================================================== -->
+        <div id="panel-ai-prompt" role="tabpanel" aria-labelledby="tab-ai-prompt" class="tab-panel space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#8B5CF6]"></span>
+              <span class="text-xs sm:text-sm font-semibold text-[#1E183B]">
+                Paste into Cursor, v0, Claude, or ChatGPT
+              </span>
+            </div>
+            <button
+              type="button"
+              data-copy-key="aiPrompt"
+              class="sakuga-pill-primary px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <svg class="copy-icon-default w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg class="copy-icon-done w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span class="copy-btn-label">Copy Prompt</span>
+            </button>
+          </div>
+
+          <div class="prompt-viewport p-4">
+            <pre id="ai-prompt-display" class="code-scroll text-xs leading-relaxed text-[#332B52] whitespace-pre-wrap font-mono"></pre>
+          </div>
+          <div class="flex justify-end">
+            <button
+              type="button"
+              data-expand-target="ai-prompt-display"
+              class="text-xs font-semibold text-[#5B527A] hover:text-[#1E183B] inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>Expand full prompt</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             TAB 2: SOURCE CODE (HTML/CSS/JS)
+             =================================================================== -->
+        <div id="panel-html-code" role="tabpanel" aria-labelledby="tab-html-code" class="tab-panel hidden space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[#F3F1F8] border border-[#E5E1F0] text-xs font-mono font-medium text-[#1E183B]">
+                capybara-input.html
+              </span>
+              <span class="text-xs text-[#645E7D] hidden sm:inline">Zero-dependency standalone widget</span>
+            </div>
+            <button
+              type="button"
+              data-copy-key="htmlSource"
+              class="sakuga-pill-primary px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <svg class="copy-icon-default w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg class="copy-icon-done w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span class="copy-btn-label">Copy Code</span>
+            </button>
+          </div>
+
+          <div class="code-viewport">
+            <pre id="html-source-display" class="code-scroll p-4 text-xs leading-relaxed font-mono whitespace-pre"></pre>
+          </div>
+          <div class="flex justify-end">
+            <button
+              type="button"
+              data-expand-target="html-source-display"
+              class="text-xs font-semibold text-[#5B527A] hover:text-[#1E183B] inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>Expand code</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             TAB 3: REACT / TAILWIND
+             =================================================================== -->
+        <div id="panel-react-code" role="tabpanel" aria-labelledby="tab-react-code" class="tab-panel hidden space-y-5">
+
+          <!-- Quick Usage Snippet -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#645E7D]">Quick Usage</span>
+              <button
+                type="button"
+                data-copy-key="reactUsage"
+                class="sakuga-pill px-3 py-1 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <svg class="copy-icon-default w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg class="copy-icon-done w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span class="copy-btn-label">Copy Usage</span>
+              </button>
+            </div>
+            <div class="code-viewport">
+              <pre id="react-usage-display" class="p-4 text-xs leading-relaxed font-mono overflow-x-auto whitespace-pre"></pre>
+            </div>
+          </div>
+
+          <!-- Full React Component -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-[#F3F1F8] border border-[#E5E1F0] text-xs font-mono font-medium text-[#1E183B]">
+                  CapybaraInput.tsx
+                </span>
+                <span class="text-xs text-[#645E7D] hidden sm:inline">Self-contained React + TypeScript + Tailwind</span>
+              </div>
+              <button
+                type="button"
+                data-copy-key="reactSource"
+                class="sakuga-pill-primary px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <svg class="copy-icon-default w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg class="copy-icon-done w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span class="copy-btn-label">Copy React Code</span>
+              </button>
+            </div>
+
+            <div class="code-viewport">
+              <pre id="react-source-display" class="code-scroll p-4 text-xs leading-relaxed font-mono whitespace-pre"></pre>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="button"
+                data-expand-target="react-source-display"
+                class="text-xs font-semibold text-[#5B527A] hover:text-[#1E183B] inline-flex items-center gap-1 cursor-pointer"
+              >
+                <span>Expand code</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             TAB 4: PROPS & STATES REFERENCE
+             =================================================================== -->
+        <div id="panel-props-states" role="tabpanel" aria-labelledby="tab-props-states" class="tab-panel hidden space-y-6">
+
+          <!-- Part 1: Component Props Table -->
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold text-[#1E183B]">Component Props</h3>
+            <div class="border border-[#ECE9F3] rounded-2xl overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+                  <thead>
+                    <tr class="bg-[#FAF9F6] border-b border-[#ECE9F3] text-[#645E7D] font-semibold">
+                      <th class="py-2.5 px-4">Prop</th>
+                      <th class="py-2.5 px-4">Type</th>
+                      <th class="py-2.5 px-4">Default</th>
+                      <th class="py-2.5 px-4">Description</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#F2EFF8] text-[#332B52]">
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">sleepDelay</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">number</td>
+                      <td class="py-3 px-4 font-mono">1800</td>
+                      <td class="py-3 px-4">Inactivity duration (ms) after the last keystroke before the capybara falls back asleep.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">placeholder</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">string</td>
+                      <td class="py-3 px-4 font-mono">"Type something..."</td>
+                      <td class="py-3 px-4">Placeholder text rendered inside the rounded texting area.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">enableSfx</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">boolean</td>
+                      <td class="py-3 px-4 font-mono">false</td>
+                      <td class="py-3 px-4">Enables Web Audio API pencil scratch ticks, wake pop, and soft sleeping snort puffs.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">position</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">'left' | 'center' | 'right'</td>
+                      <td class="py-3 px-4 font-mono">'center'</td>
+                      <td class="py-3 px-4">Horizontal alignment of the perched capybara along the top border of the textarea.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">onStateChange</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">(state) =&gt; void</td>
+                      <td class="py-3 px-4 font-mono">undefined</td>
+                      <td class="py-3 px-4">Callback fired whenever state transitions between <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">'sleeping'</code>, <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">'waking'</code>, and <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">'writing'</code>.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Part 2: 4-Row State Machine Table -->
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold text-[#1E183B]">4-State Animation Machine</h3>
+            <div class="border border-[#ECE9F3] rounded-2xl overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+                  <thead>
+                    <tr class="bg-[#FAF9F6] border-b border-[#ECE9F3] text-[#645E7D] font-semibold">
+                      <th class="py-2.5 px-4">State</th>
+                      <th class="py-2.5 px-4">Trigger</th>
+                      <th class="py-2.5 px-4">Timing</th>
+                      <th class="py-2.5 px-4">Visual Behavior</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#F2EFF8] text-[#332B52]">
+                    <tr>
+                      <td class="py-3 px-4 font-semibold text-[#1E183B] whitespace-nowrap">1. Idle / Sleeping</td>
+                      <td class="py-3 px-4">Initial load, empty value, or inactivity timeout</td>
+                      <td class="py-3 px-4 font-mono whitespace-nowrap">3.2s loop</td>
+                      <td class="py-3 px-4">Closed curved eyes, gentle breathing rise/fall, inflating snort bubble, and floating <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">zZz</code>.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-semibold text-[#1E183B] whitespace-nowrap">2. Wake-Up</td>
+                      <td class="py-3 px-4">First <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">input</code> or <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">keydown</code> event</td>
+                      <td class="py-3 px-4 font-mono whitespace-nowrap">280ms</td>
+                      <td class="py-3 px-4">Snort bubble pops, exclamation mark flashes, ears perk upward, and paw lifts the pencil.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-semibold text-[#1E183B] whitespace-nowrap">3. Active / Writing</td>
+                      <td class="py-3 px-4">Continuous typing inside the textarea</td>
+                      <td class="py-3 px-4 font-mono whitespace-nowrap">0.17s–0.30s</td>
+                      <td class="py-3 px-4">Eyes focus down on notebook, paw scribbles in sync with typing cadence, progressive ink strokes draw.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-semibold text-[#1E183B] whitespace-nowrap">4. Wind-Down</td>
+                      <td class="py-3 px-4">Inactivity debounce expires or textarea <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">blur</code></td>
+                      <td class="py-3 px-4 font-mono whitespace-nowrap">1800ms debounce</td>
+                      <td class="py-3 px-4">Pencil lowers smoothly, ears relax, eyes close, and the sleeping/snorting loop resumes.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * CAPYBARA TYPING COMPANION — LIVE INTERACTION, WEB AUDIO & EMBED HUB
+     * =========================================================================
+     */
+    (function () {
+      'use strict';
+
+      // --- Live Preview DOM Elements ---
+      const capySvg         = document.getElementById('capy-svg');
+      const textarea        = document.getElementById('capy-textarea');
+      const statusBadge     = document.getElementById('status-badge');
+      const statusLabel     = document.getElementById('status-label');
+      const statusIconSleep = document.getElementById('status-icon-sleep');
+      const statusIconWrite = document.getElementById('status-icon-write');
+      const demoBtn         = document.getElementById('demo-btn');
+      const demoLabel       = document.getElementById('demo-label');
+      const demoIconPlay    = document.getElementById('demo-icon-play');
+      const demoIconStop    = document.getElementById('demo-icon-stop');
+      const soundBtn        = document.getElementById('sound-btn');
+      const soundLabel      = document.getElementById('sound-label');
+      const soundIconOff    = document.getElementById('sound-icon-off');
+      const soundIconOn     = document.getElementById('sound-icon-on');
+
+      const inkLines = [
+        document.getElementById('ink-line-1'),
+        document.getElementById('ink-line-2'),
+        document.getElementById('ink-line-3')
+      ];
+
+      // --- Timing Constants ---
+      const SLEEP_DELAY_MS    = 1800;
+      const WAKE_DURATION_MS  = 280;
+      const SNORT_INTERVAL_MS = 3200;
+
+      // --- Live State ---
+      let currentState      = 'sleeping'; // 'sleeping' | 'waking' | 'writing'
+      let sleepTimer        = null;
+      let wakeTimer         = null;
+      let blinkTimer        = null;
+      let snortSoundTimer   = null;
+      let lastKeystrokeTime = 0;
+      let isSoundEnabled    = false;
+      let isDemoRunning     = false;
+      let demoTimeouts      = [];
+
+      // =======================================================================
+      // 1. WEB AUDIO API SYNTHESIZER (Pencil Ticks, Wake Pop, Soft Snort Puff)
+      // =======================================================================
+      let audioCtx = null;
+
+      function initAudioContext() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (err) {
+          // Ignore blocked audio context
+        }
+      }
+
+      function playPencilScratch() {
+        if (!isSoundEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const duration = 0.042 + Math.random() * 0.022;
+          const len = Math.floor(audioCtx.sampleRate * duration);
+          const buffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI) * 0.32;
+          }
+          const src = audioCtx.createBufferSource();
+          src.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1850 + Math.random() * 550;
+          filter.Q.value = 1.6;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          src.start(now);
+        } catch (err) {}
+      }
+
+      function playBubblePop() {
+        if (!isSoundEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.075);
+          gain.gain.setValueAtTime(0.075, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } catch (err) {}
+      }
+
+      function playSoftSnort() {
+        if (!isSoundEnabled || !audioCtx || currentState !== 'sleeping') return;
+        try {
+          const now = audioCtx.currentTime;
+          const duration = 0.24;
+          const len = Math.floor(audioCtx.sampleRate * duration);
+          const buffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+          }
+          const src = audioCtx.createBufferSource();
+          src.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(380, now);
+          filter.frequency.exponentialRampToValueAtTime(210, now + duration);
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.035, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          src.start(now);
+        } catch (err) {}
+      }
+
+      function startSnortAudioLoop() {
+        stopSnortAudioLoop();
+        snortSoundTimer = setInterval(() => {
+          if (currentState === 'sleeping' && isSoundEnabled) playSoftSnort();
+        }, SNORT_INTERVAL_MS);
+      }
+
+      function stopSnortAudioLoop() {
+        if (snortSoundTimer) {
+          clearInterval(snortSoundTimer);
+          snortSoundTimer = null;
+        }
+      }
+
+      // =======================================================================
+      // 2. LIVE CAPYBARA STATE MACHINE
+      // =======================================================================
+      function setCapyState(nextState) {
+        if (currentState === nextState) return;
+        currentState = nextState;
+
+        capySvg.classList.remove('state-sleeping', 'state-waking', 'state-writing');
+        capySvg.classList.add('state-' + nextState);
+
+        if (nextState === 'sleeping') {
+          statusLabel.textContent = 'Sleeping...';
+          statusIconSleep.classList.remove('hidden');
+          statusIconWrite.classList.add('hidden');
+          statusBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FF] text-[#1E3A8A] border border-[#DBEAFE] transition-colors duration-200';
+          stopNaturalBlinking();
+          startSnortAudioLoop();
+        } else if (nextState === 'waking') {
+          statusLabel.textContent = 'Writing...';
+          statusIconSleep.classList.add('hidden');
+          statusIconWrite.classList.remove('hidden');
+          statusBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FEFCE8] text-[#854D0E] border border-[#FEF08A] transition-colors duration-200';
+          stopSnortAudioLoop();
+          playBubblePop();
+        } else if (nextState === 'writing') {
+          statusLabel.textContent = 'Writing...';
+          statusIconSleep.classList.add('hidden');
+          statusIconWrite.classList.remove('hidden');
+          statusBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0] transition-colors duration-200';
+          stopSnortAudioLoop();
+          scheduleNaturalBlink();
+        }
+      }
+
+      function updateNotebookInk(text) {
+        const len = text.trim().length;
+        const charsPerLine = 20;
+        inkLines.forEach((pathEl, index) => {
+          const progress = Math.max(0, Math.min(1, (len - index * charsPerLine) / charsPerLine));
+          pathEl.style.strokeDashoffset = (44 * (1 - progress)).toFixed(1);
+        });
+      }
+
+      function updateScribbleCadence() {
+        const now = performance.now();
+        const delta = now - lastKeystrokeTime;
+        lastKeystrokeTime = now;
+
+        let scribbleDur = 0.28;
+        let bobDur = 0.54;
+        if (delta < 120) {
+          scribbleDur = 0.16;
+          bobDur = 0.34;
+        } else if (delta < 240) {
+          scribbleDur = 0.22;
+          bobDur = 0.44;
+        }
+        capySvg.style.setProperty('--scribble-speed', scribbleDur + 's');
+        capySvg.style.setProperty('--write-bob-speed', bobDur + 's');
+      }
+
+      function scheduleNaturalBlink() {
+        stopNaturalBlinking();
+        blinkTimer = setTimeout(() => {
+          if (currentState === 'writing') {
+            capySvg.classList.add('is-blinking');
+            setTimeout(() => {
+              capySvg.classList.remove('is-blinking');
+              if (currentState === 'writing') scheduleNaturalBlink();
+            }, 125);
+          }
+        }, 2400 + Math.random() * 2400);
+      }
+
+      function stopNaturalBlinking() {
+        if (blinkTimer) {
+          clearTimeout(blinkTimer);
+          blinkTimer = null;
+        }
+        capySvg.classList.remove('is-blinking');
+      }
+
+      function handleTypingActivity() {
+        const value = textarea.value;
+        const hasText = value.trim().length > 0;
+        updateNotebookInk(value);
+        clearTimeout(sleepTimer);
+
+        if (!hasText) {
+          clearTimeout(wakeTimer);
+          setCapyState('sleeping');
+          return;
+        }
+
+        updateScribbleCadence();
+        playPencilScratch();
+
+        if (currentState === 'sleeping') {
+          setCapyState('waking');
+          clearTimeout(wakeTimer);
+          wakeTimer = setTimeout(() => {
+            if (textarea.value.trim().length > 0) setCapyState('writing');
+          }, WAKE_DURATION_MS);
+        }
+
+        sleepTimer = setTimeout(() => {
+          clearTimeout(wakeTimer);
+          setCapyState('sleeping');
+        }, SLEEP_DELAY_MS);
+      }
+
+      // =======================================================================
+      // 3. PLAY DEMO AUTOMATION
+      // =======================================================================
+      const DEMO_SENTENCE = 'Hey capy, make sure you write this cozy note down!';
+
+      function stopDemo() {
+        isDemoRunning = false;
+        demoTimeouts.forEach(clearTimeout);
+        demoTimeouts = [];
+        demoLabel.textContent = 'Play Demo';
+        demoIconPlay.classList.remove('hidden');
+        demoIconStop.classList.add('hidden');
+      }
+
+      function toggleDemo() {
+        if (isDemoRunning) {
+          stopDemo();
+          return;
+        }
+        isDemoRunning = true;
+        demoLabel.textContent = 'Stop Demo';
+        demoIconPlay.classList.add('hidden');
+        demoIconStop.classList.remove('hidden');
+
+        clearTimeout(sleepTimer);
+        clearTimeout(wakeTimer);
+        textarea.value = '';
+        updateNotebookInk('');
+        setCapyState('sleeping');
+
+        let elapsed = 550;
+        for (let i = 0; i < DEMO_SENTENCE.length; i++) {
+          const ch = DEMO_SENTENCE[i];
+          elapsed += (ch === ',' || ch === '!') ? 200 : (55 + Math.random() * 50);
+          demoTimeouts.push(setTimeout(() => {
+            if (!isDemoRunning) return;
+            textarea.value += ch;
+            handleTypingActivity();
+          }, elapsed));
+        }
+
+        demoTimeouts.push(setTimeout(() => {
+          stopDemo();
+        }, elapsed + SLEEP_DELAY_MS + 1600));
+      }
+
+      // --- Preview Event Listeners ---
+      textarea.addEventListener('input', () => {
+        if (isDemoRunning) stopDemo();
+        handleTypingActivity();
+      });
+
+      textarea.addEventListener('keydown', () => {
+        if (isDemoRunning) stopDemo();
+        if (textarea.value.trim().length > 0) {
+          updateScribbleCadence();
+        }
+      });
+
+      textarea.addEventListener('blur', () => {
+        if (isDemoRunning) return;
+        clearTimeout(sleepTimer);
+        clearTimeout(wakeTimer);
+        setCapyState('sleeping');
+      });
+
+      demoBtn.addEventListener('click', toggleDemo);
+
+      soundBtn.addEventListener('click', () => {
+        isSoundEnabled = !isSoundEnabled;
+        soundBtn.setAttribute('aria-pressed', String(isSoundEnabled));
+        if (isSoundEnabled) {
+          initAudioContext();
+          soundLabel.textContent = 'SFX On';
+          soundBtn.classList.remove('text-[#645E7D]');
+          soundBtn.classList.add('text-[#1E183B]');
+          soundIconOff.classList.add('hidden');
+          soundIconOn.classList.remove('hidden');
+          playBubblePop();
+          if (currentState === 'sleeping') startSnortAudioLoop();
+        } else {
+          soundLabel.textContent = 'SFX Off';
+          soundBtn.classList.add('text-[#645E7D]');
+          soundBtn.classList.remove('text-[#1E183B]');
+          soundIconOff.classList.remove('hidden');
+          soundIconOn.classList.add('hidden');
+          stopSnortAudioLoop();
+        }
+      });
+
+      // =======================================================================
+      // 4. COPYABLE PAYLOADS (AI PROMPT, STANDALONE HTML, REACT/TAILWIND)
+      // =======================================================================
+      const SHARED_CAPY_SVG = `<svg class="capy-svg state-sleeping" viewBox="0 0 300 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="150" cy="160" rx="64" ry="7" fill="#241D48" fill-opacity="0.08" />
+      <g id="zzz-group" stroke="#4A3222" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path id="zzz-1" d="M212 68 L224 68 L212 80 L224 80" opacity="0" />
+        <path id="zzz-2" d="M228 48 L242 48 L228 62 L242 62" opacity="0" />
+        <path id="zzz-3" d="M244 26 L260 26 L244 42 L260 42" opacity="0" />
+      </g>
+      <g id="wake-marks" opacity="0">
+        <path d="M62 48 L67 74" stroke="#4A3222" stroke-width="5.5" stroke-linecap="round" />
+        <circle cx="69" cy="86" r="3.4" fill="#4A3222" />
+        <path d="M226 52 L236 44" stroke="#4A3222" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M234 65 L246 62" stroke="#4A3222" stroke-width="3.5" stroke-linecap="round" />
+      </g>
+      <g id="capy-body-group">
+        <g id="capy-ear-left">
+          <path d="M104 68 C94 53 77 62 84 79 C87 86 95 87 101 82 Z" fill="#C4956A" stroke="#4A3222" stroke-width="4.2" stroke-linejoin="round" />
+          <circle cx="94" cy="73" r="4.2" fill="#8E6242" />
+        </g>
+        <g id="capy-ear-right">
+          <path d="M196 68 C206 53 223 62 216 79 C213 86 205 87 199 82 Z" fill="#C4956A" stroke="#4A3222" stroke-width="4.2" stroke-linejoin="round" />
+          <circle cx="206" cy="73" r="4.2" fill="#8E6242" />
+        </g>
+        <path d="M90 156 C84 140 82 114 88 94 C94 72 116 58 150 58 C184 58 206 72 212 94 C218 114 216 140 210 156 Z" fill="#C4956A" stroke="#4A3222" stroke-width="4.5" stroke-linejoin="round" />
+        <g id="capy-tangerine">
+          <ellipse cx="150" cy="53" rx="14" ry="11" fill="#FF9F43" stroke="#4A3222" stroke-width="3.6" />
+          <path d="M150 43 C150 35 159 33 160 39 C161 43 155 45 150 43 Z" fill="#6AB04C" stroke="#4A3222" stroke-width="3.2" stroke-linejoin="round" />
+        </g>
+        <ellipse cx="150" cy="114" rx="22" ry="18" fill="#8E6242" opacity="0.52" />
+        <ellipse cx="107" cy="115" rx="7" ry="4.2" fill="#F8A5A5" opacity="0.72" />
+        <ellipse cx="193" cy="115" rx="7" ry="4.2" fill="#F8A5A5" opacity="0.72" />
+        <path d="M144 104 L150 109 L156 104 M150 109 L150 118" stroke="#4A3222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <g id="capy-mouth-sleeping"><ellipse cx="150" cy="123" rx="4.8" ry="5.5" fill="#F29494" stroke="#4A3222" stroke-width="3.2" /></g>
+        <g id="capy-mouth-awake" opacity="0"><path d="M144 123 Q150 118 156 123" stroke="#4A3222" stroke-width="3.5" stroke-linecap="round" /></g>
+        <g id="capy-eyes-sleeping" stroke="#4A3222" stroke-width="4" stroke-linecap="round">
+          <path d="M111 103 Q118 107 125 103" /><path d="M175 103 Q182 107 189 103" />
+        </g>
+        <g id="capy-eyes-awake" opacity="0">
+          <circle cx="118" cy="103" r="5.2" fill="#4A3222" /><circle cx="116.5" cy="101.2" r="1.7" fill="#FFFFFF" />
+          <circle cx="182" cy="103" r="5.2" fill="#4A3222" /><circle cx="180.5" cy="101.2" r="1.7" fill="#FFFFFF" />
+        </g>
+        <g id="snort-bubble-group">
+          <path d="M154 103 C157 93 152 75 166 68 C179 62 192 75 186 90 C181 101 163 105 154 103 Z" fill="#BAE6FD" fill-opacity="0.78" stroke="#4A3222" stroke-width="3.2" stroke-linejoin="round" />
+          <path d="M164 78 C166 74 171 73 174 75" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.9" />
+        </g>
+      </g>
+      <g id="notebook-group">
+        <path d="M114 147 L190 147 L185 175 L109 175 Z" fill="#FFFDF8" stroke="#4A3222" stroke-width="3.6" stroke-linejoin="round" />
+        <g stroke="#E5DDD5" stroke-width="1.5" stroke-linecap="round">
+          <line x1="122" y1="155" x2="180" y2="155" /><line x1="120" y1="162" x2="178" y2="162" /><line x1="118" y1="169" x2="176" y2="169" />
+        </g>
+        <g stroke="#E08E45" stroke-width="2.3" stroke-linecap="round" fill="none">
+          <path class="capy-ink" d="M128 155 Q133 152 138 155 T148 155 T158 155 T168 155" />
+          <path class="capy-ink" d="M126 162 Q131 159 136 162 T146 162 T156 162 T166 162" />
+          <path class="capy-ink" d="M124 169 Q129 166 134 169 T144 169 T154 169 T164 169" />
+        </g>
+      </g>
+      <g id="capy-left-paw">
+        <ellipse cx="188" cy="151" rx="16" ry="11" fill="#8E6242" stroke="#4A3222" stroke-width="4" />
+      </g>
+      <g id="capy-right-paw-pencil">
+        <g transform="rotate(-24 126 154)">
+          <rect x="119" y="124" width="10" height="8" rx="3" fill="#F8A5A5" stroke="#4A3222" stroke-width="3.2" />
+          <rect x="119" y="131" width="10" height="24" fill="#F6B93B" stroke="#4A3222" stroke-width="3.2" />
+          <path d="M119 155 L129 155 L124 166 Z" fill="#FDEBD0" stroke="#4A3222" stroke-width="3.2" stroke-linejoin="round" />
+          <path d="M122.2 162 L125.8 162 L124 166 Z" fill="#4A3222" />
+        </g>
+        <ellipse cx="114" cy="150" rx="16" ry="11" fill="#8E6242" stroke="#4A3222" stroke-width="4" />
+      </g>
+      <g id="scribble-motion" opacity="0" stroke="#4A3222" stroke-width="2.6" stroke-linecap="round">
+        <path d="M84 142 Q79 148 83 155" /><path d="M216 142 Q221 148 217 155" />
+      </g>
+    </svg>`;
+
+      const PAYLOADS = {
+        aiPrompt: `Implement a self-contained "Capybara Typing Companion" text input component in my project with the exact visual style, inline SVG character, and 4-state animation machine specified below.
+
+## 1. Visual Design & Art Style (Lock Exactly)
+- Layout: A compact, rounded <textarea> (max-width: 420px, border: 2.5px solid #241D48, border-radius: 22px, box-shadow: 0 7px 0 0 #C6C2FF) with generous top margin (~150px) so the capybara sits cleanly perched on its top edge.
+- Perched Character: Position an inline 2D SVG Capybara (viewBox="0 0 300 185", width ~245px) with \`position: absolute; bottom: calc(100% - 22px); left: 50%; transform: translateX(-50%); pointer-events: none;\` so its paws and tiny open cream notebook slightly overlap the top border of the textarea.
+- Color Palette:
+  - Thick hand-drawn outlines: #4A3222 (stroke-width: 3.2–4.5)
+  - Warm caramel fur: #C4956A
+  - Espresso snout, inner ears & paws: #8E6242
+  - Rosy blush cheeks: #F8A5A5
+  - Signature head tangerine: #FF9F43 with #6AB04C green leaf
+  - Cream ruled notebook: #FFFDF8 with amber ink lines (#E08E45)
+  - Yellow wooden pencil: #F6B93B body, #F8A5A5 eraser, #FDEBD0 tip
+  - Translucent snort bubble: #BAE6FD (0.78 opacity)
+
+## 2. 4-State Animation Machine
+1. **Idle / Sleeping (default, empty input, or on blur)**:
+   - Eyes closed in downward curves, slow 3.2s breathing scale/translate keyframe on \`#capy-body-group\`.
+   - Translucent snort bubble inflates & deflates rhythmically from nose; 3 staggered \`z Z z\` strokes float upward and fade out.
+2. **Wake-Up Transition (280ms on first keystroke from sleep)**:
+   - Snort bubble and \`zZz\` hide immediately, exclamation mark pops in, ears perk up, body does a springy pop bounce.
+3. **Active / Writing (while typing)**:
+   - Eyes open looking downward at the notebook, paw holding the yellow pencil scribbles back and forth (\`pencilScribble\` keyframe) with comic motion arcs.
+   - Dynamically speed up the scribble keyframe duration when keystrokes arrive < 140ms apart.
+   - Progressively draw the 3 wavy ink lines on the notebook (\`stroke-dashoffset\`) proportional to text length.
+4. **Wind-Down (1800ms debounce after last keystroke, or on textarea blur)**:
+   - Smoothly transition back to the Sleeping state.
+
+## 3. Inline SVG Structure to Embed
+${SHARED_CAPY_SVG}
+
+## 4. Requirements
+- Match my project's framework (React/TypeScript/Tailwind or vanilla HTML/CSS/JS) cleanly with zero external animation dependencies.
+- Expose configurable props/options: \`sleepDelay\` (default 1800ms), \`placeholder\`, \`enableSfx\` (optional muted-by-default Web Audio pencil ticks & soft snort), \`position\` ('left' | 'center' | 'right'), and \`onStateChange\`.`,
+
+        htmlSource: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capybara Typing Companion</title>
+  <style>
+    .capy-widget {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 155px auto 24px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .capy-stage {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% - 22px);
+      transform: translateX(-50%);
+      width: 248px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+    }
+    .capy-svg { width: 100%; height: auto; overflow: visible; }
+    .capy-box {
+      background: #FFFFFF;
+      border: 2.5px solid #241D48;
+      border-radius: 22px;
+      box-shadow: 0 7px 0 0 #C6C2FF, 0 12px 26px -10px rgba(36, 29, 72, 0.14);
+      padding: 10px 14px;
+    }
+    .capy-textarea {
+      width: 100%;
+      border: 0;
+      outline: none;
+      resize: none;
+      background: transparent;
+      font: 500 15px/1.5 inherit;
+      color: #1E183B;
+    }
+    .capy-textarea::placeholder { color: #8E87A8; }
+
+    /* Transform origins */
+    #capy-body-group { transform-origin: 150px 158px; transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+    #capy-ear-left { transform-origin: 99px 70px; transition: transform 0.3s ease; }
+    #capy-ear-right { transform-origin: 201px 70px; transition: transform 0.3s ease; }
+    #capy-right-paw-pencil { transform-origin: 120px 146px; transition: transform 0.3s ease; }
+    #snort-bubble-group { transform-origin: 154px 104px; transition: opacity 0.2s ease, transform 0.2s ease; }
+    .capy-ink { stroke-dasharray: 44; stroke-dashoffset: 44; transition: stroke-dashoffset 0.2s ease-out; }
+
+    /* Sleeping State */
+    .state-sleeping #capy-body-group { animation: capyBreathe 3.2s ease-in-out infinite; }
+    .state-sleeping #snort-bubble-group { opacity: 1; animation: snortInflate 3.2s ease-in-out infinite; }
+    .state-sleeping #zzz-1 { animation: zzzFloat 2.8s ease-out infinite 0s; }
+    .state-sleeping #zzz-2 { animation: zzzFloat 2.8s ease-out infinite 0.9s; }
+    .state-sleeping #zzz-3 { animation: zzzFloat 2.8s ease-out infinite 1.8s; }
+    .state-sleeping #capy-eyes-awake, .state-sleeping #capy-mouth-awake, .state-sleeping #wake-marks, .state-sleeping #scribble-motion { opacity: 0; }
+    .state-sleeping #capy-eyes-sleeping, .state-sleeping #capy-mouth-sleeping { opacity: 1; }
+
+    /* Waking State */
+    .state-waking #capy-body-group { animation: capyWakePop 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+    .state-waking #wake-marks, .state-waking #capy-eyes-awake, .state-waking #capy-mouth-awake { opacity: 1; }
+    .state-waking #capy-eyes-sleeping, .state-waking #capy-mouth-sleeping, .state-waking #snort-bubble-group, .state-waking #zzz-group { opacity: 0; }
+
+    /* Writing State */
+    .state-writing #capy-body-group { animation: capyWriteBob 0.48s ease-in-out infinite; }
+    .state-writing #capy-right-paw-pencil { animation: pencilScribble var(--scribble-speed, 0.26s) ease-in-out infinite; }
+    .state-writing #capy-eyes-awake, .state-writing #capy-mouth-awake, .state-writing #scribble-motion { opacity: 1; }
+    .state-writing #capy-eyes-sleeping, .state-writing #capy-mouth-sleeping, .state-writing #snort-bubble-group, .state-writing #zzz-group, .state-writing #wake-marks { opacity: 0; }
+
+    @keyframes capyBreathe { 0%,100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.02,0.97) translateY(2.5px); } }
+    @keyframes snortInflate { 0%,100% { transform: scale(0.42); opacity: 0.7; } 50% { transform: scale(1.08); opacity: 0.96; } }
+    @keyframes zzzFloat { 0% { opacity: 0; transform: translate(0,8px) scale(0.6); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: translate(16px,-28px) scale(1.15); } }
+    @keyframes capyWakePop { 0% { transform: translateY(3px); } 45% { transform: translateY(-7px) scale(0.97,1.04); } 100% { transform: translateY(0); } }
+    @keyframes capyWriteBob { 0%,100% { transform: translateY(0) rotate(-0.8deg); } 50% { transform: translateY(1.8px) rotate(1deg); } }
+    @keyframes pencilScribble { 0%,100% { transform: translate(0,-1px) rotate(-4deg); } 25% { transform: translate(7px,2px) rotate(9deg); } 50% { transform: translate(2px,4px) rotate(-2deg); } 75% { transform: translate(9px,0) rotate(11deg); } }
+  </style>
+</head>
+<body>
+  <div class="capy-widget">
+    <div class="capy-stage">
+      ${SHARED_CAPY_SVG}
+    </div>
+    <div class="capy-box">
+      <textarea id="capyInput" class="capy-textarea" rows="2" placeholder="Type something to wake the capybara..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById('capyInput');
+    const svg = document.querySelector('.capy-svg');
+    const inkLines = document.querySelectorAll('.capy-ink');
+    let state = 'sleeping', sleepTimer = null, wakeTimer = null, lastKey = 0;
+
+    function setState(next) {
+      if (state === next) return;
+      state = next;
+      svg.classList.remove('state-sleeping', 'state-waking', 'state-writing');
+      svg.classList.add('state-' + next);
+    }
+
+    input.addEventListener('input', () => {
+      const len = input.value.trim().length;
+      inkLines.forEach((line, i) => {
+        const p = Math.max(0, Math.min(1, (len - i * 20) / 20));
+        line.style.strokeDashoffset = (44 * (1 - p)).toFixed(1);
+      });
+      clearTimeout(sleepTimer);
+      if (!len) { clearTimeout(wakeTimer); setState('sleeping'); return; }
+
+      const delta = performance.now() - lastKey;
+      lastKey = performance.now();
+      svg.style.setProperty('--scribble-speed', delta < 130 ? '0.16s' : '0.26s');
+
+      if (state === 'sleeping') {
+        setState('waking');
+        wakeTimer = setTimeout(() => setState('writing'), 280);
+      }
+      sleepTimer = setTimeout(() => { clearTimeout(wakeTimer); setState('sleeping'); }, 1800);
+    });
+
+    input.addEventListener('blur', () => {
+      clearTimeout(sleepTimer);
+      clearTimeout(wakeTimer);
+      setState('sleeping');
+    });
+  </scr` + `ipt>
+</body>
+</html>`,
+
+        reactUsage: `import { CapybaraInput } from "./CapybaraInput";
+
+<CapybaraInput
+  sleepDelay={1800}
+  placeholder="Type a message..."
+  enableSfx={true}
+/>`,
+
+        reactSource: `import React, { useEffect, useRef, useState } from "react";
+
+export type CapyState = "sleeping" | "waking" | "writing";
+
+export interface CapybaraInputProps {
+  value?: string;
+  onChange?: (value: string) => void;
+  placeholder?: string;
+  sleepDelay?: number;
+  enableSfx?: boolean;
+  position?: "left" | "center" | "right";
+  onStateChange?: (state: CapyState) => void;
+}
+
+export function CapybaraInput({
+  value,
+  onChange,
+  placeholder = "Type something to wake the capybara...",
+  sleepDelay = 1800,
+  enableSfx = false,
+  position = "center",
+  onStateChange,
+}: CapybaraInputProps) {
+  const [internalText, setInternalText] = useState("");
+  const [capyState, setCapyState] = useState<CapyState>("sleeping");
+  const [scribbleSpeed, setScribbleSpeed] = useState("0.26s");
+
+  const sleepTimerRef = useRef<number | null>(null);
+  const wakeTimerRef = useRef<number | null>(null);
+  const lastKeyRef = useRef<number>(0);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+
+  const text = value !== undefined ? value : internalText;
+
+  const updateState = (next: CapyState) => {
+    setCapyState((prev) => {
+      if (prev !== next) onStateChange?.(next);
+      return next;
+    });
+  };
+
+  const playTickSfx = () => {
+    if (!enableSfx || typeof window === "undefined") return;
+    try {
+      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!audioCtxRef.current && Ctx) audioCtxRef.current = new Ctx();
+      const ctx = audioCtxRef.current;
+      if (!ctx) return;
+      if (ctx.state === "suspended") ctx.resume();
+
+      const duration = 0.045;
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * duration), ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.sin((i / data.length) * Math.PI) * 0.3;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 1900;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.05, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+    } catch {}
+  };
+
+  useEffect(() => {
+    return () => {
+      if (sleepTimerRef.current) window.clearTimeout(sleepTimerRef.current);
+      if (wakeTimerRef.current) window.clearTimeout(wakeTimerRef.current);
+    };
+  }, []);
+
+  const handleInput = (nextVal: string) => {
+    if (value === undefined) setInternalText(nextVal);
+    onChange?.(nextVal);
+
+    if (sleepTimerRef.current) window.clearTimeout(sleepTimerRef.current);
+
+    if (!nextVal.trim()) {
+      if (wakeTimerRef.current) window.clearTimeout(wakeTimerRef.current);
+      updateState("sleeping");
+      return;
+    }
+
+    const now = performance.now();
+    setScribbleSpeed(now - lastKeyRef.current < 130 ? "0.16s" : "0.26s");
+    lastKeyRef.current = now;
+    playTickSfx();
+
+    if (capyState === "sleeping") {
+      updateState("waking");
+      wakeTimerRef.current = window.setTimeout(() => updateState("writing"), 280);
+    }
+
+    sleepTimerRef.current = window.setTimeout(() => {
+      if (wakeTimerRef.current) window.clearTimeout(wakeTimerRef.current);
+      updateState("sleeping");
+    }, sleepDelay);
+  };
+
+  const handleBlur = () => {
+    if (sleepTimerRef.current) window.clearTimeout(sleepTimerRef.current);
+    if (wakeTimerRef.current) window.clearTimeout(wakeTimerRef.current);
+    updateState("sleeping");
+  };
+
+  const posClass =
+    position === "left"
+      ? "left-4"
+      : position === "right"
+      ? "right-4"
+      : "left-1/2 -translate-x-1/2";
+
+  const inkOffset = (idx: number) => {
+    const p = Math.max(0, Math.min(1, (text.trim().length - idx * 20) / 20));
+    return 44 * (1 - p);
+  };
+
+  return (
+    <div className="relative w-full max-w-[420px] mt-40 mx-auto">
+      <style>{\`
+        @keyframes capyBreathe { 0%,100%{transform:scale(1) translateY(0)} 50%{transform:scale(1.02,0.97) translateY(2.5px)} }
+        @keyframes snortInflate { 0%,100%{transform:scale(0.42);opacity:.7} 50%{transform:scale(1.08);opacity:.96} }
+        @keyframes zzzFloat { 0%{opacity:0;transform:translate(0,8px) scale(.6)} 30%{opacity:.9} 100%{opacity:0;transform:translate(16px,-28px) scale(1.15)} }
+        @keyframes capyWakePop { 0%{transform:translateY(3px)} 45%{transform:translateY(-7px) scale(.97,1.04)} 100%{transform:translateY(0)} }
+        @keyframes capyWriteBob { 0%,100%{transform:translateY(0) rotate(-.8deg)} 50%{transform:translateY(1.8px) rotate(1deg)} }
+        @keyframes pencilScribble { 0%,100%{transform:translate(0,-1px) rotate(-4deg)} 25%{transform:translate(7px,2px) rotate(9deg)} 50%{transform:translate(2px,4px) rotate(-2deg)} 75%{transform:translate(9px,0) rotate(11deg)} }
+      \`}</style>
+
+      {/* Perched Capybara SVG */}
+      <div className={\`pointer-events-none select-none absolute bottom-[calc(100%-22px)] w-[245px] z-20 \${posClass}\`}>
+        <svg viewBox="0 0 300 185" fill="none" className="w-full h-auto overflow-visible" aria-hidden="true">
+          <ellipse cx="150" cy="160" rx="64" ry="7" fill="#241D48" fillOpacity="0.08" />
+
+          {capyState === "sleeping" && (
+            <g stroke="#4A3222" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M212 68 L224 68 L212 80 L224 80" style={{ animation: "zzzFloat 2.8s ease-out infinite 0s" }} />
+              <path d="M228 48 L242 48 L228 62 L242 62" style={{ animation: "zzzFloat 2.8s ease-out infinite 0.9s" }} />
+              <path d="M244 26 L260 26 L244 42 L260 42" style={{ animation: "zzzFloat 2.8s ease-out infinite 1.8s" }} />
+            </g>
+          )}
+
+          {capyState === "waking" && (
+            <g>
+              <path d="M62 48 L67 74" stroke="#4A3222" strokeWidth="5.5" strokeLinecap="round" />
+              <circle cx="69" cy="86" r="3.4" fill="#4A3222" />
+            </g>
+          )}
+
+          <g
+            style={{
+              transformOrigin: "150px 158px",
+              animation:
+                capyState === "sleeping"
+                  ? "capyBreathe 3.2s ease-in-out infinite"
+                  : capyState === "waking"
+                  ? "capyWakePop 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards"
+                  : "capyWriteBob 0.48s ease-in-out infinite",
+            }}
+          >
+            <path d="M104 68 C94 53 77 62 84 79 C87 86 95 87 101 82 Z" fill="#C4956A" stroke="#4A3222" strokeWidth="4.2" strokeLinejoin="round" />
+            <path d="M196 68 C206 53 223 62 216 79 C213 86 205 87 199 82 Z" fill="#C4956A" stroke="#4A3222" strokeWidth="4.2" strokeLinejoin="round" />
+            <path d="M90 156 C84 140 82 114 88 94 C94 72 116 58 150 58 C184 58 206 72 212 94 C218 114 216 140 210 156 Z" fill="#C4956A" stroke="#4A3222" strokeWidth="4.5" strokeLinejoin="round" />
+            <ellipse cx="150" cy="53" rx="14" ry="11" fill="#FF9F43" stroke="#4A3222" strokeWidth="3.6" />
+            <path d="M150 43 C150 35 159 33 160 39 C161 43 155 45 150 43 Z" fill="#6AB04C" stroke="#4A3222" strokeWidth="3.2" strokeLinejoin="round" />
+            <ellipse cx="150" cy="114" rx="22" ry="18" fill="#8E6242" opacity="0.52" />
+            <ellipse cx="107" cy="115" rx="7" ry="4.2" fill="#F8A5A5" opacity="0.72" />
+            <ellipse cx="193" cy="115" rx="7" ry="4.2" fill="#F8A5A5" opacity="0.72" />
+            <path d="M144 104 L150 109 L156 104 M150 109 L150 118" stroke="#4A3222" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+
+            {capyState === "sleeping" ? (
+              <>
+                <g stroke="#4A3222" strokeWidth="4" strokeLinecap="round">
+                  <path d="M111 103 Q118 107 125 103" />
+                  <path d="M175 103 Q182 107 189 103" />
+                </g>
+                <ellipse cx="150" cy="123" rx="4.8" ry="5.5" fill="#F29494" stroke="#4A3222" strokeWidth="3.2" />
+                <g style={{ transformOrigin: "154px 104px", animation: "snortInflate 3.2s ease-in-out infinite" }}>
+                  <path d="M154 103 C157 93 152 75 166 68 C179 62 192 75 186 90 C181 101 163 105 154 103 Z" fill="#BAE6FD" fillOpacity="0.78" stroke="#4A3222" strokeWidth="3.2" strokeLinejoin="round" />
+                </g>
+              </>
+            ) : (
+              <>
+                <circle cx="118" cy="103" r="5.2" fill="#4A3222" />
+                <circle cx="116.5" cy="101.2" r="1.7" fill="#FFFFFF" />
+                <circle cx="182" cy="103" r="5.2" fill="#4A3222" />
+                <circle cx="180.5" cy="101.2" r="1.7" fill="#FFFFFF" />
+                <path d="M144 123 Q150 118 156 123" stroke="#4A3222" strokeWidth="3.5" strokeLinecap="round" />
+              </>
+            )}
+          </g>
+
+          {/* Notebook & Progressive Ink Lines */}
+          <path d="M114 147 L190 147 L185 175 L109 175 Z" fill="#FFFDF8" stroke="#4A3222" strokeWidth="3.6" strokeLinejoin="round" />
+          <g stroke="#E08E45" strokeWidth="2.3" strokeLinecap="round" fill="none">
+            <path d="M128 155 Q133 152 138 155 T148 155 T158 155 T168 155" strokeDasharray="44" strokeDashoffset={inkOffset(0)} />
+            <path d="M126 162 Q131 159 136 162 T146 162 T156 162 T166 162" strokeDasharray="44" strokeDashoffset={inkOffset(1)} />
+            <path d="M124 169 Q129 166 134 169 T144 169 T154 169 T164 169" strokeDasharray="44" strokeDashoffset={inkOffset(2)} />
+          </g>
+
+          {/* Paws & Animated Yellow Pencil */}
+          <ellipse cx="188" cy="151" rx="16" ry="11" fill="#8E6242" stroke="#4A3222" strokeWidth="4" />
+          <g
+            style={{
+              transformOrigin: "120px 146px",
+              animation: capyState === "writing" ? \`pencilScribble \${scribbleSpeed} ease-in-out infinite\` : "none",
+            }}
+          >
+            <g transform="rotate(-24 126 154)">
+              <rect x="119" y="124" width="10" height="8" rx="3" fill="#F8A5A5" stroke="#4A3222" strokeWidth="3.2" />
+              <rect x="119" y="131" width="10" height="24" fill="#F6B93B" stroke="#4A3222" strokeWidth="3.2" />
+              <path d="M119 155 L129 155 L124 166 Z" fill="#FDEBD0" stroke="#4A3222" strokeWidth="3.2" strokeLinejoin="round" />
+            </g>
+            <ellipse cx="114" cy="150" rx="16" ry="11" fill="#8E6242" stroke="#4A3222" strokeWidth="4" />
+          </g>
+        </svg>
+      </div>
+
+      {/* Rounded Texting Area */}
+      <div className="bg-white border-[2.5px] border-[#241D48] rounded-[22px] shadow-[0_7px_0_0_#C6C2FF] p-2.5">
+        <textarea
+          rows={2}
+          value={text}
+          onChange={(e) => handleInput(e.target.value)}
+          onBlur={handleBlur}
+          placeholder={placeholder}
+          className="w-full resize-none bg-transparent px-3 py-2 text-[15px] font-medium text-[#1E183B] placeholder-[#8E87A8] focus:outline-none"
+        />
+      </div>
+    </div>
+  );
+}`
+      };
+
+      // Populate code & prompt viewports cleanly via textContent (zero escaping issues)
+      document.getElementById('ai-prompt-display').textContent = PAYLOADS.aiPrompt;
+      document.getElementById('html-source-display').textContent = PAYLOADS.htmlSource;
+      document.getElementById('react-usage-display').textContent = PAYLOADS.reactUsage;
+      document.getElementById('react-source-display').textContent = PAYLOADS.reactSource;
+
+      // =======================================================================
+      // 5. SEGMENTED TABS, EXPAND/COLLAPSE & RELIABLE IFRAME-SAFE COPY
+      // =======================================================================
+      const tabButtons = document.querySelectorAll('[data-tab-target]');
+      const tabPanels  = document.querySelectorAll('[role="tabpanel"]');
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-tab-target');
+          tabButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          tabPanels.forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== targetId);
+          });
+        });
+      });
+
+      // Expand / Collapse toggles for long code & prompt blocks
+      document.querySelectorAll('[data-expand-target]').forEach((btn) => {
+        const targetEl = document.getElementById(btn.getAttribute('data-expand-target'));
+        const labelSpan = btn.querySelector('span');
+        const chevron = btn.querySelector('svg');
+        const collapsedText = labelSpan.textContent;
+
+        btn.addEventListener('click', () => {
+          if (!targetEl) return;
+          const expanded = targetEl.classList.toggle('is-expanded');
+          labelSpan.textContent = expanded ? 'Collapse' : collapsedText;
+          if (chevron) chevron.style.transform = expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      });
+
+      /**
+       * Copies text reliably inside sandboxed iframes (navigator.clipboard + execCommand fallback).
+       */
+      async function copyTextReliably(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (err) {
+            // Fall through to execCommand fallback
+          }
+        }
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.top = '-9999px';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          temp.setSelectionRange(0, temp.value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(temp);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      document.querySelectorAll('[data-copy-key]').forEach((btn) => {
+        let resetTimer = null;
+        const labelEl = btn.querySelector('.copy-btn-label');
+        const iconDefault = btn.querySelector('.copy-icon-default');
+        const iconDone = btn.querySelector('.copy-icon-done');
+        const originalLabel = labelEl ? labelEl.textContent : 'Copy';
+
+        btn.addEventListener('click', async () => {
+          const key = btn.getAttribute('data-copy-key');
+          const text = PAYLOADS[key];
+          if (!text) return;
+
+          const ok = await copyTextReliably(text);
+          if (ok) {
+            btn.classList.add('copy-feedback-done');
+            if (labelEl) labelEl.textContent = 'Copied!';
+            if (iconDefault) iconDefault.classList.add('hidden');
+            if (iconDone) iconDone.classList.remove('hidden');
+
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+              btn.classList.remove('copy-feedback-done');
+              if (labelEl) labelEl.textContent = originalLabel;
+              if (iconDefault) iconDefault.classList.remove('hidden');
+              if (iconDone) iconDone.classList.add('hidden');
+            }, 2000);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+name: Feature Request
+description: Suggest an improvement, new marketplace feature, or enhancement for Animora.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to make Animora cozier or more useful? Share your suggestion below!
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Feature Area
+      options:
+        - Marketplace & Search
+        - Component Preview & Code Export
+        - Animora Studio
+        - 3D Diorama & Characters
+        - Accessibility & Mobile UX
+        - Community & Docs
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem or opportunity does this address?
+      description: Explain what you are trying to do or improve.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this feature working inside Animora's existing design.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: Collaboration
+      options:
+        - label: I would be interested in helping implement this via a Pull Request (after discussion).
+          required: false
