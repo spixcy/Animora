@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaf Drift Input — FoliaUI Botanical Component Library</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            forest: {
+              950: '#090d0b',
+              900: '#101714',
+              800: '#19241f',
+              700: '#25362e',
+            },
+            parchment: {
+              50: '#faf9f5',
+              100: '#f3f1e8',
+              200: '#e6e3d6',
+            }
+          }
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #faf9f5;
+      --bg-surface: #f3f1e8;
+      --text-primary: #14201a;
+      --dot-color: rgba(20, 83, 45, 0.14);
+    }
+
+    html.dark {
+      --bg-page: #090d0b;
+      --bg-surface: #101714;
+      --text-primary: #ecfdf5;
+      --dot-color: rgba(110, 231, 183, 0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Organic Dot-Grid Stage Background */
+    .canopy-dot-grid {
+      background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+    }
+
+    /* Glassmorphic Botanical Input Shell */
+    .folia-input-shell {
+      position: relative;
+      border-radius: 0.875rem;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(16, 185, 129, 0.24);
+      box-shadow: 0 14px 36px -10px rgba(6, 78, 59, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+
+    html.dark .folia-input-shell {
+      background: rgba(16, 23, 20, 0.78);
+      border: 1.5px solid rgba(52, 211, 153, 0.22);
+      box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(167, 243, 208, 0.08);
+    }
+
+    .folia-input-shell:focus-within {
+      border-color: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16), 0 18px 40px -10px rgba(16, 185, 129, 0.22);
+    }
+
+    /* Gentle Leaf Logo Sway */
+    @keyframes leafSway {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(5deg) translateY(-1.5px); }
+    }
+    .logo-leaf {
+      animation: leafSway 3.6s ease-in-out infinite;
+    }
+
+    /* Custom Botanical Range Sliders */
+    input[type="range"].folia-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(113, 128, 120, 0.3);
+      outline: none;
+    }
+    input[type="range"].folia-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #34d399, #059669);
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Syntax Highlighting Tokens */
+    .tok-kw { color: #c084fc; }
+    .tok-fn { color: #60a5fa; }
+    .tok-str { color: #34d399; }
+    .tok-num { color: #fbbf24; }
+    .tok-tag { color: #5eead4; }
+    .tok-attr { color: #a7f3d0; }
+    .tok-com { color: #6b7280; font-style: italic; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- =========================================================
+       STICKY TOP NAVBAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-parchment-200 dark:border-forest-800 bg-parchment-50/85 dark:bg-forest-950/85 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Menu + Brand + Nav -->
+      <div class="flex items-center gap-6">
+        <button id="mobile-menu-btn" class="lg:hidden p-1.5 rounded-lg text-emerald-900/70 dark:text-emerald-200/70 hover:bg-parchment-200/60 dark:hover:bg-forest-800" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+
+        <a href="#" class="flex items-center gap-2.5 group">
+          <span class="relative flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/10 border border-emerald-500/30 shadow-sm">
+            <!-- Custom SVG Botanical Leaf Logo -->
+            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 logo-leaf" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+            </svg>
+          </span>
+          <span class="font-bold tracking-tight text-base text-emerald-950 dark:text-emerald-50">FoliaUI</span>
+          <span class="text-[11px] font-mono font-medium px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">v2.1</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-5 text-sm font-medium">
+          <a href="#installation" class="text-emerald-900/60 dark:text-emerald-100/60 hover:text-emerald-950 dark:hover:text-emerald-50 transition-colors">Docs</a>
+          <a href="#preview" class="text-emerald-950 dark:text-emerald-50 font-semibold">Components</a>
+          <a href="#playground" class="text-emerald-900/60 dark:text-emerald-100/60 hover:text-emerald-950 dark:hover:text-emerald-50 transition-colors">Playground</a>
+        </nav>
+      </div>
+
+      <!-- Right: ⌘K Search, Nature Sound, Theme Switcher -->
+      <div class="flex items-center gap-2">
+        <button id="open-search-btn" class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm text-emerald-900/60 dark:text-emerald-100/60 bg-parchment-100 dark:bg-forest-900 border border-parchment-200 dark:border-forest-800 hover:border-emerald-500/40 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"></path>
+          </svg>
+          <span class="hidden sm:inline">Search FoliaUI...</span>
+          <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono bg-parchment-50 dark:bg-forest-800 border border-parchment-200 dark:border-forest-700 rounded text-emerald-800/70 dark:text-emerald-300/70">⌘K</kbd>
+        </button>
+
+        <button id="nav-sound-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-emerald-900/80 dark:text-emerald-200/80 hover:bg-parchment-200/60 dark:hover:bg-forest-800 border border-parchment-200 dark:border-forest-800 transition-colors" title="Toggle Procedural Nature Audio" aria-label="Toggle Nature Sound">
+          <span id="nav-sound-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="nav-sound-text" class="hidden sm:inline">Audio</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="p-2 rounded-lg text-emerald-900/80 dark:text-emerald-200/80 hover:bg-parchment-200/60 dark:hover:bg-forest-800 border border-transparent hover:border-parchment-200 dark:hover:border-forest-700 transition-colors" title="Toggle Dark / Light Mode" aria-label="Toggle Theme">
+          <svg id="theme-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg id="theme-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3-COLUMN DOCUMENTATION SHELL
+  ========================================================== -->
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 flex items-start gap-8">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="hidden lg:block sticky top-14 w-60 shrink-0 h-[calc(100vh-3.5rem)] overflow-y-auto py-8 pr-4 border-r border-parchment-200/80 dark:border-forest-800/80">
+      <div class="space-y-6 text-sm">
+        <div>
+          <h4 class="font-semibold text-emerald-950 dark:text-emerald-50 mb-2 px-2">Getting Started</h4>
+          <ul class="space-y-1">
+            <li><a href="#preview" class="block px-2 py-1.5 rounded-md text-emerald-900/65 dark:text-emerald-100/60 hover:text-emerald-950 dark:hover:text-emerald-50 hover:bg-parchment-100 dark:hover:bg-forest-900 transition-colors">Introduction</a></li>
+            <li><a href="#installation" class="block px-2 py-1.5 rounded-md text-emerald-900/65 dark:text-emerald-100/60 hover:text-emerald-950 dark:hover:text-emerald-50 hover:bg-parchment-100 dark:hover:bg-forest-900 transition-colors">Installation</a></li>
+            <li><a href="#props" class="block px-2 py-1.5 rounded-md text-emerald-900/65 dark:text-emerald-100/60 hover:text-emerald-950 dark:hover:text-emerald-50 hover:bg-parchment-100 dark:hover:bg-forest-900 transition-colors">Organic Physics</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-emerald-950 dark:text-emerald-50 mb-2 px-2">Botanical Inputs</h4>
+          <ul class="space-y-1">
+            <li>
+              <a href="#preview" class="flex items-center justify-between px-2 py-1.5 rounded-md font-semibold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                <span>Leaf Drift Input</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-emerald-950 dark:text-emerald-50 mb-2 px-2">Quick-Switch Presets</h4>
+          <ul class="space-y-1">
+            <li>
+              <button data-preset="leaves" class="sidebar-preset-btn w-full text-left flex items-center justify-between px-2 py-1.5 rounded-md font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                <span>Falling Leaves</span>
+                <span class="text-xs opacity-80">🍃</span>
+              </button>
+            </li>
+            <li>
+              <button data-preset="sakura" class="sidebar-preset-btn w-full text-left flex items-center justify-between px-2 py-1.5 rounded-md text-emerald-900/65 dark:text-emerald-100/60 hover:text-emerald-950 dark:hover:text-emerald-50 hover:bg-parchment-100 dark:hover:bg-forest-900 transition-colors">
+                <span>Sakura Petals</span>
+                <span class="text-xs opacity-80">🌸</span>
+              </button>
+            </li>
+            <li>
+              <button data-preset="fireflies" class="sidebar-preset-btn w-full text-left flex items-center justify-between px-2 py-1.5 rounded-md text-emerald-900/65 dark:text-emerald-100/60 hover:text-emerald-950 dark:hover:text-emerald-50 hover:bg-parchment-100 dark:hover:bg-forest-900 transition-colors">
+                <span>Forest Fireflies</span>
+                <span class="text-xs opacity-80">✨</span>
+              </button>
+            </li>
+            <li>
+              <button data-preset="dandelion" class="sidebar-preset-btn w-full text-left flex items-center justify-between px-2 py-1.5 rounded-md text-emerald-900/65 dark:text-emerald-100/60 hover:text-emerald-950 dark:hover:text-emerald-50 hover:bg-parchment-100 dark:hover:bg-forest-900 transition-colors">
+                <span>Dandelion Seeds</span>
+                <span class="text-xs opacity-80">🌾</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-emerald-950 dark:text-emerald-50 mb-2 px-2">Live Variants</h4>
+          <ul class="space-y-1">
+            <li><a href="#variants" class="block px-2 py-1.5 rounded-md text-emerald-900/65 dark:text-emerald-100/60 hover:text-emerald-950 dark:hover:text-emerald-50 hover:bg-parchment-100 dark:hover:bg-forest-900 transition-colors">Botanical Search Bar</a></li>
+            <li><a href="#variants" class="block px-2 py-1.5 rounded-md text-emerald-900/65 dark:text-emerald-100/60 hover:text-emerald-950 dark:hover:text-emerald-50 hover:bg-parchment-100 dark:hover:bg-forest-900 transition-colors">Field Journal Composer</a></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE SIDEBAR DRAWER -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
+      <div class="fixed top-0 left-0 bottom-0 w-72 bg-parchment-50 dark:bg-forest-950 border-r border-parchment-200 dark:border-forest-800 p-6 overflow-y-auto">
+        <div class="flex items-center justify-between mb-6">
+          <span class="font-bold text-base">FoliaUI Docs</span>
+          <button id="close-mobile-drawer" class="p-1.5 rounded-lg hover:bg-parchment-200 dark:hover:bg-forest-800">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <div class="space-y-3 text-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider opacity-60 px-2">Presets</p>
+          <button data-preset="leaves" class="mobile-preset-btn block w-full text-left px-3 py-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 font-medium">🍃 Falling Leaves</button>
+          <button data-preset="sakura" class="mobile-preset-btn block w-full text-left px-3 py-2 rounded-lg hover:bg-parchment-200/60 dark:hover:bg-forest-900">🌸 Sakura Petals</button>
+          <button data-preset="fireflies" class="mobile-preset-btn block w-full text-left px-3 py-2 rounded-lg hover:bg-parchment-200/60 dark:hover:bg-forest-900">✨ Forest Fireflies</button>
+          <button data-preset="dandelion" class="mobile-preset-btn block w-full text-left px-3 py-2 rounded-lg hover:bg-parchment-200/60 dark:hover:bg-forest-900">🌾 Dandelion Seeds</button>
+          <hr class="border-parchment-200 dark:border-forest-800" />
+          <a href="#installation" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-parchment-200/60 dark:hover:bg-forest-900">Installation</a>
+          <a href="#usage" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-parchment-200/60 dark:hover:bg-forest-900">Usage</a>
+          <a href="#variants" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-parchment-200/60 dark:hover:bg-forest-900">Variants</a>
+          <a href="#props" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-parchment-200/60 dark:hover:bg-forest-900">Props API</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         CENTER MAIN DOCUMENTATION COLUMN
+    ========================================================== -->
+    <main class="flex-1 min-w-0 max-w-[860px] mx-auto py-8 sm:py-10 space-y-12">
+
+      <!-- Breadcrumb & Header -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-1.5 text-xs font-medium text-emerald-900/55 dark:text-emerald-100/55">
+          <span>Components</span>
+          <span>/</span>
+          <span class="text-emerald-950 dark:text-emerald-100 font-semibold">Leaf Drift Input</span>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-emerald-950 dark:text-emerald-50">Leaf Drift Input</h1>
+            <span class="px-2.5 py-0.5 text-xs font-mono font-medium rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+              v2.1 • Organic Physics
+            </span>
+          </div>
+          <p class="text-base text-emerald-900/70 dark:text-emerald-100/65 leading-relaxed max-w-2xl">
+            A serene, botanical caret-tracking input component that releases vector-drawn leaves, sakura petals, bioluminescent fireflies, or dandelion seeds directly from your cursor with interactive wind physics.
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           HERO FEATURE: CONTAINED PREVIEW BOX + PLAYGROUND DOCK
+      ========================================================== -->
+      <section id="preview" class="scroll-mt-20">
+        <div class="rounded-2xl border border-parchment-200 dark:border-forest-800 bg-white dark:bg-forest-900/60 overflow-hidden shadow-sm">
+
+          <!-- Top Segmented Tabs & Action Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-parchment-200 dark:border-forest-800 bg-parchment-100/70 dark:bg-forest-900/90">
+            <div class="flex items-center gap-1 p-0.5 rounded-lg bg-parchment-200/80 dark:bg-forest-950">
+              <button id="tab-preview-btn" class="px-3 py-1 rounded-md text-xs font-semibold bg-white dark:bg-forest-800 text-emerald-950 dark:text-emerald-50 shadow-sm transition-all">Preview</button>
+              <button id="tab-code-btn" class="px-3 py-1 rounded-md text-xs font-semibold text-emerald-900/60 dark:text-emerald-200/60 hover:text-emerald-950 dark:hover:text-emerald-50 transition-all">Code</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="auto-demo-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-emerald-900 dark:text-emerald-100 bg-white dark:bg-forest-800 border border-parchment-200 dark:border-forest-700 hover:border-emerald-500/50 transition-colors">
+                <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Auto-Type Demo
+              </button>
+              <button id="wind-gust-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-emerald-900 dark:text-emerald-100 bg-white dark:bg-forest-800 border border-parchment-200 dark:border-forest-700 hover:border-emerald-500/50 transition-colors">
+                <svg class="w-3.5 h-3.5 text-teal-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"></path></svg>
+                Wind Gust
+              </button>
+              <button data-copy-target="component-code-block" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-emerald-900 dark:text-emerald-100 bg-white dark:bg-forest-800 border border-parchment-200 dark:border-forest-700 hover:border-emerald-500/50 transition-colors">
+                <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
+                <span>Copy Code</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PREVIEW TAB PANEL -->
+          <div id="panel-preview" class="relative">
+            <!-- Contained Framed Preview Stage Box -->
+            <div id="hero-stage-box" class="relative h-[420px] w-full canopy-dot-grid overflow-hidden flex items-center justify-center p-4 sm:p-8 select-none cursor-crosshair">
+              <!-- Soft Sunlit Canopy Ambient Glows -->
+              <div class="pointer-events-none absolute -top-20 -left-16 w-80 h-80 rounded-full bg-emerald-400/15 dark:bg-emerald-500/12 blur-3xl"></div>
+              <div class="pointer-events-none absolute -bottom-24 -right-12 w-80 h-80 rounded-full bg-amber-300/15 dark:bg-teal-500/10 blur-3xl"></div>
+
+              <!-- High-DPI Contained Particle Canvas -->
+              <canvas id="hero-canvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
+
+              <!-- Centered Glassmorphic Botanical Input Box -->
+              <div class="relative z-10 w-full max-w-[540px]">
+                <div class="folia-input-shell px-4 py-3.5 sm:px-5 sm:py-4">
+                  <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-emerald-700/70 dark:text-emerald-300/70">
+                      <svg class="w-3.5 h-3.5 text-emerald-500" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+                      </svg>
+                      <span>LeafDriftInput</span>
+                    </div>
+                    <span class="text-[11px] text-emerald-900/45 dark:text-emerald-200/45">Space = Gust • Move mouse = Breeze</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <input
+                      id="hero-input"
+                      type="text"
+                      placeholder="Type something peaceful..."
+                      autocomplete="off"
+                      spellcheck="false"
+                      class="w-full bg-transparent outline-none text-lg sm:text-xl font-medium text-emerald-950 dark:text-emerald-50 placeholder:text-emerald-900/35 dark:placeholder:text-emerald-200/30"
+                    />
+                    <button id="hero-clear-btn" class="shrink-0 p-1.5 rounded-lg text-emerald-900/40 dark:text-emerald-200/40 hover:text-emerald-700 dark:hover:text-emerald-200 hover:bg-emerald-500/10 transition-colors" title="Clear input" aria-label="Clear input">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Telemetry Pill -->
+              <div class="absolute bottom-3 left-3 z-30 pointer-events-none flex items-center gap-2 text-[11px] font-mono text-emerald-900/70 dark:text-emerald-200/70 bg-parchment-50/85 dark:bg-forest-950/80 backdrop-blur px-2.5 py-1 rounded-full border border-parchment-200 dark:border-forest-800">
+                <span>Particles: <strong id="hero-stat-count" class="text-emerald-700 dark:text-emerald-300">0</strong></span>
+                <span class="opacity-40">|</span>
+                <span>Click canvas to burst</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CODE TAB PANEL -->
+          <div id="panel-code" class="hidden relative bg-[#0c120f] text-emerald-50">
+            <button data-copy-target="component-code-block" class="copy-btn absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-forest-800 hover:bg-forest-700 text-emerald-100 border border-forest-700 transition-colors">
+              <span>Copy</span>
+            </button>
+            <pre id="component-code-block" class="p-5 text-xs sm:text-[13px] font-mono leading-relaxed overflow-x-auto max-h-[420px]"><code><span class="tok-kw">import</span> React, { useRef } <span class="tok-kw">from</span> <span class="tok-str">'react'</span>;
+<span class="tok-kw">import</span> { useFoliaEngine } <span class="tok-kw">from</span> <span class="tok-str">'@folia-ui/core'</span>;
+
+<span class="tok-kw">export interface</span> <span class="tok-fn">LeafDriftInputProps</span> {
+  mode?: <span class="tok-str">'leaves'</span> | <span class="tok-str">'sakura'</span> | <span class="tok-str">'fireflies'</span> | <span class="tok-str">'dandelion'</span>;
+  season?: <span class="tok-str">'emerald'</span> | <span class="tok-str">'autumn'</span> | <span class="tok-str">'sakura'</span> | <span class="tok-str">'twilight'</span>;
+  windForce?: <span class="tok-fn">number</span>;
+  burstCount?: <span class="tok-fn">number</span>;
+  particleScale?: <span class="tok-fn">number</span>;
+  interactiveBreeze?: <span class="tok-fn">boolean</span>;
+  enableAudio?: <span class="tok-fn">boolean</span>;
+  placeholder?: <span class="tok-fn">string</span>;
+}
+
+<span class="tok-kw">export function</span> <span class="tok-fn">LeafDriftInput</span>({
+  mode = <span class="tok-str">'leaves'</span>,
+  season = <span class="tok-str">'emerald'</span>,
+  windForce = <span class="tok-num">1.2</span>,
+  burstCount = <span class="tok-num">4</span>,
+  particleScale = <span class="tok-num">1.0</span>,
+  interactiveBreeze = <span class="tok-kw">true</span>,
+  enableAudio = <span class="tok-kw">true</span>,
+  placeholder = <span class="tok-str">'Type something peaceful...'</span>,
+}: <span class="tok-fn">LeafDriftInputProps</span>) {
+  <span class="tok-kw">const</span> stageRef = <span class="tok-fn">useRef</span>&lt;<span class="tok-fn">HTMLDivElement</span>&gt;(<span class="tok-kw">null</span>);
+  <span class="tok-kw">const</span> canvasRef = <span class="tok-fn">useRef</span>&lt;<span class="tok-fn">HTMLCanvasElement</span>&gt;(<span class="tok-kw">null</span>);
+
+  <span class="tok-kw">const</span> { spawnAtCaret, triggerWindGust } = <span class="tok-fn">useFoliaEngine</span>(stageRef, canvasRef, {
+    mode, season, windForce, burstCount, particleScale, interactiveBreeze, enableAudio
+  });
+
+  <span class="tok-kw">return</span> (
+    &lt;<span class="tok-tag">div</span> <span class="tok-attr">ref</span>={stageRef} <span class="tok-attr">className</span>=<span class="tok-str">"relative overflow-hidden rounded-2xl border p-8"</span>&gt;
+      &lt;<span class="tok-tag">canvas</span> <span class="tok-attr">ref</span>={canvasRef} <span class="tok-attr">className</span>=<span class="tok-str">"pointer-events-none absolute inset-0"</span> /&gt;
+      &lt;<span class="tok-tag">input</span>
+        <span class="tok-attr">type</span>=<span class="tok-str">"text"</span>
+        <span class="tok-attr">placeholder</span>={placeholder}
+        <span class="tok-attr">onInput</span>={(e) =&gt; <span class="tok-fn">spawnAtCaret</span>(e.currentTarget)}
+        <span class="tok-attr">onKeyDown</span>={(e) =&gt; e.key === <span class="tok-str">' '</span> &amp;&amp; <span class="tok-fn">triggerWindGust</span>()}
+        <span class="tok-attr">className</span>=<span class="tok-str">"relative z-10 w-full rounded-xl bg-transparent outline-none"</span>
+      /&gt;
+    &lt;/<span class="tok-tag">div</span>&gt;
+  );
+}</code></pre>
+          </div>
+
+          <!-- ATTACHED PLAYGROUND CONTROL DOCK -->
+          <div id="playground" class="scroll-mt-20 border-t border-parchment-200 dark:border-forest-800 bg-parchment-100/60 dark:bg-forest-950/70 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <!-- Particle Mode Pills -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-semibold text-emerald-900/60 dark:text-emerald-200/60 mr-1">Mode:</span>
+                <button data-mode="leaves" class="mode-pill px-3 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white shadow-sm transition-all">Falling Leaves</button>
+                <button data-mode="sakura" class="mode-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-forest-800 text-emerald-900 dark:text-emerald-100 border border-parchment-200 dark:border-forest-700 hover:border-emerald-500/50 transition-all">Sakura Petals</button>
+                <button data-mode="fireflies" class="mode-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-forest-800 text-emerald-900 dark:text-emerald-100 border border-parchment-200 dark:border-forest-700 hover:border-emerald-500/50 transition-all">Forest Fireflies</button>
+                <button data-mode="dandelion" class="mode-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-forest-800 text-emerald-900 dark:text-emerald-100 border border-parchment-200 dark:border-forest-700 hover:border-emerald-500/50 transition-all">Dandelion Seeds</button>
+              </div>
+
+              <!-- Seasonal Color Palette Swatches -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-semibold text-emerald-900/60 dark:text-emerald-200/60 mr-1">Season:</span>
+                <button data-season="emerald" class="season-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-forest-800 border-2 border-emerald-500 text-emerald-950 dark:text-emerald-50 transition-all">
+                  <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-emerald-600 via-green-400 to-lime-300"></span>
+                  Emerald Forest
+                </button>
+                <button data-season="autumn" class="season-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white dark:bg-forest-800 border border-parchment-200 dark:border-forest-700 text-emerald-900/80 dark:text-emerald-100/80 transition-all">
+                  <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-red-600 via-orange-500 to-amber-300"></span>
+                  Autumn Amber
+                </button>
+                <button data-season="sakura" class="season-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white dark:bg-forest-800 border border-parchment-200 dark:border-forest-700 text-emerald-900/80 dark:text-emerald-100/80 transition-all">
+                  <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-rose-400 via-pink-300 to-amber-100"></span>
+                  Spring Sakura
+                </button>
+                <button data-season="twilight" class="season-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white dark:bg-forest-800 border border-parchment-200 dark:border-forest-700 text-emerald-900/80 dark:text-emerald-100/80 transition-all">
+                  <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-amber-300 via-teal-400 to-emerald-700"></span>
+                  Twilight Woods
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Sliders Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-parchment-200/80 dark:border-forest-800">
+              <label class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-xs">
+                  <span class="font-medium text-emerald-900/70 dark:text-emerald-200/70">Burst Count</span>
+                  <span id="val-burst" class="font-mono font-semibold text-emerald-950 dark:text-emerald-50">4 / key</span>
+                </div>
+                <input id="slider-burst" type="range" min="1" max="12" value="4" class="folia-slider w-full" />
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-xs">
+                  <span class="font-medium text-emerald-900/70 dark:text-emerald-200/70">Wind Breeze</span>
+                  <span id="val-wind" class="font-mono font-semibold text-emerald-950 dark:text-emerald-50">+1.2</span>
+                </div>
+                <input id="slider-wind" type="range" min="-5" max="5" step="0.2" value="1.2" class="folia-slider w-full" />
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-xs">
+                  <span class="font-medium text-emerald-900/70 dark:text-emerald-200/70">Particle Scale</span>
+                  <span id="val-scale" class="font-mono font-semibold text-emerald-950 dark:text-emerald-50">1.0x</span>
+                </div>
+                <input id="slider-scale" type="range" min="0.6" max="1.8" step="0.1" value="1.0" class="folia-slider w-full" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           INSTALLATION SECTION
+      ========================================================== -->
+      <section id="installation" class="scroll-mt-20 space-y-4">
+        <h2 class="text-2xl font-bold tracking-tight text-emerald-950 dark:text-emerald-50 border-b border-parchment-200 dark:border-forest-800 pb-2">Installation</h2>
+
+        <div class="rounded-xl border border-parchment-200 dark:border-forest-800 bg-[#0c120f] text-emerald-50 overflow-hidden">
+          <div class="flex items-center justify-between px-3 py-2 border-b border-forest-800 bg-forest-900/80">
+            <div class="flex items-center gap-1 text-xs font-mono">
+              <button data-pm="npm" class="pm-tab px-2.5 py-1 rounded bg-forest-800 text-emerald-300 font-semibold">npm</button>
+              <button data-pm="pnpm" class="pm-tab px-2.5 py-1 rounded text-emerald-100/50 hover:text-emerald-50">pnpm</button>
+              <button data-pm="yarn" class="pm-tab px-2.5 py-1 rounded text-emerald-100/50 hover:text-emerald-50">yarn</button>
+              <button data-pm="bun" class="pm-tab px-2.5 py-1 rounded text-emerald-100/50 hover:text-emerald-50">bun</button>
+            </div>
+            <button data-copy-target="install-cmd-text" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs text-emerald-200 hover:bg-forest-800 transition-colors">
+              <span>Copy</span>
+            </button>
+          </div>
+          <div class="p-4 font-mono text-xs sm:text-sm overflow-x-auto">
+            <code id="install-cmd-text"><span class="text-emerald-400">npx</span> folia-ui@latest add leaf-drift-input</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           USAGE SECTION
+      ========================================================== -->
+      <section id="usage" class="scroll-mt-20 space-y-4">
+        <h2 class="text-2xl font-bold tracking-tight text-emerald-950 dark:text-emerald-50 border-b border-parchment-200 dark:border-forest-800 pb-2">Usage</h2>
+
+        <div class="relative rounded-xl border border-parchment-200 dark:border-forest-800 bg-[#0c120f] text-emerald-50 overflow-hidden">
+          <button data-copy-target="usage-code-block" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-md text-xs font-medium bg-forest-800 hover:bg-forest-700 text-emerald-100 border border-forest-700 transition-colors">
+            <span>Copy</span>
+          </button>
+          <pre id="usage-code-block" class="p-4 sm:p-5 text-xs sm:text-sm font-mono leading-relaxed overflow-x-auto"><code><span class="tok-kw">import</span> { LeafDriftInput } <span class="tok-kw">from</span> <span class="tok-str">"@/components/folia/leaf-drift-input"</span>
+
+<span class="tok-kw">export default function</span> <span class="tok-fn">BotanicalDemo</span>() {
+  <span class="tok-kw">return</span> (
+    &lt;<span class="tok-tag">LeafDriftInput</span>
+      <span class="tok-attr">mode</span>=<span class="tok-str">"leaves"</span>
+      <span class="tok-attr">season</span>=<span class="tok-str">"emerald"</span>
+      <span class="tok-attr">windForce</span>={<span class="tok-num">1.2</span>}
+      <span class="tok-attr">burstCount</span>={<span class="tok-num">4</span>}
+      <span class="tok-attr">interactiveBreeze</span>
+      <span class="tok-attr">enableAudio</span>
+      <span class="tok-attr">placeholder</span>=<span class="tok-str">"Type something peaceful..."</span>
+    /&gt;
+  )
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           LIVE MINI VARIANTS SECTION
+      ========================================================== -->
+      <section id="variants" class="scroll-mt-20 space-y-4">
+        <div class="border-b border-parchment-200 dark:border-forest-800 pb-2">
+          <h2 class="text-2xl font-bold tracking-tight text-emerald-950 dark:text-emerald-50">Live Mini Variants</h2>
+          <p class="text-sm text-emerald-900/65 dark:text-emerald-100/60 mt-1">
+            Each framed mini-box runs an independent high-DPI canvas with exact caret tracking. Type inside either box to test.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Variant 1: Botanical Search Bar -->
+          <div class="rounded-2xl border border-parchment-200 dark:border-forest-800 bg-white dark:bg-forest-900/60 overflow-hidden flex flex-col">
+            <div class="px-4 py-2.5 border-b border-parchment-200 dark:border-forest-800 bg-parchment-100/70 dark:bg-forest-900 flex items-center justify-between">
+              <span class="text-xs font-semibold text-emerald-950 dark:text-emerald-50">Botanical Search Bar</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-600 dark:text-emerald-300">Emerald Leaves</span>
+            </div>
+            <div id="search-stage-box" class="relative h-56 canopy-dot-grid overflow-hidden flex items-center justify-center p-5">
+              <canvas id="search-canvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
+              <div class="relative z-10 w-full max-w-xs">
+                <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/90 dark:bg-forest-950/90 border border-emerald-500/30 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 shadow-lg transition-all">
+                  <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"></path>
+                  </svg>
+                  <input
+                    id="search-variant-input"
+                    type="text"
+                    placeholder="Try 'Monstera deliciosa'..."
+                    autocomplete="off"
+                    class="w-full bg-transparent outline-none text-sm text-emerald-950 dark:text-emerald-50 placeholder:text-emerald-900/40 dark:placeholder:text-emerald-200/35"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Variant 2: Field Journal Composer -->
+          <div class="rounded-2xl border border-parchment-200 dark:border-forest-800 bg-white dark:bg-forest-900/60 overflow-hidden flex flex-col">
+            <div class="px-4 py-2.5 border-b border-parchment-200 dark:border-forest-800 bg-parchment-100/70 dark:bg-forest-900 flex items-center justify-between">
+              <span class="text-xs font-semibold text-emerald-950 dark:text-emerald-50">Field Journal Composer</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300">Autumn & Fireflies</span>
+            </div>
+            <div id="journal-stage-box" class="relative h-56 canopy-dot-grid overflow-hidden flex flex-col justify-end p-4">
+              <canvas id="journal-canvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
+              <div id="journal-toast" class="relative z-10 mb-2 self-end px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-medium shadow opacity-0 translate-y-2 transition-all duration-300">
+                Field note saved 🍂
+              </div>
+              <form id="journal-form" class="relative z-10 rounded-xl bg-white/90 dark:bg-forest-950/90 border border-amber-500/30 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20 p-3 shadow-lg transition-all">
+                <textarea
+                  id="journal-variant-input"
+                  rows="2"
+                  placeholder="Write a woodland observation..."
+                  class="w-full bg-transparent resize-none outline-none text-sm text-emerald-950 dark:text-emerald-50 placeholder:text-emerald-900/40 dark:placeholder:text-emerald-200/35"
+                ></textarea>
+                <div class="flex items-center justify-between pt-1.5 border-t border-parchment-200/70 dark:border-forest-800">
+                  <span class="text-[11px] font-mono text-emerald-900/45 dark:text-emerald-200/45">Redwood Trail • Log</span>
+                  <button type="submit" class="px-3 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-90 text-white text-xs font-semibold shadow-sm transition-opacity">
+                    Save Note
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PROPS API REFERENCE TABLE
+      ========================================================== -->
+      <section id="props" class="scroll-mt-20 space-y-4 pb-16">
+        <h2 class="text-2xl font-bold tracking-tight text-emerald-950 dark:text-emerald-50 border-b border-parchment-200 dark:border-forest-800 pb-2">Props API</h2>
+
+        <div class="rounded-xl border border-parchment-200 dark:border-forest-800 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-parchment-100/80 dark:bg-forest-900 border-b border-parchment-200 dark:border-forest-800 text-xs uppercase font-semibold text-emerald-900/60 dark:text-emerald-200/60">
+                <tr>
+                  <th class="px-4 py-3">Prop</th>
+                  <th class="px-4 py-3">Type</th>
+                  <th class="px-4 py-3">Default</th>
+                  <th class="px-4 py-3">Description</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-parchment-200 dark:divide-forest-800 bg-white dark:bg-forest-950/60 text-xs sm:text-sm">
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-emerald-700 dark:text-emerald-300">mode</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-parchment-100 dark:bg-forest-800 font-mono text-[11px]">'leaves' | 'sakura' | 'fireflies' | 'dandelion'</span></td>
+                  <td class="px-4 py-3 font-mono text-emerald-900/60 dark:text-emerald-200/60">'leaves'</td>
+                  <td class="px-4 py-3 text-emerald-900/75 dark:text-emerald-100/70">Selects the botanical particle silhouette and organic motion physics.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-emerald-700 dark:text-emerald-300">season</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-parchment-100 dark:bg-forest-800 font-mono text-[11px]">'emerald' | 'autumn' | 'sakura' | 'twilight'</span></td>
+                  <td class="px-4 py-3 font-mono text-emerald-900/60 dark:text-emerald-200/60">'emerald'</td>
+                  <td class="px-4 py-3 text-emerald-900/75 dark:text-emerald-100/70">Applies a seasonal botanical color palette to spawned particles.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-emerald-700 dark:text-emerald-300">windForce</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-parchment-100 dark:bg-forest-800 font-mono text-[11px]">number</span></td>
+                  <td class="px-4 py-3 font-mono text-emerald-900/60 dark:text-emerald-200/60">1.2</td>
+                  <td class="px-4 py-3 text-emerald-900/75 dark:text-emerald-100/70">Horizontal breeze velocity applied continuously (-5 to +5).</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-emerald-700 dark:text-emerald-300">burstCount</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-parchment-100 dark:bg-forest-800 font-mono text-[11px]">number</span></td>
+                  <td class="px-4 py-3 font-mono text-emerald-900/60 dark:text-emerald-200/60">4</td>
+                  <td class="px-4 py-3 text-emerald-900/75 dark:text-emerald-100/70">Number of particles released at the caret per keystroke (1–12).</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-emerald-700 dark:text-emerald-300">particleScale</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-parchment-100 dark:bg-forest-800 font-mono text-[11px]">number</span></td>
+                  <td class="px-4 py-3 font-mono text-emerald-900/60 dark:text-emerald-200/60">1.0</td>
+                  <td class="px-4 py-3 text-emerald-900/75 dark:text-emerald-100/70">Global scale multiplier for particle size (0.6 to 1.8).</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-emerald-700 dark:text-emerald-300">interactiveBreeze</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-parchment-100 dark:bg-forest-800 font-mono text-[11px]">boolean</span></td>
+                  <td class="px-4 py-3 font-mono text-emerald-900/60 dark:text-emerald-200/60">true</td>
+                  <td class="px-4 py-3 text-emerald-900/75 dark:text-emerald-100/70">Deflects floating particles smoothly as the mouse moves across the box.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-emerald-700 dark:text-emerald-300">enableAudio</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-parchment-100 dark:bg-forest-800 font-mono text-[11px]">boolean</span></td>
+                  <td class="px-4 py-3 font-mono text-emerald-900/60 dark:text-emerald-200/60">true</td>
+                  <td class="px-4 py-3 text-emerald-900/75 dark:text-emerald-100/70">Synthesizes soft pentatonic bamboo chimes and leaf rustles via Web Audio API.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-emerald-700 dark:text-emerald-300">placeholder</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-parchment-100 dark:bg-forest-800 font-mono text-[11px]">string</span></td>
+                  <td class="px-4 py-3 font-mono text-emerald-900/60 dark:text-emerald-200/60">"Type something..."</td>
+                  <td class="px-4 py-3 text-emerald-900/75 dark:text-emerald-100/70">Placeholder text displayed inside the botanical input box.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         RIGHT STICKY SIDEBAR ("ON THIS PAGE")
+    ========================================================== -->
+    <aside class="hidden xl:block sticky top-14 w-52 shrink-0 py-10 pl-4">
+      <h4 class="text-xs font-semibold uppercase tracking-wider text-emerald-950 dark:text-emerald-50 mb-3">On This Page</h4>
+      <ul class="space-y-2 text-xs font-medium border-l border-parchment-200 dark:border-forest-800">
+        <li><a href="#preview" class="toc-link block pl-3 -ml-px border-l-2 border-emerald-500 text-emerald-600 dark:text-emerald-400">Preview</a></li>
+        <li><a href="#playground" class="toc-link block pl-3 -ml-px border-l-2 border-transparent text-emerald-900/55 dark:text-emerald-100/55 hover:text-emerald-950 dark:hover:text-emerald-50">Playground</a></li>
+        <li><a href="#installation" class="toc-link block pl-3 -ml-px border-l-2 border-transparent text-emerald-900/55 dark:text-emerald-100/55 hover:text-emerald-950 dark:hover:text-emerald-50">Installation</a></li>
+        <li><a href="#usage" class="toc-link block pl-3 -ml-px border-l-2 border-transparent text-emerald-900/55 dark:text-emerald-100/55 hover:text-emerald-950 dark:hover:text-emerald-50">Usage</a></li>
+        <li><a href="#variants" class="toc-link block pl-3 -ml-px border-l-2 border-transparent text-emerald-900/55 dark:text-emerald-100/55 hover:text-emerald-950 dark:hover:text-emerald-50">Live Variants</a></li>
+        <li><a href="#props" class="toc-link block pl-3 -ml-px border-l-2 border-transparent text-emerald-900/55 dark:text-emerald-100/55 hover:text-emerald-950 dark:hover:text-emerald-50">Props API</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       QUICK-JUMP SEARCH MODAL (⌘K / Ctrl+K)
+  ========================================================== -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-24 px-4">
+    <div id="search-backdrop" class="fixed inset-0 bg-black/55 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md rounded-xl border border-parchment-200 dark:border-forest-800 bg-parchment-50 dark:bg-forest-950 shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-2.5 px-4 py-3 border-b border-parchment-200 dark:border-forest-800">
+        <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"></path></svg>
+        <input id="modal-search-input" type="text" placeholder="Jump to section or preset..." class="flex-1 bg-transparent outline-none text-sm text-emerald-950 dark:text-emerald-50" />
+        <kbd class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-parchment-200 dark:bg-forest-800 text-emerald-800 dark:text-emerald-300">ESC</kbd>
+      </div>
+      <div class="p-2 max-h-64 overflow-y-auto text-sm space-y-1">
+        <button data-jump="#preview" class="search-item w-full text-left px-3 py-2 rounded-lg hover:bg-parchment-200/70 dark:hover:bg-forest-900 flex justify-between"><span>Leaf Drift Input Preview</span><span class="text-xs opacity-50">Hero</span></button>
+        <button data-jump="#playground" class="search-item w-full text-left px-3 py-2 rounded-lg hover:bg-parchment-200/70 dark:hover:bg-forest-900 flex justify-between"><span>Playground & Wind Controls</span><span class="text-xs opacity-50">Controls</span></button>
+        <button data-jump="#installation" class="search-item w-full text-left px-3 py-2 rounded-lg hover:bg-parchment-200/70 dark:hover:bg-forest-900 flex justify-between"><span>Installation CLI</span><span class="text-xs opacity-50">Docs</span></button>
+        <button data-jump="#variants" class="search-item w-full text-left px-3 py-2 rounded-lg hover:bg-parchment-200/70 dark:hover:bg-forest-900 flex justify-between"><span>Botanical Search & Field Journal</span><span class="text-xs opacity-50">Variants</span></button>
+        <button data-jump="#props" class="search-item w-full text-left px-3 py-2 rounded-lg hover:bg-parchment-200/70 dark:hover:bg-forest-900 flex justify-between"><span>Props API Reference</span><span class="text-xs opacity-50">API</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FOLIAUI ENGINE & INTERACTIVE DOCS SCRIPT
+  ========================================================== -->
+  <script>
+    (() => {
+      // ==========================================
+      // 1. SEASONAL PALETTES & PROCEDURAL NATURE AUDIO
+      // ==========================================
+      const SEASONS = {
+        emerald: ['#10b981', '#34d399', '#6ee7b7', '#84cc16', '#059669', '#a7f3d0'],
+        autumn: ['#dc2626', '#ea580c', '#f59e0b', '#d97706', '#eab308', '#b91c1c'],
+        sakura: ['#f9a8d4', '#f472b6', '#fbcfe8', '#fda4af', '#fef3c7', '#fb7185'],
+        twilight: ['#fde047', '#2dd4bf', '#10b981', '#99f6e4', '#e2e8f0', '#fbbf24']
+      };
+
+      const PENTATONIC_FREQS = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+      let audioEnabled = true;
+      let audioCtx = null;
+
+      function getAudioContext() {
+        if (!audioEnabled) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      // Soft pentatonic bamboo / kalimba chime
+      function playBambooChime(pitchMult = 1) {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const baseFreq = PENTATONIC_FREQS[Math.floor(Math.random() * PENTATONIC_FREQS.length)] * pitchMult;
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.992, now + 0.16);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.032, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } catch (_) {}
+      }
+
+      // Ultra-soft filtered white noise leaf rustle for wind gusts
+      function playLeafRustle() {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        try {
+          const duration = 0.28;
+          const bufferSize = Math.floor(ctx.sampleRate * duration);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * 0.5;
+          }
+
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1400, ctx.currentTime);
+          filter.frequency.exponentialRampToValueAtTime(650, ctx.currentTime + duration);
+          filter.Q.value = 1.4;
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.035, ctx.currentTime + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0005, ctx.currentTime + duration);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start();
+        } catch (_) {}
+      }
+
+      function hexToRgba(hex, alpha) {
+        const c = hex.replace('#', '');
+        const r = parseInt(c.substring(0, 2), 16);
+        const g = parseInt(c.substring(2, 4), 16);
+        const b = parseInt(c.substring(4, 6), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      // ==========================================
+      // 2. EXACT CARET COORDINATE TRACKER (Mirror Div)
+      // ==========================================
+      function getCaretCoords(inputEl, stageEl) {
+        const stageRect = stageEl.getBoundingClientRect();
+        const inputRect = inputEl.getBoundingClientRect();
+
+        const mirror = document.createElement('div');
+        const style = window.getComputedStyle(inputEl);
+        const props = [
+          'boxSizing', 'width', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
+          'borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth',
+          'fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'letterSpacing', 'lineHeight',
+          'textTransform', 'wordSpacing', 'textIndent'
+        ];
+
+        mirror.style.position = 'fixed';
+        mirror.style.visibility = 'hidden';
+        mirror.style.pointerEvents = 'none';
+        mirror.style.top = `${inputRect.top}px`;
+        mirror.style.left = `${inputRect.left}px`;
+        mirror.style.whiteSpace = inputEl.tagName === 'TEXTAREA' ? 'pre-wrap' : 'pre';
+        mirror.style.wordWrap = 'break-word';
+        mirror.style.overflow = 'hidden';
+
+        props.forEach((p) => { mirror.style[p] = style[p]; });
+
+        const pos = inputEl.selectionEnd ?? inputEl.value.length;
+        mirror.textContent = inputEl.value.substring(0, pos);
+
+        const marker = document.createElement('span');
+        marker.textContent = '\u200b';
+        mirror.appendChild(marker);
+
+        document.body.appendChild(mirror);
+        const mRect = marker.getBoundingClientRect();
+        document.body.removeChild(mirror);
+
+        const x = Math.max(14, Math.min(stageRect.width - 14, mRect.left - stageRect.left - inputEl.scrollLeft));
+        const y = Math.max(16, Math.min(stageRect.height - 16, mRect.top - stageRect.top - inputEl.scrollTop + (mRect.height || 18) * 0.45));
+        return { x, y };
+      }
+
+      // ==========================================
+      // 3. BOTANICAL HIGH-DPI CANVAS ENGINE
+      // ==========================================
+      class FoliaCanvasEngine {
+        constructor(stageEl, canvasEl, opts = {}) {
+          this.stage = stageEl;
+          this.canvas = canvasEl;
+          this.ctx = canvasEl.getContext('2d');
+
+          this.mode = opts.mode || 'leaves';
+          this.season = opts.season || 'emerald';
+          this.windForce = opts.windForce ?? 1.2;
+          this.burstCount = opts.burstCount ?? 4;
+          this.particleScale = opts.particleScale ?? 1.0;
+          this.interactiveBreeze = opts.interactiveBreeze ?? true;
+          this.maxParticles = opts.maxParticles ?? 140;
+          this.onCount = opts.onCount || null;
+          this.mixedMode = opts.mixedMode || null; // Optional secondary mode for Field Journal
+
+          this.particles = [];
+          this.ripples = [];
+          this.width = 0;
+          this.height = 0;
+          this.mouse = { x: -999, y: -999, vx: 0, vy: 0, active: false };
+
+          this.resize();
+          this.ro = new ResizeObserver(() => this.resize());
+          this.ro.observe(this.stage);
+
+          // Mouse interactive breeze & click-to-burst
+          if (this.interactiveBreeze) {
+            this.stage.addEventListener('pointermove', (e) => {
+              const rect = this.stage.getBoundingClientRect();
+              const nx = e.clientX - rect.left;
+              const ny = e.clientY - rect.top;
+              this.mouse.vx = this.mouse.active ? (nx - this.mouse.x) : 0;
+              this.mouse.vy = this.mouse.active ? (ny - this.mouse.y) : 0;
+              this.mouse.x = nx;
+              this.mouse.y = ny;
+              this.mouse.active = true;
+            });
+
+            this.stage.addEventListener('pointerleave', () => {
+              this.mouse.active = false;
+            });
+
+            this.stage.addEventListener('pointerdown', (e) => {
+              // Avoid double-spawning when clicking directly inside input/button
+              if (e.target.closest('input, textarea, button')) return;
+              const rect = this.stage.getBoundingClientRect();
+              this.spawnAt(e.clientX - rect.left, e.clientY - rect.top, Math.max(4, this.burstCount), true);
+              playBambooChime(1.1);
+            });
+          }
+
+          this.tick = this.tick.bind(this);
+          requestAnimationFrame(this.tick);
+        }
+
+        resize() {
+          const rect = this.stage.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          this.width = rect.width;
+          this.height = rect.height;
+          this.canvas.width = Math.floor(this.width * dpr);
+          this.canvas.height = Math.floor(this.height * dpr);
+          this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        pickColor() {
+          const arr = SEASONS[this.season] || SEASONS.emerald;
+          return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        spawnRipple(x, y) {
+          this.ripples.push({
+            x, y,
+            r: 4,
+            maxR: 28 * this.particleScale,
+            color: this.pickColor(),
+            life: 0,
+            maxLife: 22
+          });
+        }
+
+        spawnAt(x, y, count = this.burstCount, isHero = false) {
+          this.spawnRipple(x, y);
+
+          for (let i = 0; i < count; i++) {
+            if (this.particles.length >= this.maxParticles) {
+              this.particles.shift();
+            }
+
+            const hero = isHero && i === 0;
+            const activeMode = (this.mixedMode && Math.random() < 0.35) ? this.mixedMode : this.mode;
+            const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.1;
+            const speed = hero ? (2.2 + Math.random() * 1.2) : (0.9 + Math.random() * 2.1);
+
+            let size = (9 + Math.random() * 7) * this.particleScale;
+            if (hero) size *= 1.45;
+            if (activeMode === 'fireflies') size = (3.5 + Math.random() * 3.5) * this.particleScale;
+
+            this.particles.push({
+              x,
+              y,
+              vx: Math.cos(angle) * speed + this.windForce * 0.15,
+              vy: Math.sin(angle) * speed - (activeMode === 'fireflies' || activeMode === 'dandelion' ? 0.6 : 0.3),
+              mode: activeMode,
+              leafVariant: Math.floor(Math.random() * 3), // 0: birch, 1: maple, 2: slender
+              isPollen: activeMode === 'dandelion' && Math.random() < 0.4,
+              color: this.pickColor(),
+              size,
+              rot: Math.random() * Math.PI * 2,
+              rotSpeed: (Math.random() - 0.5) * 0.08,
+              flutterPhase: Math.random() * Math.PI * 2,
+              flutterSpeed: 0.06 + Math.random() * 0.06,
+              swayPhase: Math.random() * Math.PI * 2,
+              swayAmp: 0.4 + Math.random() * 0.9,
+              life: 0,
+              maxLife: hero ? 190 : 120 + Math.random() * 90,
+              trail: []
+            });
+          }
+        }
+
+        // Sweeping wind gust across the preview box
+        triggerWindGust(originX = this.width * 0.25, originY = this.height * 0.5) {
+          const dir = this.windForce >= 0 ? 1 : -1;
+          for (const p of this.particles) {
+            p.vx += dir * (2.6 + Math.random() * 2.4);
+            p.vy -= 0.8 + Math.random() * 1.4;
+            p.rotSpeed += (Math.random() - 0.5) * 0.12;
+          }
+          this.spawnAt(originX, originY, Math.max(3, Math.floor(this.burstCount * 0.8)), true);
+          playLeafRustle();
+        }
+
+        // Gentle inward updraft curl on Backspace
+        triggerUpdraft(x, y) {
+          for (const p of this.particles) {
+            const dx = x - p.x;
+            const dy = y - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130 && dist > 1) {
+              p.vx += (dx / dist) * 1.1;
+              p.vy -= 1.2;
+              p.rotSpeed += 0.06;
+            }
+          }
+        }
+
+        // 1. Detailed Vector Leaves (Birch, Maple, Slender)
+        drawLeaf(ctx, p) {
+          const s = p.size;
+          const flipX = 0.45 + 0.55 * Math.cos(p.flutterPhase);
+          ctx.rotate(p.rot);
+          ctx.scale(flipX, 1);
+
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+
+          if (p.leafVariant === 0) {
+            // Birch / Botanical Oval Leaf
+            ctx.moveTo(0, -s);
+            ctx.bezierCurveTo(s * 0.85, -s * 0.45, s * 0.8, s * 0.55, 0, s);
+            ctx.bezierCurveTo(-s * 0.8, s * 0.55, -s * 0.85, -s * 0.45, 0, -s);
+          } else if (p.leafVariant === 1) {
+            // Stylized Maple Lobed Leaf
+            ctx.moveTo(0, -s * 1.05);
+            ctx.lineTo(s * 0.28, -s * 0.35);
+            ctx.lineTo(s * 0.92, -s * 0.4);
+            ctx.lineTo(s * 0.5, s * 0.08);
+            ctx.lineTo(s * 0.72, s * 0.55);
+            ctx.lineTo(0, s * 0.42);
+            ctx.lineTo(-s * 0.72, s * 0.55);
+            ctx.lineTo(-s * 0.5, s * 0.08);
+            ctx.lineTo(-s * 0.92, -s * 0.4);
+            ctx.lineTo(-s * 0.28, -s * 0.35);
+            ctx.closePath();
+          } else {
+            // Slender Willow / Olive Leaf
+            ctx.moveTo(0, -s * 1.2);
+            ctx.quadraticCurveTo(s * 0.55, 0, 0, s * 1.15);
+            ctx.quadraticCurveTo(-s * 0.55, 0, 0, -s * 1.2);
+          }
+          ctx.fill();
+
+          // Midrib stem & delicate side veins
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+          ctx.lineWidth = Math.max(0.8, s * 0.07);
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 0.78);
+          ctx.lineTo(0, s * 1.18);
+          ctx.moveTo(0, -s * 0.2);
+          ctx.lineTo(s * 0.32, -s * 0.45);
+          ctx.moveTo(0, -s * 0.2);
+          ctx.lineTo(-s * 0.32, -s * 0.45);
+          ctx.moveTo(0, s * 0.2);
+          ctx.lineTo(s * 0.28, -s * 0.02);
+          ctx.moveTo(0, s * 0.2);
+          ctx.lineTo(-s * 0.28, -s * 0.02);
+          ctx.stroke();
+        }
+
+        // 2. Notched Sakura Petals
+        drawSakura(ctx, p) {
+          const s = p.size * 0.92;
+          const flipY = 0.5 + 0.5 * Math.sin(p.flutterPhase);
+          ctx.rotate(p.rot);
+          ctx.scale(1, flipY);
+
+          const grad = ctx.createLinearGradient(0, -s, 0, s);
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.35, p.color);
+          grad.addColorStop(1, hexToRgba(p.color, 0.85));
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.9);
+          ctx.bezierCurveTo(s * 0.95, s * 0.3, s * 0.85, -s * 0.75, s * 0.22, -s * 0.9);
+          ctx.lineTo(0, -s * 0.58); // Characteristic sakura notch
+          ctx.lineTo(-s * 0.22, -s * 0.9);
+          ctx.bezierCurveTo(-s * 0.85, -s * 0.75, -s * 0.95, s * 0.3, 0, s * 0.9);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // 3. Bioluminescent Forest Fireflies + Light Trails
+        drawFirefly(ctx, p) {
+          const pulse = 0.6 + 0.4 * Math.sin(p.life * 0.14 + p.flutterPhase);
+          const r = p.size * (0.85 + pulse * 0.3);
+
+          // Fading light trail
+          if (p.trail.length > 1) {
+            ctx.save();
+            ctx.setTransform(Math.min(window.devicePixelRatio || 1, 2), 0, 0, Math.min(window.devicePixelRatio || 1, 2), 0, 0);
+            for (let i = 1; i < p.trail.length; i++) {
+              const tAlpha = (i / p.trail.length) * 0.32 * pulse;
+              ctx.beginPath();
+              ctx.moveTo(p.trail[i - 1].x, p.trail[i - 1].y);
+              ctx.lineTo(p.trail[i].x, p.trail[i].y);
+              ctx.strokeStyle = hexToRgba(p.color, tAlpha);
+              ctx.lineWidth = Math.max(0.8, r * 0.45 * (i / p.trail.length));
+              ctx.lineCap = 'round';
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          // Outer glow halo
+          const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 4.2);
+          halo.addColorStop(0, hexToRgba('#fef08a', 0.85 * pulse));
+          halo.addColorStop(0.35, hexToRgba(p.color, 0.42 * pulse));
+          halo.addColorStop(1, hexToRgba(p.color, 0));
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 4.2, 0, Math.PI * 2);
+          ctx.fillStyle = halo;
+          ctx.fill();
+
+          // Bright core
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.72, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+        }
+
+        // 4. Dandelion Pappus Tufts & Golden Pollen Motes
+        drawDandelion(ctx, p) {
+          if (p.isPollen) {
+            const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.size * 0.45);
+            g.addColorStop(0, '#fef08a');
+            g.addColorStop(1, hexToRgba(p.color, 0));
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+            ctx.fillStyle = g;
+            ctx.fill();
+            return;
+          }
+
+          const s = p.size * 0.95;
+          ctx.rotate(p.rot * 0.35);
+
+          // Tiny seed body at bottom
+          ctx.fillStyle = '#b45309';
+          ctx.beginPath();
+          ctx.ellipse(0, s * 0.75, s * 0.12, s * 0.26, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Delicate stem
+          ctx.strokeStyle = 'rgba(226, 232, 240, 0.78)';
+          ctx.lineWidth = Math.max(0.8, s * 0.06);
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.55);
+          ctx.lineTo(0, -s * 0.25);
+          ctx.stroke();
+
+          // Fanned silky filaments (pappus)
+          const filaments = 7;
+          ctx.strokeStyle = 'rgba(248, 250, 252, 0.85)';
+          ctx.lineWidth = Math.max(0.6, s * 0.045);
+          for (let i = 0; i < filaments; i++) {
+            const frac = (i / (filaments - 1)) - 0.5;
+            const a = -Math.PI / 2 + frac * 1.45;
+            ctx.beginPath();
+            ctx.moveTo(0, -s * 0.25);
+            ctx.lineTo(Math.cos(a) * s * 0.85, -s * 0.25 + Math.sin(a) * s * 0.78);
+            ctx.stroke();
+          }
+        }
+
+        tick() {
+          const ctx = this.ctx;
+          ctx.clearRect(0, 0, this.width, this.height);
+
+          // Update & draw sunlit caret ripples
+          for (let i = this.ripples.length - 1; i >= 0; i--) {
+            const rp = this.ripples[i];
+            rp.life++;
+            const prog = rp.life / rp.maxLife;
+            if (prog >= 1) {
+              this.ripples.splice(i, 1);
+              continue;
+            }
+            const curR = rp.r + (rp.maxR - rp.r) * (1 - Math.pow(1 - prog, 3));
+            ctx.beginPath();
+            ctx.arc(rp.x, rp.y, curR, 0, Math.PI * 2);
+            ctx.strokeStyle = hexToRgba(rp.color, (1 - prog) * 0.55);
+            ctx.lineWidth = 1.5 * (1 - prog);
+            ctx.stroke();
+          }
+
+          // Update & draw botanical particles
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            p.life++;
+            p.flutterPhase += p.flutterSpeed;
+
+            const lifeFrac = p.life / p.maxLife;
+            const alpha = lifeFrac < 0.12
+              ? lifeFrac / 0.12
+              : (lifeFrac > 0.72 ? Math.max(0, 1 - (lifeFrac - 0.72) / 0.28) : 1);
+
+            // Mode-specific organic physics
+            if (p.mode === 'leaves' || p.mode === 'sakura') {
+              p.vy += 0.028; // Gentle gravity
+              p.vx += (this.windForce * 0.025) + Math.sin(p.life * 0.05 + p.swayPhase) * 0.045;
+              p.vx *= 0.97;
+              p.vy *= 0.975;
+              p.rot += p.rotSpeed + Math.cos(p.flutterPhase) * 0.02;
+            } else if (p.mode === 'fireflies') {
+              p.vx += Math.cos(p.life * 0.055 + p.swayPhase) * 0.06 + this.windForce * 0.01;
+              p.vy += Math.sin(p.life * 0.045 + p.flutterPhase) * 0.05 - 0.022;
+              p.vx *= 0.96;
+              p.vy *= 0.96;
+              p.trail.push({ x: p.x, y: p.y });
+              if (p.trail.length > 10) p.trail.shift();
+            } else {
+              // Dandelion seeds float upward & sideways on warm drafts
+              p.vy -= 0.02 + Math.sin(p.life * 0.04 + p.swayPhase) * 0.015;
+              p.vx += (this.windForce * 0.032) + Math.cos(p.life * 0.04 + p.swayPhase) * 0.035;
+              p.vx *= 0.965;
+              p.vy *= 0.965;
+              p.rot += p.rotSpeed * 0.5;
+            }
+
+            // Interactive mouse breeze deflection
+            if (this.interactiveBreeze && this.mouse.active) {
+              const dx = p.x - this.mouse.x;
+              const dy = p.y - this.mouse.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 85 && dist > 1) {
+                const force = (1 - dist / 85) * 0.45;
+                p.vx += (dx / dist) * force + this.mouse.vx * 0.035;
+                p.vy += (dy / dist) * force + this.mouse.vy * 0.035;
+              }
+            }
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.life >= p.maxLife || p.y > this.height + 30 || p.y < -30 || p.x > this.width + 40 || p.x < -40) {
+              this.particles.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.translate(p.x, p.y);
+            if (p.mode === 'leaves') this.drawLeaf(ctx, p);
+            else if (p.mode === 'sakura') this.drawSakura(ctx, p);
+            else if (p.mode === 'fireflies') this.drawFirefly(ctx, p);
+            else this.drawDandelion(ctx, p);
+            ctx.restore();
+          }
+
+          if (this.onCount) this.onCount(this.particles.length);
+          requestAnimationFrame(this.tick);
+        }
+      }
+
+      // ==========================================
+      // 4. INITIALIZE HERO PREVIEW BOX & AUTO-DEMO
+      // ==========================================
+      const heroStage = document.getElementById('hero-stage-box');
+      const heroCanvas = document.getElementById('hero-canvas');
+      const heroInput = document.getElementById('hero-input');
+      const heroStatCount = document.getElementById('hero-stat-count');
+
+      const heroEngine = new FoliaCanvasEngine(heroStage, heroCanvas, {
+        mode: 'leaves',
+        season: 'emerald',
+        windForce: 1.2,
+        burstCount: 4,
+        particleScale: 1.0,
+        interactiveBreeze: true,
+        onCount: (n) => { heroStatCount.textContent = n; }
+      });
+
+      let demoTimeout = null;
+      let isDemoPlaying = false;
+
+      function stopDemo() {
+        isDemoPlaying = false;
+        if (demoTimeout) {
+          clearTimeout(demoTimeout);
+          demoTimeout = null;
+        }
+      }
+
+      function runAutoDemo() {
+        stopDemo();
+        isDemoPlaying = true;
+        heroInput.value = '';
+        const text = 'Breathe in the quiet forest breeze...';
+        let i = 0;
+
+        function nextChar() {
+          if (!isDemoPlaying) return;
+          if (i < text.length) {
+            const ch = text[i];
+            heroInput.value += ch;
+            const pos = getCaretCoords(heroInput, heroStage);
+            if (ch === ' ') {
+              heroEngine.triggerWindGust(pos.x, pos.y);
+            } else {
+              heroEngine.spawnAt(pos.x, pos.y, heroEngine.burstCount, false);
+            }
+            i++;
+            demoTimeout = setTimeout(nextChar, 75 + Math.random() * 55);
+          } else {
+            isDemoPlaying = false;
+          }
+        }
+        demoTimeout = setTimeout(nextChar, 320);
+      }
+
+      heroInput.addEventListener('focus', () => {
+        if (isDemoPlaying) {
+          stopDemo();
+          heroInput.value = '';
+        }
+      });
+
+      heroInput.addEventListener('keydown', (e) => {
+        if (isDemoPlaying) {
+          stopDemo();
+          heroInput.value = '';
+        }
+        if (e.key === 'Backspace') {
+          const pos = getCaretCoords(heroInput, heroStage);
+          heroEngine.triggerUpdraft(pos.x, pos.y);
+        } else if (e.key === ' ') {
+          const pos = getCaretCoords(heroInput, heroStage);
+          heroEngine.triggerWindGust(pos.x, pos.y);
+        }
+      });
+
+      heroInput.addEventListener('input', (e) => {
+        if (e.inputType && e.inputType.startsWith('delete')) return;
+        const pos = getCaretCoords(heroInput, heroStage);
+        const lastChar = heroInput.value.slice(-1);
+        if (lastChar !== ' ') {
+          heroEngine.spawnAt(pos.x, pos.y, heroEngine.burstCount, false);
+          playBambooChime(1);
+        }
+      });
+
+      document.getElementById('hero-clear-btn').addEventListener('click', () => {
+        stopDemo();
+        heroInput.value = '';
+        heroInput.focus();
+      });
+
+      document.getElementById('auto-demo-btn').addEventListener('click', () => {
+        document.getElementById('tab-preview-btn').click();
+        runAutoDemo();
+      });
+
+      document.getElementById('wind-gust-btn').addEventListener('click', () => {
+        heroEngine.triggerWindGust(heroEngine.width * 0.25, heroEngine.height * 0.5);
+      });
+
+      // ==========================================
+      // 5. INITIALIZE LIVE MINI VARIANTS
+      // ==========================================
+      const searchStage = document.getElementById('search-stage-box');
+      const searchEngine = new FoliaCanvasEngine(
+        searchStage,
+        document.getElementById('search-canvas'),
+        { mode: 'leaves', season: 'emerald', windForce: 1.0, burstCount: 3, particleScale: 0.72 }
+      );
+
+      const searchInput = document.getElementById('search-variant-input');
+      searchInput.addEventListener('input', (e) => {
+        if (e.inputType && e.inputType.startsWith('delete')) return;
+        const pos = getCaretCoords(searchInput, searchStage);
+        searchEngine.spawnAt(pos.x, pos.y, 3, false);
+        playBambooChime(1.25);
+      });
+
+      const journalStage = document.getElementById('journal-stage-box');
+      const journalEngine = new FoliaCanvasEngine(
+        journalStage,
+        document.getElementById('journal-canvas'),
+        { mode: 'leaves', mixedMode: 'fireflies', season: 'autumn', windForce: 0.8, burstCount: 3, particleScale: 0.82 }
+      );
+
+      const journalInput = document.getElementById('journal-variant-input');
+      const journalToast = document.getElementById('journal-toast');
+      let toastTimer = null;
+
+      journalInput.addEventListener('input', (e) => {
+        if (e.inputType && e.inputType.startsWith('delete')) return;
+        const pos = getCaretCoords(journalInput, journalStage);
+        journalEngine.spawnAt(pos.x, pos.y, 3, false);
+        playBambooChime(0.88);
+      });
+
+      document.getElementById('journal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        journalEngine.triggerWindGust(journalEngine.width * 0.5, journalEngine.height * 0.65);
+        journalInput.value = '';
+        journalToast.classList.remove('opacity-0', 'translate-y-2');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          journalToast.classList.add('opacity-0', 'translate-y-2');
+        }, 1800);
+      });
+
+      // ==========================================
+      // 6. PLAYGROUND CONTROLS, TABS, THEME, SEARCH
+      // ==========================================
+      function setHeroMode(mode) {
+        heroEngine.mode = mode;
+
+        document.querySelectorAll('.mode-pill').forEach((btn) => {
+          const active = btn.dataset.mode === mode;
+          btn.className = active
+            ? 'mode-pill px-3 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white shadow-sm transition-all'
+            : 'mode-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-forest-800 text-emerald-900 dark:text-emerald-100 border border-parchment-200 dark:border-forest-700 hover:border-emerald-500/50 transition-all';
+        });
+
+        document.querySelectorAll('.sidebar-preset-btn').forEach((btn) => {
+          const active = btn.dataset.preset === mode;
+          btn.className = active
+            ? 'sidebar-preset-btn w-full text-left flex items-center justify-between px-2 py-1.5 rounded-md font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+            : 'sidebar-preset-btn w-full text-left flex items-center justify-between px-2 py-1.5 rounded-md text-emerald-900/65 dark:text-emerald-100/60 hover:text-emerald-950 dark:hover:text-emerald-50 hover:bg-parchment-100 dark:hover:bg-forest-900 transition-colors';
+        });
+
+        heroEngine.spawnAt(heroEngine.width / 2, heroEngine.height / 2, 6, true);
+        playBambooChime(1.05);
+      }
+
+      document.querySelectorAll('.mode-pill').forEach((btn) => {
+        btn.addEventListener('click', () => setHeroMode(btn.dataset.mode));
+      });
+
+      document.querySelectorAll('.sidebar-preset-btn, .mobile-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const preset = btn.dataset.preset;
+          setHeroMode(preset);
+          if (preset === 'sakura') setHeroSeason('sakura');
+          else if (preset === 'fireflies') setHeroSeason('twilight');
+          else if (preset === 'leaves') setHeroSeason('emerald');
+          document.getElementById('mobile-drawer').classList.add('hidden');
+          document.getElementById('preview').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      function setHeroSeason(season) {
+        heroEngine.season = season;
+        document.querySelectorAll('.season-pill').forEach((btn) => {
+          const active = btn.dataset.season === season;
+          btn.classList.toggle('border-2', active);
+          btn.classList.toggle('border-emerald-500', active);
+          btn.classList.toggle('font-semibold', active);
+          btn.classList.toggle('border', !active);
+        });
+        heroEngine.spawnAt(heroEngine.width / 2, heroEngine.height / 2, 5, false);
+      }
+
+      document.querySelectorAll('.season-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setHeroSeason(btn.dataset.season);
+          playBambooChime(1.12);
+        });
+      });
+
+      // Sliders
+      document.getElementById('slider-burst').addEventListener('input', (e) => {
+        heroEngine.burstCount = Number(e.target.value);
+        document.getElementById('val-burst').textContent = `${e.target.value} / key`;
+      });
+
+      document.getElementById('slider-wind').addEventListener('input', (e) => {
+        const v = Number(e.target.value);
+        heroEngine.windForce = v;
+        document.getElementById('val-wind').textContent = v > 0 ? `+${v.toFixed(1)}` : v.toFixed(1);
+      });
+
+      document.getElementById('slider-scale').addEventListener('input', (e) => {
+        const v = Number(e.target.value);
+        heroEngine.particleScale = v;
+        document.getElementById('val-scale').textContent = `${v.toFixed(1)}x`;
+      });
+
+      // Preview / Code Tabs
+      const tabPreviewBtn = document.getElementById('tab-preview-btn');
+      const tabCodeBtn = document.getElementById('tab-code-btn');
+      const panelPreview = document.getElementById('panel-preview');
+      const panelCode = document.getElementById('panel-code');
+
+      tabPreviewBtn.addEventListener('click', () => {
+        panelPreview.classList.remove('hidden');
+        panelCode.classList.add('hidden');
+        tabPreviewBtn.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-white dark:bg-forest-800 text-emerald-950 dark:text-emerald-50 shadow-sm transition-all';
+        tabCodeBtn.className = 'px-3 py-1 rounded-md text-xs font-semibold text-emerald-900/60 dark:text-emerald-200/60 hover:text-emerald-950 dark:hover:text-emerald-50 transition-all';
+      });
+
+      tabCodeBtn.addEventListener('click', () => {
+        panelCode.classList.remove('hidden');
+        panelPreview.classList.add('hidden');
+        tabCodeBtn.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-white dark:bg-forest-800 text-emerald-950 dark:text-emerald-50 shadow-sm transition-all';
+        tabPreviewBtn.className = 'px-3 py-1 rounded-md text-xs font-semibold text-emerald-900/60 dark:text-emerald-200/60 hover:text-emerald-950 dark:hover:text-emerald-50 transition-all';
+      });
+
+      // Nature Audio Toggle
+      document.getElementById('nav-sound-btn').addEventListener('click', () => {
+        audioEnabled = !audioEnabled;
+        document.getElementById('nav-sound-dot').className = audioEnabled
+          ? 'w-2 h-2 rounded-full bg-emerald-500'
+          : 'w-2 h-2 rounded-full bg-zinc-400';
+        if (audioEnabled) playBambooChime(1.1);
+      });
+
+      // Dark / Light Theme Toggle
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.getElementById('theme-sun').classList.toggle('hidden', !isDark);
+        document.getElementById('theme-moon').classList.toggle('hidden', isDark);
+      });
+
+      // Package Manager CLI Tabs
+      const PM_CMDS = {
+        npm: '<span class="text-emerald-400">npx</span> folia-ui@latest add leaf-drift-input',
+        pnpm: '<span class="text-emerald-400">pnpm</span> dlx folia-ui@latest add leaf-drift-input',
+        yarn: '<span class="text-emerald-400">npx</span> folia-ui@latest add leaf-drift-input',
+        bun: '<span class="text-emerald-400">bunx</span> --bun folia-ui@latest add leaf-drift-input'
+      };
+
+      document.querySelectorAll('.pm-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.pm-tab').forEach((t) => {
+            t.className = 'pm-tab px-2.5 py-1 rounded text-emerald-100/50 hover:text-emerald-50';
+          });
+          tab.className = 'pm-tab px-2.5 py-1 rounded bg-forest-800 text-emerald-300 font-semibold';
+          document.getElementById('install-cmd-text').innerHTML = PM_CMDS[tab.dataset.pm];
+        });
+      });
+
+      // Copy Buttons (iFrame-safe execCommand)
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.copyTarget);
+          if (!target) return;
+          const ta = document.createElement('textarea');
+          ta.value = target.innerText;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+
+          const label = btn.querySelector('span');
+          const prev = label.textContent;
+          label.textContent = 'Copied!';
+          setTimeout(() => { label.textContent = prev; }, 1600);
+        });
+      });
+
+      // Mobile Drawer
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+      document.getElementById('close-mobile-drawer').addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+      document.getElementById('mobile-drawer-backdrop').addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach((a) => {
+        a.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+      });
+
+      // ⌘K / Ctrl+K Search Modal
+      const searchModal = document.getElementById('search-modal');
+      const modalSearchInput = document.getElementById('modal-search-input');
+      const openSearch = () => {
+        searchModal.classList.remove('hidden');
+        searchModal.classList.add('flex');
+        modalSearchInput.value = '';
+        modalSearchInput.focus();
+      };
+      const closeSearch = () => {
+        searchModal.classList.add('hidden');
+        searchModal.classList.remove('flex');
+      };
+
+      document.getElementById('open-search-btn').addEventListener('click', openSearch);
+      document.getElementById('search-backdrop').addEventListener('click', closeSearch);
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openSearch();
+        } else if (e.key === 'Escape') {
+          closeSearch();
+        }
+      });
+
+      document.querySelectorAll('.search-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          closeSearch();
+          const el = document.querySelector(item.dataset.jump);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      modalSearchInput.addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        document.querySelectorAll('.search-item').forEach((item) => {
+          item.classList.toggle('hidden', !item.textContent.toLowerCase().includes(q));
+        });
+      });
+
+      // Right Sidebar Scroll-Spy
+      const secIds = ['preview', 'playground', 'installation', 'usage', 'variants', 'props'];
+      const tocLinks = document.querySelectorAll('.toc-link');
+      window.addEventListener('scroll', () => {
+        let cur = secIds[0];
+        for (const id of secIds) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 140) cur = id;
+        }
+        tocLinks.forEach((link) => {
+          const active = link.getAttribute('href') === `#${cur}`;
+          link.className = active
+            ? 'toc-link block pl-3 -ml-px border-l-2 border-emerald-500 text-emerald-600 dark:text-emerald-400'
+            : 'toc-link block pl-3 -ml-px border-l-2 border-transparent text-emerald-900/55 dark:text-emerald-100/55 hover:text-emerald-950 dark:hover:text-emerald-50';
+        });
+      }, { passive: true });
+
+      // Launch gentle welcome demo on load
+      window.addEventListener('load', () => {
+        runAutoDemo();
+      });
+    })();
+  </script>
+</body>
+</html>

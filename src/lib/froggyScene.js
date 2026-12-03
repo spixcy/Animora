@@ -56,6 +56,8 @@ export function mountFroggyScene(stage, callbacks = {}) {
         Frog_Reader_Idle: 0,
         Frog_Shopkeeper_Idle: 0
       },
+      readerMode: 'read',       // 'read' | 'pageturn' | 'bounce'
+      shopkeeperMode: 'tidy',   // 'tidy' | 'wave' | 'dance'
       showRigOverlay: false,
       bgMode: 'hero',
       mouseNDC: new THREE.Vector2(0, 0),
@@ -3082,161 +3084,276 @@ export function mountFroggyScene(stage, callbacks = {}) {
       }
     }
 
+    function dampEuler(bone, tx, ty, tz, alpha) {
+      bone.rotation.x = THREE.MathUtils.lerp(bone.rotation.x, tx, alpha);
+      bone.rotation.y = THREE.MathUtils.lerp(bone.rotation.y, ty, alpha);
+      bone.rotation.z = THREE.MathUtils.lerp(bone.rotation.z, tz, alpha);
+    }
+
     /**
-     * Clip 2: Frog_Reader_Idle
-     * Seated reading pose with gentle breathing, natural blinking, head scan left-to-right,
-     * and coordinated subtle arm & open-book sway.
+     * Reader Frog Animations:
+     *   - 'read'     : Cozy seated reading with left-to-right page scan & breathing
+     *   - 'pageturn' : Reaches right hand up to turn a page with a delighted nod
+     *   - 'bounce'   : Joyful seated ribbit bounce on the cushion
      */
-    function updateReaderFrogAnimation(t) {
+    function updateReaderFrogAnimation(t, alpha = 0.18) {
       const b = readerRig.bones;
+      const mode = appState.readerMode;
 
-      // 1. Seated leg posture (plump legs splayed forward comfortably on cushion)
-      b.Hip_L.rotation.set(-1.26, 0.36, 0.24);
-      b.Thigh_L.rotation.set(0.0, 0.0, 0.0);
-      b.Foot_L.rotation.set(1.12, 0.12, Math.sin(t * 2.8) * 0.08);
+      // Seated leg posture
+      dampEuler(b.Hip_L, -1.26, 0.36, 0.24, alpha);
+      dampEuler(b.Thigh_L, 0.0, 0.0, 0.0, alpha);
+      dampEuler(b.Foot_L, 1.12, 0.12, 0.0, alpha);
 
-      b.Hip_R.rotation.set(-1.26, -0.36, -0.24);
-      b.Thigh_R.rotation.set(0.0, 0.0, 0.0);
-      b.Foot_R.rotation.set(1.12, -0.12, -Math.sin(t * 2.8) * 0.08);
+      dampEuler(b.Hip_R, -1.26, -0.36, -0.24, alpha);
+      dampEuler(b.Thigh_R, 0.0, 0.0, 0.0, alpha);
+      dampEuler(b.Foot_R, 1.12, -0.12, 0.0, alpha);
 
-      // 2. Gentle breathing on Torso
       const breath = Math.sin(t * 1.85);
-      b.Torso.position.y = 0.14 + breath * 0.008;
-      b.Torso.scale.set(1 + breath * 0.022, 1 + breath * 0.018, 1 + breath * 0.024);
-      b.Torso.rotation.x = 0.08 + Math.sin(t * 0.9) * 0.02;
-
-      // 3. Slight head tilt & gentle left-to-right reading scan across book pages
-      const scan = Math.sin(t * 0.85);
-      b.Neck.rotation.x = 0.12;
-      b.Head.rotation.x = 0.24 + Math.sin(t * 1.7) * 0.035;
-      b.Head.rotation.y = scan * 0.15;
-      b.Head.rotation.z = Math.cos(t * 0.85) * 0.05;
-
-      // 4. Natural periodic eyelid blinking
       const blink = computeBlinkFactor(t, 4.3, 0.6);
-      const lidAngle = THREE.MathUtils.lerp(-1.48, 0.14, blink);
-      b.Eyelid_L.rotation.x = lidAngle;
-      b.Eyelid_R.rotation.x = lidAngle;
 
-      // 5. Coordinated arms holding the separate 3D Open Book
-      const bookSwayY = Math.sin(t * 1.35) * 0.016 + breath * 0.006;
-      const bookTiltZ = Math.sin(t * 0.85) * 0.035;
+      if (mode === 'pageturn') {
+        const p = (t % 3.2) / 3.2;
+        const turnArc = Math.sin(p * Math.PI);
+        const sweepAcross = Math.cos(p * Math.PI);
 
-      // Keep the hands at the outside edges and extend them onto the book to hold it.
-      b.Shoulder_L.rotation.set(-0.92 + bookSwayY * 2.2, 0.08, 0.0);
-      b.UpperArm_L.rotation.set(0, 0, 0);
-      b.Forearm_L.rotation.set(-0.62, 0.0, 0.0);
-      b.Hand_L.rotation.set(0.18, 0.2, 0.0);
-      b.Hand_L.scale.setScalar(0.68);
+        readerRig.root.position.y = THREE.MathUtils.lerp(readerRig.root.position.y, 0.28 + turnArc * 0.025, alpha);
+        b.Torso.position.y = 0.14 + breath * 0.008 + turnArc * 0.012;
+        b.Torso.scale.set(1 + breath * 0.022, 1 + breath * 0.018, 1 + breath * 0.024);
+        dampEuler(b.Torso, 0.06 - turnArc * 0.05, -sweepAcross * 0.06, 0.0, alpha);
 
-      b.Shoulder_R.rotation.set(-0.92 + bookSwayY * 2.2, -0.08, 0.0);
-      b.UpperArm_R.rotation.set(0, 0, 0);
-      b.Forearm_R.rotation.set(-0.62, 0.0, 0.0);
-      b.Hand_R.rotation.set(0.18, -0.2, 0.0);
-      b.Hand_R.scale.setScalar(0.68);
+        dampEuler(b.Neck, 0.10, 0.0, 0.0, alpha);
+        dampEuler(b.Head, 0.20 + Math.sin(p * Math.PI * 2) * 0.08, -sweepAcross * 0.16, turnArc * 0.07, alpha);
 
-      // Synchronize separate Prop_OpenBook gently with reader's hands
-      if (propOpenBook) {
-        propOpenBook.position.set(-0.75, 0.74 + bookSwayY, 1.32);
-        propOpenBook.rotation.set(-0.60 + Math.sin(t * 1.35) * 0.025, Math.PI + 0.24 + scan * 0.04, bookTiltZ);
+        const lidAngle = THREE.MathUtils.lerp(-1.48, -0.35, Math.max(blink, turnArc * 0.65));
+        b.Eyelid_L.rotation.x = lidAngle;
+        b.Eyelid_R.rotation.x = lidAngle;
+
+        dampEuler(b.Shoulder_L, -0.92, 0.08, -0.24, alpha);
+        dampEuler(b.Forearm_L, -0.62, 0.0, -0.26, alpha);
+        dampEuler(b.Hand_L, 0.18, 0.2, 0.0, alpha);
+
+        dampEuler(b.Shoulder_R, -0.92 - turnArc * 0.42, -0.08 - sweepAcross * 0.28, 0.24 - turnArc * 0.18, alpha);
+        dampEuler(b.Forearm_R, -0.62 - turnArc * 0.28, 0.0, 0.26 + sweepAcross * 0.22, alpha);
+        dampEuler(b.Hand_R, 0.18 - turnArc * 0.25, -0.2 + sweepAcross * 0.3, 0.0, alpha);
+
+        if (propOpenBook) {
+          propOpenBook.position.set(-0.75, 0.74 + turnArc * 0.02, 1.32);
+          propOpenBook.rotation.set(-0.60 + turnArc * 0.05, Math.PI + 0.24, -sweepAcross * 0.05);
+        }
+      } else if (mode === 'bounce') {
+        const hopPhase = Math.abs(Math.sin(t * 4.2));
+        const sway = Math.sin(t * 2.1);
+
+        readerRig.root.position.y = THREE.MathUtils.lerp(readerRig.root.position.y, 0.28 + hopPhase * 0.065, alpha);
+        b.Torso.position.y = 0.14 + hopPhase * 0.015;
+        b.Torso.scale.set(1.03 - hopPhase * 0.03, 0.97 + hopPhase * 0.05, 1.03 - hopPhase * 0.03);
+        dampEuler(b.Torso, 0.02 - hopPhase * 0.08, sway * 0.08, sway * 0.06, alpha);
+
+        dampEuler(b.Neck, 0.05, 0.0, 0.0, alpha);
+        dampEuler(b.Head, 0.12 - hopPhase * 0.16, sway * 0.14, sway * 0.09, alpha);
+
+        const lidAngle = THREE.MathUtils.lerp(-1.48, -0.25, Math.max(blink, 0.55));
+        b.Eyelid_L.rotation.x = lidAngle;
+        b.Eyelid_R.rotation.x = lidAngle;
+
+        dampEuler(b.Shoulder_L, -0.88 - hopPhase * 0.15, 0.12, -0.32 - hopPhase * 0.12, alpha);
+        dampEuler(b.Forearm_L, -0.58, 0.0, -0.26, alpha);
+        dampEuler(b.Hand_L, 0.18, 0.2, 0.0, alpha);
+
+        dampEuler(b.Shoulder_R, -0.88 - hopPhase * 0.15, -0.12, 0.32 + hopPhase * 0.12, alpha);
+        dampEuler(b.Forearm_R, -0.58, 0.0, 0.26, alpha);
+        dampEuler(b.Hand_R, 0.18, -0.2, 0.0, alpha);
+
+        if (propOpenBook) {
+          propOpenBook.position.set(-0.75, 0.74 + hopPhase * 0.055, 1.32);
+          propOpenBook.rotation.set(-0.60 - hopPhase * 0.06, Math.PI + 0.24 + sway * 0.06, sway * 0.05);
+        }
+      } else {
+        const scan = Math.sin(t * 0.85);
+        readerRig.root.position.y = THREE.MathUtils.lerp(readerRig.root.position.y, 0.28, alpha);
+        b.Torso.position.y = 0.14 + breath * 0.008;
+        b.Torso.scale.set(1 + breath * 0.022, 1 + breath * 0.018, 1 + breath * 0.024);
+        dampEuler(b.Torso, 0.08 + Math.sin(t * 0.9) * 0.02, 0.0, 0.0, alpha);
+
+        dampEuler(b.Neck, 0.12, 0.0, 0.0, alpha);
+        dampEuler(b.Head, 0.24 + Math.sin(t * 1.7) * 0.035, scan * 0.15, Math.cos(t * 0.85) * 0.05, alpha);
+
+        const lidAngle = THREE.MathUtils.lerp(-1.48, 0.14, blink);
+        b.Eyelid_L.rotation.x = lidAngle;
+        b.Eyelid_R.rotation.x = lidAngle;
+
+        const bookSwayY = Math.sin(t * 1.35) * 0.014 + breath * 0.005;
+        const bookTiltZ = Math.sin(t * 0.85) * 0.03;
+
+        dampEuler(b.Shoulder_L, -0.92 + bookSwayY * 2.2, 0.08, -0.24, alpha);
+        dampEuler(b.UpperArm_L, 0, 0, 0, alpha);
+        dampEuler(b.Forearm_L, -0.62, 0.0, -0.26, alpha);
+        dampEuler(b.Hand_L, 0.18, 0.2, 0.0, alpha);
+
+        dampEuler(b.Shoulder_R, -0.92 + bookSwayY * 2.2, -0.08, 0.24, alpha);
+        dampEuler(b.UpperArm_R, 0, 0, 0, alpha);
+        dampEuler(b.Forearm_R, -0.62, 0.0, 0.26, alpha);
+        dampEuler(b.Hand_R, 0.18, -0.2, 0.0, alpha);
+
+        if (propOpenBook) {
+          propOpenBook.position.set(-0.75, 0.74 + bookSwayY, 1.32);
+          propOpenBook.rotation.set(-0.60 + Math.sin(t * 1.35) * 0.025, Math.PI + 0.24 + scan * 0.04, bookTiltZ);
+        }
       }
     }
 
     /**
-     * Clip 3: Frog_Shopkeeper_Idle
-     * Standing shopkeeper pose with gentle breathing, natural blinking, subtle torso sway,
-     * and smooth arm/forearm/hand motion lifting, straightening, and tidying Prop_MerchItem on the shelf.
+     * Shopkeeper Frog Animations:
+     *   - 'tidy'  : Reaches to shelf, lifts & straightens honey jar, admires it
+     *   - 'wave'  : Enthusiastic friendly wave toward visitors with warm head tilt
+     *   - 'dance' : Joyful little shopkeeper hop-sway & happy clap
      */
-    function updateShopkeeperFrogAnimation(t) {
+    function updateShopkeeperFrogAnimation(t, alpha = 0.18) {
       const b = shopkeeperRig.bones;
-
-      // 1. Sturdy standing legs planted cleanly on the grass
-      b.Hip_L.rotation.set(0.0, 0.14, 0.05);
-      b.Thigh_L.rotation.set(0.0, 0.0, 0.0);
-      b.Foot_L.rotation.set(0.0, 0.0, 0.0);
-
-      b.Hip_R.rotation.set(0.0, -0.14, -0.05);
-      b.Thigh_R.rotation.set(0.0, 0.0, 0.0);
-      b.Foot_R.rotation.set(0.0, 0.0, 0.0);
-
-      // 2. Smooth 5-second merchandising cycle (0..1):
-      //    0.00 - 0.25: Reach smoothly toward jar on shelf
-      //    0.25 - 0.65: Gently lift jar, twist/tidy label, and lower back onto shelf
-      //    0.65 - 1.00: Admire work with a happy little nod & relax arm slightly
-      const cycleDur = 5.2;
-      const p = (t % cycleDur) / cycleDur;
-      const smooth = (x) => x * x * (3 - 2 * x);
-      const wave = p > 0.78 ? Math.sin(((p - 0.78) / 0.22) * Math.PI) : 0;
-
-      let reach = 0;      // 0 = relaxed hover near shelf, 1 = touching jar
-      let lift = 0;       // 0 = resting on shelf, 1 = lifted slightly
-      let tidyTwist = 0;  // subtle rotation to straighten the jar
-
-      if (p < 0.22) {
-        reach = smooth(p / 0.22);
-      } else if (p < 0.68) {
-        reach = 1.0;
-        const mid = (p - 0.22) / 0.46; // 0 -> 1
-        lift = Math.sin(mid * Math.PI);
-        tidyTwist = Math.sin(mid * Math.PI * 2) * 0.22;
-      } else if (p < 0.86) {
-        reach = 1.0 - smooth((p - 0.68) / 0.18);
-      } else {
-        reach = 0;
-      }
-
-      // 3. Gentle breathing & contented body sway
+      const mode = appState.shopkeeperMode;
       const breath = Math.sin(t * 2.0 + 1.1);
-      b.Torso.position.y = 0.14 + breath * 0.008;
-      b.Torso.scale.set(1 + breath * 0.022, 1 + breath * 0.018, 1 + breath * 0.022);
-      b.Torso.rotation.z = -0.04 - reach * 0.05 + Math.sin(t * 1.1) * 0.025;
-      b.Torso.rotation.y = reach * 0.12;
-
-      // 4. Contented head glance toward shelf & happy nod when admiring
-      const admireNod = p > 0.72 ? Math.sin(((p - 0.72) / 0.28) * Math.PI) * 0.14 : 0;
-      b.Neck.rotation.y = reach * 0.12;
-      b.Head.rotation.y = 0.14 + reach * 0.22;
-      b.Head.rotation.x = -0.04 + admireNod - lift * 0.06;
-      b.Head.rotation.z = Math.sin(t * 1.2) * 0.045;
-
-      // 5. Independent natural blinking (offset phase from Frog 1)
       const blink = computeBlinkFactor(t, 3.9, 2.2);
-      const lidAngle = THREE.MathUtils.lerp(-1.48, 0.14, blink);
-      b.Eyelid_L.rotation.x = lidAngle;
-      b.Eyelid_R.rotation.x = lidAngle;
 
-      // 6. Left Arm (+X side, closest to the right display shelf) smoothly tidies Prop_MerchItem
-      b.Shoulder_L.rotation.set(
-        -0.38 - reach * 0.22 - lift * 0.14,
-        0.18,
-        1.15 + reach * 0.34 + lift * 0.18
-      );
-      b.UpperArm_L.rotation.set(0, 0, 0);
-      b.Forearm_L.rotation.set(
-        -0.36 - reach * 0.18,
-        0.0,
-        0.24 + lift * 0.12
-      );
-      b.Hand_L.rotation.set(0.15, tidyTwist * 0.5, 0.0);
+      if (mode === 'wave') {
+        const wave = Math.sin(t * 6.5);
+        const bounce = Math.abs(Math.sin(t * 3.25));
 
-      // 7. Right Arm (-X side) gently balances with a cheerful wave/idle motion
-      b.Shoulder_R.rotation.set(-0.22 + Math.sin(t * 1.4) * 0.06, 0.0, -0.34 - reach * 0.08 - wave * 0.8);
-      b.UpperArm_R.rotation.set(0, 0, 0);
-      b.Forearm_R.rotation.set(-0.48 - Math.sin(t * 1.4) * 0.08, 0.0, 0.18);
-      b.Hand_R.rotation.set(0.0, 0.0, Math.sin(t * 15) * 0.32 * wave);
+        shopkeeperRig.root.position.y = THREE.MathUtils.lerp(shopkeeperRig.root.position.y, 0.02 + bounce * 0.025, alpha);
+        dampEuler(b.Hip_L, -bounce * 0.06, 0.14, 0.05, alpha);
+        dampEuler(b.Hip_R, -bounce * 0.06, -0.14, -0.05, alpha);
+        dampEuler(b.Foot_L, bounce * 0.06, 0, 0, alpha);
+        dampEuler(b.Foot_R, bounce * 0.06, 0, 0, alpha);
 
-      // 8. Animate separate Prop_MerchItem in exact harmony with the shopkeeper's tidying hand
-      if (propMerchItem) {
-        propMerchItem.position.set(
-          shopkeeperShelfRestPos.x - lift * 0.025,
-          shopkeeperShelfRestPos.y + lift * 0.075,
-          shopkeeperShelfRestPos.z + lift * 0.018
+        b.Torso.position.y = 0.14 + breath * 0.008;
+        b.Torso.scale.set(1 + breath * 0.022, 1 + breath * 0.018, 1 + breath * 0.022);
+        dampEuler(b.Torso, -0.04, -0.12, 0.06 + wave * 0.03, alpha);
+
+        dampEuler(b.Neck, 0.0, -0.08, 0.0, alpha);
+        dampEuler(b.Head, -0.06, -0.16, 0.10 + wave * 0.05, alpha);
+
+        const lidAngle = THREE.MathUtils.lerp(-1.48, -0.32, Math.max(blink, 0.45));
+        b.Eyelid_L.rotation.x = lidAngle;
+        b.Eyelid_R.rotation.x = lidAngle;
+
+        dampEuler(b.Shoulder_R, -0.32, 0.15, -2.15 + wave * 0.34, alpha);
+        dampEuler(b.Forearm_R, -0.25, 0.0, -0.35 + wave * 0.25, alpha);
+        dampEuler(b.Hand_R, 0.0, 0.0, wave * 0.22, alpha);
+
+        dampEuler(b.Shoulder_L, -0.18, 0.10, 0.36, alpha);
+        dampEuler(b.Forearm_L, -0.52, 0.0, -0.18, alpha);
+        dampEuler(b.Hand_L, 0.0, 0.0, 0.0, alpha);
+
+        if (propMerchItem) {
+          propMerchItem.position.lerp(shopkeeperShelfRestPos, alpha);
+          dampEuler(propMerchItem, 0, 0, 0, alpha);
+        }
+      } else if (mode === 'dance') {
+        const beat = t * 4.4;
+        const hop = Math.abs(Math.sin(beat));
+        const sideSway = Math.sin(beat * 0.5);
+        const clap = (Math.sin(beat * 2.0) + 1) * 0.5;
+
+        shopkeeperRig.root.position.y = THREE.MathUtils.lerp(shopkeeperRig.root.position.y, 0.02 + hop * 0.055, alpha);
+        dampEuler(b.Hip_L, -hop * 0.10, 0.16, 0.06, alpha);
+        dampEuler(b.Hip_R, -hop * 0.10, -0.16, -0.06, alpha);
+        dampEuler(b.Foot_L, hop * 0.10, 0, 0, alpha);
+        dampEuler(b.Foot_R, hop * 0.10, 0, 0, alpha);
+
+        b.Torso.position.y = 0.14 + hop * 0.012;
+        b.Torso.scale.set(1.02 - hop * 0.02, 0.98 + hop * 0.04, 1.02 - hop * 0.02);
+        dampEuler(b.Torso, -0.05, sideSway * 0.22, sideSway * 0.12, alpha);
+
+        dampEuler(b.Neck, 0.0, sideSway * 0.10, 0.0, alpha);
+        dampEuler(b.Head, -0.08 - hop * 0.08, sideSway * 0.18, -sideSway * 0.12, alpha);
+
+        const lidAngle = THREE.MathUtils.lerp(-1.48, -0.28, Math.max(blink, 0.55));
+        b.Eyelid_L.rotation.x = lidAngle;
+        b.Eyelid_R.rotation.x = lidAngle;
+
+        dampEuler(b.Shoulder_L, -0.78, 0.25 + clap * 0.28, 0.42 - clap * 0.25, alpha);
+        dampEuler(b.Forearm_L, -0.68, 0.0, -0.35 - clap * 0.22, alpha);
+        dampEuler(b.Hand_L, 0.1, 0.2, 0.0, alpha);
+
+        dampEuler(b.Shoulder_R, -0.78, -0.25 - clap * 0.28, -0.42 + clap * 0.25, alpha);
+        dampEuler(b.Forearm_R, -0.68, 0.0, 0.35 + clap * 0.22, alpha);
+        dampEuler(b.Hand_R, 0.1, -0.2, 0.0, alpha);
+
+        if (propMerchItem) {
+          propMerchItem.position.lerp(shopkeeperShelfRestPos, alpha);
+          dampEuler(propMerchItem, 0, 0, 0, alpha);
+        }
+      } else {
+        shopkeeperRig.root.position.y = THREE.MathUtils.lerp(shopkeeperRig.root.position.y, 0.02, alpha);
+        dampEuler(b.Hip_L, 0.0, 0.14, 0.05, alpha);
+        dampEuler(b.Thigh_L, 0.0, 0.0, 0.0, alpha);
+        dampEuler(b.Foot_L, 0.0, 0.0, 0.0, alpha);
+
+        dampEuler(b.Hip_R, 0.0, -0.14, -0.05, alpha);
+        dampEuler(b.Thigh_R, 0.0, 0.0, 0.0, alpha);
+        dampEuler(b.Foot_R, 0.0, 0.0, 0.0, alpha);
+
+        const cycleDur = 5.2;
+        const p = (t % cycleDur) / cycleDur;
+        const smooth = (x) => x * x * (3 - 2 * x);
+
+        let reach = 0;
+        let lift = 0;
+        let tidyTwist = 0;
+
+        if (p < 0.22) {
+          reach = smooth(p / 0.22);
+        } else if (p < 0.68) {
+          reach = 1.0;
+          const mid = (p - 0.22) / 0.46;
+          lift = Math.sin(mid * Math.PI);
+          tidyTwist = Math.sin(mid * Math.PI * 2) * 0.22;
+        } else if (p < 0.86) {
+          reach = 1.0 - smooth((p - 0.68) / 0.18);
+        } else {
+          reach = 0;
+        }
+
+        b.Torso.position.y = 0.14 + breath * 0.008;
+        b.Torso.scale.set(1 + breath * 0.022, 1 + breath * 0.018, 1 + breath * 0.022);
+        dampEuler(b.Torso, 0.0, reach * 0.12, -0.04 - reach * 0.05 + Math.sin(t * 1.1) * 0.025, alpha);
+
+        const admireNod = p > 0.72 ? Math.sin(((p - 0.72) / 0.28) * Math.PI) * 0.14 : 0;
+        dampEuler(b.Neck, 0.0, reach * 0.12, 0.0, alpha);
+        dampEuler(b.Head, -0.04 + admireNod - lift * 0.06, 0.14 + reach * 0.22, Math.sin(t * 1.2) * 0.045, alpha);
+
+        const lidAngle = THREE.MathUtils.lerp(-1.48, 0.14, blink);
+        b.Eyelid_L.rotation.x = lidAngle;
+        b.Eyelid_R.rotation.x = lidAngle;
+
+        dampEuler(
+          b.Shoulder_L,
+          -0.38 - reach * 0.22 - lift * 0.14,
+          0.18,
+          1.15 + reach * 0.34 + lift * 0.18,
+          alpha
         );
-        propMerchItem.rotation.set(
-          lift * 0.06,
-          tidyTwist,
-          -lift * 0.07
-        );
+        dampEuler(b.UpperArm_L, 0, 0, 0, alpha);
+        dampEuler(b.Forearm_L, -0.36 - reach * 0.18, 0.0, 0.24 + lift * 0.12, alpha);
+        dampEuler(b.Hand_L, 0.15, tidyTwist * 0.5, 0.0, alpha);
+
+        dampEuler(b.Shoulder_R, -0.22 + Math.sin(t * 1.4) * 0.06, 0.0, -0.34 - reach * 0.08, alpha);
+        dampEuler(b.UpperArm_R, 0, 0, 0, alpha);
+        dampEuler(b.Forearm_R, -0.48 - Math.sin(t * 1.4) * 0.08, 0.0, 0.18, alpha);
+        dampEuler(b.Hand_R, 0.0, 0.0, 0.0, alpha);
+
+        if (propMerchItem) {
+          propMerchItem.position.set(
+            shopkeeperShelfRestPos.x - lift * 0.025,
+            shopkeeperShelfRestPos.y + lift * 0.075,
+            shopkeeperShelfRestPos.z + lift * 0.018
+          );
+          propMerchItem.rotation.set(
+            lift * 0.06,
+            tidyTwist,
+            -lift * 0.07
+          );
+        }
       }
     }
 
@@ -3299,6 +3416,7 @@ export function mountFroggyScene(stage, callbacks = {}) {
     rafId = requestAnimationFrame(animate);
 
     const dt = Math.min(clock.getDelta(), 0.05);
+    const blendAlpha = 1 - Math.exp(-dt * 10.0);
 
     if (appState.clips.Store_Idle) {
       appState.clipTime.Store_Idle += dt;
@@ -3306,11 +3424,15 @@ export function mountFroggyScene(stage, callbacks = {}) {
     }
     if (appState.clips.Frog_Reader_Idle) {
       appState.clipTime.Frog_Reader_Idle += dt;
-      updateReaderFrogAnimation(appState.clipTime.Frog_Reader_Idle);
+      const readerModes = ['read', 'pageturn', 'bounce'];
+      appState.readerMode = readerModes[Math.floor(appState.clipTime.Frog_Reader_Idle / 4.5) % readerModes.length];
+      updateReaderFrogAnimation(appState.clipTime.Frog_Reader_Idle, blendAlpha);
     }
     if (appState.clips.Frog_Shopkeeper_Idle) {
       appState.clipTime.Frog_Shopkeeper_Idle += dt;
-      updateShopkeeperFrogAnimation(appState.clipTime.Frog_Shopkeeper_Idle);
+      const shopModes = ['tidy', 'wave', 'dance'];
+      appState.shopkeeperMode = shopModes[Math.floor(appState.clipTime.Frog_Shopkeeper_Idle / 4.5) % shopModes.length];
+      updateShopkeeperFrogAnimation(appState.clipTime.Frog_Shopkeeper_Idle, blendAlpha);
     }
 
     appState.smoothMouse.lerp(appState.mouseNDC, 1 - Math.exp(-dt * 4.5));

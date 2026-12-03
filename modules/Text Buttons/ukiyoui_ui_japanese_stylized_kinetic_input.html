@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UkiyoUI (浮世UI) — Japanese Stylized Kinetic Input v2.1.0</title>
+
+  <!-- Google Fonts: Shippori Mincho, Inter, Noto Sans JP, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & DUAL JAPANESE THEMES (KYOTO NIGHT / WASHI PAPER)
+    ========================================================================= */
+    :root {
+      --font-serif: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-sans: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Default: Kyoto Night (Dark) */
+      --bg: #0C0B10;
+      --bg-elev: #14131B;
+      --bg-card: #1B1924;
+      --bg-stage: #100F17;
+      --bg-input: rgba(20, 19, 27, 0.88);
+      --border: #282536;
+      --border-strong: #3B3750;
+      --text: #F5F0E6;
+      --text-dim: #B8B0A4;
+      --text-muted: #7C746B;
+
+      --vermilion: #E63946;
+      --vermilion-soft: rgba(230, 57, 70, 0.16);
+      --gold: #F5C26B;
+      --gold-soft: rgba(245, 194, 107, 0.15);
+      --sakura: #FFB7C5;
+      --indigo: #4CC9F0;
+
+      --shadow-card: 0 20px 48px -20px rgba(0, 0, 0, 0.85);
+      --shadow-input: 0 12px 32px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(245, 194, 107, 0.12);
+      --seigaiha-stroke: rgba(245, 194, 107, 0.07);
+      --code-bg: #09080D;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    html[data-theme="light"] {
+      /* Washi Paper (Light) */
+      --bg: #F6F1E7;
+      --bg-elev: #FCF9F2;
+      --bg-card: #FFFFFF;
+      --bg-stage: #EFE8DA;
+      --bg-input: rgba(255, 253, 248, 0.94);
+      --border: #DFD6C5;
+      --border-strong: #C5B9A3;
+      --text: #1A1715;
+      --text-dim: #524B44;
+      --text-muted: #847A6F;
+
+      --vermilion: #D62828;
+      --vermilion-soft: rgba(214, 40, 40, 0.1);
+      --gold: #B67A19;
+      --gold-soft: rgba(182, 122, 25, 0.12);
+      --sakura: #D95379;
+      --indigo: #2B59C3;
+
+      --shadow-card: 0 18px 40px -20px rgba(26, 23, 21, 0.14);
+      --shadow-input: 0 12px 28px -12px rgba(26, 23, 21, 0.14), 0 0 0 1px rgba(214, 40, 40, 0.12);
+      --seigaiha-stroke: rgba(43, 89, 195, 0.075);
+      --code-bg: #15131A;
+    }
+
+    /* =========================================================================
+       2. BASE RESET & SCROLLBAR
+    ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 99px;
+      border: 2px solid var(--bg);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--vermilion); }
+
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    a { color: inherit; text-decoration: none; }
+
+    /* =========================================================================
+       3. STICKY TOP NAVBAR
+    ========================================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 0.02em;
+    }
+    .hanko-seal {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--vermilion);
+      color: #FFF8F0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 800;
+      border: 1.5px solid rgba(255, 248, 240, 0.35);
+      box-shadow: 0 4px 12px rgba(230, 57, 70, 0.35);
+      transform: rotate(-3deg);
+      flex-shrink: 0;
+    }
+    .brand-jp {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: -4px;
+    }
+    .version-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-dim);
+    }
+    .nav-links a { transition: color 0.15s ease; }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-dim);
+      transition: all 0.16s ease;
+    }
+    .nav-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .nav-btn.active {
+      border-color: color-mix(in srgb, var(--vermilion) 60%, transparent);
+      color: var(--vermilion);
+      background: var(--vermilion-soft);
+    }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       4. MAIN CONTAINER & HERO HEADER
+    ========================================================================= */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 36px 20px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 780px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--vermilion);
+      letter-spacing: 0.04em;
+    }
+    .hero-eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background: var(--vermilion);
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4.4vw, 44px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 span {
+      color: var(--vermilion);
+    }
+    .hero p {
+      font-size: 15.5px;
+      color: var(--text-dim);
+      max-width: 660px;
+    }
+
+    /* Section Headings */
+    .doc-section {
+      scroll-margin-top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-jp {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       5. CONTAINED PREVIEW CARD & STAGE
+    ========================================================================= */
+    .preview-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .copy-primary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--vermilion);
+      color: #FFF8F0;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .copy-primary-btn:hover { filter: brightness(1.08); }
+    .copy-primary-btn:active { transform: scale(0.97); }
+
+    /* Stage Container */
+    .stage-panel { display: none; }
+    .stage-panel.active { display: block; }
+
+    .preview-stage {
+      position: relative;
+      height: 400px;
+      background: var(--bg-stage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Optional Faint Seigaiha SVG Pattern + Dot Grid */
+    .stage-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+      background-image:
+        radial-gradient(var(--seigaiha-stroke) 1px, transparent 1px),
+        url("data:image/svg+xml,%3Csvg width='60' height='30' viewBox='0 0 60 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30a30 30 0 0 1 60 0M10 30a20 20 0 0 1 40 0M20 30a10 10 0 0 1 20 0' fill='none' stroke='%23e63946' stroke-opacity='0.075' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 24px 24px, 60px 30px;
+    }
+    .stage-pattern.off { opacity: 0; }
+
+    /* Subtle Ambient Lantern Glow */
+    .stage-glow {
+      position: absolute;
+      width: 460px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--vermilion-soft) 0%, transparent 70%);
+      pointer-events: none;
+      filter: blur(26px);
+    }
+
+    /* Vertical Japanese Margin Accents */
+    .jp-vertical {
+      position: absolute;
+      writing-mode: vertical-rl;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      letter-spacing: 0.45em;
+      color: var(--text-muted);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .jp-vertical.left { left: 16px; top: 50%; transform: translateY(-50%); }
+    .jp-vertical.right { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    /* Top Telemetry Overlay */
+    .stage-hud {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 6;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .hud-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .telem-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--bg-elev) 82%, transparent);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .telem-pill strong { color: var(--text); }
+    .telem-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      box-shadow: 0 0 8px var(--vermilion);
+    }
+    .stage-act-btn {
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .stage-act-btn:hover {
+      border-color: var(--vermilion);
+      color: var(--vermilion);
+    }
+
+    /* High-DPI Particle Canvas */
+    .particle-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* Centered Japanese Input Box */
+    .input-shell {
+      position: relative;
+      z-index: 6;
+      width: min(520px, calc(100% - 64px));
+    }
+    .ukiyo-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-input);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ukiyo-input-wrap:focus-within {
+      border-color: var(--vermilion);
+      box-shadow: 0 0 0 4px var(--vermilion-soft), var(--shadow-input);
+    }
+    .input-seal-prefix {
+      padding-left: 14px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--vermilion);
+      user-select: none;
+    }
+    .ukiyo-input {
+      width: 100%;
+      padding: 15px 16px 15px 10px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .ukiyo-input::placeholder { color: var(--text-muted); }
+
+    .input-hint-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Animated Vermilion Hanko Stamp on Enter */
+    .enter-hanko {
+      position: absolute;
+      right: -14px;
+      top: -20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 2.5px solid var(--vermilion);
+      background: color-mix(in srgb, var(--vermilion) 18%, var(--bg-elev));
+      color: var(--vermilion);
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(2.1) rotate(-18deg);
+      box-shadow: 0 0 24px rgba(230, 57, 70, 0.55);
+      z-index: 10;
+    }
+    .enter-hanko.stamp {
+      animation: hankoStamp 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes hankoStamp {
+      0% { opacity: 0; transform: scale(2.1) rotate(-18deg); }
+      16% { opacity: 1; transform: scale(0.95) rotate(-6deg); }
+      26% { opacity: 1; transform: scale(1.02) rotate(-8deg); }
+      75% { opacity: 1; transform: scale(1) rotate(-8deg); }
+      100% { opacity: 0; transform: scale(0.9) rotate(-8deg); }
+    }
+
+    /* Hidden Caret Measurement Mirror */
+    .caret-mirror {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      visibility: hidden;
+      white-space: pre;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       6. PLAYGROUND CONTROLS BAR
+    ========================================================================= */
+    .controls-bar {
+      padding: 18px 20px;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .ctrl-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .mode-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+      transition: all 0.15s ease;
+    }
+    .mode-pill .m-kanji {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--vermilion);
+    }
+    .mode-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .mode-pill.active {
+      border-color: var(--vermilion);
+      background: var(--vermilion-soft);
+      color: var(--text);
+    }
+
+    .palette-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .palette-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-dim);
+      transition: all 0.15s ease;
+    }
+    .palette-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--text);
+    }
+    .dots { display: inline-flex; gap: 3px; }
+    .dots span { width: 9px; height: 9px; border-radius: 50%; }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      gap: 16px;
+      align-items: end;
+    }
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+    .slider-top strong { color: var(--text); }
+    input[type="range"].ukiyo-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      outline: none;
+    }
+    input[type="range"].ukiyo-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      border: 2px solid var(--bg-elev);
+      box-shadow: 0 0 8px rgba(230, 57, 70, 0.5);
+      cursor: pointer;
+    }
+
+    .toggles-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+    .toggle-chip .t-ind {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+    .toggle-chip.active {
+      border-color: var(--vermilion);
+      color: var(--text);
+    }
+    .toggle-chip.active .t-ind {
+      background: var(--vermilion);
+      box-shadow: 0 0 8px var(--vermilion);
+    }
+
+    /* =========================================================================
+       7. CODE BLOCKS, DOCS & PROPS API TABLE
+    ========================================================================= */
+    .code-box {
+      background: var(--code-bg);
+      color: #E8E3D9;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .code-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .code-tabs { display: inline-flex; gap: 4px; }
+    .code-tab {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #9A938A;
+    }
+    .code-tab.active {
+      background: rgba(230, 57, 70, 0.18);
+      color: #FFB7C5;
+    }
+    .code-copy-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #E8E3D9;
+    }
+    .code-copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+    pre.code-pre {
+      padding: 16px 18px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      overflow-x: auto;
+      max-height: 400px;
+    }
+
+    /* Props Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    table.props-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    table.props-table th {
+      padding: 12px 16px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    table.props-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-dim);
+      vertical-align: top;
+    }
+    table.props-table tr:last-child td { border-bottom: none; }
+    .prop-name {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--vermilion);
+    }
+    .prop-type {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold);
+    }
+    .prop-def {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    /* =========================================================================
+       8. TWO INDEPENDENT LIVE MINI VARIANT BOXES
+    ========================================================================= */
+    .variants-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .variant-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .variant-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+    }
+    .variant-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 15.5px;
+    }
+    .variant-stage {
+      position: relative;
+      min-height: 250px;
+      padding: 22px 18px;
+      background: var(--bg-stage);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+    .variant-stage .particle-canvas { pointer-events: none; }
+    .haiku-textarea {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      min-height: 126px;
+      resize: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-input);
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--text);
+      outline: none;
+    }
+    .haiku-textarea:focus { border-color: var(--vermilion); }
+    .haiku-footer {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .stamp-submit-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--vermilion);
+      color: #FFF8F0;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .chips-row {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+    }
+    .prompt-chip {
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-dim);
+      transition: all 0.15s ease;
+    }
+    .prompt-chip:hover {
+      border-color: var(--vermilion);
+      color: var(--vermilion);
+    }
+
+    /* =========================================================================
+       9. MODALS (⌘K COMMAND PALETTE + VARIANT CODE MODAL) & TOAST
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(8, 7, 12, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+    .cmd-input {
+      width: 100%;
+      padding: 15px 18px;
+      background: var(--bg-elev);
+      border: none;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+      outline: none;
+    }
+    .cmd-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cmd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--text-dim);
+      text-align: left;
+    }
+    .cmd-item:hover {
+      background: var(--vermilion-soft);
+      color: var(--text);
+    }
+    .cmd-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    #toast-box {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 999;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--vermilion);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    #toast-box.show { opacity: 1; transform: translateY(0); }
+
+    /* =========================================================================
+       10. RESPONSIVE BREAKPOINTS
+    ========================================================================= */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .sliders-grid { grid-template-columns: 1fr 1fr; }
+      .variants-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .sliders-grid { grid-template-columns: 1fr; }
+      .jp-vertical { display: none; }
+      .preview-stage { height: 360px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       STICKY TOP NAVBAR
+  ======================================================================= -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#playground" class="brand">
+        <span class="hanko-seal" aria-hidden="true">浮</span>
+        <span>UkiyoUI</span>
+        <span class="brand-jp">浮世UI</span>
+        <span class="version-pill">v2.1.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Documentation Navigation">
+        <a href="#playground">Playground</a>
+        <a href="#installation">Installation</a>
+        <a href="#usage">Usage</a>
+        <a href="#props-api">Props API</a>
+        <a href="#variants">Variants</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="open-cmd" class="nav-btn" title="Quick Search (Cmd+K)">
+          <span>Search</span>
+          <span class="kbd">⌘K</span>
+        </button>
+        <button id="sfx-toggle" class="nav-btn active" title="Toggle Koto & Taiko Web Audio">SFX</button>
+        <button id="theme-toggle" class="nav-btn" title="Toggle Kyoto Night / Washi Paper">☀ Washi</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN DOCUMENTATION CONTENT
+  ======================================================================= -->
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">JAPANESE KINETIC INPUT COMPONENT • 浮世入力</div>
+      <h1>Expressive typing with <span>Japanese craft</span> &amp; 60fps canvas pops.</h1>
+      <p>
+        Drop-in stylized text input that tracks your exact blinking caret and bursts Hanabi fireworks, Sakura petals, Sumi ink, Origami cranes, Matsuri lanterns, or Ukiyo-e waves — complete with Hirajoshi Koto Web Audio and zero dependencies.
+      </p>
+    </section>
+
+    <!-- =====================================================================
+         PLAYGROUND SECTION
+    ===================================================================== -->
+    <section id="playground" class="doc-section">
+      <div class="preview-card">
+        <div class="preview-toolbar">
+          <div class="tab-group" role="tablist">
+            <button class="tab-btn active" data-stage-tab="preview">Preview</button>
+            <button class="tab-btn" data-stage-tab="react">React / TSX</button>
+            <button class="tab-btn" data-stage-tab="vanilla">Vanilla JS</button>
+          </div>
+          <button id="copy-dynamic-code" class="copy-primary-btn">Copy Code</button>
+        </div>
+
+        <!-- TAB 1: LIVE PREVIEW STAGE -->
+        <div id="panel-preview" class="stage-panel active">
+          <div id="main-stage" class="preview-stage">
+            <div id="stage-pattern" class="stage-pattern"></div>
+            <div class="stage-glow"></div>
+            <div class="jp-vertical left">浮世 • 入力 • 粒子</div>
+            <div class="jp-vertical right">花火 • 桜風 • 墨印</div>
+
+            <!-- Top Telemetry & Quick Actions -->
+            <div class="stage-hud">
+              <div class="hud-group">
+                <span class="telem-pill"><span class="telem-dot"></span><strong id="hud-mode">花火 Hanabi</strong></span>
+                <span class="telem-pill">Particles: <strong id="hud-particles">0</strong></span>
+                <span class="telem-pill">WPM: <strong id="hud-wpm">0</strong></span>
+              </div>
+              <div class="hud-group">
+                <button id="auto-type-btn" class="stage-act-btn">Auto-Type Demo</button>
+                <button id="clear-input-btn" class="stage-act-btn">Clear</button>
+              </div>
+            </div>
+
+            <!-- High-DPI Isolated Canvas -->
+            <canvas id="main-canvas" class="particle-canvas"></canvas>
+
+            <!-- Stylized Centered Input -->
+            <div class="input-shell">
+              <div class="ukiyo-input-wrap">
+                <span class="input-seal-prefix">浮</span>
+                <input id="main-input" class="ukiyo-input" type="text" placeholder="Type here... (Space = Hero • Enter = Hanko Stamp)" autocomplete="off" />
+                <div id="main-hanko" class="enter-hanko">済</div>
+              </div>
+              <div class="input-hint-row">
+                <span>Keystroke = Burst</span>
+                <span>•</span>
+                <span>Space = Hero + Kaze</span>
+                <span>•</span>
+                <span>Backspace = Ink Pull</span>
+                <span>•</span>
+                <span>Enter = Hanko Seal</span>
+                <span>•</span>
+                <span>Click Stage = Pop</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PLAYGROUND CONTROLS BAR -->
+          <div class="controls-bar">
+            <div class="ctrl-row">
+              <div>
+                <span class="ctrl-label">Particle Mode (6 Engines)</span>
+                <div id="mode-pills" class="mode-pills">
+                  <button class="mode-pill active" data-mode="hanabi"><span class="m-kanji">花火</span>Hanabi Pops</button>
+                  <button class="mode-pill" data-mode="sakura"><span class="m-kanji">桜</span>Sakura &amp; Kaze</button>
+                  <button class="mode-pill" data-mode="sumi"><span class="m-kanji">墨</span>Sumi &amp; Hanko</button>
+                  <button class="mode-pill" data-mode="origami"><span class="m-kanji">鶴</span>Origami Cranes</button>
+                  <button class="mode-pill" data-mode="matsuri"><span class="m-kanji">祭</span>Matsuri &amp; Koi</button>
+                  <button class="mode-pill" data-mode="ukiyo"><span class="m-kanji">波</span>Ukiyo Kanji</button>
+                </div>
+              </div>
+
+              <div>
+                <span class="ctrl-label">Color Palette</span>
+                <div id="palette-pills" class="palette-pills">
+                  <button class="palette-btn active" data-palette="kyoto">
+                    <span class="dots"><span style="background:#E63946"></span><span style="background:#FFB7C5"></span><span style="background:#F5C26B"></span></span>
+                    Kyoto Sakura
+                  </button>
+                  <button class="palette-btn" data-palette="kintsugi">
+                    <span class="dots"><span style="background:#F4C44E"></span><span style="background:#E09F3E"></span><span style="background:#E63946"></span></span>
+                    Kintsugi Gold
+                  </button>
+                  <button class="palette-btn" data-palette="indigo">
+                    <span class="dots"><span style="background:#3A6EA5"></span><span style="background:#4CC9F0"></span><span style="background:#FF595E"></span></span>
+                    Ukiyo Indigo
+                  </button>
+                  <button class="palette-btn" data-palette="matsuri">
+                    <span class="dots"><span style="background:#FF2A85"></span><span style="background:#00F5D4"></span><span style="background:#FFB703"></span></span>
+                    Tokyo Matsuri
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sliders-grid">
+              <div class="slider-item">
+                <div class="slider-top"><span>Burst Count</span><strong id="val-burst">6</strong></div>
+                <input id="sl-burst" class="ukiyo-range" type="range" min="1" max="12" step="1" value="6" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-top"><span>Kaze Drift</span><strong id="val-drift">1.0x</strong></div>
+                <input id="sl-drift" class="ukiyo-range" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-top"><span>Particle Scale</span><strong id="val-scale">1.0x</strong></div>
+                <input id="sl-scale" class="ukiyo-range" type="range" min="0.6" max="2.0" step="0.1" value="1.0" />
+              </div>
+              <div class="toggles-group">
+                <button id="toggle-rings" class="toggle-chip active"><span class="t-ind"></span>Pop Rings</button>
+                <button id="toggle-pattern" class="toggle-chip active"><span class="t-ind"></span>Seigaiha</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: DYNAMIC REACT / TSX -->
+        <div id="panel-react" class="stage-panel">
+          <pre id="dynamic-react-code" class="code-pre" style="background:var(--code-bg); color:#E8E3D9;"></pre>
+        </div>
+
+        <!-- TAB 3: DYNAMIC VANILLA JS -->
+        <div id="panel-vanilla" class="stage-panel">
+          <pre id="dynamic-vanilla-code" class="code-pre" style="background:var(--code-bg); color:#E8E3D9;"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         INSTALLATION SECTION
+    ===================================================================== -->
+    <section id="installation" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Installation <span class="section-jp">導入</span></h2>
+      </div>
+      <div class="code-box">
+        <div class="code-box-head">
+          <div class="code-tabs" id="install-tabs">
+            <button class="code-tab active" data-install="npm">npm</button>
+            <button class="code-tab" data-install="pnpm">pnpm</button>
+            <button class="code-tab" data-install="yarn">yarn</button>
+            <button class="code-tab" data-install="bun">bun</button>
+            <button class="code-tab" data-install="cdn">CDN</button>
+          </div>
+          <button id="copy-install-btn" class="code-copy-btn">Copy</button>
+        </div>
+        <pre id="install-pre" class="code-pre">npm install @ukiyo-ui/kinetic-input</pre>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         USAGE & DROP-IN SNIPPETS
+    ===================================================================== -->
+    <section id="usage" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Usage &amp; Drop-In Snippets <span class="section-jp">使用法</span></h2>
+      </div>
+      <div class="code-box">
+        <div class="code-box-head">
+          <div class="code-tabs" id="usage-tabs">
+            <button class="code-tab active" data-usage="react">React Component</button>
+            <button class="code-tab" data-usage="tailwind">Tailwind + Props</button>
+            <button class="code-tab" data-usage="vanilla">Vanilla HTML Drop-In</button>
+          </div>
+          <button id="copy-usage-btn" class="code-copy-btn">Copy</button>
+        </div>
+        <pre id="usage-pre" class="code-pre"></pre>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PROPS API REFERENCE TABLE
+    ===================================================================== -->
+    <section id="props-api" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Props API <span class="section-jp">仕様</span></h2>
+      </div>
+      <div class="table-wrap">
+        <table class="props-table">
+          <thead>
+            <tr>
+              <th>Prop</th>
+              <th>Type</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="prop-name">mode</td>
+              <td class="prop-type">'hanabi' | 'sakura' | 'sumi' | 'origami' | 'matsuri' | 'ukiyo'</td>
+              <td class="prop-def">'hanabi'</td>
+              <td>Selects one of the 6 procedural 60fps Japanese vector particle engines.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">palette</td>
+              <td class="prop-type">'kyoto' | 'kintsugi' | 'indigo' | 'matsuri'</td>
+              <td class="prop-def">'kyoto'</td>
+              <td>Applies a curated Japanese color harmony across particles and pop rings.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">burstCount</td>
+              <td class="prop-type">number (1–12)</td>
+              <td class="prop-def">6</td>
+              <td>Number of particles spawned at the exact blinking caret per keystroke.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">kazeDrift</td>
+              <td class="prop-type">number (0.2–2.5)</td>
+              <td class="prop-def">1.0</td>
+              <td>Controls wind drift speed, gravity arc, and particle float velocity.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">particleScale</td>
+              <td class="prop-type">number (0.6–2.0)</td>
+              <td class="prop-def">1.0</td>
+              <td>Global visual scale multiplier for all rendered vector shapes.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">enablePopRings</td>
+              <td class="prop-type">boolean</td>
+              <td class="prop-def">true</td>
+              <td>Renders crisp expanding concentric pop rings on bursts and clicks.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">enableSound</td>
+              <td class="prop-type">boolean</td>
+              <td class="prop-def">true</td>
+              <td>Enables procedural Web Audio Hirajoshi Koto, Taiko, and temple bell SFX.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">theme</td>
+              <td class="prop-type">'dark' | 'light'</td>
+              <td class="prop-def">'dark'</td>
+              <td>Switches between Kyoto Night (sumi obsidian) and Washi Paper (light).</td>
+            </tr>
+            <tr>
+              <td class="prop-name">placeholder</td>
+              <td class="prop-type">string</td>
+              <td class="prop-def">'Type here...'</td>
+              <td>Placeholder text displayed inside the stylized Japanese input field.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">onSealSubmit</td>
+              <td class="prop-type">(value: string) =&gt; void</td>
+              <td class="prop-def">undefined</td>
+              <td>Callback fired when the user presses Enter and stamps the vermilion Hanko seal.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TWO INDEPENDENT LIVE MINI VARIANT BOXES
+    ===================================================================== -->
+    <section id="variants" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Live Mini Variants <span class="section-jp">応用例</span></h2>
+      </div>
+
+      <div class="variants-grid">
+        <!-- Variant A: Haiku & Ink Journal -->
+        <div class="variant-card">
+          <div class="variant-head">
+            <span class="variant-title">Haiku &amp; Ink Journal <span class="section-jp">俳句帖</span></span>
+            <button class="code-copy-btn" style="color:var(--text-dim); border-color:var(--border-strong);" data-variant-code="haiku">&lt;&gt; Copy Code</button>
+          </div>
+          <div id="haiku-stage" class="variant-stage">
+            <canvas id="haiku-canvas" class="particle-canvas"></canvas>
+            <div style="position:relative; z-index:6;">
+              <textarea id="haiku-input" class="haiku-textarea" placeholder="An old silent pond&#10;A frog jumps into the pond—&#10;Splash! Silence again."></textarea>
+              <div id="haiku-hanko" class="enter-hanko" style="right:10px; top:10px;">印</div>
+            </div>
+            <div class="haiku-footer">
+              <span id="haiku-count">0 chars • Sumi &amp; Sakura</span>
+              <button id="haiku-stamp-btn" class="stamp-submit-btn">Stamp 印</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variant B: Matsuri Command Search -->
+        <div class="variant-card">
+          <div class="variant-head">
+            <span class="variant-title">Matsuri Command Search <span class="section-jp">祭検索</span></span>
+            <button class="code-copy-btn" style="color:var(--text-dim); border-color:var(--border-strong);" data-variant-code="matsuri">&lt;&gt; Copy Code</button>
+          </div>
+          <div id="search-stage" class="variant-stage">
+            <canvas id="search-canvas" class="particle-canvas"></canvas>
+            <div class="ukiyo-input-wrap" style="z-index:6;">
+              <span class="input-seal-prefix">祭</span>
+              <input id="search-input" class="ukiyo-input" type="text" placeholder="Search Kyoto archives..." autocomplete="off" />
+            </div>
+            <div class="chips-row">
+              <button class="prompt-chip" data-chip="桜 Sakura">桜 Sakura</button>
+              <button class="prompt-chip" data-chip="花火 Hanabi">花火 Hanabi</button>
+              <button class="prompt-chip" data-chip="折り紙 Origami">折り紙 Origami</button>
+              <button class="prompt-chip" data-chip="浮世絵 Ukiyo-e">浮世絵 Ukiyo-e</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden Caret Mirror Element -->
+  <span id="caret-mirror" class="caret-mirror"></span>
+
+  <!-- ⌘K Command Palette Modal -->
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Quick Search">
+    <div class="modal-panel">
+      <input id="cmd-search" class="cmd-input" type="text" placeholder="Jump to section, switch mode, or copy snippet..." autocomplete="off" />
+      <div id="cmd-list" class="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Variant Code Modal -->
+  <div id="variant-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Variant Code">
+    <div class="modal-panel" style="max-width:620px;">
+      <div class="code-box-head" style="background:var(--bg-elev); border-bottom:1px solid var(--border);">
+        <span id="variant-modal-title" style="font-family:var(--font-serif); font-weight:700;">Variant Code</span>
+        <div style="display:flex; gap:8px;">
+          <button id="copy-variant-modal-btn" class="copy-primary-btn" style="padding:5px 12px; font-size:12px;">Copy Code</button>
+          <button id="close-variant-modal" class="stage-act-btn">✕</button>
+        </div>
+      </div>
+      <pre id="variant-modal-pre" class="code-pre" style="background:var(--code-bg); color:#E8E3D9;"></pre>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box">Copied! 済</div>
+
+  <!-- =======================================================================
+       PURE VANILLA JAVASCRIPT: AUDIO, 6 PARTICLE ENGINES, CARET TRACKER, DOCS
+  ======================================================================= -->
+  <script>
+    (() => {
+      /* ---------------------------------------------------------------------
+         1. CONFIG, PALETTES & SHARED STATE
+      --------------------------------------------------------------------- */
+      const PALETTES = {
+        kyoto: ['#E63946', '#FFB7C5', '#F5C26B', '#FFF5E4'],
+        kintsugi: ['#F4C44E', '#E09F3E', '#E63946', '#C9C5BA'],
+        indigo: ['#3A6EA5', '#4CC9F0', '#CAF0F8', '#FF595E'],
+        matsuri: ['#FF2A85', '#00F5D4', '#FFB703', '#9B5DE5']
+      };
+
+      const MODE_LABELS = {
+        hanabi: '花火 Hanabi',
+        sakura: '桜 Sakura',
+        sumi: '墨 Sumi',
+        origami: '鶴 Origami',
+        matsuri: '祭 Matsuri',
+        ukiyo: '波 Ukiyo'
+      };
+
+      const state = {
+        mode: 'hanabi',
+        palette: 'kyoto',
+        burstCount: 6,
+        kazeDrift: 1.0,
+        particleScale: 1.0,
+        enablePopRings: true,
+        enableSeigaiha: true,
+        enableSound: true,
+        theme: 'dark',
+        activeTab: 'preview'
+      };
+
+      /* ---------------------------------------------------------------------
+         2. TOAST & CLIPBOARD FALLBACK HELPER
+      --------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toast-box');
+      let toastTimer = null;
+      function showToast(msg = 'Copied! 済') {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+      }
+
+      function copyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        showToast('Copied! 済');
+      }
+
+      /* ---------------------------------------------------------------------
+         3. PROCEDURAL WEB AUDIO JAPANESE SOUNDSCAPE
+            - Hirajoshi Pentatonic Koto pluck (D4, Eb4, G4, A4, Bb4, D5, Eb5, G5)
+            - Taiko bamboo knock (Space)
+            - Sparkling Pop chime (Burst / Click)
+            - Bronze Temple Bell Rin (Enter)
+      --------------------------------------------------------------------- */
+      const HIRAJOSHI = [293.66, 311.13, 392.00, 440.00, 466.16, 587.33, 622.25, 783.99];
+      let kotoIndex = 0;
+      let audioCtx = null;
+
+      function getAudioCtx() {
+        if (!state.enableSound) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playKoto() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const freq = HIRAJOSHI[kotoIndex % HIRAJOSHI.length];
+          kotoIndex++;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.996, now + 0.24);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.055, now + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } catch (_) {}
+      }
+
+      function playTaiko() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(145, now);
+          osc.frequency.exponentialRampToValueAtTime(58, now + 0.22);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.27);
+        } catch (_) {}
+      }
+
+      function playPop() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880 + Math.random() * 420, now);
+          osc.frequency.exponentialRampToValueAtTime(1600, now + 0.07);
+          gain.gain.setValueAtTime(0.032, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } catch (_) {}
+      }
+
+      function playTempleBell() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          [528, 1056, 1584].forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            gain.gain.setValueAtTime(0.045 / (idx + 1), now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35 - idx * 0.25);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 1.4);
+          });
+        } catch (_) {}
+      }
+
+      /* ---------------------------------------------------------------------
+         4. EXACT CARET COORDINATE MEASUREMENT (SINGLE & MULTI-LINE)
+      --------------------------------------------------------------------- */
+      const mirrorEl = document.getElementById('caret-mirror');
+
+      function getCaretCoords(inputEl, stageEl) {
+        const stageRect = stageEl.getBoundingClientRect();
+        const inputRect = inputEl.getBoundingClientRect();
+        const cs = getComputedStyle(inputEl);
+        const pos = inputEl.selectionStart || 0;
+
+        if (inputEl.tagName === 'TEXTAREA') {
+          mirrorEl.style.whiteSpace = 'pre-wrap';
+          mirrorEl.style.wordWrap = 'break-word';
+          mirrorEl.style.width = inputRect.width + 'px';
+          mirrorEl.style.padding = cs.padding;
+          mirrorEl.style.font = cs.font;
+          mirrorEl.style.lineHeight = cs.lineHeight;
+          const before = inputEl.value.slice(0, pos);
+          mirrorEl.textContent = before;
+          const marker = document.createElement('span');
+          marker.textContent = '|';
+          mirrorEl.appendChild(marker);
+          const mRect = marker.getBoundingClientRect();
+          const mirrorRect = mirrorEl.getBoundingClientRect();
+          const relX = mRect.left - mirrorRect.left;
+          const relY = mRect.top - mirrorRect.top - inputEl.scrollTop;
+          return {
+            x: Math.max(20, Math.min(stageRect.width - 20, inputRect.left - stageRect.left + relX)),
+            y: Math.max(20, Math.min(stageRect.height - 20, inputRect.top - stageRect.top + relY + 12))
+          };
+        } else {
+          mirrorEl.style.whiteSpace = 'pre';
+          mirrorEl.style.width = 'auto';
+          mirrorEl.style.padding = '0';
+          mirrorEl.style.font = cs.font;
+          mirrorEl.textContent = inputEl.value.slice(0, pos);
+          const textW = mirrorEl.getBoundingClientRect().width;
+          const padLeft = parseFloat(cs.paddingLeft) || 0;
+          const rawX = inputRect.left - stageRect.left + padLeft + textW - inputEl.scrollLeft;
+          const clampedX = Math.max(inputRect.left - stageRect.left + 12, Math.min(inputRect.right - stageRect.left - 12, rawX));
+          const y = inputRect.top - stageRect.top + inputRect.height * 0.5;
+          return { x: clampedX, y };
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         5. REUSABLE 60FPS JAPANESE PARTICLE ENGINE CLASS
+      --------------------------------------------------------------------- */
+      const HANKO_CHARS = ['印', '花', '風', '月'];
+      const UKIYO_KANJI = ['風', '光', '夢', '音', '星', '桜', '波', '墨'];
+
+      class UkiyoParticleEngine {
+        constructor(canvas, stage, getConfig) {
+          this.canvas = canvas;
+          this.stage = stage;
+          this.ctx = canvas.getContext('2d');
+          this.getConfig = getConfig;
+          this.particles = [];
+          this.rings = [];
+          this.windX = 0;
+          this.w = 300;
+          this.h = 300;
+          this.resize();
+
+          if (window.ResizeObserver) {
+            new ResizeObserver(() => this.resize()).observe(stage);
+          } else {
+            window.addEventListener('resize', () => this.resize());
+          }
+          requestAnimationFrame(() => this.loop());
+        }
+
+        resize() {
+          const rect = this.stage.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          this.w = Math.max(100, rect.width);
+          this.h = Math.max(100, rect.height);
+          this.canvas.width = this.w * dpr;
+          this.canvas.height = this.h * dpr;
+          this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        pickColor() {
+          const cfg = this.getConfig();
+          const list = PALETTES[cfg.palette] || PALETTES.kyoto;
+          return list[Math.floor(Math.random() * list.length)];
+        }
+
+        addRing(x, y, maxR, color) {
+          const cfg = this.getConfig();
+          if (!cfg.enablePopRings) return;
+          this.rings.push({ x, y, r: 4, maxR, color, life: 0, maxLife: 24 });
+        }
+
+        spawnBurst(x, y, isHero = false, overrideMode = null) {
+          const cfg = this.getConfig();
+          const mode = overrideMode || cfg.mode;
+          const count = isHero ? Math.max(3, Math.round(cfg.burstCount * 0.7)) : cfg.burstCount;
+          const drift = cfg.kazeDrift;
+          const scale = cfg.particleScale * (isHero ? 1.55 : 1);
+
+          if (isHero) this.addRing(x, y, 68 * cfg.particleScale, this.pickColor());
+          else this.addRing(x, y, 26 * cfg.particleScale, this.pickColor());
+
+          for (let i = 0; i < count; i++) {
+            const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.4;
+            const spd = (1.6 + Math.random() * 2.8) * drift;
+            const color = this.pickColor();
+
+            if (mode === 'hanabi') {
+              // Mini firework shell that shoots briefly then pops into radial chrysanthemum sparks
+              this.particles.push({
+                kind: 'hanabi-shell',
+                x, y,
+                vx: Math.cos(ang) * spd * 1.15,
+                vy: Math.sin(ang) * spd * 1.35 - 1.2,
+                color,
+                size: (3.2 + Math.random() * 2.2) * scale,
+                life: 0,
+                maxLife: 16 + Math.floor(Math.random() * 14),
+                trail: []
+              });
+            } else if (mode === 'sakura') {
+              this.particles.push({
+                kind: 'sakura',
+                x, y,
+                vx: Math.cos(ang) * spd * 0.8 + 0.5 * drift,
+                vy: Math.sin(ang) * spd * 0.65 - 0.8,
+                color: i % 3 === 0 ? '#FFB7C5' : color,
+                size: (7 + Math.random() * 5) * scale,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.14,
+                flip: Math.random() * Math.PI,
+                life: 0,
+                maxLife: 75 + Math.random() * 45
+              });
+            } else if (mode === 'sumi') {
+              const isHanko = isHero || (i === 0 && Math.random() < 0.55);
+              this.particles.push({
+                kind: isHanko ? 'hanko' : 'ink',
+                x, y,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd - 0.6,
+                color: isHanko ? '#E63946' : (Math.random() < 0.25 ? '#F5C26B' : color),
+                char: HANKO_CHARS[Math.floor(Math.random() * HANKO_CHARS.length)],
+                size: (isHanko ? 16 : 4 + Math.random() * 5) * scale,
+                rot: (Math.random() - 0.5) * 0.4,
+                life: 0,
+                maxLife: isHanko ? 54 : 48 + Math.random() * 26
+              });
+            } else if (mode === 'origami') {
+              this.particles.push({
+                kind: 'crane',
+                x, y,
+                vx: Math.cos(ang) * spd * 0.85,
+                vy: -Math.abs(Math.sin(ang) * spd) - 1.1,
+                color,
+                size: (11 + Math.random() * 5) * scale,
+                flap: Math.random() * Math.PI * 2,
+                rot: (Math.random() - 0.5) * 0.35,
+                life: 0,
+                maxLife: 70 + Math.random() * 40
+              });
+            } else if (mode === 'matsuri') {
+              const isKoi = i % 2 === 0;
+              this.particles.push({
+                kind: isKoi ? 'koi' : 'lantern',
+                x, y,
+                vx: Math.cos(ang) * spd * 0.8,
+                vy: isKoi ? Math.sin(ang) * spd * 0.7 - 0.5 : -1.0 - Math.random() * 1.2 * drift,
+                color: isKoi ? '#E63946' : color,
+                size: (10 + Math.random() * 5) * scale,
+                phase: Math.random() * Math.PI * 2,
+                life: 0,
+                maxLife: 78 + Math.random() * 35
+              });
+            } else {
+              // ukiyo: Kanji + Great-Wave droplets
+              const isKanji = i % 2 === 0;
+              this.particles.push({
+                kind: isKanji ? 'kanji' : 'wave',
+                x, y,
+                vx: Math.cos(ang) * spd * 0.85,
+                vy: Math.sin(ang) * spd * 0.8 - 0.9,
+                color,
+                char: UKIYO_KANJI[Math.floor(Math.random() * UKIYO_KANJI.length)],
+                size: (isKanji ? 15 : 7 + Math.random() * 4) * scale,
+                rot: (Math.random() - 0.5) * 0.5,
+                life: 0,
+                maxLife: 62 + Math.random() * 30
+              });
+            }
+          }
+        }
+
+        explodeHanabi(p) {
+          const cfg = this.getConfig();
+          this.addRing(p.x, p.y, 34 * cfg.particleScale, p.color);
+          playPop();
+          const sparks = 10;
+          for (let i = 0; i < sparks; i++) {
+            const a = (Math.PI * 2 * i) / sparks + Math.random() * 0.25;
+            const s = (1.5 + Math.random() * 2.2) * cfg.kazeDrift;
+            this.particles.push({
+              kind: 'spark',
+              x: p.x, y: p.y,
+              vx: Math.cos(a) * s,
+              vy: Math.sin(a) * s,
+              color: i % 2 === 0 ? p.color : '#F5C26B',
+              size: 2.4 * cfg.particleScale,
+              life: 0,
+              maxLife: 24 + Math.random() * 12
+            });
+          }
+        }
+
+        implodeToward(x, y) {
+          for (const p of this.particles) {
+            const dx = x - p.x;
+            const dy = y - p.y;
+            const d = Math.hypot(dx, dy);
+            if (d < 180 && d > 4) {
+              p.vx += (dx / d) * 1.4;
+              p.vy += (dy / d) * 1.4;
+            }
+          }
+          this.addRing(x, y, 22, '#E63946');
+        }
+
+        popAt(x, y) {
+          let popped = 0;
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            if (Math.hypot(p.x - x, p.y - y) < 42) {
+              this.explodeHanabi(p);
+              this.particles.splice(i, 1);
+              popped++;
+            }
+          }
+          if (popped === 0) {
+            this.spawnBurst(x, y, false);
+            playPop();
+          }
+        }
+
+        loop() {
+          const ctx = this.ctx;
+          const cfg = this.getConfig();
+          ctx.clearRect(0, 0, this.w, this.h);
+
+          // Update & Draw Pop Rings
+          for (let i = this.rings.length - 1; i >= 0; i--) {
+            const r = this.rings[i];
+            r.life++;
+            if (r.life >= r.maxLife) { this.rings.splice(i, 1); continue; }
+            const t = r.life / r.maxLife;
+            const rad = r.r + (r.maxR - r.r) * (1 - Math.pow(1 - t, 3));
+            ctx.save();
+            ctx.globalAlpha = (1 - t) * 0.78;
+            ctx.strokeStyle = r.color;
+            ctx.lineWidth = 2 * (1 - t) + 0.5;
+            ctx.beginPath();
+            ctx.arc(r.x, r.y, rad, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Update & Draw Particles
+          const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            p.life++;
+            if (p.life >= p.maxLife) {
+              if (p.kind === 'hanabi-shell') this.explodeHanabi(p);
+              this.particles.splice(i, 1);
+              continue;
+            }
+
+            const t = p.life / p.maxLife;
+            const alpha = t < 0.15 ? t / 0.15 : 1 - (t - 0.15) / 0.85;
+
+            // Physics
+            p.vx += this.windX * 0.04;
+            if (p.kind === 'sakura') {
+              p.vy += 0.025 * cfg.kazeDrift;
+              p.vx += Math.sin(p.life * 0.12) * 0.06;
+              p.rot += p.vrot;
+              p.flip += 0.12;
+            } else if (p.kind === 'spark' || p.kind === 'ink' || p.kind === 'wave') {
+              p.vy += 0.06 * cfg.kazeDrift;
+              p.vx *= 0.97;
+            } else if (p.kind === 'crane') {
+              p.flap += 0.25;
+              p.vx *= 0.985;
+            } else if (p.kind === 'koi') {
+              p.phase += 0.18;
+              p.vx += Math.cos(p.phase) * 0.05;
+            } else if (p.kind === 'hanabi-shell') {
+              p.trail.push({ x: p.x, y: p.y });
+              if (p.trail.length > 6) p.trail.shift();
+              p.vy += 0.04;
+            }
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+            if (isLight && p.color === '#FFF5E4') ctx.fillStyle = '#1A1715';
+            else ctx.fillStyle = p.color;
+            ctx.strokeStyle = ctx.fillStyle;
+
+            if (p.kind === 'hanabi-shell') {
+              ctx.beginPath();
+              p.trail.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+              ctx.strokeStyle = '#F5C26B';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (p.kind === 'spark' || p.kind === 'ink') {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size * (1 - t * 0.4), 0, Math.PI * 2);
+              ctx.fill();
+            } else if (p.kind === 'sakura') {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.scale(1, Math.cos(p.flip) * 0.65 + 0.35);
+              ctx.beginPath();
+              ctx.moveTo(0, -p.size * 0.6);
+              ctx.bezierCurveTo(p.size * 0.7, -p.size, p.size, 0, 0, p.size * 0.8);
+              ctx.bezierCurveTo(-p.size, 0, -p.size * 0.7, -p.size, 0, -p.size * 0.6);
+              ctx.fill();
+            } else if (p.kind === 'hanko') {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              const s = p.size;
+              ctx.lineWidth = 1.6;
+              ctx.strokeRect(-s / 2, -s / 2, s, s);
+              ctx.font = `700 ${Math.round(s * 0.72)}px "Shippori Mincho", serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(p.char, 0, 1);
+            } else if (p.kind === 'crane') {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              const w = p.size;
+              const wingY = Math.sin(p.flap) * (w * 0.45);
+              ctx.beginPath();
+              ctx.moveTo(0, -w * 0.4);
+              ctx.lineTo(w, wingY);
+              ctx.lineTo(0, w * 0.2);
+              ctx.lineTo(-w, wingY);
+              ctx.closePath();
+              ctx.fill();
+              ctx.strokeStyle = isLight ? 'rgba(0,0,0,0.22)' : 'rgba(255,255,255,0.35)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(0, -w * 0.4);
+              ctx.lineTo(0, w * 0.2);
+              ctx.stroke();
+            } else if (p.kind === 'lantern') {
+              ctx.translate(p.x, p.y);
+              const r = p.size * 0.55;
+              ctx.beginPath();
+              ctx.ellipse(0, 0, r * 0.85, r, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = '#1A1715';
+              ctx.fillRect(-r * 0.4, -r - 2, r * 0.8, 2.5);
+              ctx.fillRect(-r * 0.4, r - 0.5, r * 0.8, 2.5);
+            } else if (p.kind === 'koi') {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(Math.atan2(p.vy, p.vx));
+              const s = p.size;
+              ctx.beginPath();
+              ctx.ellipse(0, 0, s * 0.7, s * 0.3, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.beginPath();
+              ctx.moveTo(-s * 0.65, 0);
+              ctx.lineTo(-s * 1.15, -s * 0.35);
+              ctx.lineTo(-s * 1.15, s * 0.35);
+              ctx.closePath();
+              ctx.fill();
+            } else if (p.kind === 'kanji') {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.font = `700 ${Math.round(p.size)}px "Shippori Mincho", serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(p.char, 0, 0);
+            } else if (p.kind === 'wave') {
+              ctx.translate(p.x, p.y);
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 0.5, Math.PI * 0.15, Math.PI * 1.55);
+              ctx.lineWidth = 2.2;
+              ctx.stroke();
+            }
+
+            ctx.restore();
+          }
+
+          this.windX *= 0.92;
+          requestAnimationFrame(() => this.loop());
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         6. MAIN PLAYGROUND ENGINE & INTERACTIONS
+      --------------------------------------------------------------------- */
+      const mainStage = document.getElementById('main-stage');
+      const mainCanvas = document.getElementById('main-canvas');
+      const mainInput = document.getElementById('main-input');
+      const mainHanko = document.getElementById('main-hanko');
+      const hudParticles = document.getElementById('hud-particles');
+      const hudWpm = document.getElementById('hud-wpm');
+      const hudMode = document.getElementById('hud-mode');
+
+      const mainEngine = new UkiyoParticleEngine(mainCanvas, mainStage, () => state);
+
+      // WPM & Particle Telemetry Loop
+      let keyTimestamps = [];
+      setInterval(() => {
+        const now = Date.now();
+        keyTimestamps = keyTimestamps.filter(t => now - t < 6000);
+        hudWpm.textContent = Math.round((keyTimestamps.length / 5) * 10);
+        hudParticles.textContent = mainEngine.particles.length;
+      }, 220);
+
+      function triggerHankoStamp(el) {
+        el.classList.remove('stamp');
+        void el.offsetWidth;
+        el.classList.add('stamp');
+      }
+
+      mainInput.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const pos = getCaretCoords(mainInput, mainStage);
+
+        if (e.key === ' ') {
+          mainEngine.spawnBurst(pos.x, pos.y, true);
+          playTaiko();
+          keyTimestamps.push(Date.now());
+        } else if (e.key === 'Backspace') {
+          mainEngine.implodeToward(pos.x, pos.y);
+          playPop();
+        } else if (e.key === 'Enter') {
+          mainEngine.spawnBurst(pos.x, pos.y, true);
+          triggerHankoStamp(mainHanko);
+          playTempleBell();
+        } else if (e.key.length === 1) {
+          mainEngine.spawnBurst(pos.x, pos.y, false);
+          playKoto();
+          keyTimestamps.push(Date.now());
+        }
+      });
+
+      // Mouse Breeze & Click-to-Pop
+      let lastMouseX = null;
+      mainStage.addEventListener('mousemove', (e) => {
+        if (lastMouseX !== null) {
+          mainEngine.windX = Math.max(-2.5, Math.min(2.5, (e.clientX - lastMouseX) * 0.15));
+        }
+        lastMouseX = e.clientX;
+      });
+      mainCanvas.addEventListener('click', (e) => {
+        const rect = mainCanvas.getBoundingClientRect();
+        mainEngine.popAt(e.clientX - rect.left, e.clientY - rect.top);
+      });
+
+      // Auto-Type Demo & Clear
+      let autoTypeTimer = null;
+      const DEMO_PHRASE = 'Kyoto night blossoms drift — 花火 & 桜';
+      document.getElementById('auto-type-btn').addEventListener('click', () => {
+        clearInterval(autoTypeTimer);
+        mainInput.value = '';
+        mainInput.focus();
+        let i = 0;
+        autoTypeTimer = setInterval(() => {
+          if (i >= DEMO_PHRASE.length) {
+            clearInterval(autoTypeTimer);
+            const pos = getCaretCoords(mainInput, mainStage);
+            mainEngine.spawnBurst(pos.x, pos.y, true);
+            triggerHankoStamp(mainHanko);
+            playTempleBell();
+            return;
+          }
+          const ch = DEMO_PHRASE[i++];
+          mainInput.value += ch;
+          const pos = getCaretCoords(mainInput, mainStage);
+          mainEngine.spawnBurst(pos.x, pos.y, ch === ' ');
+          if (ch === ' ') playTaiko(); else playKoto();
+          keyTimestamps.push(Date.now());
+        }, 85);
+      });
+
+      document.getElementById('clear-input-btn').addEventListener('click', () => {
+        clearInterval(autoTypeTimer);
+        mainInput.value = '';
+        mainInput.focus();
+      });
+
+      /* ---------------------------------------------------------------------
+         7. PLAYGROUND CONTROLS & DYNAMIC CODE GENERATOR
+      --------------------------------------------------------------------- */
+      const reactPre = document.getElementById('dynamic-react-code');
+      const vanillaPre = document.getElementById('dynamic-vanilla-code');
+
+      function updateDynamicCode() {
+        reactPre.textContent = `import { UkiyoInput } from '@ukiyo-ui/kinetic-input';
+
+export function KyotoInputDemo() {
+  return (
+    <UkiyoInput
+      mode="${state.mode}"
+      palette="${state.palette}"
+      burstCount={${state.burstCount}}
+      kazeDrift={${state.kazeDrift.toFixed(1)}}
+      particleScale={${state.particleScale.toFixed(1)}}
+      enablePopRings={${state.enablePopRings}}
+      enableSound={${state.enableSound}}
+      theme="${state.theme}"
+      placeholder="Type here..."
+      onSealSubmit={(val) => console.log('Stamped:', val)}
+    />
+  );
+}`;
+
+        vanillaPre.textContent = `<input id="ukiyo-field" placeholder="Type here..." />
+<script type="module">
+  import { attachUkiyoInput } from 'https://unpkg.com/@ukiyo-ui/kinetic-input';
+
+  attachUkiyoInput('#ukiyo-field', {
+    mode: '${state.mode}',
+    palette: '${state.palette}',
+    burstCount: ${state.burstCount},
+    kazeDrift: ${state.kazeDrift.toFixed(1)},
+    particleScale: ${state.particleScale.toFixed(1)},
+    enablePopRings: ${state.enablePopRings},
+    enableSound: ${state.enableSound},
+    theme: '${state.theme}'
+  });
+<\/script>`;
+      }
+      updateDynamicCode();
+
+      // Stage Tabs
+      document.querySelectorAll('[data-stage-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.stageTab;
+          document.querySelectorAll('[data-stage-tab]').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+          document.getElementById('panel-' + state.activeTab).classList.add('active');
+        });
+      });
+
+      document.getElementById('copy-dynamic-code').addEventListener('click', () => {
+        copyText(state.activeTab === 'vanilla' ? vanillaPre.textContent : reactPre.textContent);
+      });
+
+      // Mode Pills
+      function setMode(mode) {
+        state.mode = mode;
+        hudMode.textContent = MODE_LABELS[mode];
+        document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+        updateDynamicCode();
+        const r = mainStage.getBoundingClientRect();
+        mainEngine.spawnBurst(r.width * 0.5, r.height * 0.45, true);
+        playKoto();
+      }
+      document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+      // Palette Pills
+      document.querySelectorAll('[data-palette]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.palette = b.dataset.palette;
+          document.querySelectorAll('[data-palette]').forEach(x => x.classList.toggle('active', x === b));
+          updateDynamicCode();
+          playPop();
+        });
+      });
+
+      // Sliders
+      document.getElementById('sl-burst').addEventListener('input', (e) => {
+        state.burstCount = Number(e.target.value);
+        document.getElementById('val-burst').textContent = state.burstCount;
+        updateDynamicCode();
+      });
+      document.getElementById('sl-drift').addEventListener('input', (e) => {
+        state.kazeDrift = Number(e.target.value);
+        document.getElementById('val-drift').textContent = state.kazeDrift.toFixed(1) + 'x';
+        updateDynamicCode();
+      });
+      document.getElementById('sl-scale').addEventListener('input', (e) => {
+        state.particleScale = Number(e.target.value);
+        document.getElementById('val-scale').textContent = state.particleScale.toFixed(1) + 'x';
+        updateDynamicCode();
+      });
+
+      // Toggles
+      document.getElementById('toggle-rings').addEventListener('click', function () {
+        state.enablePopRings = !state.enablePopRings;
+        this.classList.toggle('active', state.enablePopRings);
+        updateDynamicCode();
+      });
+      document.getElementById('toggle-pattern').addEventListener('click', function () {
+        state.enableSeigaiha = !state.enableSeigaiha;
+        this.classList.toggle('active', state.enableSeigaiha);
+        document.getElementById('stage-pattern').classList.toggle('off', !state.enableSeigaiha);
+      });
+
+      // Navbar SFX & Theme Toggles
+      document.getElementById('sfx-toggle').addEventListener('click', function () {
+        state.enableSound = !state.enableSound;
+        this.classList.toggle('active', state.enableSound);
+        updateDynamicCode();
+        if (state.enableSound) playKoto();
+      });
+
+      const themeBtn = document.getElementById('theme-toggle');
+      themeBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        themeBtn.textContent = state.theme === 'dark' ? '☀ Washi' : '☾ Kyoto';
+        updateDynamicCode();
+      });
+
+      /* ---------------------------------------------------------------------
+         8. INSTALLATION & USAGE DOC TABS
+      --------------------------------------------------------------------- */
+      const INSTALL_CMDS = {
+        npm: 'npm install @ukiyo-ui/kinetic-input',
+        pnpm: 'pnpm add @ukiyo-ui/kinetic-input',
+        yarn: 'yarn add @ukiyo-ui/kinetic-input',
+        bun: 'bun add @ukiyo-ui/kinetic-input',
+        cdn: '<script type="module" src="https://unpkg.com/@ukiyo-ui/kinetic-input@2.1.0/dist/ukiyo.min.js"><\/script>'
+      };
+      const installPre = document.getElementById('install-pre');
+      document.querySelectorAll('[data-install]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-install]').forEach(b => b.classList.toggle('active', b === btn));
+          installPre.textContent = INSTALL_CMDS[btn.dataset.install];
+        });
+      });
+      document.getElementById('copy-install-btn').addEventListener('click', () => copyText(installPre.textContent));
+
+      const USAGE_SNIPPETS = {
+        react: `import { UkiyoInput } from '@ukiyo-ui/kinetic-input';
+
+export default function App() {
+  return (
+    <UkiyoInput
+      mode="hanabi"
+      palette="kyoto"
+      enableSound
+      placeholder="Compose your message..."
+      onSealSubmit={(value) => console.log('Sealed:', value)}
+    />
+  );
+}`,
+        tailwind: `<div className="max-w-lg mx-auto p-6 rounded-2xl bg-[#14131B] border border-[#282536]">
+  <UkiyoInput
+    mode="sakura"
+    palette="kintsugi"
+    burstCount={8}
+    kazeDrift={1.2}
+    className="w-full rounded-xl bg-[#0C0B10] px-4 py-3 text-[#F5F0E6]"
+  />
+</div>`,
+        vanilla: `<div class="ukiyo-stage" style="position:relative; height:240px;">
+  <canvas id="ukiyo-canvas"></canvas>
+  <input id="ukiyo-input" placeholder="Type in Japanese craft..." />
+</div>
+<script type="module">
+  import { attachUkiyoInput } from 'https://unpkg.com/@ukiyo-ui/kinetic-input';
+  attachUkiyoInput('#ukiyo-input', { mode: 'sumi', palette: 'kyoto' });
+<\/script>`
+      };
+      const usagePre = document.getElementById('usage-pre');
+      usagePre.textContent = USAGE_SNIPPETS.react;
+      document.querySelectorAll('[data-usage]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-usage]').forEach(b => b.classList.toggle('active', b === btn));
+          usagePre.textContent = USAGE_SNIPPETS[btn.dataset.usage];
+        });
+      });
+      document.getElementById('copy-usage-btn').addEventListener('click', () => copyText(usagePre.textContent));
+
+      /* ---------------------------------------------------------------------
+         9. TWO INDEPENDENT LIVE MINI VARIANT BOXES
+      --------------------------------------------------------------------- */
+      // Variant A: Haiku & Ink Journal
+      const haikuStage = document.getElementById('haiku-stage');
+      const haikuCanvas = document.getElementById('haiku-canvas');
+      const haikuInput = document.getElementById('haiku-input');
+      const haikuHanko = document.getElementById('haiku-hanko');
+      const haikuCount = document.getElementById('haiku-count');
+
+      const haikuEngine = new UkiyoParticleEngine(haikuCanvas, haikuStage, () => ({
+        mode: 'sumi',
+        palette: 'kyoto',
+        burstCount: 4,
+        kazeDrift: 0.9,
+        particleScale: 0.95,
+        enablePopRings: true
+      }));
+
+      haikuInput.addEventListener('input', () => {
+        haikuCount.textContent = `${haikuInput.value.length} chars • Sumi & Sakura`;
+        const pos = getCaretCoords(haikuInput, haikuStage);
+        haikuEngine.spawnBurst(pos.x, pos.y, false, Math.random() < 0.45 ? 'sakura' : 'sumi');
+        playKoto();
+      });
+
+      document.getElementById('haiku-stamp-btn').addEventListener('click', () => {
+        const r = haikuStage.getBoundingClientRect();
+        haikuEngine.spawnBurst(r.width * 0.5, r.height * 0.45, true, 'sumi');
+        triggerHankoStamp(haikuHanko);
+        playTempleBell();
+        showToast('Haiku Stamped 印');
+      });
+
+      // Variant B: Matsuri Command Search
+      const searchStage = document.getElementById('search-stage');
+      const searchCanvas = document.getElementById('search-canvas');
+      const searchInput = document.getElementById('search-input');
+
+      const searchEngine = new UkiyoParticleEngine(searchCanvas, searchStage, () => ({
+        mode: 'hanabi',
+        palette: 'matsuri',
+        burstCount: 5,
+        kazeDrift: 1.1,
+        particleScale: 0.9,
+        enablePopRings: true
+      }));
+
+      searchInput.addEventListener('input', () => {
+        const pos = getCaretCoords(searchInput, searchStage);
+        searchEngine.spawnBurst(pos.x, pos.y, false, 'hanabi');
+        playKoto();
+      });
+
+      let chipTimer = null;
+      document.querySelectorAll('[data-chip]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          clearInterval(chipTimer);
+          const phrase = chip.dataset.chip;
+          searchInput.value = '';
+          searchInput.focus();
+          let idx = 0;
+          chipTimer = setInterval(() => {
+            if (idx >= phrase.length) { clearInterval(chipTimer); return; }
+            searchInput.value += phrase[idx++];
+            const pos = getCaretCoords(searchInput, searchStage);
+            searchEngine.spawnBurst(pos.x, pos.y, false, 'hanabi');
+            playKoto();
+          }, 75);
+        });
+      });
+
+      // Variant Code Modal
+      const VARIANT_CODE = {
+        haiku: `<UkiyoTextarea
+  mode="sumi"
+  secondaryMode="sakura"
+  palette="kyoto"
+  showHankoStamp
+  placeholder="Write a Haiku..."
+  onStampSubmit={(text) => saveHaiku(text)}
+/>`,
+        matsuri: `<UkiyoSearch
+  mode="hanabi"
+  palette="matsuri"
+  quickChips={['桜 Sakura', '花火 Hanabi', '折り紙 Origami', '浮世絵 Ukiyo-e']}
+  placeholder="Search Kyoto archives..."
+/>`
+      };
+      const varModal = document.getElementById('variant-modal');
+      const varPre = document.getElementById('variant-modal-pre');
+      const varTitle = document.getElementById('variant-modal-title');
+
+      document.querySelectorAll('[data-variant-code]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.variantCode;
+          varTitle.textContent = key === 'haiku' ? 'Haiku & Ink Journal — Code' : 'Matsuri Command Search — Code';
+          varPre.textContent = VARIANT_CODE[key];
+          varModal.classList.add('open');
+        });
+      });
+      document.getElementById('close-variant-modal').addEventListener('click', () => varModal.classList.remove('open'));
+      document.getElementById('copy-variant-modal-btn').addEventListener('click', () => copyText(varPre.textContent));
+      varModal.addEventListener('click', (e) => { if (e.target === varModal) varModal.classList.remove('open'); });
+
+      /* ---------------------------------------------------------------------
+         10. ⌘K COMMAND PALETTE MODAL
+      --------------------------------------------------------------------- */
+      const cmdModal = document.getElementById('cmd-modal');
+      const cmdSearch = document.getElementById('cmd-search');
+      const cmdList = document.getElementById('cmd-list');
+
+      const CMD_ITEMS = [
+        { label: 'Jump to Playground', tag: 'Section', run: () => location.hash = '#playground' },
+        { label: 'Jump to Installation', tag: 'Section', run: () => location.hash = '#installation' },
+        { label: 'Jump to Usage & Snippets', tag: 'Section', run: () => location.hash = '#usage' },
+        { label: 'Jump to Props API', tag: 'Section', run: () => location.hash = '#props-api' },
+        { label: 'Jump to Live Variants', tag: 'Section', run: () => location.hash = '#variants' },
+        { label: 'Mode: 花火 Hanabi Pops', tag: 'Mode', run: () => setMode('hanabi') },
+        { label: 'Mode: 桜 Sakura & Kaze', tag: 'Mode', run: () => setMode('sakura') },
+        { label: 'Mode: 墨 Sumi Ink & Hanko', tag: 'Mode', run: () => setMode('sumi') },
+        { label: 'Mode: 鶴 Origami Cranes', tag: 'Mode', run: () => setMode('origami') },
+        { label: 'Mode: 祭 Matsuri & Koi', tag: 'Mode', run: () => setMode('matsuri') },
+        { label: 'Mode: 波 Ukiyo Kanji & Waves', tag: 'Mode', run: () => setMode('ukiyo') },
+        { label: 'Copy Current React / TSX Code', tag: 'Copy', run: () => copyText(reactPre.textContent) },
+        { label: 'Copy npm Install Command', tag: 'Copy', run: () => copyText(INSTALL_CMDS.npm) }
+      ];
+
+      function renderCmd(filter = '') {
+        const q = filter.toLowerCase();
+        cmdList.innerHTML = '';
+        CMD_ITEMS.filter(it => it.label.toLowerCase().includes(q) || it.tag.toLowerCase().includes(q)).forEach(it => {
+          const btn = document.createElement('button');
+          btn.className = 'cmd-item';
+          btn.innerHTML = `<span>${it.label}</span><span class="cmd-tag">${it.tag}</span>`;
+          btn.addEventListener('click', () => {
+            it.run();
+            cmdModal.classList.remove('open');
+          });
+          cmdList.appendChild(btn);
+        });
+      }
+
+      function openCmd() {
+        cmdModal.classList.add('open');
+        cmdSearch.value = '';
+        renderCmd('');
+        setTimeout(() => cmdSearch.focus(), 20);
+      }
+      document.getElementById('open-cmd').addEventListener('click', openCmd);
+      cmdSearch.addEventListener('input', () => renderCmd(cmdSearch.value));
+      cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) cmdModal.classList.remove('open'); });
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openCmd();
+        } else if (e.key === 'Escape') {
+          cmdModal.classList.remove('open');
+          varModal.classList.remove('open');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

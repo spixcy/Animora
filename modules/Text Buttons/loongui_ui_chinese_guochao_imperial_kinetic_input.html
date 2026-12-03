@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoongUI (龙韵UI) — Chinese Guochao &amp; Imperial Kinetic Input v3.0.0</title>
+
+  <!-- Google Fonts: Inter, JetBrains Mono, Cinzel, Ma Shan Zheng -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & DUAL THEME SYSTEM (IMPERIAL NIGHT / PORCELAIN XUAN)
+    ========================================================================= */
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-calligraphy: 'Ma Shan Zheng', 'Songti SC', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Imperial Night (Dark Default) */
+      --bg: #0d090a;
+      --bg-elev: #161012;
+      --bg-card: #1c1417;
+      --bg-stage: #110c0e;
+      --bg-input: rgba(24, 17, 20, 0.88);
+      --border: #2e2125;
+      --border-strong: #463238;
+      --text: #f7f1e6;
+      --text-dim: #c2b5a8;
+      --text-muted: #8a7c71;
+
+      --crimson: #e11d48;
+      --crimson-soft: rgba(225, 29, 72, 0.16);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --jade: #10b981;
+      --jade-soft: rgba(16, 185, 129, 0.14);
+
+      --shadow-card: 0 24px 52px -22px rgba(0, 0, 0, 0.88);
+      --shadow-input: 0 12px 32px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(245, 158, 11, 0.16);
+      --dot-color: rgba(245, 158, 11, 0.12);
+      --code-bg: #090607;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --sidebar-w: 236px;
+    }
+
+    html[data-theme="light"] {
+      /* Porcelain Xuan (Light Mode) */
+      --bg: #f7f4ec;
+      --bg-elev: #fbf9f4;
+      --bg-card: #ffffff;
+      --bg-stage: #f1ece0;
+      --bg-input: rgba(255, 255, 255, 0.94);
+      --border: #e2dac9;
+      --border-strong: #cabda5;
+      --text: #1c1917;
+      --text-dim: #57534e;
+      --text-muted: #78716c;
+
+      --crimson: #be123c;
+      --crimson-soft: rgba(190, 18, 60, 0.10);
+      --gold: #b45309;
+      --gold-soft: rgba(180, 83, 9, 0.11);
+      --jade: #1d4ed8;
+      --jade-soft: rgba(29, 78, 216, 0.10);
+
+      --shadow-card: 0 18px 42px -22px rgba(28, 25, 23, 0.14);
+      --shadow-input: 0 12px 26px -12px rgba(28, 25, 23, 0.14), 0 0 0 1px rgba(190, 18, 60, 0.14);
+      --dot-color: rgba(29, 78, 216, 0.13);
+      --code-bg: #171314;
+    }
+
+    /* =========================================================================
+       2. BASE RESET & SCROLLBARS
+    ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--crimson); }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    a { color: inherit; text-decoration: none; }
+
+    /* =========================================================================
+       3. STICKY TOP NAVBAR
+    ========================================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      height: 60px;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1360px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .menu-toggle {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .chop-seal {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--crimson);
+      color: #fff7ed;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-calligraphy);
+      font-size: 19px;
+      line-height: 1;
+      border: 1.5px solid rgba(255, 247, 237, 0.35);
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.38);
+      transform: rotate(-2deg);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+    .brand-cn {
+      font-family: var(--font-calligraphy);
+      font-size: 15px;
+      color: var(--gold);
+      margin-left: -4px;
+    }
+    .ver-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-dim);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .nav-btn.active {
+      border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       4. DOCS SHELL: COLLAPSIBLE SIDEBAR + MAIN COLUMN
+    ========================================================================= */
+    .docs-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      gap: 32px;
+      padding: 28px 20px 96px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-right: 12px;
+      border-right: 1px solid var(--border);
+    }
+    .side-group-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding-left: 10px;
+    }
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .side-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-dim);
+      border-left: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .side-link:hover {
+      background: var(--bg-elev);
+      color: var(--text);
+    }
+    .side-link.active {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border-left-color: var(--crimson);
+      font-weight: 600;
+    }
+    .side-cn {
+      font-family: var(--font-calligraphy);
+      font-size: 13px;
+      opacity: 0.75;
+    }
+    .side-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+    .side-card strong {
+      display: block;
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    .main-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 54px;
+    }
+
+    /* =========================================================================
+       5. HERO / OVERVIEW & SECTION HEADERS
+    ========================================================================= */
+    .doc-section {
+      scroll-margin-top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+    .hero-eyebrow::before {
+      content: "";
+      width: 20px;
+      height: 1.5px;
+      background: var(--crimson);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: 0.01em;
+    }
+    .hero h1 span { color: var(--crimson); }
+    .hero p {
+      font-size: 15.5px;
+      color: var(--text-dim);
+      max-width: 720px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .meta-chip {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-dim);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-cn {
+      font-family: var(--font-calligraphy);
+      font-size: 17px;
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    /* =========================================================================
+       6. HERO CONTAINED PREVIEW STAGE
+    ========================================================================= */
+    .stage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--crimson);
+      color: #fff7ed;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .stage-panel { display: none; }
+    .stage-panel.active { display: block; }
+
+    .preview-stage {
+      position: relative;
+      height: 420px;
+      background: var(--bg-stage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Dot Grid + Optional Auspicious Cloud (祥云) Pattern */
+    .stage-bg-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+    .stage-cloud-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+      background-image: url("data:image/svg+xml,%3Csvg width='96' height='48' viewBox='0 0 96 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 32c0-7 6-12 13-12 4 0 8 2 10 5 2-4 7-7 13-7 8 0 14 6 14 14h18c4 0 6-3 6-6 0-3-3-6-6-6-2 0-4 1-5 3' fill='none' stroke='%23f59e0b' stroke-opacity='0.09' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-size: 96px 48px;
+    }
+    .stage-cloud-pattern.off { opacity: 0; }
+
+    .stage-glow {
+      position: absolute;
+      width: 480px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--crimson-soft) 0%, var(--gold-soft) 45%, transparent 72%);
+      filter: blur(28px);
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .stage-glow.off { opacity: 0; }
+
+    /* Geometric Fretwork (回纹) Corner Ornaments */
+    .corner-fret {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      color: var(--gold);
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .corner-fret.tl { top: 10px; left: 10px; }
+    .corner-fret.tr { top: 10px; right: 10px; transform: scaleX(-1); }
+    .corner-fret.bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    .corner-fret.br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+    /* Vertical Chinese Decorative Calligraphy Edge */
+    .cn-vertical {
+      position: absolute;
+      writing-mode: vertical-rl;
+      font-family: var(--font-calligraphy);
+      font-size: 14px;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      opacity: 0.48;
+      pointer-events: none;
+      z-index: 3;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Top Stage HUD */
+    .stage-hud {
+      position: absolute;
+      top: 14px;
+      left: 52px;
+      right: 52px;
+      z-index: 6;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .hud-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--bg-elev) 84%, transparent);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .hud-pill strong { color: var(--text); }
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+    .stage-act-btn {
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .stage-act-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Isolated High-DPI Canvas */
+    .particle-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* Centered Lacquer / Glassmorphic Input */
+    .input-shell {
+      position: relative;
+      z-index: 6;
+      width: min(560px, calc(100% - 64px));
+    }
+    .loong-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px 6px 14px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-input);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .loong-input-wrap:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px var(--gold-soft), 0 0 24px -4px var(--crimson-soft), var(--shadow-input);
+    }
+    .input-prefix-seal {
+      font-family: var(--font-calligraphy);
+      font-size: 20px;
+      color: var(--crimson);
+      line-height: 1;
+      user-select: none;
+    }
+    .loong-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .loong-input::placeholder { color: var(--text-muted); }
+    .stamp-action-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--crimson), #b91c1c);
+      color: #fff7ed;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.32);
+      transition: transform 0.12s ease, filter 0.15s ease;
+      flex-shrink: 0;
+    }
+    .stamp-action-btn:hover { filter: brightness(1.1); }
+    .stamp-action-btn:active { transform: scale(0.96); }
+
+    .input-hints {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Animated Imperial Chop Seal on Enter/Stamp */
+    .imperial-chop {
+      position: absolute;
+      bottom: 22px;
+      right: 54px;
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      border: 2.5px solid var(--crimson);
+      background: color-mix(in srgb, var(--crimson) 18%, var(--bg-elev));
+      color: var(--crimson);
+      font-family: var(--font-calligraphy);
+      font-size: 22px;
+      line-height: 1.05;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 8;
+      box-shadow: 0 0 28px rgba(225, 29, 72, 0.55);
+    }
+    .imperial-chop.stamped {
+      animation: chopStamp 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes chopStamp {
+      0% { opacity: 0; transform: scale(2.2) rotate(-18deg); }
+      14% { opacity: 1; transform: scale(0.94) rotate(-6deg); }
+      24% { opacity: 1; transform: scale(1.03) rotate(-8deg); }
+      78% { opacity: 1; transform: scale(1) rotate(-8deg); }
+      100% { opacity: 0; transform: scale(0.92) rotate(-8deg); }
+    }
+
+    .caret-mirror {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      visibility: hidden;
+      white-space: pre;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       7. PLAYGROUND CONTROL PANEL
+    ========================================================================= */
+    .controls-panel {
+      padding: 18px 20px;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .ctrl-block-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+    .ctrl-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+      transition: all 0.15s ease;
+    }
+    .mode-pill .cn {
+      font-family: var(--font-calligraphy);
+      font-size: 15px;
+      color: var(--gold);
+    }
+    .mode-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .mode-pill.active {
+      border-color: var(--crimson);
+      background: var(--crimson-soft);
+      color: var(--text);
+    }
+
+    .palette-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-dim);
+      transition: all 0.15s ease;
+    }
+    .palette-swatch.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--text);
+    }
+    .sw-dots { display: inline-flex; gap: 3px; }
+    .sw-dots span { width: 9px; height: 9px; border-radius: 50%; }
+
+    .sliders-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      gap: 16px;
+      align-items: end;
+    }
+    .slider-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+    .slider-head strong { color: var(--gold); }
+    input[type="range"].loong-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      outline: none;
+    }
+    input[type="range"].loong-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--bg-elev);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.55);
+      cursor: pointer;
+    }
+    .toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+    .toggle-btn .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+    .toggle-btn.active {
+      border-color: var(--gold);
+      color: var(--text);
+    }
+    .toggle-btn.active .dot {
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    /* =========================================================================
+       8. CODE BLOCKS, MINI VARIANTS & PROPS TABLE
+    ========================================================================= */
+    .code-card {
+      background: var(--code-bg);
+      color: #f3ece1;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .code-tabs { display: inline-flex; gap: 4px; }
+    .code-tab {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #a6998c;
+    }
+    .code-tab.active {
+      background: rgba(225, 29, 72, 0.22);
+      color: #fda4af;
+    }
+    .code-copy {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #f3ece1;
+    }
+    .code-copy:hover { border-color: var(--gold); color: var(--gold); }
+    pre.code-pre {
+      padding: 16px 18px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      overflow-x: auto;
+      max-height: 380px;
+    }
+
+    /* Live Mini Variants */
+    .variants-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .variant-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .variant-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+    }
+    .variant-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .variant-stage {
+      position: relative;
+      min-height: 256px;
+      padding: 22px 18px;
+      background: var(--bg-stage);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+    .variant-stage .particle-canvas { pointer-events: none; }
+    .pill-search-wrap {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px;
+      border-radius: 99px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-input);
+    }
+    .pill-search-wrap:focus-within { border-color: var(--jade); }
+    .chips-row {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+    }
+    .prompt-chip {
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-dim);
+      transition: all 0.15s ease;
+    }
+    .prompt-chip:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .scroll-textarea {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      min-height: 124px;
+      resize: none;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-input);
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text);
+      outline: none;
+    }
+    .scroll-textarea:focus { border-color: var(--crimson); }
+    .composer-foot {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Props Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    table.props-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    table.props-table th {
+      padding: 12px 16px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    table.props-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-dim);
+      vertical-align: top;
+    }
+    table.props-table tr:last-child td { border-bottom: none; }
+    .prop-name { font-family: var(--font-mono); font-weight: 600; color: var(--crimson); }
+    .type-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .def-val { font-family: var(--font-mono); font-size: 12px; color: var(--text); }
+
+    /* =========================================================================
+       9. MODALS (⌘K SEARCH + VARIANT CODE) & TOAST
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(10, 6, 7, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: 100%;
+      max-width: 580px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+    }
+    .cmd-input {
+      width: 100%;
+      padding: 15px 18px;
+      background: var(--bg-elev);
+      border: none;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+      outline: none;
+    }
+    .cmd-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cmd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--text-dim);
+      text-align: left;
+    }
+    .cmd-item:hover { background: var(--crimson-soft); color: var(--text); }
+    .cmd-tag { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); }
+
+    #toast-box {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 999;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    #toast-box.show { opacity: 1; transform: translateY(0); }
+
+    /* =========================================================================
+       10. RESPONSIVE BREAKPOINTS
+    ========================================================================= */
+    @media (max-width: 980px) {
+      .docs-shell { grid-template-columns: 1fr; }
+      .menu-toggle { display: inline-flex; }
+      .sidebar {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        bottom: 0;
+        width: 260px;
+        z-index: 110;
+        background: var(--bg-elev);
+        padding: 20px 16px;
+        border-right: 1px solid var(--border);
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sliders-row { grid-template-columns: 1fr 1fr; }
+      .variants-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .sliders-row { grid-template-columns: 1fr; }
+      .cn-vertical, .corner-fret { display: none; }
+      .stage-hud { left: 14px; right: 14px; }
+      .preview-stage { height: 370px; }
+      .nav-btn .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       STICKY TOP NAVBAR
+  ======================================================================= -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Sidebar">☰</button>
+        <a href="#overview" class="brand">
+          <span class="chop-seal" aria-hidden="true">龙</span>
+          <span class="brand-title">LoongUI</span>
+          <span class="brand-cn">龙韵UI</span>
+          <span class="ver-badge">v3.0.0</span>
+        </a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="open-cmd" class="nav-btn" title="Quick Jump (Cmd/Ctrl+K)">
+          <span class="hide-sm">Quick Jump</span>
+          <span class="kbd">⌘K</span>
+        </button>
+        <button id="sfx-nav-btn" class="nav-btn active" title="Toggle Guzheng Web Audio">
+          Guzheng SFX: ON
+        </button>
+        <button id="theme-toggle" class="nav-btn" title="Switch Theme">
+          Imperial Night
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       DOCS SHELL (LEFT SIDEBAR + MAIN COLUMN)
+  ======================================================================= -->
+  <div class="docs-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Documentation Navigation">
+      <div>
+        <div class="side-group-title">Documentation</div>
+        <nav class="side-nav" id="side-nav">
+          <a href="#overview" class="side-link active" data-spy="overview">Overview <span class="side-cn">概览</span></a>
+          <a href="#stage" class="side-link" data-spy="stage">Interactive Stage <span class="side-cn">演武台</span></a>
+          <a href="#integration" class="side-link" data-spy="integration">Standalone Code <span class="side-cn">接入</span></a>
+          <a href="#variants" class="side-link" data-spy="variants">Live Variants <span class="side-cn">变体</span></a>
+          <a href="#props-api" class="side-link" data-spy="props-api">Props API <span class="side-cn">接口</span></a>
+        </nav>
+      </div>
+
+      <div class="side-card">
+        <strong>ZERO DEPENDENCIES</strong>
+        Pure Vanilla HTML, CSS &amp; Canvas2D. Copy any snippet directly into your project—no npm packages required.
+      </div>
+    </aside>
+
+    <main class="main-col">
+
+      <!-- ===================================================================
+           SECTION 1: OVERVIEW
+      =================================================================== -->
+      <section id="overview" class="doc-section hero">
+        <div class="hero-eyebrow">CHINESE GUOCHAO &amp; IMPERIAL KINETIC INPUT · 龙韵华章</div>
+        <h1>Imperial craft meets <span>60fps kinetic</span> typography.</h1>
+        <p>
+          LoongUI transforms standard text inputs into living Chinese ink-and-lantern canvases. Every keystroke tracks your exact blinking caret to launch glowing Kongming sky lanterns, crackling firecrackers, jade dragons, auspicious clouds, Qinghua porcelain petals, or carved cinnabar seals—scored by a synthesized pentatonic Guzheng.
+        </p>
+        <div class="hero-badges">
+          <span class="meta-chip">6 Vector Particle Engines</span>
+          <span class="meta-chip">Exact Caret Tracking</span>
+          <span class="meta-chip">Web Audio Guzheng + Bianzhong</span>
+          <span class="meta-chip">High-DPI ResizeObserver</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 2: HERO CONTAINED COMPONENT PREVIEW STAGE
+      =================================================================== -->
+      <section id="stage" class="doc-section">
+        <div class="section-head">
+          <h2 class="section-title">Interactive Stage <span class="section-cn">演武台</span></h2>
+        </div>
+
+        <div class="stage-card">
+          <!-- Stage Toolbar -->
+          <div class="stage-toolbar">
+            <div class="tab-group" role="tablist">
+              <button class="tab-btn active" data-stage-tab="preview">Preview</button>
+              <button class="tab-btn" data-stage-tab="vanilla">Vanilla Drop-in</button>
+              <button class="tab-btn" data-stage-tab="react">React / TSX</button>
+            </div>
+            <button id="copy-stage-code" class="btn-primary">Copy Code</button>
+          </div>
+
+          <!-- TAB 1: LIVE PREVIEW -->
+          <div id="panel-preview" class="stage-panel active">
+            <div id="main-stage" class="preview-stage">
+              <div class="stage-bg-grid"></div>
+              <div id="stage-cloud-pattern" class="stage-cloud-pattern"></div>
+              <div id="stage-glow" class="stage-glow"></div>
+
+              <!-- Geometric Fretwork (回纹) Corner Ornaments -->
+              <svg class="corner-fret tl" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2 34V2h32M8 28V8h20v12H14v-6h8" />
+              </svg>
+              <svg class="corner-fret tr" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2 34V2h32M8 28V8h20v12H14v-6h8" />
+              </svg>
+              <svg class="corner-fret bl" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2 34V2h32M8 28V8h20v12H14v-6h8" />
+              </svg>
+              <svg class="corner-fret br" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2 34V2h32M8 28V8h20v12H14v-6h8" />
+              </svg>
+
+              <!-- Vertical Calligraphy Accent -->
+              <div class="cn-vertical">龙韵华章 · 动效输入</div>
+
+              <!-- Top HUD -->
+              <div class="stage-hud">
+                <div class="hud-group">
+                  <span class="hud-pill"><span class="hud-dot"></span><strong id="hud-mode">天灯 Sky Lanterns</strong></span>
+                  <span class="hud-pill">Particles: <strong id="hud-count">0</strong></span>
+                </div>
+                <div class="hud-group">
+                  <button id="auto-demo-btn" class="stage-act-btn">Auto-Type Demo</button>
+                  <button id="clear-main-btn" class="stage-act-btn">Clear</button>
+                </div>
+              </div>
+
+              <!-- High-DPI Canvas -->
+              <canvas id="main-canvas" class="particle-canvas"></canvas>
+
+              <!-- Centered Glassmorphic / Lacquer Input -->
+              <div class="input-shell">
+                <div class="loong-input-wrap">
+                  <span class="input-prefix-seal">龙</span>
+                  <input id="main-input" class="loong-input" type="text" placeholder="Type here... (Space = Hero • Backspace = Vortex • Enter = Seal)" autocomplete="off" />
+                  <button id="main-stamp-btn" class="stamp-action-btn" title="Send & Stamp Imperial Seal">Stamp 印</button>
+                </div>
+                <div class="input-hints">
+                  <span>Key = Burst + Guzheng</span>
+                  <span>•</span>
+                  <span>Space = Hero + Tanggu</span>
+                  <span>•</span>
+                  <span>Backspace = Taiji Vortex</span>
+                  <span>•</span>
+                  <span>Click Stage = Pop</span>
+                </div>
+              </div>
+
+              <!-- Animated Cinnabar Imperial Chop Seal -->
+              <div id="main-chop" class="imperial-chop">御印</div>
+            </div>
+
+            <!-- Playground Controls Panel -->
+            <div class="controls-panel">
+              <div class="ctrl-flex">
+                <div>
+                  <span class="ctrl-block-label">Particle Mode (6 Vector Engines)</span>
+                  <div class="pill-row" id="mode-pills">
+                    <button class="mode-pill active" data-mode="lanterns"><span class="cn">天灯</span>Sky Lanterns</button>
+                    <button class="mode-pill" data-mode="firecrackers"><span class="cn">爆竹</span>Firecracker Pops</button>
+                    <button class="mode-pill" data-mode="dragon"><span class="cn">墨龙</span>Jade &amp; Ink Dragon</button>
+                    <button class="mode-pill" data-mode="clouds"><span class="cn">祥云</span>Auspicious Clouds</button>
+                    <button class="mode-pill" data-mode="qinghua"><span class="cn">青花</span>Qinghua Porcelain</button>
+                    <button class="mode-pill" data-mode="hanzi"><span class="cn">印章</span>Hanzi &amp; Seals</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="ctrl-block-label">Color Palette</span>
+                  <div class="pill-row" id="palette-pills">
+                    <button class="palette-swatch active" data-palette="forbidden">
+                      <span class="sw-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></span>
+                      Forbidden Gold
+                    </button>
+                    <button class="palette-swatch" data-palette="qinghua">
+                      <span class="sw-dots"><span style="background:#1d4ed8"></span><span style="background:#3b82f6"></span><span style="background:#6366f1"></span></span>
+                      Qinghua Porcelain
+                    </button>
+                    <button class="palette-swatch" data-palette="jade">
+                      <span class="sw-dots"><span style="background:#059669"></span><span style="background:#34d399"></span><span style="background:#fde68a"></span></span>
+                      Celadon Jade
+                    </button>
+                    <button class="palette-swatch" data-palette="shanghai">
+                      <span class="sw-dots"><span style="background:#ff2a5f"></span><span style="background:#00f0ff"></span><span style="background:#ffd000"></span></span>
+                      Neo-Shanghai
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sliders-row">
+                <div class="slider-box">
+                  <div class="slider-head"><span>Burst Count</span><strong id="val-burst">6</strong></div>
+                  <input id="sl-burst" class="loong-range" type="range" min="2" max="14" step="1" value="6" />
+                </div>
+                <div class="slider-box">
+                  <div class="slider-head"><span>Lift &amp; Breeze</span><strong id="val-drift">1.0x</strong></div>
+                  <input id="sl-drift" class="loong-range" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
+                </div>
+                <div class="slider-box">
+                  <div class="slider-head"><span>Particle Scale</span><strong id="val-scale">1.0x</strong></div>
+                  <input id="sl-scale" class="loong-range" type="range" min="0.6" max="1.8" step="0.1" value="1.0" />
+                </div>
+                <div class="toggles-row">
+                  <button id="tog-cloud" class="toggle-btn active"><span class="dot"></span>Cloud Pattern</button>
+                  <button id="tog-glow" class="toggle-btn active"><span class="dot"></span>Ink Glow</button>
+                  <button id="tog-sfx" class="toggle-btn active"><span class="dot"></span>Guzheng SFX</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: DYNAMIC VANILLA DROP-IN -->
+          <div id="panel-vanilla" class="stage-panel">
+            <pre id="dynamic-vanilla-pre" class="code-pre" style="background:var(--code-bg); color:#f3ece1;"></pre>
+          </div>
+
+          <!-- TAB 3: DYNAMIC REACT / TSX -->
+          <div id="panel-react" class="stage-panel">
+            <pre id="dynamic-react-pre" class="code-pre" style="background:var(--code-bg); color:#f3ece1;"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 3: QUICK INTEGRATION (COPY-PASTE READY)
+      =================================================================== -->
+      <section id="integration" class="doc-section">
+        <div class="section-head">
+          <h2 class="section-title">Quick Integration (Copy-Paste Ready) <span class="section-cn">接入指南</span></h2>
+          <span class="meta-chip">Zero external packages — copy &amp; drop in</span>
+        </div>
+
+        <div class="code-card">
+          <div class="code-head">
+            <div class="code-tabs" id="integ-tabs">
+              <button class="code-tab active" data-integ="html">Standalone HTML</button>
+              <button class="code-tab" data-integ="vanilla">Vanilla JS Class</button>
+              <button class="code-tab" data-integ="react">React Component</button>
+            </div>
+            <button id="copy-integ-btn" class="code-copy">Copy</button>
+          </div>
+          <pre id="integ-pre" class="code-pre"></pre>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 4: LIVE MINI VARIANTS
+      =================================================================== -->
+      <section id="variants" class="doc-section">
+        <div class="section-head">
+          <h2 class="section-title">Live Mini Variants <span class="section-cn">实用变体</span></h2>
+        </div>
+
+        <div class="variants-grid">
+          <!-- Variant A: Tea House Search Bar -->
+          <div class="variant-card">
+            <div class="variant-head">
+              <span class="variant-title">Tea House Search Bar <span class="section-cn" style="font-size:15px;">茶馆搜寻</span></span>
+              <button class="code-copy" style="color:var(--text-dim); border-color:var(--border-strong);" data-var-code="teahouse">[ &lt;&gt; Copy Code ]</button>
+            </div>
+            <div id="tea-stage" class="variant-stage">
+              <canvas id="tea-canvas" class="particle-canvas"></canvas>
+              <div class="pill-search-wrap">
+                <span style="font-family:var(--font-calligraphy); font-size:18px; color:var(--jade);">茶</span>
+                <input id="tea-input" class="loong-input" type="text" placeholder="Search imperial archives..." autocomplete="off" />
+              </div>
+              <div class="chips-row">
+                <button class="prompt-chip" data-tea-chip="Dragon Well">Dragon Well</button>
+                <button class="prompt-chip" data-tea-chip="Forbidden City">Forbidden City</button>
+                <button class="prompt-chip" data-tea-chip="Porcelain">Porcelain</button>
+                <button class="prompt-chip" data-tea-chip="Silk Road">Silk Road</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Variant B: Imperial Scroll Composer -->
+          <div class="variant-card">
+            <div class="variant-head">
+              <span class="variant-title">Imperial Scroll Composer <span class="section-cn" style="font-size:15px;">锦书传信</span></span>
+              <button class="code-copy" style="color:var(--text-dim); border-color:var(--border-strong);" data-var-code="scroll">[ &lt;&gt; Copy Code ]</button>
+            </div>
+            <div id="scroll-stage" class="variant-stage">
+              <canvas id="scroll-canvas" class="particle-canvas"></canvas>
+              <textarea id="scroll-input" class="scroll-textarea" placeholder="Compose your imperial dispatch..."></textarea>
+              <div class="composer-foot">
+                <span id="scroll-char-count">0 chars · Sky Lanterns</span>
+                <button id="release-lanterns-btn" class="stamp-action-btn">Release Lanterns (传书)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 5: PROPS & CONFIGURATION API
+      =================================================================== -->
+      <section id="props-api" class="doc-section">
+        <div class="section-head">
+          <h2 class="section-title">Props &amp; Configuration API <span class="section-cn">配置接口</span></h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="props-table">
+            <thead>
+              <tr>
+                <th>Option / Prop</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="prop-name">mode</td>
+                <td><span class="type-badge">'lanterns' | 'firecrackers' | 'dragon' | 'clouds' | 'qinghua' | 'hanzi'</span></td>
+                <td class="def-val">'lanterns'</td>
+                <td>Selects one of the 6 pure Canvas2D Chinese vector particle engines.</td>
+              </tr>
+              <tr>
+                <td class="prop-name">palette</td>
+                <td><span class="type-badge">'forbidden' | 'qinghua' | 'jade' | 'shanghai'</span></td>
+                <td class="def-val">'forbidden'</td>
+                <td>Applies a curated Guochao or imperial color palette to all particles.</td>
+              </tr>
+              <tr>
+                <td class="prop-name">burstCount</td>
+                <td><span class="type-badge">number (2–14)</span></td>
+                <td class="def-val">6</td>
+                <td>Number of vector particles emitted at the exact caret per keystroke.</td>
+              </tr>
+              <tr>
+                <td class="prop-name">driftSpeed</td>
+                <td><span class="type-badge">number (0.2–2.5)</span></td>
+                <td class="def-val">1.0</td>
+                <td>Multiplier for upward lantern lift, firecracker velocity, and breeze drift.</td>
+              </tr>
+              <tr>
+                <td class="prop-name">scale</td>
+                <td><span class="type-badge">number (0.6–1.8)</span></td>
+                <td class="def-val">1.0</td>
+                <td>Global visual scale factor for all rendered vector shapes and calligraphy.</td>
+              </tr>
+              <tr>
+                <td class="prop-name">enableAudio</td>
+                <td><span class="type-badge">boolean</span></td>
+                <td class="def-val">true</td>
+                <td>Enables Web Audio pentatonic Guzheng, Tanggu drum, and Bianzhong bell SFX.</td>
+              </tr>
+              <tr>
+                <td class="prop-name">sealOnEnter</td>
+                <td><span class="type-badge">boolean</span></td>
+                <td class="def-val">true</td>
+                <td>Stamps an animated glowing cinnabar Imperial Chop Seal on Enter or Stamp click.</td>
+              </tr>
+              <tr>
+                <td class="prop-name">showCloudGrid</td>
+                <td><span class="type-badge">boolean</span></td>
+                <td class="def-val">true</td>
+                <td>Displays the subtle Auspicious Cloud (祥云) SVG background pattern inside the stage.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Offscreen Caret Measurement Mirror -->
+  <span id="caret-mirror" class="caret-mirror"></span>
+
+  <!-- ⌘K Quick-Jump Modal -->
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Quick Jump">
+    <div class="modal-panel">
+      <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to section, switch particle mode, or toggle theme..." autocomplete="off" />
+      <div id="cmd-list" class="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Variant Code Modal -->
+  <div id="var-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Variant Code">
+    <div class="modal-panel" style="max-width:640px;">
+      <div class="code-head" style="background:var(--bg-elev); border-bottom:1px solid var(--border);">
+        <span id="var-modal-title" style="font-family:var(--font-display); font-weight:700; font-size:14px;">Variant Code</span>
+        <div style="display:flex; gap:8px;">
+          <button id="copy-var-modal" class="btn-primary" style="padding:5px 12px; font-size:12px;">Copy Code</button>
+          <button id="close-var-modal" class="stage-act-btn">✕</button>
+        </div>
+      </div>
+      <pre id="var-modal-pre" class="code-pre" style="background:var(--code-bg); color:#f3ece1;"></pre>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box">Copied to clipboard!</div>
+
+  <!-- =======================================================================
+       PURE VANILLA JAVASCRIPT: WEB AUDIO, 6 VECTOR ENGINES, CARET TRACKER
+  ======================================================================= -->
+  <script>
+    (() => {
+      /* ---------------------------------------------------------------------
+         1. PALETTES, LABELS & STATE
+      --------------------------------------------------------------------- */
+      const PALETTES = {
+        forbidden: ['#ef4444', '#f59e0b', '#fbbf24', '#10b981'],
+        qinghua: ['#1d4ed8', '#3b82f6', '#e2e8f0', '#6366f1'],
+        jade: ['#059669', '#34d399', '#fde68a', '#334155'],
+        shanghai: ['#ff2a5f', '#00f0ff', '#ffd000', '#c026d3']
+      };
+
+      const MODE_LABELS = {
+        lanterns: '天灯 Sky Lanterns',
+        firecrackers: '爆竹 Firecracker Pops',
+        dragon: '墨龙 Jade & Ink Dragon',
+        clouds: '祥云 Auspicious Clouds',
+        qinghua: '青花 Qinghua Porcelain',
+        hanzi: '印章 Hanzi & Seals'
+      };
+
+      const HANZI_POOL = ['龙', '福', '云', '玉', '春', '风', '光', '梦', '华', '韵'];
+      const SEAL_POOL = ['印', '吉', '祥'];
+
+      const state = {
+        mode: 'lanterns',
+        palette: 'forbidden',
+        burstCount: 6,
+        driftSpeed: 1.0,
+        scale: 1.0,
+        showCloudGrid: true,
+        inkGlow: true,
+        enableAudio: true,
+        theme: 'dark',
+        stageTab: 'preview'
+      };
+
+      /* ---------------------------------------------------------------------
+         2. TOAST & CLIPBOARD HELPER (ZERO ALERT())
+      --------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toast-box');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function copyToClipboard(text, msg = 'Copied to clipboard!') {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+
+      /* ---------------------------------------------------------------------
+         3. PROCEDURAL WEB AUDIO: GUZHENG, TANGGU DRUM, BIANZHONG CHIME
+            D Pentatonic: D4, E4, F#4, A4, B4, D5, E5, F#5, A5
+      --------------------------------------------------------------------- */
+      const GUZHENG_SCALE = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25, 739.99, 880.00];
+      let noteIdx = 0;
+      let audioCtx = null;
+
+      function getCtx() {
+        if (!state.enableAudio) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playGuzheng() {
+        const ctx = getCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const freq = GUZHENG_SCALE[noteIdx % GUZHENG_SCALE.length];
+          noteIdx++;
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc1.type = 'triangle';
+          osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, now);
+          osc2.frequency.setValueAtTime(freq * 2, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.055, now + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(ctx.destination);
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 0.36);
+          osc2.stop(now + 0.36);
+        } catch (_) {}
+      }
+
+      function playTanggu() {
+        const ctx = getCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(132, now);
+          osc.frequency.exponentialRampToValueAtTime(52, now + 0.28);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } catch (_) {}
+      }
+
+      function playBianzhong() {
+        const ctx = getCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          [440, 880, 1318.5].forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            gain.gain.setValueAtTime(0.05 / (idx + 1), now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45 - idx * 0.25);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 1.5);
+          });
+        } catch (_) {}
+      }
+
+      function playPopCrack() {
+        const ctx = getCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(760 + Math.random() * 480, now);
+          osc.frequency.exponentialRampToValueAtTime(1500, now + 0.06);
+          gain.gain.setValueAtTime(0.03, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } catch (_) {}
+      }
+
+      /* ---------------------------------------------------------------------
+         4. EXACT CARET COORDINATE TRACKING (INPUT & TEXTAREA)
+      --------------------------------------------------------------------- */
+      const mirror = document.getElementById('caret-mirror');
+
+      function getCaretPosition(el, stageEl) {
+        const sRect = stageEl.getBoundingClientRect();
+        const iRect = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        const pos = el.selectionStart || 0;
+
+        if (el.tagName === 'TEXTAREA') {
+          mirror.style.whiteSpace = 'pre-wrap';
+          mirror.style.wordWrap = 'break-word';
+          mirror.style.width = iRect.width + 'px';
+          mirror.style.padding = cs.padding;
+          mirror.style.font = cs.font;
+          mirror.style.lineHeight = cs.lineHeight;
+          mirror.textContent = el.value.slice(0, pos);
+          const span = document.createElement('span');
+          span.textContent = '|';
+          mirror.appendChild(span);
+          const mRect = mirror.getBoundingClientRect();
+          const spRect = span.getBoundingClientRect();
+          const rx = spRect.left - mRect.left;
+          const ry = spRect.top - mRect.top - el.scrollTop;
+          return {
+            x: Math.max(18, Math.min(sRect.width - 18, iRect.left - sRect.left + rx)),
+            y: Math.max(18, Math.min(sRect.height - 18, iRect.top - sRect.top + ry + 12))
+          };
+        } else {
+          mirror.style.whiteSpace = 'pre';
+          mirror.style.width = 'auto';
+          mirror.style.padding = '0';
+          mirror.style.font = cs.font;
+          mirror.textContent = el.value.slice(0, pos);
+          const textW = mirror.getBoundingClientRect().width;
+          const padL = parseFloat(cs.paddingLeft) || 0;
+          const rawX = iRect.left - sRect.left + padL + textW - el.scrollLeft;
+          return {
+            x: Math.max(iRect.left - sRect.left + 12, Math.min(iRect.right - sRect.left - 12, rawX)),
+            y: iRect.top - sRect.top + iRect.height * 0.5
+          };
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         5. 60FPS LOONG PARTICLE ENGINE (CAPPED AT 280 PARTICLES PER CANVAS)
+      --------------------------------------------------------------------- */
+      const MAX_PARTICLES = 280;
+
+      class LoongParticleEngine {
+        constructor(canvas, stage, getCfg) {
+          this.canvas = canvas;
+          this.stage = stage;
+          this.ctx = canvas.getContext('2d');
+          this.getCfg = getCfg;
+          this.particles = [];
+          this.rings = [];
+          this.breezeX = 0;
+          this.w = 320;
+          this.h = 320;
+          this.resize();
+
+          if (window.ResizeObserver) {
+            new ResizeObserver(() => this.resize()).observe(stage);
+          } else {
+            window.addEventListener('resize', () => this.resize());
+          }
+          requestAnimationFrame(() => this.loop());
+        }
+
+        resize() {
+          const rect = this.stage.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          this.w = Math.max(100, rect.width);
+          this.h = Math.max(100, rect.height);
+          this.canvas.width = this.w * dpr;
+          this.canvas.height = this.h * dpr;
+          this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        pickColor() {
+          const list = PALETTES[this.getCfg().palette] || PALETTES.forbidden;
+          return list[Math.floor(Math.random() * list.length)];
+        }
+
+        pushParticle(p) {
+          if (this.particles.length >= MAX_PARTICLES) this.particles.shift();
+          this.particles.push(p);
+        }
+
+        addRing(x, y, maxR, color) {
+          this.rings.push({ x, y, r: 4, maxR, color, life: 0, maxLife: 24 });
+        }
+
+        spawnBurst(x, y, isHero = false, overrideMode = null) {
+          const cfg = this.getCfg();
+          const mode = overrideMode || cfg.mode;
+          const count = isHero ? Math.max(3, Math.round(cfg.burstCount * 0.75)) : cfg.burstCount;
+          const drift = cfg.driftSpeed;
+          const scale = cfg.scale * (isHero ? 1.55 : 1);
+
+          this.addRing(x, y, (isHero ? 64 : 26) * cfg.scale, this.pickColor());
+
+          for (let i = 0; i < count; i++) {
+            const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.4;
+            const spd = (1.5 + Math.random() * 2.4) * drift;
+            const color = this.pickColor();
+
+            if (mode === 'lanterns') {
+              this.pushParticle({
+                kind: 'lantern',
+                x, y,
+                vx: (Math.random() - 0.5) * 1.4 * drift,
+                vy: -(1.0 + Math.random() * 1.4) * drift,
+                color,
+                size: (11 + Math.random() * 5) * scale,
+                sway: Math.random() * Math.PI * 2,
+                life: 0,
+                maxLife: 88 + Math.random() * 44
+              });
+            } else if (mode === 'firecrackers') {
+              this.pushParticle({
+                kind: 'rocket',
+                x, y,
+                vx: Math.cos(ang) * spd * 1.25,
+                vy: Math.sin(ang) * spd * 1.35 - 1.1,
+                color: i % 2 === 0 ? '#ef4444' : color,
+                size: (3.2 + Math.random() * 2) * scale,
+                life: 0,
+                maxLife: 15 + Math.floor(Math.random() * 14),
+                trail: []
+              });
+            } else if (mode === 'dragon') {
+              const sub = i % 3 === 0 ? 'pearl' : (i % 3 === 1 ? 'scale' : 'ink-wisp');
+              this.pushParticle({
+                kind: sub,
+                x, y,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd - 0.6,
+                color: sub === 'pearl' ? '#f59e0b' : (sub === 'scale' ? '#10b981' : color),
+                size: (sub === 'pearl' ? 7 : 8 + Math.random() * 5) * scale,
+                rot: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.14,
+                life: 0,
+                maxLife: 66 + Math.random() * 34
+              });
+            } else if (mode === 'clouds') {
+              const isCloud = i % 2 === 0;
+              this.pushParticle({
+                kind: isCloud ? 'cloud' : 'ribbon',
+                x, y,
+                vx: (0.7 + Math.random() * 1.4) * drift * (Math.random() < 0.5 ? 1 : -1),
+                vy: -(0.5 + Math.random() * 1.1) * drift,
+                color,
+                size: (12 + Math.random() * 6) * scale,
+                phase: Math.random() * Math.PI * 2,
+                life: 0,
+                maxLife: 80 + Math.random() * 36
+              });
+            } else if (mode === 'qinghua') {
+              const isLotus = i % 2 === 0;
+              this.pushParticle({
+                kind: isLotus ? 'lotus' : 'shard',
+                x, y,
+                vx: Math.cos(ang) * spd * 0.9,
+                vy: Math.sin(ang) * spd * 0.85 - 0.7,
+                color: i % 3 === 0 ? '#1d4ed8' : color,
+                size: (9 + Math.random() * 5) * scale,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.14,
+                life: 0,
+                maxLife: 68 + Math.random() * 32
+              });
+            } else {
+              // hanzi & seals
+              const isSeal = isHero || (i === 0 && Math.random() < 0.55);
+              this.pushParticle({
+                kind: isSeal ? 'seal' : 'hanzi',
+                x, y,
+                vx: Math.cos(ang) * spd * 0.85,
+                vy: Math.sin(ang) * spd * 0.85 - 0.8,
+                color: isSeal ? '#e11d48' : color,
+                char: isSeal ? SEAL_POOL[Math.floor(Math.random() * SEAL_POOL.length)] : HANZI_POOL[Math.floor(Math.random() * HANZI_POOL.length)],
+                size: (isSeal ? 17 : 16 + Math.random() * 5) * scale,
+                rot: (Math.random() - 0.5) * 0.4,
+                life: 0,
+                maxLife: 66 + Math.random() * 30
+              });
+            }
+          }
+        }
+
+        popParticle(p) {
+          const cfg = this.getCfg();
+          this.addRing(p.x, p.y, 34 * cfg.scale, p.color);
+          playPopCrack();
+          const n = p.kind === 'rocket' ? 11 : 7;
+          for (let i = 0; i < n; i++) {
+            const a = (Math.PI * 2 * i) / n + Math.random() * 0.25;
+            const s = (1.5 + Math.random() * 2.4) * cfg.driftSpeed;
+            this.pushParticle({
+              kind: i % 3 === 0 && p.kind === 'rocket' ? 'confetti' : 'spark',
+              x: p.x, y: p.y,
+              vx: Math.cos(a) * s,
+              vy: Math.sin(a) * s,
+              color: i % 2 === 0 ? p.color : '#fbbf24',
+              size: (2.4 + Math.random() * 2) * cfg.scale,
+              rot: Math.random() * Math.PI,
+              life: 0,
+              maxLife: 24 + Math.random() * 14
+            });
+          }
+        }
+
+        taijiVortex(x, y) {
+          for (const p of this.particles) {
+            const dx = x - p.x;
+            const dy = y - p.y;
+            const d = Math.hypot(dx, dy);
+            if (d < 200 && d > 4) {
+              // Pull inward with slight tangential swirl
+              p.vx += (dx / d) * 1.4 - (dy / d) * 0.65;
+              p.vy += (dy / d) * 1.4 + (dx / d) * 0.65;
+            }
+          }
+          this.addRing(x, y, 28, '#e11d48');
+        }
+
+        clickAt(x, y) {
+          let hit = 0;
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            if (Math.hypot(p.x - x, p.y - y) < 42) {
+              this.popParticle(p);
+              this.particles.splice(i, 1);
+              hit++;
+            }
+          }
+          if (hit === 0) {
+            this.spawnBurst(x, y, false);
+            playPopCrack();
+          }
+        }
+
+        loop() {
+          const ctx = this.ctx;
+          const cfg = this.getCfg();
+          const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+          ctx.clearRect(0, 0, this.w, this.h);
+
+          // Rings
+          for (let i = this.rings.length - 1; i >= 0; i--) {
+            const r = this.rings[i];
+            r.life++;
+            if (r.life >= r.maxLife) { this.rings.splice(i, 1); continue; }
+            const t = r.life / r.maxLife;
+            const rad = r.r + (r.maxR - r.r) * (1 - Math.pow(1 - t, 3));
+            ctx.save();
+            ctx.globalAlpha = (1 - t) * 0.78;
+            ctx.strokeStyle = isLight && r.color === '#e2e8f0' ? '#1d4ed8' : r.color;
+            ctx.lineWidth = 2 * (1 - t) + 0.6;
+            ctx.beginPath();
+            ctx.arc(r.x, r.y, rad, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Particles
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            p.life++;
+            if (p.life >= p.maxLife) {
+              if (p.kind === 'rocket' || p.kind === 'lantern') this.popParticle(p);
+              this.particles.splice(i, 1);
+              continue;
+            }
+            const t = p.life / p.maxLife;
+            const alpha = t < 0.14 ? t / 0.14 : 1 - (t - 0.14) / 0.86;
+
+            // Physics update
+            p.vx += this.breezeX * 0.045;
+            if (p.kind === 'lantern') {
+              p.sway += 0.08;
+              p.vx += Math.sin(p.sway) * 0.03;
+            } else if (p.kind === 'rocket') {
+              p.trail.push({ x: p.x, y: p.y });
+              if (p.trail.length > 6) p.trail.shift();
+              p.vy += 0.045;
+            } else if (p.kind === 'spark' || p.kind === 'confetti') {
+              p.vy += 0.065 * cfg.driftSpeed;
+              p.vx *= 0.97;
+            } else if (p.kind === 'lotus' || p.kind === 'shard') {
+              p.vy += 0.025 * cfg.driftSpeed;
+              p.rot += p.vrot;
+            } else if (p.kind === 'scale' || p.kind === 'ink-wisp') {
+              p.rot += p.spin;
+              p.vx *= 0.985;
+            }
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+            const drawColor = (isLight && (p.color === '#e2e8f0' || p.color === '#fde68a')) ? '#1d4ed8' : p.color;
+            ctx.fillStyle = drawColor;
+            ctx.strokeStyle = isLight ? 'rgba(28,25,23,0.45)' : 'rgba(255,255,255,0.28)';
+
+            if (p.kind === 'lantern') {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(Math.sin(p.sway) * 0.12);
+              const s = p.size;
+              // Tapered Kongming paper lantern
+              ctx.beginPath();
+              ctx.moveTo(-s * 0.45, -s * 0.65);
+              ctx.quadraticCurveTo(0, -s * 0.95, s * 0.45, -s * 0.65);
+              ctx.lineTo(s * 0.3, s * 0.55);
+              ctx.lineTo(-s * 0.3, s * 0.55);
+              ctx.closePath();
+              ctx.fill();
+              if (isLight) { ctx.lineWidth = 1; ctx.stroke(); }
+              // Inner flickering flame core
+              ctx.fillStyle = '#fef08a';
+              ctx.beginPath();
+              ctx.arc(0, s * 0.25, s * 0.18, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (p.kind === 'rocket') {
+              ctx.beginPath();
+              p.trail.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+              ctx.strokeStyle = '#fbbf24';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (p.kind === 'spark') {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size * (1 - t * 0.35), 0, Math.PI * 2);
+              ctx.fill();
+            } else if (p.kind === 'confetti') {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot + p.life * 0.18);
+              ctx.fillRect(-p.size, -p.size * 0.5, p.size * 2, p.size);
+            } else if (p.kind === 'pearl') {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath();
+              ctx.arc(p.x - p.size * 0.3, p.y - p.size * 0.3, p.size * 0.28, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (p.kind === 'scale') {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              const s = p.size;
+              ctx.beginPath();
+              ctx.moveTo(0, -s);
+              ctx.lineTo(s * 0.72, 0);
+              ctx.lineTo(0, s * 0.85);
+              ctx.lineTo(-s * 0.72, 0);
+              ctx.closePath();
+              ctx.fill();
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            } else if (p.kind === 'ink-wisp') {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.strokeStyle = drawColor;
+              ctx.lineWidth = 2.4;
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 0.65, 0, Math.PI * 1.35);
+              ctx.stroke();
+            } else if (p.kind === 'cloud') {
+              ctx.translate(p.x, p.y);
+              const s = p.size * 0.45;
+              ctx.strokeStyle = drawColor;
+              ctx.lineWidth = 2;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.arc(-s * 0.6, 0, s * 0.55, Math.PI * 0.5, Math.PI * 1.9);
+              ctx.arc(s * 0.25, -s * 0.2, s * 0.65, Math.PI, Math.PI * 2.15);
+              ctx.lineTo(s * 1.4, s * 0.45);
+              ctx.stroke();
+            } else if (p.kind === 'ribbon') {
+              ctx.translate(p.x, p.y);
+              ctx.strokeStyle = drawColor;
+              ctx.lineWidth = 1.8;
+              ctx.beginPath();
+              ctx.moveTo(-p.size, 0);
+              ctx.quadraticCurveTo(0, Math.sin(p.phase + p.life * 0.15) * p.size * 0.7, p.size, 0);
+              ctx.stroke();
+            } else if (p.kind === 'lotus') {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              const s = p.size;
+              ctx.beginPath();
+              ctx.moveTo(0, -s * 0.8);
+              ctx.quadraticCurveTo(s * 0.75, 0, 0, s * 0.8);
+              ctx.quadraticCurveTo(-s * 0.75, 0, 0, -s * 0.8);
+              ctx.fill();
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            } else if (p.kind === 'shard') {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              const s = p.size * 0.6;
+              ctx.beginPath();
+              ctx.moveTo(0, -s);
+              ctx.lineTo(s, s * 0.5);
+              ctx.lineTo(-s * 0.8, s * 0.8);
+              ctx.closePath();
+              ctx.fill();
+            } else if (p.kind === 'seal') {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              const s = p.size;
+              ctx.strokeStyle = '#e11d48';
+              ctx.fillStyle = '#e11d48';
+              ctx.lineWidth = 1.7;
+              ctx.strokeRect(-s / 2, -s / 2, s, s);
+              ctx.font = `400 ${Math.round(s * 0.78)}px "Ma Shan Zheng", serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(p.char, 0, 1);
+            } else if (p.kind === 'hanzi') {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.font = `400 ${Math.round(p.size)}px "Ma Shan Zheng", serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(p.char, 0, 0);
+            }
+
+            ctx.restore();
+          }
+
+          this.breezeX *= 0.92;
+          requestAnimationFrame(() => this.loop());
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         6. MAIN STAGE ENGINE & INTERACTION
+      --------------------------------------------------------------------- */
+      const mainStage = document.getElementById('main-stage');
+      const mainCanvas = document.getElementById('main-canvas');
+      const mainInput = document.getElementById('main-input');
+      const mainChop = document.getElementById('main-chop');
+      const hudMode = document.getElementById('hud-mode');
+      const hudCount = document.getElementById('hud-count');
+
+      const mainEngine = new LoongParticleEngine(mainCanvas, mainStage, () => state);
+      setInterval(() => { hudCount.textContent = mainEngine.particles.length; }, 220);
+
+      function stampImperialSeal() {
+        const rect = mainStage.getBoundingClientRect();
+        mainEngine.spawnBurst(rect.width * 0.5, rect.height * 0.45, true);
+        mainChop.classList.remove('stamped');
+        void mainChop.offsetWidth;
+        mainChop.classList.add('stamped');
+        playBianzhong();
+        showToast('Message Sealed · 印鉴已成');
+      }
+
+      mainInput.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const pos = getCaretPosition(mainInput, mainStage);
+        if (e.key === ' ') {
+          mainEngine.spawnBurst(pos.x, pos.y, true);
+          playTanggu();
+        } else if (e.key === 'Backspace') {
+          mainEngine.taijiVortex(pos.x, pos.y);
+          playPopCrack();
+        } else if (e.key === 'Enter') {
+          stampImperialSeal();
+        } else if (e.key.length === 1) {
+          mainEngine.spawnBurst(pos.x, pos.y, false);
+          playGuzheng();
+        }
+      });
+
+      document.getElementById('main-stamp-btn').addEventListener('click', stampImperialSeal);
+
+      let lastMX = null;
+      mainStage.addEventListener('mousemove', (e) => {
+        if (lastMX !== null) mainEngine.breezeX = Math.max(-2.5, Math.min(2.5, (e.clientX - lastMX) * 0.14));
+        lastMX = e.clientX;
+      });
+      mainCanvas.addEventListener('click', (e) => {
+        const r = mainCanvas.getBoundingClientRect();
+        mainEngine.clickAt(e.clientX - r.left, e.clientY - r.top);
+      });
+
+      // Auto-Type Demo
+      let demoTimer = null;
+      const DEMO_TEXT = 'Lanterns rise above the Forbidden City — 龙韵华章';
+      document.getElementById('auto-demo-btn').addEventListener('click', () => {
+        clearInterval(demoTimer);
+        mainInput.value = '';
+        mainInput.focus();
+        let i = 0;
+        demoTimer = setInterval(() => {
+          if (i >= DEMO_TEXT.length) {
+            clearInterval(demoTimer);
+            stampImperialSeal();
+            return;
+          }
+          const ch = DEMO_TEXT[i++];
+          mainInput.value += ch;
+          const pos = getCaretPosition(mainInput, mainStage);
+          mainEngine.spawnBurst(pos.x, pos.y, ch === ' ');
+          if (ch === ' ') playTanggu(); else playGuzheng();
+        }, 80);
+      });
+      document.getElementById('clear-main-btn').addEventListener('click', () => {
+        clearInterval(demoTimer);
+        mainInput.value = '';
+        mainInput.focus();
+      });
+
+      /* ---------------------------------------------------------------------
+         7. PLAYGROUND CONTROLS & DYNAMIC CODE SYNC
+      --------------------------------------------------------------------- */
+      const dynVanillaPre = document.getElementById('dynamic-vanilla-pre');
+      const dynReactPre = document.getElementById('dynamic-react-pre');
+
+      function updateDynamicSnippets() {
+        dynVanillaPre.textContent = `<!-- Zero-dependency LoongUI Drop-In -->
+<div id="loong-stage" style="position:relative; height:320px;">
+  <canvas id="loong-canvas" style="position:absolute; inset:0; width:100%; height:100%;"></canvas>
+  <input id="loong-input" placeholder="Type here..." />
+</div>
+<script>
+  const engine = new LoongParticleEngine(
+    document.getElementById('loong-canvas'),
+    document.getElementById('loong-stage'),
+    () => ({
+      mode: '${state.mode}',
+      palette: '${state.palette}',
+      burstCount: ${state.burstCount},
+      driftSpeed: ${state.driftSpeed.toFixed(1)},
+      scale: ${state.scale.toFixed(1)},
+      enableAudio: ${state.enableAudio}
+    })
+  );
+<\/script>`;
+
+        dynReactPre.textContent = `import { LoongInput } from './components/LoongInput';
+
+export function ImperialDemo() {
+  return (
+    <LoongInput
+      mode="${state.mode}"
+      palette="${state.palette}"
+      burstCount={${state.burstCount}}
+      driftSpeed={${state.driftSpeed.toFixed(1)}}
+      scale={${state.scale.toFixed(1)}}
+      enableAudio={${state.enableAudio}}
+      showCloudGrid={${state.showCloudGrid}}
+      sealOnEnter
+      onSeal={(text) => console.log('Sealed:', text)}
+    />
+  );
+}`;
+      }
+      updateDynamicSnippets();
+
+      // Stage Tabs
+      document.querySelectorAll('[data-stage-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.stageTab = btn.dataset.stageTab;
+          document.querySelectorAll('[data-stage-tab]').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+          document.getElementById('panel-' + state.stageTab).classList.add('active');
+        });
+      });
+
+      document.getElementById('copy-stage-code').addEventListener('click', () => {
+        copyToClipboard(state.stageTab === 'react' ? dynReactPre.textContent : dynVanillaPre.textContent);
+      });
+
+      function setMode(mode) {
+        state.mode = mode;
+        hudMode.textContent = MODE_LABELS[mode];
+        document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+        updateDynamicSnippets();
+        const r = mainStage.getBoundingClientRect();
+        mainEngine.spawnBurst(r.width * 0.5, r.height * 0.48, true);
+        playGuzheng();
+      }
+      document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+      document.querySelectorAll('[data-palette]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.palette = b.dataset.palette;
+          document.querySelectorAll('[data-palette]').forEach(x => x.classList.toggle('active', x === b));
+          updateDynamicSnippets();
+          playPopCrack();
+        });
+      });
+
+      document.getElementById('sl-burst').addEventListener('input', (e) => {
+        state.burstCount = Number(e.target.value);
+        document.getElementById('val-burst').textContent = state.burstCount;
+        updateDynamicSnippets();
+      });
+      document.getElementById('sl-drift').addEventListener('input', (e) => {
+        state.driftSpeed = Number(e.target.value);
+        document.getElementById('val-drift').textContent = state.driftSpeed.toFixed(1) + 'x';
+        updateDynamicSnippets();
+      });
+      document.getElementById('sl-scale').addEventListener('input', (e) => {
+        state.scale = Number(e.target.value);
+        document.getElementById('val-scale').textContent = state.scale.toFixed(1) + 'x';
+        updateDynamicSnippets();
+      });
+
+      document.getElementById('tog-cloud').addEventListener('click', function () {
+        state.showCloudGrid = !state.showCloudGrid;
+        this.classList.toggle('active', state.showCloudGrid);
+        document.getElementById('stage-cloud-pattern').classList.toggle('off', !state.showCloudGrid);
+        updateDynamicSnippets();
+      });
+      document.getElementById('tog-glow').addEventListener('click', function () {
+        state.inkGlow = !state.inkGlow;
+        this.classList.toggle('active', state.inkGlow);
+        document.getElementById('stage-glow').classList.toggle('off', !state.inkGlow);
+      });
+
+      const sfxNavBtn = document.getElementById('sfx-nav-btn');
+      const togSfxBtn = document.getElementById('tog-sfx');
+      function toggleAudio() {
+        state.enableAudio = !state.enableAudio;
+        sfxNavBtn.classList.toggle('active', state.enableAudio);
+        sfxNavBtn.textContent = state.enableAudio ? 'Guzheng SFX: ON' : 'Guzheng SFX: OFF';
+        togSfxBtn.classList.toggle('active', state.enableAudio);
+        updateDynamicSnippets();
+        if (state.enableAudio) playGuzheng();
+      }
+      sfxNavBtn.addEventListener('click', toggleAudio);
+      togSfxBtn.addEventListener('click', toggleAudio);
+
+      const themeBtn = document.getElementById('theme-toggle');
+      function toggleTheme() {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        themeBtn.textContent = state.theme === 'dark' ? 'Imperial Night' : 'Porcelain Xuan';
+      }
+      themeBtn.addEventListener('click', toggleTheme);
+
+      /* ---------------------------------------------------------------------
+         8. QUICK INTEGRATION TABS
+      --------------------------------------------------------------------- */
+      const INTEG_SNIPPETS = {
+        html: `<!-- Drop directly into any HTML file (zero external packages) -->
+<div class="loong-box" style="position:relative; height:320px;">
+  <canvas id="my-loong-canvas" style="position:absolute; inset:0; width:100%; height:100%;"></canvas>
+  <input id="my-loong-input" type="text" placeholder="Type to launch lanterns..." />
+</div>`,
+        vanilla: `// Attach LoongParticleEngine to any input + canvas pair
+const engine = new LoongParticleEngine(canvasEl, containerEl, () => ({
+  mode: 'lanterns',
+  palette: 'forbidden',
+  burstCount: 6,
+  driftSpeed: 1.0,
+  scale: 1.0
+}));
+
+inputEl.addEventListener('keydown', (e) => {
+  if (e.key.length === 1) {
+    const pos = getCaretPosition(inputEl, containerEl);
+    engine.spawnBurst(pos.x, pos.y, e.key === ' ');
+  }
+});`,
+        react: `import { useEffect, useRef } from 'react';
+
+export function LoongInput({ mode = 'lanterns', palette = 'forbidden' }) {
+  const stageRef = useRef(null);
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const engine = new LoongParticleEngine(canvasRef.current, stageRef.current, () => ({
+      mode, palette, burstCount: 6, driftSpeed: 1.0, scale: 1.0
+    }));
+    // Bind keydown to engine.spawnBurst(x, y)
+  }, [mode, palette]);
+
+  return (
+    <div ref={stageRef} className="relative h-80 rounded-2xl overflow-hidden">
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
+      <input className="relative z-10 px-4 py-3 rounded-xl" placeholder="Type here..." />
+    </div>
+  );
+}`
+      };
+      const integPre = document.getElementById('integ-pre');
+      integPre.textContent = INTEG_SNIPPETS.html;
+      document.querySelectorAll('[data-integ]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-integ]').forEach(b => b.classList.toggle('active', b === btn));
+          integPre.textContent = INTEG_SNIPPETS[btn.dataset.integ];
+        });
+      });
+      document.getElementById('copy-integ-btn').addEventListener('click', () => copyToClipboard(integPre.textContent));
+
+      /* ---------------------------------------------------------------------
+         9. TWO INDEPENDENT LIVE MINI VARIANTS
+      --------------------------------------------------------------------- */
+      // Variant A: Tea House Search Bar
+      const teaStage = document.getElementById('tea-stage');
+      const teaCanvas = document.getElementById('tea-canvas');
+      const teaInput = document.getElementById('tea-input');
+      const teaEngine = new LoongParticleEngine(teaCanvas, teaStage, () => ({
+        mode: 'qinghua',
+        palette: 'qinghua',
+        burstCount: 4,
+        driftSpeed: 0.95,
+        scale: 0.9
+      }));
+
+      teaInput.addEventListener('input', () => {
+        const pos = getCaretPosition(teaInput, teaStage);
+        teaEngine.spawnBurst(pos.x, pos.y, false, Math.random() < 0.5 ? 'qinghua' : 'clouds');
+        playGuzheng();
+      });
+
+      let teaChipTimer = null;
+      document.querySelectorAll('[data-tea-chip]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          clearInterval(teaChipTimer);
+          const phrase = chip.dataset.teaChip;
+          teaInput.value = '';
+          teaInput.focus();
+          let i = 0;
+          teaChipTimer = setInterval(() => {
+            if (i >= phrase.length) { clearInterval(teaChipTimer); return; }
+            teaInput.value += phrase[i++];
+            const pos = getCaretPosition(teaInput, teaStage);
+            teaEngine.spawnBurst(pos.x, pos.y, false, i % 2 === 0 ? 'qinghua' : 'clouds');
+            playGuzheng();
+          }, 70);
+        });
+      });
+
+      // Variant B: Imperial Scroll Composer
+      const scrollStage = document.getElementById('scroll-stage');
+      const scrollCanvas = document.getElementById('scroll-canvas');
+      const scrollInput = document.getElementById('scroll-input');
+      const scrollCount = document.getElementById('scroll-char-count');
+      const scrollEngine = new LoongParticleEngine(scrollCanvas, scrollStage, () => ({
+        mode: 'lanterns',
+        palette: 'forbidden',
+        burstCount: 4,
+        driftSpeed: 1.0,
+        scale: 0.9
+      }));
+
+      scrollInput.addEventListener('input', () => {
+        scrollCount.textContent = `${scrollInput.value.length} chars · Sky Lanterns`;
+        const pos = getCaretPosition(scrollInput, scrollStage);
+        scrollEngine.spawnBurst(pos.x, pos.y, false, 'lanterns');
+        playGuzheng();
+      });
+
+      document.getElementById('release-lanterns-btn').addEventListener('click', () => {
+        const r = scrollStage.getBoundingClientRect();
+        for (let i = 0; i < 4; i++) {
+          scrollEngine.spawnBurst(r.width * (0.2 + i * 0.2), r.height * 0.72, true, i % 2 === 0 ? 'lanterns' : 'firecrackers');
+        }
+        playBianzhong();
+        showToast('Lanterns Released · 锦书已传');
+      });
+
+      // Variant Code Modal
+      const VAR_CODE = {
+        teahouse: `<LoongSearchBar
+  mode="qinghua"
+  secondaryMode="clouds"
+  palette="qinghua"
+  chips={['Dragon Well', 'Forbidden City', 'Porcelain', 'Silk Road']}
+  placeholder="Search imperial archives..."
+/>`,
+        scroll: `<LoongScrollComposer
+  mode="lanterns"
+  palette="forbidden"
+  celebrationMode="firecrackers"
+  submitLabel="Release Lanterns (传书)"
+  onRelease={(text) => sendImperialScroll(text)}
+/>`
+      };
+      const varModal = document.getElementById('var-modal');
+      const varPre = document.getElementById('var-modal-pre');
+      const varTitle = document.getElementById('var-modal-title');
+
+      document.querySelectorAll('[data-var-code]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.varCode;
+          varTitle.textContent = k === 'teahouse' ? 'Tea House Search Bar — Code' : 'Imperial Scroll Composer — Code';
+          varPre.textContent = VAR_CODE[k];
+          varModal.classList.add('open');
+        });
+      });
+      document.getElementById('close-var-modal').addEventListener('click', () => varModal.classList.remove('open'));
+      document.getElementById('copy-var-modal').addEventListener('click', () => copyToClipboard(varPre.textContent));
+      varModal.addEventListener('click', (e) => { if (e.target === varModal) varModal.classList.remove('open'); });
+
+      /* ---------------------------------------------------------------------
+         10. SIDEBAR MOBILE TOGGLE, SCROLL-SPY & ⌘K MODAL
+      --------------------------------------------------------------------- */
+      const sidebar = document.getElementById('sidebar');
+      document.getElementById('menu-toggle').addEventListener('click', () => sidebar.classList.toggle('open'));
+      document.querySelectorAll('.side-link').forEach(link => {
+        link.addEventListener('click', () => sidebar.classList.remove('open'));
+      });
+
+      const sections = ['overview', 'stage', 'integration', 'variants', 'props-api'].map(id => document.getElementById(id));
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY + 130;
+        let current = 'overview';
+        for (const sec of sections) {
+          if (sec && sec.offsetTop <= y) current = sec.id;
+        }
+        document.querySelectorAll('.side-link').forEach(a => a.classList.toggle('active', a.dataset.spy === current));
+      }, { passive: true });
+
+      const cmdModal = document.getElementById('cmd-modal');
+      const cmdInput = document.getElementById('cmd-input');
+      const cmdList = document.getElementById('cmd-list');
+
+      const CMD_ITEMS = [
+        { label: 'Jump to Overview', tag: 'Section', run: () => location.hash = '#overview' },
+        { label: 'Jump to Interactive Stage', tag: 'Section', run: () => location.hash = '#stage' },
+        { label: 'Jump to Standalone Code', tag: 'Section', run: () => location.hash = '#integration' },
+        { label: 'Jump to Live Variants', tag: 'Section', run: () => location.hash = '#variants' },
+        { label: 'Jump to Props API', tag: 'Section', run: () => location.hash = '#props-api' },
+        { label: 'Mode: 天灯 Sky Lanterns', tag: 'Mode', run: () => setMode('lanterns') },
+        { label: 'Mode: 爆竹 Firecracker Pops', tag: 'Mode', run: () => setMode('firecrackers') },
+        { label: 'Mode: 墨龙 Jade & Ink Dragon', tag: 'Mode', run: () => setMode('dragon') },
+        { label: 'Mode: 祥云 Auspicious Clouds', tag: 'Mode', run: () => setMode('clouds') },
+        { label: 'Mode: 青花 Qinghua Porcelain', tag: 'Mode', run: () => setMode('qinghua') },
+        { label: 'Mode: 印章 Hanzi & Seals', tag: 'Mode', run: () => setMode('hanzi') },
+        { label: 'Toggle Theme (Imperial Night / Porcelain Xuan)', tag: 'Theme', run: toggleTheme }
+      ];
+
+      function renderCmd(q = '') {
+        const low = q.toLowerCase();
+        cmdList.innerHTML = '';
+        CMD_ITEMS.filter(it => it.label.toLowerCase().includes(low) || it.tag.toLowerCase().includes(low)).forEach(it => {
+          const b = document.createElement('button');
+          b.className = 'cmd-item';
+          b.innerHTML = `<span>${it.label}</span><span class="cmd-tag">${it.tag}</span>`;
+          b.addEventListener('click', () => { it.run(); cmdModal.classList.remove('open'); });
+          cmdList.appendChild(b);
+        });
+      }
+
+      function openCmd() {
+        cmdModal.classList.add('open');
+        cmdInput.value = '';
+        renderCmd('');
+        setTimeout(() => cmdInput.focus(), 20);
+      }
+      document.getElementById('open-cmd').addEventListener('click', openCmd);
+      cmdInput.addEventListener('input', () => renderCmd(cmdInput.value));
+      cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) cmdModal.classList.remove('open'); });
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openCmd();
+        } else if (e.key === 'Escape') {
+          cmdModal.classList.remove('open');
+          varModal.classList.remove('open');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
