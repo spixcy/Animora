@@ -81,24 +81,6 @@ export function Hero({ onExploreLibrary, onOpenStudio }) {
               Open Studio ↗
             </button>
           </div>
-
-          <div className="froggy-watch-status" role="status" aria-live="polite">
-            <span className="froggy-watch-emoji" aria-hidden="true">
-              {frogInfo.emoji}
-            </span>
-            <span className="froggy-watch-text">
-              <strong>{frogInfo.label}:</strong> {frogInfo.detail}
-            </span>
-            {activeFrog !== 'overview' && (
-              <button
-                type="button"
-                className="froggy-watch-reset"
-                onClick={handleResetView}
-              >
-                Wide view
-              </button>
-            )}
-          </div>
         </div>
 
         {/* Right 3D Transparent Diorama Stage (58% ratio) */}

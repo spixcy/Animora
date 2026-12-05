@@ -6,14 +6,8 @@ export function CategorySection({ onSelectCategory }) {
       <div className="container">
         <div className="section-header">
           <div>
-            <span className="eyebrow-pill eyebrow-pill--matcha">
-              Categories ✦ Explore by craft
-            </span>
             <h2 className="section-title">Everything for your creative corner.</h2>
           </div>
-          <p className="section-subtitle">
-            Browse every discovered module collection, animated toggle, typing companion, and cozy UI pattern.
-          </p>
         </div>
 
         <div className="category-grid">
