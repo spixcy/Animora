@@ -122,13 +122,22 @@ ${hasJS ? `<script src="./${slug}.js" defer></script>` : ''}
   };
 }
 
+function extractInlineSvg(html) {
+  if (!html) return null;
+  const matches = [...html.matchAll(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi)].map((m) => m[0].trim());
+  if (!matches.length) return null;
+  return [...new Set(matches)].join('\n\n');
+}
+
 function customBuiltin({ id, name, category, description, tone, emoji, previewKind, html, css, js = '', events = [], cssVariables = [], studioTarget = null }) {
   const hasJS = Boolean(js.trim());
+  const extractedSvg = extractInlineSvg(html);
   const slug = id;
   const requiredFiles = [
     { name: `${slug}.html`, role: 'Component markup' },
     { name: `${slug}.css`, role: 'Scoped stylesheet & reduced-motion rules' },
     ...(hasJS ? [{ name: `${slug}.js`, role: 'Interactive widget logic' }] : []),
+    ...(extractedSvg ? [{ name: `${slug}.svg`, role: 'Standalone vector artwork' }] : []),
   ];
 
   const steps = [
@@ -203,6 +212,7 @@ function customBuiltin({ id, name, category, description, tone, emoji, previewKi
       html,
       css,
       js,
+      svg: extractedSvg,
       react: null,
       standaloneHtml: `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${name}</title>\n<style>\n${css}\n</style>\n</head>\n<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf6e3;font-family:system-ui,sans-serif;">\n${html}\n${hasJS ? `<script>\n${js}\n</script>\n` : ''}</body>\n</html>`,
       packagedIndexHtml,
@@ -212,6 +222,7 @@ function customBuiltin({ id, name, category, description, tone, emoji, previewKi
         html: `${slug}.html`,
         css: `${slug}.css`,
         js: hasJS ? `${slug}.js` : null,
+        svg: extractedSvg ? `${slug}.svg` : null,
         react: null,
       },
     },

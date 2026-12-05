@@ -164,6 +164,17 @@ function splitHtmlParts(html) {
   };
 }
 
+function extractStandaloneSvg(html, category) {
+  if (!html) return '';
+  const matches = [...html.matchAll(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi)].map((m) => m[0].trim());
+  const meaningful = matches.filter((s) => category === 'SVGs' || s.length >= 300);
+  const unique = [...new Set(meaningful)];
+  if (!unique.length) return '';
+  return unique
+    .map((svg, idx) => (unique.length > 1 ? `<!-- Vector ${idx + 1} -->\n${svg}` : svg))
+    .join('\n\n');
+}
+
 function extractDescription(html, folder, title) {
   const metaDesc = html.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i)?.[1];
   if (metaDesc && metaDesc.length > 20) return decodeHtml(metaDesc.trim());
@@ -537,6 +548,8 @@ function main() {
       ? `// Usage:\n${payloads.reactUsage || ''}\n\n// Component:\n${payloads.reactSource}`
       : null;
 
+    const extractedSvg = extractStandaloneSvg(parts.html, category);
+
     // Build standalone index.html for ZIP download
     const standaloneIndex = `<!doctype html>
 <html lang="en">
@@ -549,7 +562,7 @@ function main() {
 </head>
 <body>
 ${parts.html}
-${install.scriptTagType}
+${parts.js.trim() ? install.scriptTagType : ''}
 </body>
 </html>
 `;
@@ -560,6 +573,7 @@ ${install.scriptTagType}
       html: parts.html,
       css: parts.css,
       js: parts.js,
+      svg: extractedSvg || null,
       react: reactCode,
       standaloneHtml: rawHtml,
       packagedIndexHtml: standaloneIndex,
@@ -569,6 +583,7 @@ ${install.scriptTagType}
         html: `${id}.html`,
         css: `${id}.css`,
         js: `${id}.js`,
+        svg: extractedSvg ? `${id}.svg` : null,
         react: reactCode ? `${name.replace(/[^A-Za-z0-9]/g, '')}.jsx` : null,
       },
     };
