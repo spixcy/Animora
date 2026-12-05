@@ -22,15 +22,33 @@
 .community-pond-card {
   position: relative;
   overflow: hidden;
-  border-radius: 28px;
+  border-radius: 26px;
   border: var(--border-ink-thick);
   background:
-    radial-gradient(circle at 18% 20%, rgba(158, 227, 125, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 86% 24%, rgba(210, 196, 251, 0.2) 0%, transparent 44%),
-    linear-gradient(135deg, #16261b 0%, #19211b 55%, #1d2028 100%);
+    radial-gradient(circle at 18% 20%, rgba(158, 227, 125, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 52%, rgba(143, 211, 232, 0.16) 0%, transparent 44%),
+    linear-gradient(135deg, #213422 0%, #243323 55%, #1d2b1e 100%);
   color: #fdf6e3;
   box-shadow: 7px 7px 0 var(--bg-ink);
-  padding: clamp(1.75rem, 4vw, 3.25rem);
+  padding: clamp(1.75rem, 3.8vw, 3rem);
+}
+
+.pond-corner-sprout {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.pond-corner-sprout--tl {
+  top: 10px;
+  left: 14px;
+  transform: rotate(-18deg);
+}
+
+.pond-corner-sprout--tr {
+  top: 12px;
+  right: 14px;
+  transform: rotate(16deg);
 }
 
 .community-pond-glow {
@@ -105,13 +123,60 @@
   transform: translateY(-1px);
 }
 
+.community-pond-title-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
 .community-pond-title {
   margin: 0 0 0.85rem;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.15rem);
+  font-size: clamp(2rem, 3.9vw, 3.05rem);
   line-height: 1.04;
   letter-spacing: -0.025em;
   color: #fffdf8;
+  text-shadow:
+    0 3px 0 #1a1a12,
+    -1.5px -1.5px 0 #1a1a12,
+    1.5px -1.5px 0 #1a1a12,
+    -1.5px 1.5px 0 #1a1a12,
+    1.5px 1.5px 0 #1a1a12;
+}
+
+.pond-title-arrow {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.pond-sage-btn {
+  background: #9cc98c;
+}
+
+.pond-sage-btn:hover {
+  background: #8ab979;
+}
+
+.pond-ghost-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.45rem 0.65rem;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f4f1e4;
+  text-decoration: none;
+}
+
+.pond-ghost-link:hover {
+  color: #ffe66d;
+}
+
+.pond-stat-icon {
+  display: inline-flex;
+  align-items: center;
 }
 
 .community-pond-desc {
@@ -177,67 +242,147 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.9rem;
 }
 
-.pond-github-orb {
+.pond-vignette-stage {
   position: relative;
-  width: 215px;
-  height: 215px;
+  width: 290px;
+  height: 230px;
+  display: grid;
+  place-items: center;
+}
+
+.pond-wood-rim {
+  position: relative;
+  width: 214px;
+  height: 214px;
   border-radius: 50%;
-  border: 2.5px solid rgba(158, 227, 125, 0.48);
+  padding: 11px;
   background:
-    radial-gradient(circle at 35% 30%, rgba(158, 227, 125, 0.22), rgba(26, 26, 18, 0.65));
-  box-shadow: 0 0 42px rgba(158, 227, 125, 0.2), inset 0 0 24px rgba(210, 196, 251, 0.14);
+    repeating-radial-gradient(circle at 50% 50%, #3a3026 0 4px, #292119 4px 8px);
+  border: 3px solid #1a1a12;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+}
+
+.pond-water-circle {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid #1a1a12;
+  background:
+    radial-gradient(circle at 50% 44%, #a8e1ee 0%, #6eb0c6 55%, #4b8da3 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  color: #fffdf8;
+  gap: 0.3rem;
 }
 
-.pond-frog-doodle {
+.pond-water-ripples {
   position: absolute;
-  right: -12px;
-  bottom: -6px;
-  transform: rotate(8deg);
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 26% 24%, rgba(255, 255, 255, 0.28) 0 18%, transparent 19%),
+    radial-gradient(circle at 74% 30%, rgba(255, 255, 255, 0.22) 0 16%, transparent 17%),
+    radial-gradient(circle at 30% 74%, rgba(255, 255, 255, 0.2) 0 15%, transparent 16%),
+    radial-gradient(circle at 72% 72%, rgba(255, 255, 255, 0.22) 0 17%, transparent 18%);
+  pointer-events: none;
+}
+
+.pond-github-halo {
+  position: relative;
+  z-index: 1;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 253, 248, 0.95) 45%, rgba(255, 253, 248, 0.28) 72%, transparent 100%);
+  display: grid;
+  place-items: center;
+  color: #4a7f91;
 }
 
 .pond-orb-caption {
+  position: relative;
+  z-index: 1;
   font-family: ui-monospace, Menlo, monospace;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #d5f4c4;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #fffdf8;
+  text-shadow: 0 1.5px 0 #1a1a12;
+}
+
+.pond-sticker {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 0 #1a1a12);
+}
+
+.pond-sticker--ladybug {
+  top: 6px;
+  left: 16px;
+  transform: rotate(-18deg);
+}
+
+.pond-sticker--rimsnail {
+  top: -8px;
+  right: 46px;
+  transform: rotate(10deg);
+}
+
+.pond-sticker--lily {
+  top: 12px;
+  right: -2px;
+}
+
+.pond-sticker--snail {
+  bottom: -4px;
+  left: 6px;
+}
+
+.pond-sticker--frog {
+  bottom: -6px;
+  right: 26px;
+}
+
+.pond-sticker--flora {
+  bottom: 4px;
+  right: -12px;
 }
 
 .pond-floating-chips {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 .pond-mini-chip {
-  padding: 0.28rem 0.68rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.78rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  background: rgba(255, 230, 109, 0.18);
-  border: 1px solid rgba(255, 230, 109, 0.45);
-  color: #ffe66d;
+  border: 2px solid #1a1a12;
+  box-shadow: 2px 2px 0 #1a1a12;
+  color: #1a1a12;
+}
+
+.pond-mini-chip--butter {
+  background: #ffe09e;
 }
 
 .pond-mini-chip--pastel {
-  background: rgba(210, 196, 251, 0.18);
-  border-color: rgba(210, 196, 251, 0.45);
-  color: #e6dcf6;
+  background: #d7c8fb;
 }
 
 .pond-mini-chip--mint {
-  background: rgba(158, 227, 125, 0.18);
-  border-color: rgba(158, 227, 125, 0.45);
-  color: #c9f2b4;
+  background: #9ee37d;
 }
 
 /* ---------------- CONTRIBUTE SECTION ---------------- */
