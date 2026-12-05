@@ -21,25 +21,6 @@
 
 ---
 
-## 🧭 What's Inside
-
-Animora ships **77 total assets** (**49 synced standalone modules** + **28 Studio-backed & built-in UI pieces**):
-
-| Category | Count | Highlights |
-| :--- | :---: | :--- |
-| **3D Buttons** | 11 | Three.js character pill navs (Pip, Mochi, Buzzy, Mimi, Sunny, Woolly, Zorp) & NekoVFX Morph |
-| **Cozy 3D Animals** | 6 | 3D interactive sticker buttons with squash-and-stretch & splash VFX (Frog, Cat, Bunny, Puppy, Bird, Guinea Pig) |
-| **UI Kits** | 6 | Full multi-component playgrounds (*Impact Studio Manga*, *Sakuga Multiverse*, *Mochi Pop*, *Pow! CMYK*, *Prism Kinetic 3D*, *Sumi-e Noir*) |
-| **Toggle Buttons** | 13 | 2D & 3D animated Day/Night critter switches with Canvas 2D, eye-tracking, and Web Audio |
-| **Text Buttons** | 7 | Caret-tracked kinetic canvas inputs (*BubbleUI*, *FoliaUI*, *SolsticeUI*, *VoltUI*, *CyberUI*, *LoongUI*, *UkiyoUI*) |
-| **Animated Text** | 4 | Typing companions perched on inputs (*Froggy*, *Cat*, *Coding Cat*, *Capybara*) |
-| **Hover Effects** | 2 | Multi-animal interactive vector mood strands & glossy sheen sweeps |
-| **Buttons** | 5 | Tactile 3D push pills, wooden signs, mushroom & avatar buttons |
-| **Loaders** | 2 | *Panda 3D Loading Sticker* & *Puddle Loader* |
-| **Other Craft** | — | Cards, Navigation, Inputs, Feedback, Animations (`Froggy 3D Diorama`), and Widgets (`Pomodoro`, `Weather`, `Music`, `Habit Garden`) |
-
----
-
 ## 🎛️ Key Features
 
 ### 🖥️ Immersive Preview Studio
@@ -88,33 +69,6 @@ npm run dev
 | `npm run build` | Runs `sync:modules` and builds the production bundle into `dist/` |
 | `npm run preview` | Serves the production `dist/` build locally |
 
----
-
-## 📁 Project Structure
-
-```text
-Animora/
-├── modules/                        # Source standalone HTML/CSS/JS/Three.js modules
-│   ├── 3d buttons/
-│   ├── Animated Text/
-│   ├── cosy 3d pack of animals buttons/
-│   ├── Hover ui/
-│   ├── Loaders/
-│   ├── Text Buttons/
-│   ├── Toggle Buttons/
-│   └── ui kits/
-├── frog three js/                  # 3D Froggy Mascot diorama source
-├── scripts/
-│   └── sync-modules.mjs            # Auto-discovery, code splitter & ZIP payload generator
-├── public/
-│   ├── modules/                    # Served live iframe demos
-│   └── modules-code/               # Pre-split JSON source payloads
-└── src/
-    ├── components/                 # Navbar, Hero, ExploreView, AssetDetailModal, StudioView, CommunityPondCard
-    ├── data/                       # Catalog definitions, built-in Studio assets & generated module index
-    ├── lib/                        # Client-side ZIP builder, GitHub API, clipboard & Studio engine
-    └── styles/                     # Design tokens & cozy storybook stylesheets
-```
 
 ---
 
