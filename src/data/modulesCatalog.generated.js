@@ -1220,6 +1220,506 @@ export const DISCOVERED_MODULES = [
     "studioTarget": null
   },
   {
+    "id": "cosy-3d-pack-of-animals-buttons-bird-3d",
+    "name": "Bird Is Here — 3D Interactive Sticker & VFX Docs",
+    "filename": "bird 3d.html",
+    "originalPath": "cosy 3d pack of animals buttons/bird 3d.html",
+    "folder": "cosy 3d pack of animals buttons",
+    "category": "3D Buttons",
+    "description": "Docs / Copy CSS, 3D Rig & Agent Prompt",
+    "publicUrl": "/modules/cosy%203d%20pack%20of%20animals%20buttons/bird%203d.html",
+    "codeUrl": "/modules-code/cosy-3d-pack-of-animals-buttons-bird-3d.json",
+    "sourceKind": "module",
+    "emoji": "🐦",
+    "tone": "butter",
+    "previewKind": "module-3d-nav",
+    "standalone": false,
+    "dependencies": [
+      "Three.js r128",
+      "Tailwind CSS (Play CDN)",
+      "Web Audio API"
+    ],
+    "frameworks": [
+      "Vanilla HTML/CSS/JS"
+    ],
+    "formats": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "hasReact": false,
+    "hasThree": true,
+    "hasTailwind": true,
+    "requiredFiles": [
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-bird-3d.html",
+        "role": "Component markup & mount structure"
+      },
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-bird-3d.css",
+        "role": "Component styles, keyframes & reduced-motion rules"
+      },
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-bird-3d.js",
+        "role": "Interactive state, animation loop & event bindings"
+      }
+    ],
+    "events": [
+      "click (triggers 3D animal bounce, squash-and-stretch & splash VFX)",
+      "pointerenter / pointerleave (wakes napping companion & spring tilt)",
+      "resize (syncs Three.js WebGL renderer)"
+    ],
+    "exportedSymbols": [
+      "renderDocTab",
+      "copyTextFallback",
+      "createToonGradient",
+      "createOutlinedMesh",
+      "createBirdLeg",
+      "createWing"
+    ],
+    "cssVariables": [
+      "--bg-cream",
+      "--card-cream",
+      "--bird-sky",
+      "--bird-slate",
+      "--beak-gold",
+      "--cheek-pink",
+      "--dark-brown",
+      "--soft-sky-disc"
+    ],
+    "installSteps": [
+      "Save the component files (`cosy-3d-pack-of-animals-buttons-bird-3d.html`, `cosy-3d-pack-of-animals-buttons-bird-3d.css`, `cosy-3d-pack-of-animals-buttons-bird-3d.js`) into your project's components or assets folder.",
+      "Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-bird-3d.css`, and load `cosy-3d-pack-of-animals-buttons-bird-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-bird-3d.js\" defer></script>`.",
+      "Paste the markup from `cosy-3d-pack-of-animals-buttons-bird-3d.html` into your page template where the Bird Is Here — 3D Interactive Sticker & VFX Docs should appear.",
+      "Keep the component's key DOM selectors intact (#muteBtn, #soundOnIcon, #soundOffIcon, #webglCanvas, #particleLayer, #stage, #skyDisc, #homeAnchor) so `cosy-3d-pack-of-animals-buttons-bird-3d.js` binds cleanly to click (triggers 3D animal bounce, squash-and-stretch & splash VFX); pointerenter / pointerleave (wakes napping companion & spring tilt); resize (syncs Three.js WebGL renderer).",
+      "Customize colors, sizing, and timing using the component's CSS custom properties (--bg-cream, --card-cream, --bird-sky, --bird-slate, --beak-gold, --cheek-pink, --dark-brown, --soft-sky-disc) or class tokens in `cosy-3d-pack-of-animals-buttons-bird-3d.css`.",
+      "Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior."
+    ],
+    "headScripts": [
+      "<script src=\"https://cdn.tailwindcss.com\"></script>",
+      "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>"
+    ],
+    "scriptTagType": "<script src=\"./cosy-3d-pack-of-animals-buttons-bird-3d.js\" defer></script>",
+    "installationPrompt": "Add the Animora Bird Is Here — 3D Interactive Sticker & VFX Docs (3D Buttons) to my app.\n\nSource file: cosy 3d pack of animals buttons/bird 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-bird-3d.html, cosy-3d-pack-of-animals-buttons-bird-3d.css, cosy-3d-pack-of-animals-buttons-bird-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-bird-3d.html, cosy-3d-pack-of-animals-buttons-bird-3d.css, cosy-3d-pack-of-animals-buttons-bird-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-bird-3d.css`, and load `cosy-3d-pack-of-animals-buttons-bird-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-bird-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-bird-3d.html` into your page template where the Bird Is Here — 3D Interactive Sticker & VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--bg-cream, --card-cream, --bird-sky, --bird-slate, --beak-gold, --cheek-pink, --dark-brown, --soft-sky-disc) or class tokens in `cosy-3d-pack-of-animals-buttons-bird-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "studioTarget": null
+  },
+  {
+    "id": "cosy-3d-pack-of-animals-buttons-bunny-3d",
+    "name": "Bunny Is Here — 3D Interactive Sticker & VFX Docs",
+    "filename": "bunny 3d.html",
+    "originalPath": "cosy 3d pack of animals buttons/bunny 3d.html",
+    "folder": "cosy 3d pack of animals buttons",
+    "category": "3D Buttons",
+    "description": "Docs / Copy CSS, 3D Rig & Agent Prompt",
+    "publicUrl": "/modules/cosy%203d%20pack%20of%20animals%20buttons/bunny%203d.html",
+    "codeUrl": "/modules-code/cosy-3d-pack-of-animals-buttons-bunny-3d.json",
+    "sourceKind": "module",
+    "emoji": "🐰",
+    "tone": "butter",
+    "previewKind": "module-3d-nav",
+    "standalone": false,
+    "dependencies": [
+      "Three.js r128",
+      "Tailwind CSS (Play CDN)",
+      "Web Audio API"
+    ],
+    "frameworks": [
+      "Vanilla HTML/CSS/JS"
+    ],
+    "formats": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "hasReact": false,
+    "hasThree": true,
+    "hasTailwind": true,
+    "requiredFiles": [
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-bunny-3d.html",
+        "role": "Component markup & mount structure"
+      },
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-bunny-3d.css",
+        "role": "Component styles, keyframes & reduced-motion rules"
+      },
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-bunny-3d.js",
+        "role": "Interactive state, animation loop & event bindings"
+      }
+    ],
+    "events": [
+      "click (triggers 3D animal bounce, squash-and-stretch & splash VFX)",
+      "pointerenter / pointerleave (wakes napping companion & spring tilt)",
+      "resize (syncs Three.js WebGL renderer)"
+    ],
+    "exportedSymbols": [
+      "renderDocTab",
+      "copyTextFallback",
+      "createToonGradient",
+      "createOutlinedMesh",
+      "createLopEar",
+      "createSleepEyeArc"
+    ],
+    "cssVariables": [
+      "--fur-cream",
+      "--bg-cream",
+      "--fur-mocha",
+      "--ear-pink",
+      "--flower-yellow",
+      "--dark-brown",
+      "--soft-sage",
+      "--sage-deep"
+    ],
+    "installSteps": [
+      "Save the component files (`cosy-3d-pack-of-animals-buttons-bunny-3d.html`, `cosy-3d-pack-of-animals-buttons-bunny-3d.css`, `cosy-3d-pack-of-animals-buttons-bunny-3d.js`) into your project's components or assets folder.",
+      "Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-bunny-3d.css`, and load `cosy-3d-pack-of-animals-buttons-bunny-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-bunny-3d.js\" defer></script>`.",
+      "Paste the markup from `cosy-3d-pack-of-animals-buttons-bunny-3d.html` into your page template where the Bunny Is Here — 3D Interactive Sticker & VFX Docs should appear.",
+      "Keep the component's key DOM selectors intact (#muteBtn, #soundOnIcon, #soundOffIcon, #webglCanvas, #particleLayer, #stage, #sageDisc, #homeAnchor) so `cosy-3d-pack-of-animals-buttons-bunny-3d.js` binds cleanly to click (triggers 3D animal bounce, squash-and-stretch & splash VFX); pointerenter / pointerleave (wakes napping companion & spring tilt); resize (syncs Three.js WebGL renderer).",
+      "Customize colors, sizing, and timing using the component's CSS custom properties (--fur-cream, --bg-cream, --fur-mocha, --ear-pink, --flower-yellow, --dark-brown, --soft-sage, --sage-deep) or class tokens in `cosy-3d-pack-of-animals-buttons-bunny-3d.css`.",
+      "Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior."
+    ],
+    "headScripts": [
+      "<script src=\"https://cdn.tailwindcss.com\"></script>",
+      "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>"
+    ],
+    "scriptTagType": "<script src=\"./cosy-3d-pack-of-animals-buttons-bunny-3d.js\" defer></script>",
+    "installationPrompt": "Add the Animora Bunny Is Here — 3D Interactive Sticker & VFX Docs (3D Buttons) to my app.\n\nSource file: cosy 3d pack of animals buttons/bunny 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-bunny-3d.html, cosy-3d-pack-of-animals-buttons-bunny-3d.css, cosy-3d-pack-of-animals-buttons-bunny-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-bunny-3d.html, cosy-3d-pack-of-animals-buttons-bunny-3d.css, cosy-3d-pack-of-animals-buttons-bunny-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-bunny-3d.css`, and load `cosy-3d-pack-of-animals-buttons-bunny-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-bunny-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-bunny-3d.html` into your page template where the Bunny Is Here — 3D Interactive Sticker & VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--fur-cream, --bg-cream, --fur-mocha, --ear-pink, --flower-yellow, --dark-brown, --soft-sage, --sage-deep) or class tokens in `cosy-3d-pack-of-animals-buttons-bunny-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "studioTarget": null
+  },
+  {
+    "id": "cosy-3d-pack-of-animals-buttons-cat-3d",
+    "name": "Cat Studio — 3D Calico Cat & Motion VFX Docs",
+    "filename": "cat 3d.html",
+    "originalPath": "cosy 3d pack of animals buttons/cat 3d.html",
+    "folder": "cosy 3d pack of animals buttons",
+    "category": "3D Buttons",
+    "description": "Docs / Copy CSS, SVG & Agent Prompt",
+    "publicUrl": "/modules/cosy%203d%20pack%20of%20animals%20buttons/cat%203d.html",
+    "codeUrl": "/modules-code/cosy-3d-pack-of-animals-buttons-cat-3d.json",
+    "sourceKind": "module",
+    "emoji": "🐱",
+    "tone": "butter",
+    "previewKind": "module-3d-nav",
+    "standalone": false,
+    "dependencies": [
+      "Three.js r128",
+      "Tailwind CSS (Play CDN)",
+      "Web Audio API"
+    ],
+    "frameworks": [
+      "Vanilla HTML/CSS/JS"
+    ],
+    "formats": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "hasReact": false,
+    "hasThree": true,
+    "hasTailwind": true,
+    "requiredFiles": [
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-cat-3d.html",
+        "role": "Component markup & mount structure"
+      },
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-cat-3d.css",
+        "role": "Component styles, keyframes & reduced-motion rules"
+      },
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-cat-3d.js",
+        "role": "Interactive state, animation loop & event bindings"
+      }
+    ],
+    "events": [
+      "click (triggers 3D animal bounce, squash-and-stretch & splash VFX)",
+      "pointerenter / pointerleave (wakes napping companion & spring tilt)",
+      "resize (syncs Three.js WebGL renderer)"
+    ],
+    "exportedSymbols": [
+      "renderDocTab",
+      "copyTextFallback",
+      "createToonGradient",
+      "createOutlinedMesh",
+      "createSleepEyeArc",
+      "spawn3DImpactRing"
+    ],
+    "cssVariables": [
+      "--fur-cream",
+      "--bg-cream",
+      "--patch-orange",
+      "--dark-brown",
+      "--soft-teal",
+      "--teal-deep"
+    ],
+    "installSteps": [
+      "Save the component files (`cosy-3d-pack-of-animals-buttons-cat-3d.html`, `cosy-3d-pack-of-animals-buttons-cat-3d.css`, `cosy-3d-pack-of-animals-buttons-cat-3d.js`) into your project's components or assets folder.",
+      "Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-cat-3d.css`, and load `cosy-3d-pack-of-animals-buttons-cat-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-cat-3d.js\" defer></script>`.",
+      "Paste the markup from `cosy-3d-pack-of-animals-buttons-cat-3d.html` into your page template where the Cat Studio — 3D Calico Cat & Motion VFX Docs should appear.",
+      "Keep the component's key DOM selectors intact (#muteBtn, #soundOnIcon, #soundOffIcon, #webglCanvas, #particleLayer, #stage, #tealDisc, #homeAnchor) so `cosy-3d-pack-of-animals-buttons-cat-3d.js` binds cleanly to click (triggers 3D animal bounce, squash-and-stretch & splash VFX); pointerenter / pointerleave (wakes napping companion & spring tilt); resize (syncs Three.js WebGL renderer).",
+      "Customize colors, sizing, and timing using the component's CSS custom properties (--fur-cream, --bg-cream, --patch-orange, --dark-brown, --soft-teal, --teal-deep) or class tokens in `cosy-3d-pack-of-animals-buttons-cat-3d.css`.",
+      "Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior."
+    ],
+    "headScripts": [
+      "<script src=\"https://cdn.tailwindcss.com\"></script>",
+      "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>"
+    ],
+    "scriptTagType": "<script src=\"./cosy-3d-pack-of-animals-buttons-cat-3d.js\" defer></script>",
+    "installationPrompt": "Add the Animora Cat Studio — 3D Calico Cat & Motion VFX Docs (3D Buttons) to my app.\n\nSource file: cosy 3d pack of animals buttons/cat 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-cat-3d.html, cosy-3d-pack-of-animals-buttons-cat-3d.css, cosy-3d-pack-of-animals-buttons-cat-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-cat-3d.html, cosy-3d-pack-of-animals-buttons-cat-3d.css, cosy-3d-pack-of-animals-buttons-cat-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-cat-3d.css`, and load `cosy-3d-pack-of-animals-buttons-cat-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-cat-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-cat-3d.html` into your page template where the Cat Studio — 3D Calico Cat & Motion VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--fur-cream, --bg-cream, --patch-orange, --dark-brown, --soft-teal, --teal-deep) or class tokens in `cosy-3d-pack-of-animals-buttons-cat-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "studioTarget": null
+  },
+  {
+    "id": "cosy-3d-pack-of-animals-buttons-frog-3d",
+    "name": "Frog Is Here — 3D Interactive Sticker & VFX Docs",
+    "filename": "frog 3d.html",
+    "originalPath": "cosy 3d pack of animals buttons/frog 3d.html",
+    "folder": "cosy 3d pack of animals buttons",
+    "category": "3D Buttons",
+    "description": "Docs / Copy CSS, 3D Rig & Agent Prompt",
+    "publicUrl": "/modules/cosy%203d%20pack%20of%20animals%20buttons/frog%203d.html",
+    "codeUrl": "/modules-code/cosy-3d-pack-of-animals-buttons-frog-3d.json",
+    "sourceKind": "module",
+    "emoji": "🐸",
+    "tone": "butter",
+    "previewKind": "module-3d-nav",
+    "standalone": false,
+    "dependencies": [
+      "Three.js r128",
+      "Tailwind CSS (Play CDN)",
+      "Web Audio API"
+    ],
+    "frameworks": [
+      "Vanilla HTML/CSS/JS"
+    ],
+    "formats": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "hasReact": false,
+    "hasThree": true,
+    "hasTailwind": true,
+    "requiredFiles": [
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-frog-3d.html",
+        "role": "Component markup & mount structure"
+      },
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-frog-3d.css",
+        "role": "Component styles, keyframes & reduced-motion rules"
+      },
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-frog-3d.js",
+        "role": "Interactive state, animation loop & event bindings"
+      }
+    ],
+    "events": [
+      "click (triggers 3D animal bounce, squash-and-stretch & splash VFX)",
+      "pointerenter / pointerleave (wakes napping companion & spring tilt)",
+      "resize (syncs Three.js WebGL renderer)"
+    ],
+    "exportedSymbols": [
+      "renderDocTab",
+      "copyTextFallback",
+      "createToonGradient",
+      "createOutlinedMesh",
+      "createFrontArm",
+      "createHindLeg"
+    ],
+    "cssVariables": [
+      "--bg-cream",
+      "--card-cream",
+      "--frog-green",
+      "--belly-cream",
+      "--cheek-pink",
+      "--dark-brown",
+      "--lily-green",
+      "--lotus-pink"
+    ],
+    "installSteps": [
+      "Save the component files (`cosy-3d-pack-of-animals-buttons-frog-3d.html`, `cosy-3d-pack-of-animals-buttons-frog-3d.css`, `cosy-3d-pack-of-animals-buttons-frog-3d.js`) into your project's components or assets folder.",
+      "Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-frog-3d.css`, and load `cosy-3d-pack-of-animals-buttons-frog-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-frog-3d.js\" defer></script>`.",
+      "Paste the markup from `cosy-3d-pack-of-animals-buttons-frog-3d.html` into your page template where the Frog Is Here — 3D Interactive Sticker & VFX Docs should appear.",
+      "Keep the component's key DOM selectors intact (#muteBtn, #soundOnIcon, #soundOffIcon, #webglCanvas, #particleLayer, #stage, #waterDisc, #homeAnchor) so `cosy-3d-pack-of-animals-buttons-frog-3d.js` binds cleanly to click (triggers 3D animal bounce, squash-and-stretch & splash VFX); pointerenter / pointerleave (wakes napping companion & spring tilt); resize (syncs Three.js WebGL renderer).",
+      "Customize colors, sizing, and timing using the component's CSS custom properties (--bg-cream, --card-cream, --frog-green, --belly-cream, --cheek-pink, --dark-brown, --lily-green, --lotus-pink) or class tokens in `cosy-3d-pack-of-animals-buttons-frog-3d.css`.",
+      "Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior."
+    ],
+    "headScripts": [
+      "<script src=\"https://cdn.tailwindcss.com\"></script>",
+      "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>"
+    ],
+    "scriptTagType": "<script src=\"./cosy-3d-pack-of-animals-buttons-frog-3d.js\" defer></script>",
+    "installationPrompt": "Add the Animora Frog Is Here — 3D Interactive Sticker & VFX Docs (3D Buttons) to my app.\n\nSource file: cosy 3d pack of animals buttons/frog 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-frog-3d.html, cosy-3d-pack-of-animals-buttons-frog-3d.css, cosy-3d-pack-of-animals-buttons-frog-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-frog-3d.html, cosy-3d-pack-of-animals-buttons-frog-3d.css, cosy-3d-pack-of-animals-buttons-frog-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-frog-3d.css`, and load `cosy-3d-pack-of-animals-buttons-frog-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-frog-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-frog-3d.html` into your page template where the Frog Is Here — 3D Interactive Sticker & VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--bg-cream, --card-cream, --frog-green, --belly-cream, --cheek-pink, --dark-brown, --lily-green, --lotus-pink) or class tokens in `cosy-3d-pack-of-animals-buttons-frog-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "studioTarget": null
+  },
+  {
+    "id": "cosy-3d-pack-of-animals-buttons-hamster-3d",
+    "name": "Guinea Pig — 3D Interactive Mascot & Cartoon-VFX Docs",
+    "filename": "hamster 3d.html",
+    "originalPath": "cosy 3d pack of animals buttons/hamster 3d.html",
+    "folder": "cosy 3d pack of animals buttons",
+    "category": "3D Buttons",
+    "description": "Docs / Copy CSS, SVG & Agent Prompt",
+    "publicUrl": "/modules/cosy%203d%20pack%20of%20animals%20buttons/hamster%203d.html",
+    "codeUrl": "/modules-code/cosy-3d-pack-of-animals-buttons-hamster-3d.json",
+    "sourceKind": "module",
+    "emoji": "🐹",
+    "tone": "butter",
+    "previewKind": "module-3d-nav",
+    "standalone": false,
+    "dependencies": [
+      "Three.js r128",
+      "Tailwind CSS (Play CDN)",
+      "Web Audio API"
+    ],
+    "frameworks": [
+      "Vanilla HTML/CSS/JS"
+    ],
+    "formats": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "hasReact": false,
+    "hasThree": true,
+    "hasTailwind": true,
+    "requiredFiles": [
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-hamster-3d.html",
+        "role": "Component markup & mount structure"
+      },
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-hamster-3d.css",
+        "role": "Component styles, keyframes & reduced-motion rules"
+      },
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-hamster-3d.js",
+        "role": "Interactive state, animation loop & event bindings"
+      }
+    ],
+    "events": [
+      "click (triggers 3D animal bounce, squash-and-stretch & splash VFX)",
+      "pointerenter / pointerleave (wakes napping companion & spring tilt)",
+      "resize (syncs Three.js WebGL renderer)"
+    ],
+    "exportedSymbols": [
+      "renderDocTab",
+      "copyTextWithFallback",
+      "createToonGradient",
+      "smoothstep",
+      "createNormalExtrudedOutlineGeometry",
+      "createDeformedToonMesh"
+    ],
+    "cssVariables": [
+      "--fur-cream",
+      "--bg-cream",
+      "--patch-caramel",
+      "--accent-peach",
+      "--dark-brown",
+      "--soft-teal",
+      "--teal-deep"
+    ],
+    "installSteps": [
+      "Save the component files (`cosy-3d-pack-of-animals-buttons-hamster-3d.html`, `cosy-3d-pack-of-animals-buttons-hamster-3d.css`, `cosy-3d-pack-of-animals-buttons-hamster-3d.js`) into your project's components or assets folder.",
+      "Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-hamster-3d.css`, and load `cosy-3d-pack-of-animals-buttons-hamster-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-hamster-3d.js\" defer></script>`.",
+      "Paste the markup from `cosy-3d-pack-of-animals-buttons-hamster-3d.html` into your page template where the Guinea Pig — 3D Interactive Mascot & Cartoon-VFX Docs should appear.",
+      "Keep the component's key DOM selectors intact (#muteBtn, #soundOnIcon, #soundOffIcon, #webglCanvas, #particleLayer, #stage, #tealDisc, #homeAnchor) so `cosy-3d-pack-of-animals-buttons-hamster-3d.js` binds cleanly to click (triggers 3D animal bounce, squash-and-stretch & splash VFX); pointerenter / pointerleave (wakes napping companion & spring tilt); resize (syncs Three.js WebGL renderer).",
+      "Customize colors, sizing, and timing using the component's CSS custom properties (--fur-cream, --bg-cream, --patch-caramel, --accent-peach, --dark-brown, --soft-teal, --teal-deep) or class tokens in `cosy-3d-pack-of-animals-buttons-hamster-3d.css`.",
+      "Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior."
+    ],
+    "headScripts": [
+      "<script src=\"https://cdn.tailwindcss.com\"></script>",
+      "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>"
+    ],
+    "scriptTagType": "<script src=\"./cosy-3d-pack-of-animals-buttons-hamster-3d.js\" defer></script>",
+    "installationPrompt": "Add the Animora Guinea Pig — 3D Interactive Mascot & Cartoon-VFX Docs (3D Buttons) to my app.\n\nSource file: cosy 3d pack of animals buttons/hamster 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-hamster-3d.html, cosy-3d-pack-of-animals-buttons-hamster-3d.css, cosy-3d-pack-of-animals-buttons-hamster-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-hamster-3d.html, cosy-3d-pack-of-animals-buttons-hamster-3d.css, cosy-3d-pack-of-animals-buttons-hamster-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-hamster-3d.css`, and load `cosy-3d-pack-of-animals-buttons-hamster-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-hamster-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-hamster-3d.html` into your page template where the Guinea Pig — 3D Interactive Mascot & Cartoon-VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--fur-cream, --bg-cream, --patch-caramel, --accent-peach, --dark-brown, --soft-teal, --teal-deep) or class tokens in `cosy-3d-pack-of-animals-buttons-hamster-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "studioTarget": null
+  },
+  {
+    "id": "cosy-3d-pack-of-animals-buttons-puppy-3d",
+    "name": "Puppy Studio — 3D Motion & VFX Docs",
+    "filename": "puppy 3d.html",
+    "originalPath": "cosy 3d pack of animals buttons/puppy 3d.html",
+    "folder": "cosy 3d pack of animals buttons",
+    "category": "3D Buttons",
+    "description": "Docs / Copy CSS, SVG & Agent Prompt",
+    "publicUrl": "/modules/cosy%203d%20pack%20of%20animals%20buttons/puppy%203d.html",
+    "codeUrl": "/modules-code/cosy-3d-pack-of-animals-buttons-puppy-3d.json",
+    "sourceKind": "module",
+    "emoji": "🐶",
+    "tone": "butter",
+    "previewKind": "module-3d-nav",
+    "standalone": false,
+    "dependencies": [
+      "Three.js r128",
+      "Tailwind CSS (Play CDN)",
+      "Web Audio API"
+    ],
+    "frameworks": [
+      "Vanilla HTML/CSS/JS"
+    ],
+    "formats": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "hasReact": false,
+    "hasThree": true,
+    "hasTailwind": true,
+    "requiredFiles": [
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-puppy-3d.html",
+        "role": "Component markup & mount structure"
+      },
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-puppy-3d.css",
+        "role": "Component styles, keyframes & reduced-motion rules"
+      },
+      {
+        "name": "cosy-3d-pack-of-animals-buttons-puppy-3d.js",
+        "role": "Interactive state, animation loop & event bindings"
+      }
+    ],
+    "events": [
+      "click (triggers 3D animal bounce, squash-and-stretch & splash VFX)",
+      "pointerenter / pointerleave (wakes napping companion & spring tilt)",
+      "resize (syncs Three.js WebGL renderer)"
+    ],
+    "exportedSymbols": [
+      "renderDocTab",
+      "copyTextFallback",
+      "createToonGradient",
+      "createStickerMesh",
+      "createSleepEyeArc",
+      "spawn3DImpactRing"
+    ],
+    "cssVariables": [
+      "--bg-cream",
+      "--slate-blue",
+      "--slate-soft",
+      "--charcoal-navy",
+      "--coral-orange",
+      "--gold-tag",
+      "--tongue-pink"
+    ],
+    "installSteps": [
+      "Save the component files (`cosy-3d-pack-of-animals-buttons-puppy-3d.html`, `cosy-3d-pack-of-animals-buttons-puppy-3d.css`, `cosy-3d-pack-of-animals-buttons-puppy-3d.js`) into your project's components or assets folder.",
+      "Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-puppy-3d.css`, and load `cosy-3d-pack-of-animals-buttons-puppy-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-puppy-3d.js\" defer></script>`.",
+      "Paste the markup from `cosy-3d-pack-of-animals-buttons-puppy-3d.html` into your page template where the Puppy Studio — 3D Motion & VFX Docs should appear.",
+      "Keep the component's key DOM selectors intact (#muteBtn, #soundOnIcon, #soundOffIcon, #webglCanvas, #particleLayer, #stage, #backdropDisc, #homeAnchor) so `cosy-3d-pack-of-animals-buttons-puppy-3d.js` binds cleanly to click (triggers 3D animal bounce, squash-and-stretch & splash VFX); pointerenter / pointerleave (wakes napping companion & spring tilt); resize (syncs Three.js WebGL renderer).",
+      "Customize colors, sizing, and timing using the component's CSS custom properties (--bg-cream, --slate-blue, --slate-soft, --charcoal-navy, --coral-orange, --gold-tag, --tongue-pink) or class tokens in `cosy-3d-pack-of-animals-buttons-puppy-3d.css`.",
+      "Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior."
+    ],
+    "headScripts": [
+      "<script src=\"https://cdn.tailwindcss.com\"></script>",
+      "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>"
+    ],
+    "scriptTagType": "<script src=\"./cosy-3d-pack-of-animals-buttons-puppy-3d.js\" defer></script>",
+    "installationPrompt": "Add the Animora Puppy Studio — 3D Motion & VFX Docs (3D Buttons) to my app.\n\nSource file: cosy 3d pack of animals buttons/puppy 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-puppy-3d.html, cosy-3d-pack-of-animals-buttons-puppy-3d.css, cosy-3d-pack-of-animals-buttons-puppy-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-puppy-3d.html, cosy-3d-pack-of-animals-buttons-puppy-3d.css, cosy-3d-pack-of-animals-buttons-puppy-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-puppy-3d.css`, and load `cosy-3d-pack-of-animals-buttons-puppy-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-puppy-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-puppy-3d.html` into your page template where the Puppy Studio — 3D Motion & VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--bg-cream, --slate-blue, --slate-soft, --charcoal-navy, --coral-orange, --gold-tag, --tongue-pink) or class tokens in `cosy-3d-pack-of-animals-buttons-puppy-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "studioTarget": null
+  },
+  {
     "id": "hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup",
     "name": "Cozy Critter Mood Strands — Multi-Animal Interactive Vector Lineup",
     "filename": "cozy_critter_mood_strands_multi_animal_interactive_vector_lineup.html",

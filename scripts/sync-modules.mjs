@@ -11,6 +11,7 @@ const OUT_CATALOG_JS = path.join(ROOT, 'src', 'data', 'modulesCatalog.generated.
 
 const FOLDER_TO_CATEGORY = {
   '3d buttons': '3D Buttons',
+  'cosy 3d pack of animals buttons': '3D Buttons',
   'Animated Text': 'Animated Text',
   'Hover ui': 'Hover Effects',
   'Text Buttons': 'Text Buttons',
@@ -200,6 +201,9 @@ function extractDescription(html, folder, title) {
     }
     return `Interactive 3D character pill navigation bar powered by Three.js with spring hover, click sakuga squash-and-stretch, and VFX bursts.`;
   }
+  if (folder === 'cosy 3d pack of animals buttons') {
+    return 'Interactive 3D animal sticker button powered by Three.js with squash-and-stretch clicks, cozy idle naps, and splash VFX bursts.';
+  }
   if (folder === 'Hover ui') {
     return 'Multi-animal interactive vector critter lineup with hover mood strands, brush selector, and standalone SVG export.';
   }
@@ -305,6 +309,8 @@ function extractInteractionDetails(html, folder, tech) {
     events = ['input (spawns caret-tracked canvas particles)', 'keydown (mode & burst physics)', 'resize / devicePixelRatio canvas scaling'];
   } else if (folder === '3d buttons') {
     events = ['click (activates nav pill & triggers 3D sakuga animation)', 'pointerenter / pointerleave (hover preview & sparkles)', 'resize (syncs Three.js WebGL camera & viewport)'];
+  } else if (folder === 'cosy 3d pack of animals buttons') {
+    events = ['click (triggers 3D animal bounce, squash-and-stretch & splash VFX)', 'pointerenter / pointerleave (wakes napping companion & spring tilt)', 'resize (syncs Three.js WebGL renderer)'];
   } else if (folder === 'Hover ui') {
     events = ['pointerenter / pointerleave (critter mood wave)', 'click (pin/set critter mood)', 'touchmove (mobile sweep interaction)'];
   } else {
@@ -439,6 +445,9 @@ function getVisualKind(folder, filename, name) {
     ['snail', '🐌'],
     ['snake', '🐍'],
     ['turtle', '🐢'],
+    ['bird', '🐦'],
+    ['hamster', '🐹'],
+    ['guinea', '🐹'],
     ['critter', '🐾'],
   ];
   let emoji = '✨';
@@ -452,6 +461,7 @@ function getVisualKind(folder, filename, name) {
 
   const toneByFolder = {
     '3d buttons': 'sky',
+    'cosy 3d pack of animals buttons': 'butter',
     'Animated Text': 'matcha',
     'Hover ui': 'peach',
     'Text Buttons': 'lavender',
@@ -463,7 +473,7 @@ function getVisualKind(folder, filename, name) {
     emoji,
     tone: toneByFolder[folder] || 'cream',
     previewKind:
-      folder === '3d buttons'
+      folder === '3d buttons' || folder === 'cosy 3d pack of animals buttons'
         ? 'module-3d-nav'
         : folder === 'Animated Text'
           ? 'module-typing'
