@@ -495,36 +495,20 @@ function AssetDetailModalInner({
             disabled={!downloads && !payload}
           >
             ⬇ Download ZIP
-          </button>
-
-          {downloads?.files?.length > 0 && (
-            <details className="modal-source-downloads">
-              <summary className="btn">↧ Download Source Files</summary>
-              <div className="modal-source-downloads-list">
-                {downloads.files.map((file) => (
-                  <a key={file.name} href={file.url} download={file.name}>
-                    <span>{file.name}</span>
-                    <small>{file.required ? 'Required' : 'Optional'}</small>
-                  </a>
-                ))}
-              </div>
-            </details>
-          )}
-
-          <button
+          </button>`n<button
             type="button"
             className="btn btn--butter"
             onClick={() =>
               handleCopy(
                 installPrompt,
-                'Codex installation prompt copied!',
+                'AI installation prompt copied!',
                 'install-prompt',
               )
             }
           >
             {copiedKey === 'install-prompt'
               ? '✓ Prompt Copied!'
-              : '📋 Copy Codex Installation Prompt'}
+              : '📋 Copy AI Installation Prompt'}
           </button>
 
           <button
