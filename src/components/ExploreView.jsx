@@ -3,6 +3,16 @@ import { CATEGORY_DEFINITIONS, getCategoryCounts } from '../data/marketplace';
 import { AssetCard } from './AssetCard';
 import { SearchIcon } from './Icons';
 
+const ACTIVE_PATHWAY_IDS = new Set([
+  'All Assets',
+  '3D Buttons',
+  'Animated Text',
+  'Hover Effects',
+  'Text Buttons',
+  'Toggle Buttons',
+  'Buttons',
+]);
+
 export function ExploreView({
   assets,
   title = 'Find your next little thing.',
@@ -101,7 +111,7 @@ export function ExploreView({
           <aside className="pathways-sidebar" aria-label="Little pathways category filter">
             <h2 className="pathways-title">Little pathways</h2>
             <div className="pathways-list" role="tablist" aria-orientation="vertical">
-              {CATEGORY_DEFINITIONS.map((cat) => {
+              {CATEGORY_DEFINITIONS.filter((cat) => ACTIVE_PATHWAY_IDS.has(cat.id)).map((cat) => {
                 const count = categoryCounts[cat.id] || 0;
                 const isSelected = activeCategory === cat.id;
                 return (
@@ -121,6 +131,16 @@ export function ExploreView({
                   </button>
                 );
               })}
+            </div>
+
+            <div className="pathways-coming-soon">
+              <div className="pathways-coming-header">
+                <strong>✨ Coming Soon</strong>
+                <span className="pathways-soon-pill">More features</span>
+              </div>
+              <p>
+                More craft collections &amp; features are blooming soon here — Cards, Navigation, Inputs, Widgets &amp; more.
+              </p>
             </div>
 
             <div className="pathways-divider" />

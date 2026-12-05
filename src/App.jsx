@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AssetDetailModal } from './components/AssetDetailModal';
 import { CategorySection } from './components/CategorySection';
-import { CollectionsSection } from './components/CollectionsSection';
 import { CommunityPondCard } from './components/CommunityPondCard';
 import { CommunityView } from './components/CommunityView';
 import { ExploreView } from './components/ExploreView';
-import { FeaturedResources } from './components/FeaturedResources';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
@@ -241,22 +239,6 @@ export default function App() {
             <TickerBand tone="butter" />
 
             <CategorySection onSelectCategory={handleSelectCategory} />
-
-            <FeaturedResources
-              wishlistIds={wishlistIds}
-              onToggleWishlist={handleToggleWishlist}
-              onInspectAsset={setInspectedAsset}
-              onQuickCopyAsset={handleQuickCopyAsset}
-              onOpenInStudio={handleOpenInStudio}
-              onExploreAll={() => {
-                setFilterMode('all');
-                navigateTo('explore', { category: 'All Assets' });
-              }}
-            />
-
-            <TickerBand tone="matcha" />
-
-            <CollectionsSection onSelectCategory={handleSelectCategory} />
 
             <CommunityPondCard
               communityData={communityData}
