@@ -43,7 +43,12 @@ function highlightCode(code, lang) {
   });
 }
 
-export function AssetDetailModal({
+export function AssetDetailModal(props) {
+  if (!props.asset) return null;
+  return <AssetDetailModalInner key={props.asset.id} {...props} />;
+}
+
+function AssetDetailModalInner({
   asset,
   isFavorite,
   onToggleFavorite,
@@ -51,8 +56,8 @@ export function AssetDetailModal({
   onOpenInStudio,
   onToast,
 }) {
-  const [payload, setPayload] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [payload, setPayload] = useState(() => asset.codePayload || null);
+  const [loading, setLoading] = useState(() => !asset.codePayload);
   const [loadError, setLoadError] = useState('');
   const [activeTab, setActiveTab] = useState('html');
   const [stageMode, setStageMode] = useState('default'); // 'default' | 'expanded' | 'full'
@@ -66,33 +71,27 @@ export function AssetDetailModal({
   const iframeCleanupRef = useRef(null);
 
   useEffect(() => {
-    if (!asset) return undefined;
     let cancelled = false;
-    setLoading(true);
-    setLoadError('');
-    setPayload(null);
-    setActiveTab('html');
-    setStageMode('default');
-    setReloadNonce(0);
-    setIframeLoaded(false);
-    setCopiedKey('');
-
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    loadAssetSource(asset)
-      .then((data) => {
-        if (!cancelled) {
-          setPayload(data);
-          setLoading(false);
-        }
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          setLoadError(err?.message || 'Could not load component source.');
-          setLoading(false);
-        }
-      });
+    if (!asset.codePayload) {
+      setLoading(true);
+      setLoadError('');
+      loadAssetSource(asset)
+        .then((data) => {
+          if (!cancelled) {
+            setPayload(data);
+            setLoading(false);
+          }
+        })
+        .catch((err) => {
+          if (!cancelled) {
+            setLoadError(err?.message || 'Could not load component source.');
+            setLoading(false);
+          }
+        });
+    }
 
     return () => {
       cancelled = true;
