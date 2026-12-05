@@ -1702,6 +1702,85 @@
   text-decoration: underline;
 }
 
+.ui-kits-section {
+  padding-block: 3.25rem;
+  background: var(--bg-cream);
+  border-top: var(--border-ink);
+}
+
+.ui-kits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.thumb-uikit-card {
+  width: 82%;
+  max-width: 230px;
+  border-radius: 14px;
+  border: 2px solid var(--bg-ink);
+  background: var(--bg-page);
+  box-shadow: 3px 3px 0 var(--bg-ink);
+  overflow: hidden;
+}
+
+.thumb-uikit-top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--bg-parchment);
+  border-bottom: 1.5px solid var(--bg-ink);
+}
+
+.thumb-uikit-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bg-ink);
+  opacity: 0.35;
+}
+
+.thumb-uikit-tag {
+  margin-left: auto;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.thumb-uikit-body {
+  padding: 10px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+
+.thumb-uikit-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--bg-ink);
+  background: var(--bg-cream);
+}
+
+.thumb-uikit-pill--accent {
+  background: var(--accent-butter);
+}
+
+@media (max-width: 1024px) {
+  .ui-kits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ui-kits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------------- EXPLORE MARKETPLACE & LITTLE PATHWAYS SIDEBAR ---------------- */
 .explore-page-section,
 .resources-page-section {

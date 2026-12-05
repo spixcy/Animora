@@ -121,6 +121,25 @@ export function AssetPreviewThumb({ asset }) {
         </div>
       );
 
+    case 'module-ui-kit':
+      return (
+        <div className="thumb-stage">
+          <div className="thumb-uikit-card" aria-label={`${asset.name} UI kit preview`}>
+            <div className="thumb-uikit-top">
+              <span className="thumb-uikit-dot" />
+              <span className="thumb-uikit-dot" />
+              <span className="thumb-uikit-dot" />
+              <span className="thumb-uikit-tag">UI KIT</span>
+            </div>
+            <div className="thumb-uikit-body">
+              <span className="thumb-uikit-pill">Buttons</span>
+              <span className="thumb-uikit-pill thumb-uikit-pill--accent">VFX</span>
+              <span className="thumb-uikit-pill">Docs</span>
+            </div>
+          </div>
+        </div>
+      );
+
     case 'frog':
       return (
         <button type="button" className="mini-push-btn mini-push-btn--sage" onClick={(e) => e.stopPropagation()}>

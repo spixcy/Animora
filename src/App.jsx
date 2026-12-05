@@ -7,15 +7,15 @@ import { ExploreView } from './components/ExploreView';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
-import { ResourcesView } from './components/ResourcesView';
 import { StudioView } from './components/StudioView';
 import { TickerBand } from './components/TickerBand';
+import { UiKitsSection } from './components/UiKitsSection';
 import { ALL_ASSETS } from './data/marketplace';
 import { copyToClipboard } from './lib/clipboard';
 import { fetchAnimoraCommunityData } from './lib/githubApi';
 import { loadAssetSource } from './lib/moduleSourceLoader';
 
-const VALID_PAGES = new Set(['home', 'explore', 'components', 'animations', 'resources', 'community', 'studio']);
+const VALID_PAGES = new Set(['home', 'explore', 'components', 'animations', 'community', 'studio']);
 
 function getInitialPageFromHash() {
   if (typeof window === 'undefined') return 'home';
@@ -240,6 +240,15 @@ export default function App() {
 
             <CategorySection onSelectCategory={handleSelectCategory} />
 
+            <UiKitsSection
+              wishlistIds={wishlistIds}
+              onToggleWishlist={handleToggleWishlist}
+              onInspectAsset={setInspectedAsset}
+              onQuickCopyAsset={handleQuickCopyAsset}
+              onOpenInStudio={handleOpenInStudio}
+              onExploreKits={() => handleSelectCategory('UI Kits')}
+            />
+
             <CommunityPondCard
               communityData={communityData}
               onContributeClick={() => navigateTo('community')}
@@ -299,14 +308,6 @@ export default function App() {
             onClearFilters={handleClearFilters}
             onBackHome={() => navigateTo('home')}
             focusSearchTrigger={focusSearchCounter}
-          />
-        )}
-
-        {activePage === 'resources' && (
-          <ResourcesView
-            onNavigateExplore={() => navigateTo('explore', { category: 'All Assets' })}
-            onOpenStudio={() => navigateTo('studio')}
-            onToast={showToast}
           />
         )}
 

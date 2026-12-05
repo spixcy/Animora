@@ -1,0 +1,3175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nightcity" data-overdrive="off">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBER//UI — FULL SYSTEM KIT v2.77</title>
+
+  <!-- Google Fonts: Chakra Petch, Orbitron, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & 4 LIVE THEMES
+    ===================================================================== */
+    :root {
+      --font-display: 'Orbitron', sans-serif;
+      --font-hud: 'Chakra Petch', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Theme 1: NIGHT CITY (Default) */
+      --bg: #05050a;
+      --bg-elev: #0b0d17;
+      --bg-card: #0e111f;
+      --bg-input: #070912;
+      --border: #1e263d;
+      --border-strong: #324066;
+      --text: #f3f6ff;
+      --text-dim: #94a3b8;
+      --text-muted: #5a6782;
+      --accent: #fcee0a;
+      --accent-2: #00f0ff;
+      --accent-3: #ff003c;
+      --accent-rgb: 252, 238, 10;
+      --accent2-rgb: 0, 240, 255;
+      --accent3-rgb: 255, 0, 60;
+      --btn-ink: #05050a;
+      --grid-color: rgba(0, 240, 255, 0.055);
+      --scan-alpha: 0.08;
+      --glow-mult: 1;
+      --shadow-card: 0 18px 40px -16px rgba(0, 0, 0, 0.85);
+    }
+
+    html[data-theme="netrunner"] {
+      --bg: #030a06;
+      --bg-elev: #07140d;
+      --bg-card: #0a1a12;
+      --bg-input: #040d08;
+      --border: #143624;
+      --border-strong: #1f5438;
+      --text: #e6fff0;
+      --text-dim: #86c9a4;
+      --text-muted: #4b7d62;
+      --accent: #00ff66;
+      --accent-2: #00e5ff;
+      --accent-3: #ff2a6d;
+      --accent-rgb: 0, 255, 102;
+      --accent2-rgb: 0, 229, 255;
+      --accent3-rgb: 255, 42, 109;
+      --btn-ink: #030a06;
+      --grid-color: rgba(0, 255, 102, 0.06);
+    }
+
+    html[data-theme="arasaka"] {
+      --bg: #090507;
+      --bg-elev: #140a0e;
+      --bg-card: #1a0d12;
+      --bg-input: #0d0609;
+      --border: #3a1924;
+      --border-strong: #5c2537;
+      --text: #f0f0f5;
+      --text-dim: #b5a3ab;
+      --text-muted: #785d68;
+      --accent: #ff1e42;
+      --accent-2: #f0f0f5;
+      --accent-3: #ff6b00;
+      --accent-rgb: 255, 30, 66;
+      --accent2-rgb: 240, 240, 245;
+      --accent3-rgb: 255, 107, 0;
+      --btn-ink: #ffffff;
+      --grid-color: rgba(255, 30, 66, 0.06);
+    }
+
+    html[data-theme="corpolab"] {
+      --bg: #f1f4f8;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #eef2f7;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text: #0b0e14;
+      --text-dim: #475569;
+      --text-muted: #64748b;
+      --accent: #0055ff;
+      --accent-2: #0099cc;
+      --accent-3: #e60039;
+      --accent-rgb: 0, 85, 255;
+      --accent2-rgb: 0, 153, 204;
+      --accent3-rgb: 230, 0, 57;
+      --btn-ink: #ffffff;
+      --grid-color: rgba(0, 85, 255, 0.06);
+      --scan-alpha: 0.03;
+      --shadow-card: 0 14px 32px -14px rgba(11, 14, 20, 0.14);
+    }
+
+    html[data-overdrive="on"] {
+      --glow-mult: 1.85;
+    }
+
+    /* =====================================================================
+       2. GLOBAL RESET, PERSPECTIVE GRID & MAIN SCROLLBAR
+    ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-hud);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+      background-size: 40px 40px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Custom Main Page Scrollbar */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); border-left: 1px solid var(--border); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--accent-2), var(--accent));
+      border: 2px solid var(--bg);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-3); }
+
+    button, input { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Chamfered Tactical Utilities */
+    .chamfer-xs { clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+    .chamfer-sm { clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+    .chamfer-md { clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); }
+
+    /* CRT Scanlines Overlay */
+    #crt-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, var(--scan-alpha)) 0px,
+        rgba(0, 0, 0, var(--scan-alpha)) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      transition: opacity 0.2s ease;
+    }
+    #crt-overlay.off { opacity: 0; }
+
+    /* Global Micro-Spark Canvas */
+    #spark-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       3. STICKY TOP HUD HEADER
+    ===================================================================== */
+    .hud-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .hud-header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: 0.08em;
+    }
+    .brand-text { position: relative; }
+    .brand:hover .brand-text {
+      text-shadow: -2px 0 var(--accent-3), 2px 0 var(--accent-2);
+      animation: jitter 0.22s steps(2) infinite;
+    }
+    .brand-slash { color: var(--accent); }
+    .v-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      animation: blinkBadge 1.8s steps(2, end) infinite;
+    }
+    @keyframes blinkBadge { 0%, 82% { opacity: 1; } 83%, 100% { opacity: 0.45; } }
+    @keyframes jitter {
+      0% { transform: translate(0, 0); }
+      33% { transform: translate(-1.5px, 1px); }
+      66% { transform: translate(1.5px, -1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .theme-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      transition: all 0.16s ease;
+    }
+    .theme-pill:hover { border-color: var(--accent-2); color: var(--text); }
+    .theme-pill.active {
+      background: var(--accent);
+      color: var(--btn-ink);
+      border-color: var(--accent);
+      box-shadow: 0 0 calc(12px * var(--glow-mult)) rgba(var(--accent-rgb), 0.45);
+    }
+
+    .hud-toggles {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hud-toggle-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .hud-toggle-btn .led {
+      width: 6px;
+      height: 6px;
+      background: var(--text-muted);
+    }
+    .hud-toggle-btn.active {
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+      background: rgba(var(--accent2-rgb), 0.1);
+    }
+    .hud-toggle-btn.active .led {
+      background: var(--accent-2);
+      box-shadow: 0 0 8px var(--accent-2);
+    }
+    .hud-toggle-btn.overdrive.active {
+      border-color: var(--accent-3);
+      color: var(--accent-3);
+      background: rgba(var(--accent3-rgb), 0.14);
+    }
+    .hud-toggle-btn.overdrive.active .led {
+      background: var(--accent-3);
+      box-shadow: 0 0 10px var(--accent-3);
+    }
+
+    /* =====================================================================
+       4. SHELL LAYOUT: STICKY SIDEBAR + MAIN CONTENT
+    ===================================================================== */
+    .shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 28px;
+      padding: 24px 20px 96px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+    .sidebar-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      padding: 0 8px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+      border-left: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .nav-item:hover {
+      color: var(--text);
+      background: rgba(var(--accent2-rgb), 0.06);
+    }
+    .nav-item.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.09);
+    }
+    .nav-num { opacity: 0.55; margin-right: 6px; }
+
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      min-width: 0;
+    }
+
+    /* Section Header */
+    .sec-block {
+      scroll-margin-top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.4vw, 24px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text);
+    }
+    .sec-title span { color: var(--accent); }
+    .sec-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Showcase Cards Grid */
+    .kit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .kit-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kit-grid.cols-1 { grid-template-columns: 1fr; }
+
+    .comp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: border-color 0.2s ease;
+    }
+    .comp-card:hover { border-color: var(--border-strong); }
+    .comp-card.span-2 { grid-column: span 2; }
+
+    .comp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(var(--accent2-rgb), 0.03);
+    }
+    .comp-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .comp-id {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-2);
+      padding: 1px 5px;
+      border: 1px solid rgba(var(--accent2-rgb), 0.35);
+    }
+    .comp-name {
+      font-family: var(--font-hud);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .code-btn {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      color: var(--text-dim);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .code-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.08);
+    }
+
+    .comp-body {
+      padding: 22px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex: 1;
+    }
+    .comp-body.col { flex-direction: column; align-items: stretch; justify-content: center; }
+
+    /* =====================================================================
+       SECTION 01: BUTTONS & TRIGGERS
+    ===================================================================== */
+    /* 1. Primary RGB Glitch Button */
+    .btn-glitch {
+      position: relative;
+      padding: 13px 28px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--accent-3);
+      color: #ffffff;
+      border: 0;
+      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+      transition: transform 0.12s ease;
+    }
+    .btn-glitch .r-tag {
+      position: absolute;
+      bottom: 2px;
+      right: 14px;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      opacity: 0.85;
+      letter-spacing: 0.06em;
+    }
+    .btn-glitch::before, .btn-glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .btn-glitch:hover::before {
+      opacity: 0.85;
+      color: #00f0ff;
+      background: var(--accent-3);
+      animation: sliceTop 0.35s steps(2) infinite;
+    }
+    .btn-glitch:hover::after {
+      opacity: 0.85;
+      color: #fcee0a;
+      background: var(--accent-3);
+      animation: sliceBot 0.35s steps(2) infinite;
+    }
+    .btn-glitch:active { transform: scale(0.97); }
+    @keyframes sliceTop {
+      0% { clip-path: inset(10% 0 65% 0); transform: translate(-3px, -1px); }
+      50% { clip-path: inset(40% 0 35% 0); transform: translate(3px, 1px); }
+      100% { clip-path: inset(15% 0 60% 0); transform: translate(-2px, 0); }
+    }
+    @keyframes sliceBot {
+      0% { clip-path: inset(65% 0 10% 0); transform: translate(3px, 1px); }
+      50% { clip-path: inset(25% 0 55% 0); transform: translate(-3px, -1px); }
+      100% { clip-path: inset(70% 0 5% 0); transform: translate(2px, 0); }
+    }
+
+    /* 2. High-Voltage Cyber Yellow CTA */
+    .btn-hazard {
+      position: relative;
+      overflow: hidden;
+      padding: 13px 26px;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      background: var(--accent);
+      color: var(--btn-ink);
+      box-shadow: 0 0 calc(16px * var(--glow-mult)) rgba(var(--accent-rgb), 0.35);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-hazard::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 8px,
+        rgba(0, 0, 0, 0.18) 8px,
+        rgba(0, 0, 0, 0.18) 16px
+      );
+      transform: translateX(-100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-hazard:hover::before { transform: translateX(0); }
+    .btn-hazard:hover { box-shadow: 0 0 calc(26px * var(--glow-mult)) rgba(var(--accent-rgb), 0.65); }
+    .btn-hazard span { position: relative; z-index: 2; }
+
+    /* 3. Holographic Wireframe Ghost Button */
+    .btn-holo {
+      position: relative;
+      overflow: hidden;
+      padding: 12px 24px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      border: 1.5px solid var(--accent-2);
+      background: rgba(var(--accent2-rgb), 0.06);
+      transition: all 0.2s ease;
+    }
+    .btn-holo::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(var(--accent2-rgb), 0.5), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.45s ease;
+    }
+    .btn-holo:hover::after { left: 150%; }
+    .btn-holo:hover {
+      background: rgba(var(--accent2-rgb), 0.16);
+      box-shadow: 0 0 calc(18px * var(--glow-mult)) rgba(var(--accent2-rgb), 0.45);
+    }
+
+    /* 4. Hold-to-Breach Self-Destruct Button */
+    .btn-breach-hold {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 280px;
+      padding: 14px 20px;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent-3);
+      border: 1.5px solid var(--accent-3);
+      background: rgba(var(--accent3-rgb), 0.08);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .btn-breach-hold .hold-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: var(--accent-3);
+      z-index: 1;
+      transition: width 0.05s linear;
+    }
+    .btn-breach-hold .hold-label {
+      position: relative;
+      z-index: 2;
+      transition: color 0.15s ease;
+    }
+    .btn-breach-hold.holding {
+      animation: holdShake 0.12s linear infinite;
+    }
+    .btn-breach-hold.breached {
+      border-color: #00ff66;
+      color: #05050a;
+    }
+    .btn-breach-hold.breached .hold-fill {
+      width: 100% !important;
+      background: #00ff66;
+    }
+    @keyframes holdShake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-1px, -1px); }
+      100% { transform: translate(1px, 1px); }
+    }
+
+    /* 5. 3D Tactile Cyber-Keycaps */
+    .keycap-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .cyber-keycap {
+      position: relative;
+      min-width: 66px;
+      padding: 12px 14px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-bottom: 5px solid var(--border-strong);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+      transition: transform 0.07s ease, border-bottom-width 0.07s ease, box-shadow 0.07s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .cyber-keycap .k-led {
+      width: 18px;
+      height: 3px;
+      background: var(--accent-2);
+      box-shadow: 0 0 8px var(--accent-2);
+    }
+    .cyber-keycap.warn .k-led { background: var(--accent-3); box-shadow: 0 0 8px var(--accent-3); }
+    .cyber-keycap.gold .k-led { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .cyber-keycap:active {
+      transform: translateY(4px);
+      border-bottom-width: 1px;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    /* 6. Neon Icon Buttons & Split Button */
+    .icon-action {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--accent-2);
+      transition: all 0.16s ease;
+    }
+    .icon-action:hover {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 calc(14px * var(--glow-mult)) rgba(var(--accent2-rgb), 0.45);
+      transform: translateY(-2px);
+    }
+    .split-wrap { position: relative; display: inline-flex; }
+    .split-main {
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-2);
+      color: #05050a;
+    }
+    .split-caret {
+      padding: 10px 12px;
+      background: var(--accent-2);
+      color: #05050a;
+      border-left: 1px solid rgba(0, 0, 0, 0.25);
+      font-size: 11px;
+    }
+    .split-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 170px;
+      background: var(--bg-elev);
+      border: 1px solid var(--accent-2);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6);
+      display: none;
+      flex-direction: column;
+      z-index: 40;
+    }
+    .split-menu.open { display: flex; }
+    .split-item {
+      padding: 9px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-align: left;
+      color: var(--text);
+    }
+    .split-item:hover { background: rgba(var(--accent2-rgb), 0.14); color: var(--accent-2); }
+
+    /* =====================================================================
+       SECTION 02: CRAZY TEXTS & TYPOGRAPHY
+    ===================================================================== */
+    .glitch-headline {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .glitch-headline::before, .glitch-headline::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .glitch-headline::before {
+      color: var(--accent-2);
+      animation: txtGlitch1 2.4s infinite linear alternate-reverse;
+    }
+    .glitch-headline::after {
+      color: var(--accent-3);
+      animation: txtGlitch2 2.1s infinite linear alternate-reverse;
+    }
+    @keyframes txtGlitch1 {
+      0%, 88% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+      90% { clip-path: inset(12% 0 62% 0); transform: translate(-3px, -1px); }
+      94% { clip-path: inset(58% 0 18% 0); transform: translate(3px, 1px); }
+      100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+    }
+    @keyframes txtGlitch2 {
+      0%, 85% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+      89% { clip-path: inset(65% 0 10% 0); transform: translate(3px, 1px); }
+      95% { clip-path: inset(20% 0 55% 0); transform: translate(-3px, -1px); }
+      100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+    }
+
+    .scramble-display {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .neon-flicker {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--accent-2);
+      text-shadow: 0 0 8px var(--accent-2), 0 0 22px var(--accent-2);
+      animation: neonTube 3.6s infinite;
+    }
+    @keyframes neonTube {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 8px var(--accent-2), 0 0 22px var(--accent-2);
+      }
+      20%, 24%, 55% { opacity: 0.28; text-shadow: none; }
+    }
+
+    .typewriter-box {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent-2);
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+    }
+    .tw-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background: var(--accent);
+      margin-left: 5px;
+      animation: blinkBadge 0.8s steps(2) infinite;
+    }
+
+    .redacted-box {
+      position: relative;
+      padding: 14px 16px;
+      background: var(--bg-input);
+      border: 1px dashed var(--accent-3);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .redacted-bar {
+      position: relative;
+      display: inline-block;
+      padding: 1px 6px;
+      color: var(--accent);
+      overflow: hidden;
+    }
+    .redacted-bar::after {
+      content: "[REDACTED]";
+      position: absolute;
+      inset: 0;
+      background: var(--accent-3);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .redacted-box:hover .redacted-bar::after,
+    .redacted-box.revealed .redacted-bar::after {
+      transform: translateX(105%);
+    }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .c-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      letter-spacing: 0.06em;
+    }
+    .c-badge.cyan { background: rgba(var(--accent2-rgb), 0.15); color: var(--accent-2); border: 1px solid var(--accent-2); }
+    .c-badge.yellow { background: var(--accent); color: var(--btn-ink); }
+    .c-badge.crimson { background: rgba(var(--accent3-rgb), 0.16); color: var(--accent-3); border: 1px solid var(--accent-3); }
+    .hazard-ribbon {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 5px 14px;
+      color: #05050a;
+      background: repeating-linear-gradient(-45deg, #fcee0a, #fcee0a 10px, #111 10px, #111 20px);
+    }
+    .hazard-ribbon span { background: #fcee0a; padding: 1px 6px; }
+
+    /* =====================================================================
+       SECTION 03: BARS, PROGRESS & GAUGES
+    ===================================================================== */
+    .seg-bar-wrap { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .seg-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .seg-cells {
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 4px;
+      height: 22px;
+      padding: 3px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+    }
+    .seg-cell {
+      background: var(--border);
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .seg-cell.on-cyan { background: var(--accent-2); box-shadow: 0 0 8px var(--accent-2); }
+    .seg-cell.on-yellow { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .seg-cell.on-red { background: var(--accent-3); box-shadow: 0 0 10px var(--accent-3); }
+    .mini-ctrl-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Animated Diagonal Hazard Charge Bar */
+    .hazard-charge-track {
+      width: 100%;
+      height: 20px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      position: relative;
+    }
+    .hazard-charge-fill {
+      width: 74%;
+      height: 100%;
+      position: relative;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--accent),
+        var(--accent) 10px,
+        rgba(0, 0, 0, 0.35) 10px,
+        rgba(0, 0, 0, 0.35) 20px
+      );
+      background-size: 28px 28px;
+      animation: moveStripes 0.7s linear infinite;
+    }
+    .hazard-charge-fill::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: #ffffff;
+      box-shadow: 0 0 14px #ffffff, 0 0 24px var(--accent);
+    }
+    @keyframes moveStripes { from { background-position: 0 0; } to { background-position: 28px 0; } }
+
+    /* Biometric HP & Quickhack RAM Bar */
+    .bio-hp-track {
+      width: 100%;
+      height: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--accent-3);
+      padding: 2px;
+    }
+    .bio-hp-fill {
+      width: 82%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-3), #ff6b00);
+      box-shadow: 0 0 12px rgba(var(--accent3-rgb), 0.5);
+    }
+    .ram-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+    .ram-cell {
+      height: 24px;
+      background: rgba(var(--accent2-rgb), 0.22);
+      border: 1px solid var(--accent-2);
+      box-shadow: inset 0 0 8px rgba(var(--accent2-rgb), 0.45);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .ram-cell.used {
+      background: var(--bg-input);
+      border-color: var(--border);
+      box-shadow: none;
+      opacity: 0.4;
+    }
+
+    /* Circular SVG Reactor Gauges */
+    .gauges-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 16px;
+      width: 100%;
+    }
+    .gauge-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .gauge-svg { width: 104px; height: 104px; }
+    .gauge-outer-ring {
+      transform-origin: 50% 50%;
+      animation: spinSlow 10s linear infinite;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    .gauge-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      fill: var(--text);
+    }
+    .gauge-lbl {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* Signal Waveform / Audio Equalizer */
+    .eq-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      height: 54px;
+      width: 100%;
+    }
+    .eq-bar {
+      width: 8px;
+      height: 14px;
+      background: linear-gradient(180deg, var(--accent-3), var(--accent), var(--accent-2));
+      animation: eqDance 0.9s ease-in-out infinite alternate;
+    }
+    .eq-wrap.paused .eq-bar { animation-play-state: paused; }
+    .eq-wrap.boost .eq-bar { animation-duration: 0.35s; }
+    @keyframes eqDance {
+      0% { height: 10px; }
+      100% { height: 50px; }
+    }
+
+    /* =====================================================================
+       SECTION 04: LOADING & SPINNERS
+    ===================================================================== */
+    .hex-spinner {
+      width: 68px;
+      height: 68px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .hex-ring-1 {
+      position: absolute;
+      inset: 0;
+      border: 3px solid transparent;
+      border-top-color: var(--accent);
+      border-bottom-color: var(--accent-2);
+      border-radius: 50%;
+      animation: spinSlow 1.1s linear infinite;
+    }
+    .hex-ring-2 {
+      position: absolute;
+      inset: 10px;
+      border: 3px solid transparent;
+      border-left-color: var(--accent-3);
+      border-right-color: var(--accent);
+      border-radius: 50%;
+      animation: spinRev 0.8s linear infinite;
+    }
+    @keyframes spinRev { to { transform: rotate(-360deg); } }
+
+    .ice-loader {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ice-hex {
+      color: var(--accent-2);
+      height: 36px;
+      overflow: hidden;
+      line-height: 1.4;
+      opacity: 0.85;
+    }
+    .ice-bar-track {
+      height: 6px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .ice-bar-fill {
+      height: 100%;
+      width: 40%;
+      background: var(--accent);
+      transition: width 0.15s linear;
+    }
+
+    .matrix-grid-loader {
+      display: grid;
+      grid-template-columns: repeat(3, 14px);
+      gap: 5px;
+    }
+    .mg-cell {
+      width: 14px;
+      height: 14px;
+      background: var(--accent-2);
+      animation: mgPulse 1.1s ease-in-out infinite;
+    }
+    @keyframes mgPulse {
+      0%, 100% { opacity: 0.2; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1); box-shadow: 0 0 10px var(--accent-2); }
+    }
+
+    .radar-loader {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-2);
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle, rgba(var(--accent2-rgb), 0.12) 0%, transparent 70%);
+    }
+    .radar-sweep {
+      position: absolute;
+      inset: 0;
+      background: conic-gradient(from 0deg, rgba(var(--accent2-rgb), 0.75) 0deg, transparent 70deg);
+      animation: spinSlow 1.4s linear infinite;
+    }
+    .radar-cross {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 49%, rgba(var(--accent2-rgb), 0.35) 50%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, rgba(var(--accent2-rgb), 0.35) 50%, transparent 51%);
+    }
+
+    /* Cyberpunk Skeleton Shimmer Card */
+    .skel-card {
+      width: 100%;
+      padding: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .skel-line {
+      height: 12px;
+      background: var(--border);
+    }
+    .skel-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(var(--accent2-rgb), 0.28), transparent);
+      transform: translateX(-100%);
+      animation: skelScan 1.6s linear infinite;
+    }
+    @keyframes skelScan { to { transform: translateX(100%); } }
+
+    /* =====================================================================
+       SECTION 05: RATINGS & REACTIONS
+    ===================================================================== */
+    .shard-rating { display: flex; align-items: center; gap: 8px; }
+    .shard-star {
+      width: 34px;
+      height: 34px;
+      color: var(--border-strong);
+      transition: transform 0.15s ease, color 0.15s ease, filter 0.15s ease;
+    }
+    .shard-star.lit {
+      color: var(--accent);
+      filter: drop-shadow(0 0 8px var(--accent));
+      transform: scale(1.1);
+    }
+    .rating-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .signal-bars { display: flex; align-items: flex-end; gap: 8px; height: 42px; }
+    .sig-bar {
+      width: 16px;
+      background: var(--border-strong);
+      transform: skewX(-14deg);
+      transition: all 0.15s ease;
+    }
+    .sig-bar.lit {
+      background: var(--accent-2);
+      box-shadow: 0 0 10px var(--accent-2);
+    }
+    .sig-bar.lit.high {
+      background: var(--accent-3);
+      box-shadow: 0 0 12px var(--accent-3);
+    }
+
+    .react-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .react-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      color: var(--text-dim);
+      transition: all 0.15s ease;
+    }
+    .react-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.12);
+      box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.28);
+    }
+
+    .vote-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+    }
+    .vote-btn {
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-dim);
+      transition: all 0.15s ease;
+    }
+    .vote-btn:hover { color: var(--accent-2); background: rgba(var(--accent2-rgb), 0.1); }
+    .vote-btn.up.active { color: #00ff66; background: rgba(0, 255, 102, 0.14); }
+    .vote-btn.down.active { color: var(--accent-3); background: rgba(var(--accent3-rgb), 0.14); }
+    .vote-count {
+      padding: 0 16px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* =====================================================================
+       SECTION 06: SELECTS, DROPDOWNS, TOGGLES & CONTROLS
+    ===================================================================== */
+    .cyber-select { position: relative; width: 100%; max-width: 340px; }
+    .cs-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-input);
+      border: 1.5px solid var(--accent-2);
+      color: var(--text);
+    }
+    .cs-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-elev);
+      border: 1.5px solid var(--accent-2);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.7);
+      display: none;
+      flex-direction: column;
+      z-index: 50;
+    }
+    .cs-menu.open { display: flex; }
+    .cs-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
+      text-align: left;
+    }
+    .cs-opt:hover { background: rgba(var(--accent2-rgb), 0.14); color: var(--accent-2); }
+    .cs-rar {
+      font-size: 9.5px;
+      padding: 1px 6px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    /* Multi-Select Cyber Tag Picker */
+    .tag-picker { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .c-tag {
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      color: var(--text-dim);
+      transition: all 0.15s ease;
+    }
+    .c-tag.selected {
+      background: rgba(var(--accent2-rgb), 0.16);
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+
+    /* Segmented Tactical Mode Switcher */
+    .seg-switcher {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      padding: 3px;
+      width: 100%;
+      max-width: 320px;
+    }
+    .seg-slider {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc(33.333% - 2px);
+      background: var(--accent);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .seg-opt {
+      position: relative;
+      z-index: 2;
+      padding: 7px 0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-dim);
+      transition: color 0.2s ease;
+    }
+    .seg-opt.active { color: var(--btn-ink); }
+
+    /* Custom Cyber Checkbox & Hex Radio */
+    .check-row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+    .c-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .c-check input { display: none; }
+    .c-box {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-input);
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+    .c-check input:checked + .c-box {
+      border-color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.18);
+      box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.4);
+    }
+    .c-check input:checked + .c-box::after {
+      content: "✓";
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .hex-dot {
+      width: 18px;
+      height: 18px;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      background: var(--border-strong);
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+    .hex-dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      background: var(--bg-input);
+      transition: background 0.15s ease;
+    }
+    .c-check input:checked + .hex-dot { background: var(--accent-2); }
+    .c-check input:checked + .hex-dot::after { background: var(--accent-2); }
+
+    /* Industrial Breaker Toggle Switch */
+    .breaker-wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+    .breaker-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .breaker-track {
+      width: 44px;
+      height: 20px;
+      background: var(--border);
+      position: relative;
+      transition: background 0.2s ease;
+    }
+    .breaker-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      background: var(--text-dim);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .breaker-btn.on .breaker-track { background: rgba(var(--accent-rgb), 0.25); border: 1px solid var(--accent); }
+    .breaker-btn.on .breaker-knob {
+      transform: translateX(22px);
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .breaker-led { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); }
+    .breaker-btn.on .breaker-led { background: #00ff66; box-shadow: 0 0 8px #00ff66; }
+
+    /* Custom Cyber Range Sliders */
+    .slider-block { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+    .slider-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+    .slider-meta strong { color: var(--accent); }
+    input[type="range"].cyber-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--border-strong);
+      outline: none;
+    }
+    input[type="range"].cyber-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      background: var(--accent-2);
+      transform: rotate(45deg);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 10px var(--accent-2);
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       SECTION 07: CUSTOM CYBER SCROLLBARS
+    ===================================================================== */
+    .scroll-box {
+      width: 100%;
+      height: 170px;
+      overflow-y: auto;
+      padding: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    /* 1. Neon Cyan Rail */
+    .sb-cyan::-webkit-scrollbar { width: 8px; }
+    .sb-cyan::-webkit-scrollbar-track { background: #050811; border-left: 1px solid rgba(0, 240, 255, 0.2); }
+    .sb-cyan::-webkit-scrollbar-thumb { background: #00f0ff; box-shadow: 0 0 10px #00f0ff; }
+
+    /* 2. Hazard Caution Stripe */
+    .sb-hazard::-webkit-scrollbar { width: 12px; }
+    .sb-hazard::-webkit-scrollbar-track { background: #111; }
+    .sb-hazard::-webkit-scrollbar-thumb {
+      background: repeating-linear-gradient(-45deg, #fcee0a, #fcee0a 6px, #111 6px, #111 12px);
+      border: 1px solid #fcee0a;
+    }
+
+    /* 3. Arasaka Laser Crimson */
+    .sb-crimson::-webkit-scrollbar { width: 7px; }
+    .sb-crimson::-webkit-scrollbar-track { background: #12060a; }
+    .sb-crimson::-webkit-scrollbar-thumb { background: #ff003c; }
+    .sb-crimson::-webkit-scrollbar-thumb:hover { background: #ff4d79; }
+
+    /* 4. Horizontal Data Deck */
+    .h-deck {
+      width: 100%;
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 6px 4px 14px;
+    }
+    .h-deck::-webkit-scrollbar { height: 8px; }
+    .h-deck::-webkit-scrollbar-track { background: var(--bg-input); border-top: 1px solid var(--border); }
+    .h-deck::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .deck-card {
+      flex: 0 0 175px;
+      padding: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .deck-card strong { display: block; color: var(--accent-2); margin-bottom: 4px; font-size: 12px; }
+
+    .scroll-telem {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--accent-2);
+    }
+
+    /* =====================================================================
+       SECTION 08: INPUTS, TOASTS, TABS & MODALS
+    ===================================================================== */
+    .reactive-input-wrap {
+      position: relative;
+      width: 100%;
+      padding: 2px;
+    }
+    .reactive-input {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .reactive-input:focus {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 16px rgba(var(--accent2-rgb), 0.3);
+    }
+    .ri-corner {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--border-strong);
+      pointer-events: none;
+      transition: border-color 0.15s ease;
+    }
+    .ri-tl { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+    .ri-br { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+    .reactive-input-wrap.lit .ri-corner { border-color: var(--accent); }
+
+    /* 6-Digit Neural PIN / OTP */
+    .otp-row { display: flex; gap: 8px; justify-content: center; }
+    .otp-box {
+      width: 40px;
+      height: 46px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-strong);
+      color: var(--accent-2);
+      outline: none;
+    }
+    .otp-box:focus { border-color: var(--accent); box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.4); }
+    .otp-status {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .otp-status.granted { color: #00ff66; text-shadow: 0 0 10px #00ff66; }
+
+    /* Cyber Tabs */
+    .c-tabs-bar { display: flex; gap: 4px; border-bottom: 1px solid var(--border); width: 100%; }
+    .c-tab {
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-dim);
+      border-bottom: 2px solid transparent;
+    }
+    .c-tab.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(var(--accent-rgb), 0.08); }
+    .c-tab-panel {
+      width: 100%;
+      padding: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      display: none;
+    }
+    .c-tab-panel.active { display: block; }
+
+    /* =====================================================================
+       TOAST STACK & MODALS (CODE INSPECTOR + OVERRIDE DIALOG)
+    ===================================================================== */
+    #toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9500;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 340px;
+      width: calc(100vw - 40px);
+    }
+    .c-toast {
+      position: relative;
+      overflow: hidden;
+      padding: 12px 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--accent-2);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      animation: toastIn 0.22s ease;
+    }
+    .c-toast.success { border-color: #00ff66; }
+    .c-toast.warning { border-color: var(--accent); }
+    .c-toast.critical { border-color: var(--accent-3); }
+    .c-toast-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 100%;
+      background: var(--accent-2);
+      animation: shrinkBar 3.6s linear forwards;
+    }
+    .c-toast.success .c-toast-bar { background: #00ff66; }
+    .c-toast.warning .c-toast-bar { background: var(--accent); }
+    .c-toast.critical .c-toast-bar { background: var(--accent-3); }
+    @keyframes toastIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes shrinkBar { from { width: 100%; } to { width: 0%; } }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9600;
+      background: rgba(3, 5, 10, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 640px;
+      background: var(--bg-elev);
+      border: 1.5px solid var(--accent-2);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(var(--accent2-rgb), 0.08);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .modal-body { padding: 16px; }
+    pre.snippet-pre {
+      background: #06080f;
+      color: #e2e8f0;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      max-height: 360px;
+      overflow: auto;
+      border: 1px solid var(--border);
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+    ===================================================================== */
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: sticky;
+        top: 58px;
+        z-index: 80;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 8px 10px;
+      }
+      .sidebar-label { display: none; }
+      .nav-item { white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent; }
+      .nav-item.active { border-bottom-color: var(--accent); }
+      .kit-grid, .kit-grid.cols-3 { grid-template-columns: 1fr; }
+      .comp-card.span-2 { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CRT Scanlines & Global Micro-Spark Canvas -->
+  <div id="crt-overlay"></div>
+  <canvas id="spark-canvas"></canvas>
+
+  <!-- =====================================================================
+       STICKY TOP HUD HEADER
+  ===================================================================== -->
+  <header class="hud-header">
+    <div class="hud-header-inner">
+      <a href="#sec-01" class="brand">
+        <span class="brand-text">CYBER<span class="brand-slash">//</span>UI</span>
+        <span class="v-badge chamfer-xs">v2.77</span>
+      </a>
+
+      <div class="theme-switcher" role="group" aria-label="Theme Switcher">
+        <button class="theme-pill chamfer-xs active" data-set-theme="nightcity">NIGHT CITY</button>
+        <button class="theme-pill chamfer-xs" data-set-theme="netrunner">NETRUNNER</button>
+        <button class="theme-pill chamfer-xs" data-set-theme="arasaka">ARASAKA</button>
+        <button class="theme-pill chamfer-xs" data-set-theme="corpolab">CORPO LAB</button>
+      </div>
+
+      <div class="hud-toggles">
+        <button id="toggle-sfx" class="hud-toggle-btn chamfer-xs active"><span class="led"></span>SFX</button>
+        <button id="toggle-scan" class="hud-toggle-btn chamfer-xs active"><span class="led"></span>SCANLINES</button>
+        <button id="toggle-overdrive" class="hud-toggle-btn overdrive chamfer-xs"><span class="led"></span>OVERDRIVE</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN SHELL: SIDEBAR + 8 INTERACTIVE SECTIONS
+  ===================================================================== -->
+  <div class="shell">
+    <aside class="sidebar" aria-label="Component Sections">
+      <div class="sidebar-label">SYS.INDEX // 08_MODULES</div>
+      <a href="#sec-01" class="nav-item active" data-sec="sec-01"><span><span class="nav-num">01</span>BUTTONS</span></a>
+      <a href="#sec-02" class="nav-item" data-sec="sec-02"><span><span class="nav-num">02</span>TYPOGRAPHY</span></a>
+      <a href="#sec-03" class="nav-item" data-sec="sec-03"><span><span class="nav-num">03</span>BARS &amp; GAUGES</span></a>
+      <a href="#sec-04" class="nav-item" data-sec="sec-04"><span><span class="nav-num">04</span>LOADERS</span></a>
+      <a href="#sec-05" class="nav-item" data-sec="sec-05"><span><span class="nav-num">05</span>RATINGS</span></a>
+      <a href="#sec-06" class="nav-item" data-sec="sec-06"><span><span class="nav-num">06</span>CONTROLS</span></a>
+      <a href="#sec-07" class="nav-item" data-sec="sec-07"><span><span class="nav-num">07</span>SCROLLBARS</span></a>
+      <a href="#sec-08" class="nav-item" data-sec="sec-08"><span><span class="nav-num">08</span>MODULES</span></a>
+    </aside>
+
+    <main class="main-col">
+
+      <!-- =================================================================
+           SECTION 01 — BUTTONS & TRIGGERS
+      ================================================================= -->
+      <section id="sec-01" class="sec-block">
+        <div class="sec-head">
+          <h2 class="sec-title"><span>// 01.</span> BUTTONS_&_TRIGGERS</h2>
+          <span class="sec-meta">SYS.01 :: INTERACTIVE_ACTUATORS</span>
+        </div>
+
+        <div class="kit-grid">
+          <!-- Primary Glitch, Hazard & Holo Buttons -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">BTN-01</span><span class="comp-name">Glitch, Hazard &amp; Holo CTAs</span></div>
+              <button class="code-btn" data-snippet="buttons-core">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body">
+              <button class="btn-glitch spark-trigger" data-text="JACK IN">JACK IN<span class="r-tag">R25</span></button>
+              <button class="btn-hazard chamfer-sm spark-trigger"><span>OVERCLOCK</span></button>
+              <button class="btn-holo chamfer-xs spark-trigger">SCAN_ICE</button>
+            </div>
+          </div>
+
+          <!-- Hold to Breach Self-Destruct -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">BTN-02</span><span class="comp-name">Hold-To-Breach Self-Destruct</span></div>
+              <button class="code-btn" data-snippet="breach-hold">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col" style="align-items:center;">
+              <button id="hold-breach-btn" class="btn-breach-hold chamfer-sm">
+                <div id="hold-fill" class="hold-fill"></div>
+                <span id="hold-label" class="hold-label">HOLD 1.2S TO BREACH</span>
+              </button>
+              <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">Press &amp; hold with mouse or touch</span>
+            </div>
+          </div>
+
+          <!-- 3D Tactile Cyber Keycaps -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">BTN-03</span><span class="comp-name">3D Tactile Cyber-Keycaps</span></div>
+              <button class="code-btn" data-snippet="keycaps">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body">
+              <div class="keycap-row">
+                <button class="cyber-keycap chamfer-xs spark-trigger"><span class="k-led"></span>ESC</button>
+                <button class="cyber-keycap gold chamfer-xs spark-trigger"><span class="k-led"></span>EXEC</button>
+                <button class="cyber-keycap warn chamfer-xs spark-trigger"><span class="k-led"></span>KILL</button>
+                <button class="cyber-keycap chamfer-xs spark-trigger"><span class="k-led"></span>0xFF</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Neon Icon Actions & Split Button -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">BTN-04</span><span class="comp-name">Icon Actions &amp; Split Dropdown</span></div>
+              <button class="code-btn" data-snippet="split-btn">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body">
+              <button class="icon-action chamfer-xs spark-trigger" title="Ping Node">⚡</button>
+              <button class="icon-action chamfer-xs spark-trigger" title="Decrypt">🔑</button>
+              <button class="icon-action chamfer-xs spark-trigger" title="Radar">📡</button>
+
+              <div class="split-wrap">
+                <button id="split-main-btn" class="split-main spark-trigger">DEPLOY DAEMON</button>
+                <button id="split-caret-btn" class="split-caret" aria-label="More actions">▼</button>
+                <div id="split-menu" class="split-menu">
+                  <button class="split-item" data-split-act="PING_DAEMON">Ping Subnet</button>
+                  <button class="split-item" data-split-act="OPTICS_REBOOT">Reboot Optics</button>
+                  <button class="split-item" data-split-act="SYNAPSE_BURN">Synapse Burnout</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECTION 02 — CRAZY TEXTS & TYPOGRAPHY
+      ================================================================= -->
+      <section id="sec-02" class="sec-block">
+        <div class="sec-head">
+          <h2 class="sec-title"><span>// 02.</span> KINETIC_TYPOGRAPHY</h2>
+          <span class="sec-meta">SYS.02 :: GLITCH_&_CRYPTO_TEXT</span>
+        </div>
+
+        <div class="kit-grid">
+          <!-- RGB Chromatic Glitch Headline & Neon Flicker -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">TXT-01</span><span class="comp-name">RGB Glitch &amp; Faulty Neon Tube</span></div>
+              <button class="code-btn" data-snippet="glitch-text">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col" style="align-items:center; gap:18px;">
+              <div class="glitch-headline" data-text="NIGHT_CITY_2077">NIGHT_CITY_2077</div>
+              <div class="neon-flicker">OPEN // 24H</div>
+            </div>
+          </div>
+
+          <!-- Interactive Cyber-Scramble / Decrypt Text -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">TXT-02</span><span class="comp-name">Interactive Cyber-Scramble</span></div>
+              <button class="code-btn" data-snippet="scramble-text">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col" style="align-items:center;">
+              <div id="scramble-el" class="scramble-display" data-target="NEURAL_LINK_VERIFIED">NEURAL_LINK_VERIFIED</div>
+              <button id="redecrypt-btn" class="mini-btn chamfer-xs spark-trigger">RE-DECRYPT</button>
+            </div>
+          </div>
+
+          <!-- Live Terminal Typewriter Stream & Redacted Text -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">TXT-03</span><span class="comp-name">Terminal Stream &amp; Redacted</span></div>
+              <button class="code-btn" data-snippet="redacted-text">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col">
+              <div class="typewriter-box"><span id="tw-text"></span><span class="tw-cursor"></span></div>
+              <div id="redacted-box" class="redacted-box" title="Hover or click to reveal">
+                CLEARANCE LEVEL 5: Target located in <span class="redacted-bar">SECTOR 09 // ARASAKA TOWER</span>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Chamfered Status Badges & Hazard Ribbons -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">TXT-04</span><span class="comp-name">Badges, Hex Tags &amp; Ribbons</span></div>
+              <button class="code-btn" data-snippet="badges">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col" style="align-items:center;">
+              <div class="badge-row">
+                <span class="c-badge cyan chamfer-xs">ONLINE // 0x7F</span>
+                <span class="c-badge yellow chamfer-xs">ICONIC TIER</span>
+                <span class="c-badge crimson chamfer-xs">ICE DETECTED</span>
+              </div>
+              <div class="hazard-ribbon"><span>CAUTION // HIGH VOLTAGE NEURAL BUS</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECTION 03 — BARS, PROGRESS & GAUGES
+      ================================================================= -->
+      <section id="sec-03" class="sec-block">
+        <div class="sec-head">
+          <h2 class="sec-title"><span>// 03.</span> BARS_&_GAUGES</h2>
+          <span class="sec-meta">SYS.03 :: TELEMETRY_METERS</span>
+        </div>
+
+        <div class="kit-grid">
+          <!-- Interactive Segmented Cyber-Cell Progress Bar -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">BAR-01</span><span class="comp-name">Segmented Cyber-Cell Progress</span></div>
+              <button class="code-btn" data-snippet="seg-bar">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col">
+              <div class="seg-bar-wrap">
+                <div class="seg-bar-top">
+                  <span id="seg-status">CORE_CHARGE</span>
+                  <span id="seg-pct">65%</span>
+                </div>
+                <div id="seg-cells" class="seg-cells"></div>
+                <div class="mini-ctrl-row">
+                  <button class="mini-btn chamfer-xs" data-seg-delta="-10">-10%</button>
+                  <button class="mini-btn chamfer-xs" data-seg-delta="10">+10%</button>
+                  <button class="mini-btn chamfer-xs" id="seg-rand">RANDOM</button>
+                  <button class="mini-btn chamfer-xs" id="seg-overload" style="color:var(--accent-3); border-color:var(--accent-3);">OVERLOAD</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated Diagonal Hazard Charge & Biometric HP/RAM -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">BAR-02</span><span class="comp-name">Hazard Charge &amp; Quickhack RAM</span></div>
+              <button class="code-btn" data-snippet="ram-bar">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col">
+              <div class="hazard-charge-track"><div class="hazard-charge-fill"></div></div>
+              <div class="bio-hp-track"><div class="bio-hp-fill"></div></div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-family:var(--font-mono); font-size:11px; color:var(--accent-2);">RAM CELLS (CLICK TO USE): <strong id="ram-count">8/8</strong></span>
+                <button id="ram-recharge" class="mini-btn chamfer-xs">RECHARGE</button>
+              </div>
+              <div id="ram-grid" class="ram-grid"></div>
+            </div>
+          </div>
+
+          <!-- 3 Animated Circular SVG Reactor Gauges -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">BAR-03</span><span class="comp-name">SVG Reactor Gauges</span></div>
+              <button class="code-btn" data-snippet="reactor-gauges">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col" style="align-items:center;">
+              <div class="gauges-row">
+                <div class="gauge-box">
+                  <svg class="gauge-svg" viewBox="0 0 100 100">
+                    <circle class="gauge-outer-ring" cx="50" cy="50" r="46" fill="none" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="10 6" />
+                    <circle cx="50" cy="50" r="36" fill="none" stroke="var(--border)" stroke-width="6" />
+                    <circle id="g-cpu" cx="50" cy="50" r="36" fill="none" stroke="var(--accent-2)" stroke-width="6" stroke-dasharray="226.2" stroke-dashoffset="60" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 0.35s ease;" />
+                    <text id="t-cpu" x="50" y="55" text-anchor="middle" class="gauge-val">73%</text>
+                  </svg>
+                  <span class="gauge-lbl">CPU_LOAD</span>
+                </div>
+                <div class="gauge-box">
+                  <svg class="gauge-svg" viewBox="0 0 100 100">
+                    <circle class="gauge-outer-ring" cx="50" cy="50" r="46" fill="none" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="6 8" />
+                    <circle cx="50" cy="50" r="36" fill="none" stroke="var(--border)" stroke-width="6" />
+                    <circle id="g-sync" cx="50" cy="50" r="36" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="226.2" stroke-dashoffset="30" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 0.35s ease;" />
+                    <text id="t-sync" x="50" y="55" text-anchor="middle" class="gauge-val">87%</text>
+                  </svg>
+                  <span class="gauge-lbl">NEURAL_SYNC</span>
+                </div>
+                <div class="gauge-box">
+                  <svg class="gauge-svg" viewBox="0 0 100 100">
+                    <circle class="gauge-outer-ring" cx="50" cy="50" r="46" fill="none" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="14 6" />
+                    <circle cx="50" cy="50" r="36" fill="none" stroke="var(--border)" stroke-width="6" />
+                    <circle id="g-ice" cx="50" cy="50" r="36" fill="none" stroke="var(--accent-3)" stroke-width="6" stroke-dasharray="226.2" stroke-dashoffset="110" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 0.35s ease;" />
+                    <text id="t-ice" x="50" y="55" text-anchor="middle" class="gauge-val">51%</text>
+                  </svg>
+                  <span class="gauge-lbl">ICE_SHIELD</span>
+                </div>
+              </div>
+              <button id="rand-gauges" class="mini-btn chamfer-xs spark-trigger">RANDOMIZE TELEMETRY</button>
+            </div>
+          </div>
+
+          <!-- Signal Waveform / Audio Equalizer -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">BAR-04</span><span class="comp-name">Signal Waveform Equalizer</span></div>
+              <button class="code-btn" data-snippet="waveform">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col" style="align-items:center;">
+              <div id="eq-wrap" class="eq-wrap"></div>
+              <div class="mini-ctrl-row">
+                <button id="eq-pause" class="mini-btn chamfer-xs">PAUSE</button>
+                <button id="eq-boost" class="mini-btn chamfer-xs">BOOST</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECTION 04 — LOADING & SPINNERS
+      ================================================================= -->
+      <section id="sec-04" class="sec-block">
+        <div class="sec-head">
+          <h2 class="sec-title"><span>// 04.</span> NEURAL_LOADERS</h2>
+          <span class="sec-meta">SYS.04 :: ASYNC_PROCESS_INDICATORS</span>
+        </div>
+
+        <div class="kit-grid cols-3">
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">LD-01</span><span class="comp-name">Hex-Core Orbital</span></div>
+              <button class="code-btn" data-snippet="hex-loader">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body">
+              <div class="hex-spinner"><div class="hex-ring-1"></div><div class="hex-ring-2"></div></div>
+            </div>
+          </div>
+
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">LD-02</span><span class="comp-name">Matrix 3x3 Pulse</span></div>
+              <button class="code-btn" data-snippet="matrix-loader">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body">
+              <div id="mg-loader" class="matrix-grid-loader"></div>
+            </div>
+          </div>
+
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">LD-03</span><span class="comp-name">Target-Lock Radar</span></div>
+              <button class="code-btn" data-snippet="radar-loader">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body">
+              <div class="radar-loader"><div class="radar-sweep"></div><div class="radar-cross"></div></div>
+            </div>
+          </div>
+
+          <div class="comp-card span-2">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">LD-04</span><span class="comp-name">Live "BREACHING ICE..." Terminal Loader</span></div>
+              <button class="code-btn" data-snippet="ice-loader">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col">
+              <div class="ice-loader">
+                <div style="display:flex; justify-content:space-between; color:var(--accent);">
+                  <span>BREACHING ICE // DAEMON_INJECT</span>
+                  <span id="ice-pct">42%</span>
+                </div>
+                <div id="ice-hex" class="ice-hex"></div>
+                <div class="ice-bar-track"><div id="ice-bar" class="ice-bar-fill"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">LD-05</span><span class="comp-name">Skeleton Laser Scan</span></div>
+              <button class="code-btn" data-snippet="skel-loader">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col">
+              <div class="skel-card chamfer-sm">
+                <div class="skel-line" style="width:55%;"></div>
+                <div class="skel-line" style="width:92%;"></div>
+                <div class="skel-line" style="width:74%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECTION 05 — RATING BUTTONS & REACTIONS
+      ================================================================= -->
+      <section id="sec-05" class="sec-block">
+        <div class="sec-head">
+          <h2 class="sec-title"><span>// 05.</span> RATINGS_&_SIGNALS</h2>
+          <span class="sec-meta">SYS.05 :: FEEDBACK_SENSORS</span>
+        </div>
+
+        <div class="kit-grid">
+          <!-- 5-Star Angular Cyber-Shard Rating -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">RT-01</span><span class="comp-name">5-Star Cyber-Shard Rating</span></div>
+              <button class="code-btn" data-snippet="shard-rating">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col" style="align-items:center;">
+              <div id="shard-rating" class="shard-rating"></div>
+              <div id="shard-label" class="rating-readout">4/5 // CHROME GRADE</div>
+            </div>
+          </div>
+
+          <!-- 5-Bar Stepped Threat Level Rating -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">RT-02</span><span class="comp-name">Threat Level Signal Bars</span></div>
+              <button class="code-btn" data-snippet="signal-rating">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col" style="align-items:center;">
+              <div id="signal-bars" class="signal-bars"></div>
+              <div id="signal-label" class="rating-readout">TIER 3 // ELEVATED</div>
+            </div>
+          </div>
+
+          <!-- Cyber Reaction Pills -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">RT-03</span><span class="comp-name">Bio-Status Reaction Pills</span></div>
+              <button class="code-btn" data-snippet="reactions">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body">
+              <div class="react-row">
+                <button class="react-pill chamfer-xs spark-trigger" data-count="42">⚡ OVERCLOCKED <span class="rc">42</span></button>
+                <button class="react-pill chamfer-xs spark-trigger active" data-count="19">🧬 STABLE <span class="rc">19</span></button>
+                <button class="react-pill chamfer-xs spark-trigger" data-count="8">👾 GLITCHY <span class="rc">8</span></button>
+                <button class="react-pill chamfer-xs spark-trigger" data-count="13">🔥 FRIED <span class="rc">13</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Angular Upvote / Downvote Counter -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">RT-04</span><span class="comp-name">Angular Vote Counter</span></div>
+              <button class="code-btn" data-snippet="vote-counter">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body">
+              <div class="vote-box chamfer-xs">
+                <button id="vote-up" class="vote-btn up spark-trigger">▲ UP</button>
+                <span id="vote-val" class="vote-count">2077</span>
+                <button id="vote-down" class="vote-btn down spark-trigger">▼ DN</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECTION 06 — SELECTS, DROPDOWNS, TOGGLES & CONTROLS
+      ================================================================= -->
+      <section id="sec-06" class="sec-block">
+        <div class="sec-head">
+          <h2 class="sec-title"><span>// 06.</span> SELECTS_&_CONTROLS</h2>
+          <span class="sec-meta">SYS.06 :: TACTICAL_INPUT_DECK</span>
+        </div>
+
+        <div class="kit-grid">
+          <!-- Custom Cyberpunk Select Dropdown -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">CT-01</span><span class="comp-name">Cyberware OS Dropdown</span></div>
+              <button class="code-btn" data-snippet="cyber-select">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body" style="overflow:visible;">
+              <div id="cyber-select" class="cyber-select">
+                <button id="cs-trigger" class="cs-trigger chamfer-xs">
+                  <span id="cs-selected">⚡ Sandevistan Mk.5 [ICONIC]</span>
+                  <span>▼</span>
+                </button>
+                <div id="cs-menu" class="cs-menu">
+                  <button class="cs-opt" data-val="⚡ Sandevistan Mk.5 [ICONIC]"><span>⚡ Sandevistan Mk.5</span><span class="cs-rar">ICONIC</span></button>
+                  <button class="cs-opt" data-val="🕸 NetWatch Netdriver [NETRUN]"><span>🕸 NetWatch Netdriver</span><span class="cs-rar">NETRUN</span></button>
+                  <button class="cs-opt" data-val="🛡 Militech Berserk [COMBAT]"><span>🛡 Militech Berserk</span><span class="cs-rar">COMBAT</span></button>
+                  <button class="cs-opt" data-val="👁 Biodyne Cyberdeck [STEALTH]"><span>👁 Biodyne Cyberdeck</span><span class="cs-rar">STEALTH</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multi-Select Cyber Tag Picker & Segmented Mode Switcher -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">CT-02</span><span class="comp-name">Multi-Tag Picker &amp; Mode Switcher</span></div>
+              <button class="code-btn" data-snippet="tag-picker">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col" style="align-items:center;">
+              <div class="tag-picker" id="tag-picker">
+                <button class="c-tag chamfer-xs selected">OPTICS</button>
+                <button class="c-tag chamfer-xs selected">MANTIS</button>
+                <button class="c-tag chamfer-xs">SUBDERMAL</button>
+                <button class="c-tag chamfer-xs">KERENZIKOV</button>
+              </div>
+              <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">ACTIVE IMPLANTS: <strong id="tag-count" style="color:var(--accent-2);">2</strong></span>
+
+              <div class="seg-switcher chamfer-xs" id="seg-switcher">
+                <div id="seg-slider" class="seg-slider"></div>
+                <button class="seg-opt active" data-idx="0">STEALTH</button>
+                <button class="seg-opt" data-idx="1">COMBAT</button>
+                <button class="seg-opt" data-idx="2">NETRUN</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checkboxes, Hex Radios & Industrial Breakers -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">CT-03</span><span class="comp-name">Checkboxes, Hex Radios &amp; Breakers</span></div>
+              <button class="code-btn" data-snippet="toggles">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col" style="align-items:center; gap:16px;">
+              <div class="check-row">
+                <label class="c-check"><input type="checkbox" checked /><span class="c-box chamfer-xs"></span>AUTO_ICE</label>
+                <label class="c-check"><input type="checkbox" /><span class="c-box chamfer-xs"></span>CLOAK_V2</label>
+                <label class="c-check"><input type="radio" name="cyber-rad" checked /><span class="hex-dot"></span>NODE_A</label>
+                <label class="c-check"><input type="radio" name="cyber-rad" /><span class="hex-dot"></span>NODE_B</label>
+              </div>
+
+              <div class="breaker-wrap">
+                <button class="breaker-btn on chamfer-xs spark-trigger">
+                  <span class="breaker-led"></span>
+                  <span>FIREWALL</span>
+                  <span class="breaker-track"><span class="breaker-knob"></span></span>
+                  <span class="b-state">ON</span>
+                </button>
+                <button class="breaker-btn chamfer-xs spark-trigger">
+                  <span class="breaker-led"></span>
+                  <span>OVERCLOCK</span>
+                  <span class="breaker-track"><span class="breaker-knob"></span></span>
+                  <span class="b-state">OFF</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Cyber Range Sliders -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">CT-04</span><span class="comp-name">Diamond Range Sliders</span></div>
+              <button class="code-btn" data-snippet="sliders">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col">
+              <div class="slider-block">
+                <div class="slider-meta"><span>VOLTAGE_OUTPUT</span><strong id="v-volt">740 V</strong></div>
+                <input id="sl-volt" class="cyber-slider" type="range" min="100" max="1200" value="740" />
+              </div>
+              <div class="slider-block">
+                <div class="slider-meta"><span>CLOCK_SPEED</span><strong id="v-clk">4.8 GHz</strong></div>
+                <input id="sl-clk" class="cyber-slider" type="range" min="1.2" max="7.5" step="0.1" value="4.8" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECTION 07 — CUSTOM CYBER SCROLLBARS
+      ================================================================= -->
+      <section id="sec-07" class="sec-block">
+        <div class="sec-head">
+          <h2 class="sec-title"><span>// 07.</span> SCROLL_CONDUITS</h2>
+          <span class="sec-meta">SYS.07 :: CUSTOM_CSS_SCROLLBARS</span>
+        </div>
+
+        <div class="kit-grid">
+          <!-- 1. Neon Cyan Rail -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">SB-01</span><span class="comp-name">Neon Cyan Rail</span></div>
+              <button class="code-btn" data-snippet="sb-cyan">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col">
+              <div class="scroll-telem"><span>NETRUNNER_LOG_FEED</span><span id="sb-cyan-pct">SCROLL: 0%</span></div>
+              <div id="sb-cyan-box" class="scroll-box sb-cyan"></div>
+            </div>
+          </div>
+
+          <!-- 2. Hazard Caution Stripe -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">SB-02</span><span class="comp-name">Hazard Caution Stripe</span></div>
+              <button class="code-btn" data-snippet="sb-hazard">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col">
+              <div class="scroll-telem" style="color:var(--accent);"><span>INDUSTRIAL_WARNING_FEED</span><span>HAZARD_RAIL</span></div>
+              <div id="sb-hazard-box" class="scroll-box sb-hazard"></div>
+            </div>
+          </div>
+
+          <!-- 3. Arasaka Laser Crimson -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">SB-03</span><span class="comp-name">Arasaka Laser Crimson</span></div>
+              <button class="code-btn" data-snippet="sb-crimson">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col">
+              <div class="scroll-telem" style="color:var(--accent-3);"><span>SECURITY_TRACE_LOG</span><span>CRIMSON_RAIL</span></div>
+              <div id="sb-crimson-box" class="scroll-box sb-crimson"></div>
+            </div>
+          </div>
+
+          <!-- 4. Horizontal Data Deck -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">SB-04</span><span class="comp-name">Horizontal Data Deck</span></div>
+              <button class="code-btn" data-snippet="sb-horiz">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col">
+              <div class="scroll-telem"><span>SHARD_INVENTORY</span><span id="h-deck-pct">POS: 0%</span></div>
+              <div id="h-deck" class="h-deck"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECTION 08 — INPUTS, TOASTS, TABS & MODALS
+      ================================================================= -->
+      <section id="sec-08" class="sec-block">
+        <div class="sec-head">
+          <h2 class="sec-title"><span>// 08.</span> INPUTS_&_MODULES</h2>
+          <span class="sec-meta">SYS.08 :: INTERFACE_DIALOGS</span>
+        </div>
+
+        <div class="kit-grid">
+          <!-- Glitch-Reactive Cyber Text Input -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">MD-01</span><span class="comp-name">Glitch-Reactive Cyber Input</span></div>
+              <button class="code-btn" data-snippet="reactive-input">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col">
+              <div id="ri-wrap" class="reactive-input-wrap">
+                <span class="ri-corner ri-tl"></span>
+                <span class="ri-corner ri-br"></span>
+                <input id="reactive-input" class="reactive-input" type="text" placeholder="Type to emit neon micro-sparks..." autocomplete="off" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 6-Digit Neural Access PIN / OTP -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">MD-02</span><span class="comp-name">6-Digit Neural Access PIN</span></div>
+              <button class="code-btn" data-snippet="otp-input">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col" style="align-items:center;">
+              <div id="otp-row" class="otp-row">
+                <input class="otp-box" maxlength="1" inputmode="numeric" />
+                <input class="otp-box" maxlength="1" inputmode="numeric" />
+                <input class="otp-box" maxlength="1" inputmode="numeric" />
+                <input class="otp-box" maxlength="1" inputmode="numeric" />
+                <input class="otp-box" maxlength="1" inputmode="numeric" />
+                <input class="otp-box" maxlength="1" inputmode="numeric" />
+              </div>
+              <div id="otp-status" class="otp-status">ENTER 6-DIGIT NEURAL KEY</div>
+            </div>
+          </div>
+
+          <!-- Interactive Cyber Tabs -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">MD-03</span><span class="comp-name">Interactive Cyber Tabs</span></div>
+              <button class="code-btn" data-snippet="cyber-tabs">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body col">
+              <div class="c-tabs-bar">
+                <button class="c-tab active" data-tab="t-over">// OVERVIEW</button>
+                <button class="c-tab" data-tab="t-specs">// SPECS</button>
+                <button class="c-tab" data-tab="t-sec">// SECURITY</button>
+              </div>
+              <div id="t-over" class="c-tab-panel active">NEURAL OS v2.77 — Zero-latency tactical HUD framework with chamfered geometry and hardware-accelerated neon glow.</div>
+              <div id="t-specs" class="c-tab-panel">BUS: 128-bit Optical • CLOCK: 6.4 GHz • LATENCY: 0.4ms • RAM: 32GB Quickhack Buffer.</div>
+              <div id="t-sec" class="c-tab-panel">BLACKWALL ICE: ACTIVE • ENCRYPTION: AES-2077-GCM • INTRUSION COUNTERMEASURES: ARMED.</div>
+            </div>
+          </div>
+
+          <!-- Toast Triggers & Override Modal -->
+          <div class="comp-card">
+            <div class="comp-head">
+              <div class="comp-title-wrap"><span class="comp-id">MD-04</span><span class="comp-name">Toasts &amp; Override Modal</span></div>
+              <button class="code-btn" data-snippet="toasts-modal">[ &lt;&gt; CODE ]</button>
+            </div>
+            <div class="comp-body">
+              <button class="mini-btn chamfer-xs spark-trigger" style="color:#00ff66; border-color:#00ff66;" data-toast="success">TOAST: SUCCESS</button>
+              <button class="mini-btn chamfer-xs spark-trigger" style="color:var(--accent); border-color:var(--accent);" data-toast="warning">TOAST: WARNING</button>
+              <button class="mini-btn chamfer-xs spark-trigger" style="color:var(--accent-3); border-color:var(--accent-3);" data-toast="critical">TOAST: BREACH</button>
+              <button id="open-override-btn" class="btn-holo chamfer-xs spark-trigger" style="padding:8px 14px; font-size:11.5px;">LAUNCH OVERRIDE MODAL</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack"></div>
+
+  <!-- Interactive Code Inspector Modal -->
+  <div id="code-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Code Inspector">
+    <div class="modal-box chamfer-md">
+      <div class="modal-head">
+        <span id="code-modal-title">CODE_INSPECTOR // SNIPPET</span>
+        <div style="display:flex; gap:8px;">
+          <button id="copy-snippet-btn" class="mini-btn chamfer-xs" style="color:var(--accent); border-color:var(--accent);">[ COPY SNIPPET ]</button>
+          <button id="close-code-modal" class="mini-btn chamfer-xs">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <pre id="code-snippet-pre" class="snippet-pre"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Override Confirmation Modal -->
+  <div id="override-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Override Confirmation">
+    <div class="modal-box chamfer-md" style="max-width:460px; border-color:var(--accent-3);">
+      <div class="modal-head" style="background:rgba(var(--accent3-rgb), 0.14); color:var(--accent-3);">
+        <span class="glitch-headline" data-text="SYSTEM_OVERRIDE" style="font-size:15px;">SYSTEM_OVERRIDE</span>
+        <button id="close-override-modal" class="mini-btn chamfer-xs">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:16px;">
+        <p style="font-family:var(--font-mono); font-size:12.5px; color:var(--text-dim);">
+          WARNING: Disabling Blackwall ICE protocols will expose your local neural deck to hostile netrunners. Proceed with full override?
+        </p>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button id="cancel-override" class="mini-btn chamfer-xs">ABORT</button>
+          <button id="confirm-override" class="btn-hazard chamfer-xs spark-trigger" style="padding:8px 16px; font-size:11.5px;"><span>CONFIRM OVERRIDE</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PURE VANILLA JS: AUDIO, SPARKS, ALL 8 SECTIONS & CODE INSPECTOR
+  ===================================================================== -->
+  <script>
+    (() => {
+      /* -----------------------------------------------------------------
+         1. PROCEDURAL WEB AUDIO CYBERPUNK SFX
+      ----------------------------------------------------------------- */
+      let sfxOn = true;
+      let audioCtx = null;
+      function getCtx() {
+        if (!sfxOn) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, dur = 0.05, type = 'square', vol = 0.02, endFreq = null) {
+        const ctx = getCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+          g.gain.setValueAtTime(vol, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.01);
+        } catch (_) {}
+      }
+
+      const sfxTick = () => playTone(880, 0.03, 'square', 0.014, 1200);
+      const sfxSwitch = () => playTone(520, 0.045, 'triangle', 0.025, 220);
+      const sfxChime = (idx) => playTone(380 + idx * 120, 0.11, 'triangle', 0.025, 420 + idx * 130);
+      const sfxAlarm = () => { playTone(180, 0.18, 'sawtooth', 0.035, 90); };
+      const sfxUnlock = () => {
+        playTone(523.25, 0.12, 'triangle', 0.025);
+        setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.025), 70);
+        setTimeout(() => playTone(783.99, 0.22, 'triangle', 0.03), 140);
+      };
+
+      /* -----------------------------------------------------------------
+         2. GLOBAL 60FPS MICRO-SPARK OVERLAY CANVAS
+      ----------------------------------------------------------------- */
+      const sparkCanvas = document.getElementById('spark-canvas');
+      const sctx = sparkCanvas.getContext('2d');
+      let sparks = [];
+
+      function resizeSparkCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        sparkCanvas.width = window.innerWidth * dpr;
+        sparkCanvas.height = window.innerHeight * dpr;
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeSparkCanvas();
+      window.addEventListener('resize', resizeSparkCanvas);
+
+      function spawnSparks(x, y, count = 12) {
+        const cs = getComputedStyle(document.documentElement);
+        const colors = [
+          cs.getPropertyValue('--accent').trim(),
+          cs.getPropertyValue('--accent-2').trim(),
+          cs.getPropertyValue('--accent-3').trim()
+        ];
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 1.8 + Math.random() * 4.2;
+          sparks.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            size: 2 + Math.random() * 3,
+            color: colors[i % colors.length],
+            life: 0,
+            maxLife: 18 + Math.random() * 14
+          });
+        }
+      }
+
+      function sparkLoop() {
+        sctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.life++;
+          if (p.life >= p.maxLife) { sparks.splice(i, 1); continue; }
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.92;
+          p.vy *= 0.92;
+          sctx.globalAlpha = 1 - p.life / p.maxLife;
+          sctx.fillStyle = p.color;
+          sctx.fillRect(p.x, p.y, p.size, p.size);
+        }
+        sctx.globalAlpha = 1;
+        requestAnimationFrame(sparkLoop);
+      }
+      requestAnimationFrame(sparkLoop);
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('.spark-trigger')) {
+          spawnSparks(e.clientX, e.clientY, 12);
+          sfxTick();
+        }
+      });
+
+      /* -----------------------------------------------------------------
+         3. GLOBAL HUD CONTROLS (THEMES, SFX, SCANLINES, OVERDRIVE, SIDEBAR)
+      ----------------------------------------------------------------- */
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          document.documentElement.setAttribute('data-theme', btn.dataset.setTheme);
+          document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          spawnSparks(e.clientX, e.clientY, 14);
+          sfxSwitch();
+        });
+      });
+
+      const sfxBtn = document.getElementById('toggle-sfx');
+      sfxBtn.addEventListener('click', () => {
+        sfxOn = !sfxOn;
+        sfxBtn.classList.toggle('active', sfxOn);
+        if (sfxOn) sfxTick();
+      });
+
+      const scanBtn = document.getElementById('toggle-scan');
+      const crtEl = document.getElementById('crt-overlay');
+      scanBtn.addEventListener('click', () => {
+        const on = scanBtn.classList.toggle('active');
+        crtEl.classList.toggle('off', !on);
+        sfxSwitch();
+      });
+
+      const odBtn = document.getElementById('toggle-overdrive');
+      odBtn.addEventListener('click', (e) => {
+        const on = odBtn.classList.toggle('active');
+        document.documentElement.setAttribute('data-overdrive', on ? 'on' : 'off');
+        spawnSparks(e.clientX, e.clientY, 16);
+        sfxSwitch();
+      });
+
+      // Active section tracking
+      const navItems = document.querySelectorAll('.nav-item');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navItems.forEach(n => n.classList.toggle('active', n.dataset.sec === entry.target.id));
+          }
+        });
+      }, { rootMargin: '-25% 0px -60% 0px' });
+      document.querySelectorAll('.sec-block').forEach(s => obs.observe(s));
+
+      /* -----------------------------------------------------------------
+         4. SECTION 01: HOLD-TO-BREACH & SPLIT DROPDOWN
+      ----------------------------------------------------------------- */
+      const holdBtn = document.getElementById('hold-breach-btn');
+      const holdFill = document.getElementById('hold-fill');
+      const holdLabel = document.getElementById('hold-label');
+      let holdTimer = null, holdStart = 0;
+
+      function startHold(e) {
+        e.preventDefault();
+        if (holdBtn.classList.contains('breached')) return;
+        holdStart = performance.now();
+        holdBtn.classList.add('holding');
+        holdTimer = setInterval(() => {
+          const pct = Math.min(100, ((performance.now() - holdStart) / 1200) * 100);
+          holdFill.style.width = pct + '%';
+          if (pct >= 100) {
+            clearInterval(holdTimer);
+            holdBtn.classList.remove('holding');
+            holdBtn.classList.add('breached');
+            holdLabel.textContent = 'SYSTEM BREACHED';
+            sfxUnlock();
+            const r = holdBtn.getBoundingClientRect();
+            spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 24);
+            setTimeout(() => {
+              holdBtn.classList.remove('breached');
+              holdFill.style.width = '0%';
+              holdLabel.textContent = 'HOLD 1.2S TO BREACH';
+            }, 2200);
+          }
+        }, 25);
+      }
+      function cancelHold() {
+        clearInterval(holdTimer);
+        if (!holdBtn.classList.contains('breached')) {
+          holdBtn.classList.remove('holding');
+          holdFill.style.width = '0%';
+        }
+      }
+      holdBtn.addEventListener('pointerdown', startHold);
+      window.addEventListener('pointerup', cancelHold);
+      window.addEventListener('pointercancel', cancelHold);
+
+      // Split Button Dropdown
+      const splitCaret = document.getElementById('split-caret-btn');
+      const splitMenu = document.getElementById('split-menu');
+      const splitMain = document.getElementById('split-main-btn');
+      splitCaret.addEventListener('click', (e) => {
+        e.stopPropagation();
+        splitMenu.classList.toggle('open');
+        sfxTick();
+      });
+      document.querySelectorAll('.split-item').forEach(item => {
+        item.addEventListener('click', () => {
+          splitMain.textContent = item.dataset.splitAct;
+          splitMenu.classList.remove('open');
+          sfxSwitch();
+        });
+      });
+
+      /* -----------------------------------------------------------------
+         5. SECTION 02: CYBER-SCRAMBLE, TYPEWRITER & REDACTED
+      ----------------------------------------------------------------- */
+      const scrambleEl = document.getElementById('scramble-el');
+      const GLYPHS = 'ｱｶｻﾀﾅﾊﾏﾔﾗﾜ01X#$%9F';
+      function runScramble() {
+        const target = scrambleEl.dataset.target;
+        let iter = 0;
+        clearInterval(scrambleEl._t);
+        scrambleEl._t = setInterval(() => {
+          scrambleEl.textContent = target.split('').map((ch, i) => {
+            if (i < iter) return target[i];
+            return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          }).join('');
+          iter += 0.5;
+          if (iter >= target.length) clearInterval(scrambleEl._t);
+        }, 32);
+      }
+      scrambleEl.addEventListener('mouseenter', runScramble);
+      document.getElementById('redecrypt-btn').addEventListener('click', runScramble);
+
+      // Typewriter Stream
+      const twEl = document.getElementById('tw-text');
+      const LOGS = [
+        '> INIT_NEURAL_LINK :: 128-BIT ENCRYPTED...',
+        '> BYPASSING ARASAKA_ICE_NODE_09...',
+        '> DAEMON_UPLOADED :: 0x7FF9A2C0 [OK]',
+        '> WELCOME BACK, NETRUNNER.'
+      ];
+      let logIdx = 0, charIdx = 0, deleting = false;
+      setInterval(() => {
+        const cur = LOGS[logIdx];
+        if (!deleting) {
+          twEl.textContent = cur.slice(0, ++charIdx);
+          if (charIdx >= cur.length) { deleting = true; }
+        } else {
+          twEl.textContent = cur.slice(0, --charIdx);
+          if (charIdx <= 0) { deleting = false; logIdx = (logIdx + 1) % LOGS.length; }
+        }
+      }, 65);
+
+      document.getElementById('redacted-box').addEventListener('click', function () {
+        this.classList.toggle('revealed');
+        sfxTick();
+      });
+
+      /* -----------------------------------------------------------------
+         6. SECTION 03: SEGMENTED BAR, RAM CELLS, GAUGES & EQUALIZER
+      ----------------------------------------------------------------- */
+      const segWrap = document.getElementById('seg-cells');
+      const segPctEl = document.getElementById('seg-pct');
+      const segStatusEl = document.getElementById('seg-status');
+      let segVal = 65;
+
+      for (let i = 0; i < 20; i++) {
+        const d = document.createElement('div');
+        d.className = 'seg-cell';
+        segWrap.appendChild(d);
+      }
+      function renderSegBar() {
+        segVal = Math.max(0, Math.min(100, segVal));
+        const lit = Math.round(segVal / 5);
+        const cls = segVal > 85 ? 'on-red' : segVal > 60 ? 'on-yellow' : 'on-cyan';
+        Array.from(segWrap.children).forEach((c, i) => {
+          c.className = 'seg-cell' + (i < lit ? ' ' + cls : '');
+        });
+        segPctEl.textContent = segVal + '%';
+        segStatusEl.textContent = segVal > 85 ? 'CRITICAL_OVERLOAD!' : 'CORE_CHARGE';
+        segStatusEl.style.color = segVal > 85 ? 'var(--accent-3)' : 'var(--text)';
+      }
+      renderSegBar();
+
+      document.querySelectorAll('[data-seg-delta]').forEach(b => {
+        b.addEventListener('click', () => { segVal += Number(b.dataset.segDelta); renderSegBar(); sfxTick(); });
+      });
+      document.getElementById('seg-rand').addEventListener('click', () => {
+        segVal = Math.floor(Math.random() * 101); renderSegBar(); sfxTick();
+      });
+      document.getElementById('seg-overload').addEventListener('click', () => {
+        segVal = 95; renderSegBar(); sfxAlarm();
+      });
+
+      // Quickhack RAM Cells
+      const ramGrid = document.getElementById('ram-grid');
+      const ramCount = document.getElementById('ram-count');
+      function updateRamCount() {
+        const avail = ramGrid.querySelectorAll('.ram-cell:not(.used)').length;
+        ramCount.textContent = `${avail}/8`;
+      }
+      for (let i = 0; i < 8; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'ram-cell';
+        cell.addEventListener('click', () => {
+          cell.classList.toggle('used');
+          updateRamCount();
+          sfxSwitch();
+        });
+        ramGrid.appendChild(cell);
+      }
+      document.getElementById('ram-recharge').addEventListener('click', () => {
+        ramGrid.querySelectorAll('.ram-cell').forEach(c => c.classList.remove('used'));
+        updateRamCount();
+        sfxUnlock();
+      });
+
+      // Reactor Gauges
+      function setGauge(circleId, textId, pct) {
+        const C = 226.2;
+        document.getElementById(circleId).style.strokeDashoffset = (C - (C * pct) / 100).toFixed(1);
+        document.getElementById(textId).textContent = pct + '%';
+      }
+      document.getElementById('rand-gauges').addEventListener('click', () => {
+        setGauge('g-cpu', 't-cpu', 20 + Math.floor(Math.random() * 78));
+        setGauge('g-sync', 't-sync', 30 + Math.floor(Math.random() * 69));
+        setGauge('g-ice', 't-ice', 15 + Math.floor(Math.random() * 82));
+      });
+
+      // Equalizer Bars
+      const eqWrap = document.getElementById('eq-wrap');
+      for (let i = 0; i < 14; i++) {
+        const b = document.createElement('div');
+        b.className = 'eq-bar';
+        b.style.animationDelay = (i * 0.08) + 's';
+        eqWrap.appendChild(b);
+      }
+      document.getElementById('eq-pause').addEventListener('click', function () {
+        const paused = eqWrap.classList.toggle('paused');
+        this.textContent = paused ? 'RESUME' : 'PAUSE';
+        sfxTick();
+      });
+      document.getElementById('eq-boost').addEventListener('click', function () {
+        const boosted = eqWrap.classList.toggle('boost');
+        this.textContent = boosted ? 'NORMAL' : 'BOOST';
+        sfxTick();
+      });
+
+      /* -----------------------------------------------------------------
+         7. SECTION 04: MATRIX LOADER & BREACHING ICE TERMINAL
+      ----------------------------------------------------------------- */
+      const mgLoader = document.getElementById('mg-loader');
+      for (let i = 0; i < 9; i++) {
+        const c = document.createElement('div');
+        c.className = 'mg-cell';
+        c.style.animationDelay = ((i % 3 + Math.floor(i / 3)) * 0.14) + 's';
+        mgLoader.appendChild(c);
+      }
+
+      const iceHex = document.getElementById('ice-hex');
+      const iceBar = document.getElementById('ice-bar');
+      const icePct = document.getElementById('ice-pct');
+      let iceVal = 12;
+      setInterval(() => {
+        iceVal = (iceVal + 4) % 104;
+        const p = Math.min(100, iceVal);
+        iceBar.style.width = p + '%';
+        icePct.textContent = p + '%';
+        const hex = Array.from({ length: 8 }, () => Math.floor(Math.random() * 256).toString(16).padStart(2, '0').toUpperCase()).join(' ');
+        iceHex.textContent = `0x${Math.floor(Math.random() * 65535).toString(16).toUpperCase().padStart(4, '0')}: ${hex}`;
+      }, 240);
+
+      /* -----------------------------------------------------------------
+         8. SECTION 05: RATINGS, SIGNAL BARS, REACTIONS & VOTE COUNTER
+      ----------------------------------------------------------------- */
+      const SHARD_LABELS = [
+        '1/5 // GLITCHED',
+        '2/5 // SUB-SPEC',
+        '3/5 // MIL-GRADE',
+        '4/5 // CHROME GRADE',
+        '5/5 // LEGENDARY CHROME'
+      ];
+      const shardWrap = document.getElementById('shard-rating');
+      const shardLabel = document.getElementById('shard-label');
+      let currentRating = 4;
+
+      function renderShards(val) {
+        Array.from(shardWrap.children).forEach((btn, idx) => {
+          btn.classList.toggle('lit', idx < val);
+        });
+        shardLabel.textContent = SHARD_LABELS[val - 1];
+      }
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'shard-star';
+        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15.2,8.6 22,9.5 17,14.3 18.2,21 12,17.6 5.8,21 7,14.3 2,9.5 8.8,8.6"/></svg>`;
+        btn.addEventListener('mouseenter', () => renderShards(i));
+        btn.addEventListener('click', (e) => {
+          currentRating = i;
+          renderShards(i);
+          sfxChime(i);
+          spawnSparks(e.clientX, e.clientY, 10);
+        });
+        shardWrap.appendChild(btn);
+      }
+      shardWrap.addEventListener('mouseleave', () => renderShards(currentRating));
+      renderShards(currentRating);
+
+      // Signal Threat Bars
+      const SIG_LABELS = ['TIER 1 // LOW', 'TIER 2 // GUARDED', 'TIER 3 // ELEVATED', 'TIER 4 // HIGH', 'TIER 5 // BLACKWALL'];
+      const sigWrap = document.getElementById('signal-bars');
+      const sigLabel = document.getElementById('signal-label');
+      let sigVal = 3;
+
+      function renderSignal(v) {
+        Array.from(sigWrap.children).forEach((b, idx) => {
+          b.classList.toggle('lit', idx < v);
+          b.classList.toggle('high', idx < v && v >= 4);
+        });
+        sigLabel.textContent = SIG_LABELS[v - 1];
+      }
+      for (let i = 1; i <= 5; i++) {
+        const b = document.createElement('button');
+        b.className = 'sig-bar';
+        b.style.height = (12 + i * 6) + 'px';
+        b.addEventListener('click', () => { sigVal = i; renderSignal(i); sfxChime(i); });
+        sigWrap.appendChild(b);
+      }
+      renderSignal(sigVal);
+
+      // Reaction Pills
+      document.querySelectorAll('.react-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const active = pill.classList.toggle('active');
+          const base = Number(pill.dataset.count);
+          pill.querySelector('.rc').textContent = active ? base + 1 : base;
+        });
+      });
+
+      // Upvote / Downvote Counter
+      let voteCount = 2077, voteState = 0;
+      const voteVal = document.getElementById('vote-val');
+      const upBtn = document.getElementById('vote-up');
+      const dnBtn = document.getElementById('vote-down');
+      upBtn.addEventListener('click', () => {
+        voteState = voteState === 1 ? 0 : 1;
+        upBtn.classList.toggle('active', voteState === 1);
+        dnBtn.classList.remove('active');
+        voteVal.textContent = voteCount + voteState;
+      });
+      dnBtn.addEventListener('click', () => {
+        voteState = voteState === -1 ? 0 : -1;
+        dnBtn.classList.toggle('active', voteState === -1);
+        upBtn.classList.remove('active');
+        voteVal.textContent = voteCount + voteState;
+      });
+
+      /* -----------------------------------------------------------------
+         9. SECTION 06: SELECT, MULTI-TAG, SEGMENTED SWITCHER, BREAKERS, SLIDERS
+      ----------------------------------------------------------------- */
+      const csTrigger = document.getElementById('cs-trigger');
+      const csMenu = document.getElementById('cs-menu');
+      const csSelected = document.getElementById('cs-selected');
+      csTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        csMenu.classList.toggle('open');
+        sfxTick();
+      });
+      document.querySelectorAll('.cs-opt').forEach(opt => {
+        opt.addEventListener('click', () => {
+          csSelected.textContent = opt.dataset.val;
+          csMenu.classList.remove('open');
+          sfxSwitch();
+        });
+      });
+      document.addEventListener('click', () => {
+        csMenu.classList.remove('open');
+        splitMenu.classList.remove('open');
+      });
+
+      // Multi-Tag Picker
+      const tagCount = document.getElementById('tag-count');
+      document.querySelectorAll('#tag-picker .c-tag').forEach(t => {
+        t.addEventListener('click', () => {
+          t.classList.toggle('selected');
+          tagCount.textContent = document.querySelectorAll('#tag-picker .c-tag.selected').length;
+          sfxTick();
+        });
+      });
+
+      // Segmented Switcher
+      const segSlider = document.getElementById('seg-slider');
+      document.querySelectorAll('#seg-switcher .seg-opt').forEach(opt => {
+        opt.addEventListener('click', () => {
+          document.querySelectorAll('#seg-switcher .seg-opt').forEach(o => o.classList.remove('active'));
+          opt.classList.add('active');
+          segSlider.style.transform = `translateX(${Number(opt.dataset.idx) * 100}%)`;
+          sfxSwitch();
+        });
+      });
+
+      // Industrial Breakers
+      document.querySelectorAll('.breaker-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const on = btn.classList.toggle('on');
+          btn.querySelector('.b-state').textContent = on ? 'ON' : 'OFF';
+          sfxSwitch();
+        });
+      });
+
+      // Range Sliders
+      document.getElementById('sl-volt').addEventListener('input', (e) => {
+        document.getElementById('v-volt').textContent = e.target.value + ' V';
+      });
+      document.getElementById('sl-clk').addEventListener('input', (e) => {
+        document.getElementById('v-clk').textContent = Number(e.target.value).toFixed(1) + ' GHz';
+      });
+
+      /* -----------------------------------------------------------------
+         10. SECTION 07: POPULATE SCROLLBAR SHOWCASES & TELEMETRY
+      ----------------------------------------------------------------- */
+      const sbCyan = document.getElementById('sb-cyan-box');
+      const sbHazard = document.getElementById('sb-hazard-box');
+      const sbCrimson = document.getElementById('sb-crimson-box');
+      const hDeck = document.getElementById('h-deck');
+
+      for (let i = 1; i <= 14; i++) {
+        sbCyan.innerHTML += `<div>[0x${(200 + i).toString(16).toUpperCase()}] NET_PACKET_${i} :: VERIFIED</div>`;
+        sbHazard.innerHTML += `<div>[WARN-${i}] THERMAL SPIKE ON BUS_${i} :: CHECK COOLANT</div>`;
+        sbCrimson.innerHTML += `<div>[ICE-${i}] INTRUSION ATTEMPT BLOCKED :: NODE_${i}</div>`;
+      }
+      for (let i = 1; i <= 8; i++) {
+        hDeck.innerHTML += `<div class="deck-card chamfer-xs"><strong>SHARD_0${i}.DAT</strong>AES-2077 Encrypted Cyberware Spec Module</div>`;
+      }
+
+      sbCyan.addEventListener('scroll', () => {
+        const pct = Math.round((sbCyan.scrollTop / (sbCyan.scrollHeight - sbCyan.clientHeight)) * 100);
+        document.getElementById('sb-cyan-pct').textContent = `SCROLL: ${pct}%`;
+      });
+      hDeck.addEventListener('scroll', () => {
+        const pct = Math.round((hDeck.scrollLeft / (hDeck.scrollWidth - hDeck.clientWidth)) * 100);
+        document.getElementById('h-deck-pct').textContent = `POS: ${pct}%`;
+      });
+
+      /* -----------------------------------------------------------------
+         11. SECTION 08: REACTIVE INPUT, OTP, TABS, TOASTS & OVERRIDE MODAL
+      ----------------------------------------------------------------- */
+      const riWrap = document.getElementById('ri-wrap');
+      const riInput = document.getElementById('reactive-input');
+      riInput.addEventListener('input', () => {
+        riWrap.classList.add('lit');
+        const r = riInput.getBoundingClientRect();
+        spawnSparks(r.left + Math.min(r.width - 14, 16 + riInput.value.length * 8), r.top + r.height / 2, 5);
+        sfxTick();
+        clearTimeout(riInput._t);
+        riInput._t = setTimeout(() => riWrap.classList.remove('lit'), 320);
+      });
+
+      // 6-Digit OTP Input
+      const otpBoxes = Array.from(document.querySelectorAll('.otp-box'));
+      const otpStatus = document.getElementById('otp-status');
+      function checkOtp() {
+        const code = otpBoxes.map(b => b.value).join('');
+        if (code.length === 6) {
+          otpStatus.textContent = 'ACCESS GRANTED // NEURAL KEY ACCEPTED';
+          otpStatus.classList.add('granted');
+          sfxUnlock();
+        } else {
+          otpStatus.textContent = 'ENTER 6-DIGIT NEURAL KEY';
+          otpStatus.classList.remove('granted');
+        }
+      }
+      otpBoxes.forEach((box, idx) => {
+        box.addEventListener('input', () => {
+          box.value = box.value.replace(/[^0-9a-zA-Z]/g, '').toUpperCase();
+          if (box.value && idx < otpBoxes.length - 1) otpBoxes[idx + 1].focus();
+          sfxTick();
+          checkOtp();
+        });
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !box.value && idx > 0) otpBoxes[idx - 1].focus();
+        });
+        box.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const txt = (e.clipboardData || window.clipboardData).getData('text').trim().slice(0, 6);
+          txt.split('').forEach((ch, i) => { if (otpBoxes[i]) otpBoxes[i].value = ch.toUpperCase(); });
+          checkOtp();
+        });
+      });
+
+      // Cyber Tabs
+      document.querySelectorAll('.c-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.c-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.c-tab-panel').forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById(tab.dataset.tab).classList.add('active');
+          sfxTick();
+        });
+      });
+
+      // Toast Notifications
+      const toastStack = document.getElementById('toast-stack');
+      function showToast(type, msg) {
+        const t = document.createElement('div');
+        t.className = `c-toast chamfer-xs ${type}`;
+        t.innerHTML = `<span>${msg}</span><button style="color:var(--text-dim);">✕</button><div class="c-toast-bar"></div>`;
+        t.querySelector('button').addEventListener('click', () => t.remove());
+        toastStack.appendChild(t);
+        if (type === 'critical') sfxAlarm();
+        else if (type === 'success') sfxUnlock();
+        else sfxTick();
+        setTimeout(() => t.remove(), 3700);
+      }
+
+      document.querySelectorAll('[data-toast]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tp = btn.dataset.toast;
+          const msgs = {
+            success: 'DAEMON_DEPLOYED :: 100% SYNC',
+            warning: 'THERMAL_WARNING :: CORE AT 88°C',
+            critical: 'CRITICAL_BREACH :: ICE COMPROMISED'
+          };
+          showToast(tp, msgs[tp]);
+        });
+      });
+
+      // Override Modal
+      const ovModal = document.getElementById('override-modal');
+      document.getElementById('open-override-btn').addEventListener('click', () => { ovModal.classList.add('open'); sfxSwitch(); });
+      document.getElementById('close-override-modal').addEventListener('click', () => ovModal.classList.remove('open'));
+      document.getElementById('cancel-override').addEventListener('click', () => ovModal.classList.remove('open'));
+      document.getElementById('confirm-override').addEventListener('click', () => {
+        ovModal.classList.remove('open');
+        showToast('critical', 'BLACKWALL_ICE_DISABLED // OVERRIDE ACTIVE');
+      });
+
+      /* -----------------------------------------------------------------
+         12. INTERACTIVE CODE INSPECTOR MODAL
+      ----------------------------------------------------------------- */
+      const SNIPPETS = {
+        'buttons-core': `<button class="btn-glitch" data-text="JACK IN">JACK IN</button>\n<button class="btn-hazard chamfer-sm"><span>OVERCLOCK</span></button>\n<button class="btn-holo chamfer-xs">SCAN_ICE</button>`,
+        'breach-hold': `<button class="btn-breach-hold chamfer-sm">\n  <div class="hold-fill"></div>\n  <span class="hold-label">HOLD 1.2S TO BREACH</span>\n</button>`,
+        'keycaps': `<button class="cyber-keycap chamfer-xs">\n  <span class="k-led"></span>EXEC\n</button>`,
+        'split-btn': `<div class="split-wrap">\n  <button class="split-main">DEPLOY DAEMON</button>\n  <button class="split-caret">▼</button>\n</div>`,
+        'glitch-text': `<div class="glitch-headline" data-text="NIGHT_CITY_2077">NIGHT_CITY_2077</div>\n<div class="neon-flicker">OPEN // 24H</div>`,
+        'scramble-text': `<div class="scramble-display" data-target="NEURAL_LINK_VERIFIED">\n  NEURAL_LINK_VERIFIED\n</div>`,
+        'redacted-text': `<div class="redacted-box">\n  Target in <span class="redacted-bar">SECTOR 09</span>.\n</div>`,
+        'badges': `<span class="c-badge cyan chamfer-xs">ONLINE // 0x7F</span>\n<span class="c-badge yellow chamfer-xs">ICONIC TIER</span>`,
+        'seg-bar': `<div class="seg-cells">\n  <div class="seg-cell on-cyan"></div>\n  <!-- 20 segmented cells -->\n</div>`,
+        'ram-bar': `<div class="hazard-charge-track"><div class="hazard-charge-fill"></div></div>\n<div class="ram-grid"><div class="ram-cell"></div></div>`,
+        'reactor-gauges': `<svg class="gauge-svg" viewBox="0 0 100 100">\n  <circle cx="50" cy="50" r="36" stroke="var(--accent-2)" stroke-width="6" />\n</svg>`,
+        'waveform': `<div class="eq-wrap">\n  <div class="eq-bar"></div>\n</div>`,
+        'hex-loader': `<div class="hex-spinner">\n  <div class="hex-ring-1"></div>\n  <div class="hex-ring-2"></div>\n</div>`,
+        'matrix-loader': `<div class="matrix-grid-loader">\n  <div class="mg-cell"></div> <!-- x9 -->\n</div>`,
+        'radar-loader': `<div class="radar-loader">\n  <div class="radar-sweep"></div>\n  <div class="radar-cross"></div>\n</div>`,
+        'ice-loader': `<div class="ice-loader">\n  <div class="ice-hex">0x7F: A2 4C 99 FF</div>\n  <div class="ice-bar-track"><div class="ice-bar-fill"></div></div>\n</div>`,
+        'skel-loader': `<div class="skel-card chamfer-sm">\n  <div class="skel-line" style="width:80%;"></div>\n</div>`,
+        'shard-rating': `<div class="shard-rating">\n  <button class="shard-star lit">★</button>\n</div>`,
+        'signal-rating': `<div class="signal-bars">\n  <button class="sig-bar lit" style="height:24px;"></button>\n</div>`,
+        'reactions': `<button class="react-pill chamfer-xs active">🧬 STABLE <span>19</span></button>`,
+        'vote-counter': `<div class="vote-box chamfer-xs">\n  <button class="vote-btn up">▲ UP</button>\n  <span class="vote-count">2077</span>\n  <button class="vote-btn down">▼ DN</button>\n</div>`,
+        'cyber-select': `<div class="cyber-select">\n  <button class="cs-trigger chamfer-xs">⚡ Sandevistan Mk.5 ▼</button>\n</div>`,
+        'tag-picker': `<button class="c-tag chamfer-xs selected">OPTICS</button>\n<div class="seg-switcher"><div class="seg-slider"></div></div>`,
+        'toggles': `<button class="breaker-btn on chamfer-xs">\n  <span class="breaker-led"></span>FIREWALL\n</button>`,
+        'sliders': `<input class="cyber-slider" type="range" min="100" max="1200" value="740" />`,
+        'sb-cyan': `.sb-cyan::-webkit-scrollbar { width: 8px; }\n.sb-cyan::-webkit-scrollbar-thumb { background: #00f0ff; }`,
+        'sb-hazard': `.sb-hazard::-webkit-scrollbar-thumb {\n  background: repeating-linear-gradient(-45deg, #fcee0a 0 6px, #111 6px 12px);\n}`,
+        'sb-crimson': `.sb-crimson::-webkit-scrollbar-thumb { background: #ff003c; }`,
+        'sb-horiz': `.h-deck::-webkit-scrollbar { height: 8px; }\n.h-deck::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }`,
+        'reactive-input': `<div class="reactive-input-wrap">\n  <input class="reactive-input" placeholder="Type to emit sparks..." />\n</div>`,
+        'otp-input': `<div class="otp-row">\n  <input class="otp-box" maxlength="1" />\n</div>`,
+        'cyber-tabs': `<div class="c-tabs-bar">\n  <button class="c-tab active">// OVERVIEW</button>\n</div>`,
+        'toasts-modal': `showToast('critical', 'CRITICAL_BREACH :: ICE COMPROMISED');`
+      };
+
+      const codeModal = document.getElementById('code-modal');
+      const codePre = document.getElementById('code-snippet-pre');
+      const codeTitle = document.getElementById('code-modal-title');
+
+      document.querySelectorAll('[data-snippet]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.snippet;
+          codeTitle.textContent = `CODE_INSPECTOR // ${key.toUpperCase()}`;
+          codePre.textContent = SNIPPETS[key] || '<!-- Snippet -->';
+          codeModal.classList.add('open');
+          sfxTick();
+        });
+      });
+
+      document.getElementById('close-code-modal').addEventListener('click', () => codeModal.classList.remove('open'));
+      codeModal.addEventListener('click', (e) => { if (e.target === codeModal) codeModal.classList.remove('open'); });
+      ovModal.addEventListener('click', (e) => { if (e.target === ovModal) ovModal.classList.remove('open'); });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          codeModal.classList.remove('open');
+          ovModal.classList.remove('open');
+          csMenu.classList.remove('open');
+          splitMenu.classList.remove('open');
+        }
+      });
+
+      document.getElementById('copy-snippet-btn').addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = codePre.textContent;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        showToast('success', 'SNIPPET COPIED TO CLIPBOARD');
+      });
+    })();
+  </script>
+</body>
+</html>

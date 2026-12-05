@@ -6,11 +6,14 @@ import { SearchIcon } from './Icons';
 const ACTIVE_PATHWAY_IDS = new Set([
   'All Assets',
   '3D Buttons',
+  'Cozy 3D Animals',
+  'UI Kits',
   'Animated Text',
   'Hover Effects',
   'Text Buttons',
   'Toggle Buttons',
   'Buttons',
+  'Loaders',
 ]);
 
 export function ExploreView({

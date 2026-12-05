@@ -1225,7 +1225,7 @@ export const DISCOVERED_MODULES = [
     "filename": "bird 3d.html",
     "originalPath": "cosy 3d pack of animals buttons/bird 3d.html",
     "folder": "cosy 3d pack of animals buttons",
-    "category": "3D Buttons",
+    "category": "Cozy 3D Animals",
     "description": "Docs / Copy CSS, 3D Rig & Agent Prompt",
     "publicUrl": "/modules/cosy%203d%20pack%20of%20animals%20buttons/bird%203d.html",
     "codeUrl": "/modules-code/cosy-3d-pack-of-animals-buttons-bird-3d.json",
@@ -1300,7 +1300,7 @@ export const DISCOVERED_MODULES = [
       "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>"
     ],
     "scriptTagType": "<script src=\"./cosy-3d-pack-of-animals-buttons-bird-3d.js\" defer></script>",
-    "installationPrompt": "Add the Animora Bird Is Here — 3D Interactive Sticker & VFX Docs (3D Buttons) to my app.\n\nSource file: cosy 3d pack of animals buttons/bird 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-bird-3d.html, cosy-3d-pack-of-animals-buttons-bird-3d.css, cosy-3d-pack-of-animals-buttons-bird-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-bird-3d.html, cosy-3d-pack-of-animals-buttons-bird-3d.css, cosy-3d-pack-of-animals-buttons-bird-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-bird-3d.css`, and load `cosy-3d-pack-of-animals-buttons-bird-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-bird-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-bird-3d.html` into your page template where the Bird Is Here — 3D Interactive Sticker & VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--bg-cream, --card-cream, --bird-sky, --bird-slate, --beak-gold, --cheek-pink, --dark-brown, --soft-sky-disc) or class tokens in `cosy-3d-pack-of-animals-buttons-bird-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "installationPrompt": "Add the Animora Bird Is Here — 3D Interactive Sticker & VFX Docs (Cozy 3D Animals) to my app.\n\nSource file: cosy 3d pack of animals buttons/bird 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-bird-3d.html, cosy-3d-pack-of-animals-buttons-bird-3d.css, cosy-3d-pack-of-animals-buttons-bird-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-bird-3d.html, cosy-3d-pack-of-animals-buttons-bird-3d.css, cosy-3d-pack-of-animals-buttons-bird-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-bird-3d.css`, and load `cosy-3d-pack-of-animals-buttons-bird-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-bird-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-bird-3d.html` into your page template where the Bird Is Here — 3D Interactive Sticker & VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--bg-cream, --card-cream, --bird-sky, --bird-slate, --beak-gold, --cheek-pink, --dark-brown, --soft-sky-disc) or class tokens in `cosy-3d-pack-of-animals-buttons-bird-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
     "studioTarget": null
   },
   {
@@ -1309,7 +1309,7 @@ export const DISCOVERED_MODULES = [
     "filename": "bunny 3d.html",
     "originalPath": "cosy 3d pack of animals buttons/bunny 3d.html",
     "folder": "cosy 3d pack of animals buttons",
-    "category": "3D Buttons",
+    "category": "Cozy 3D Animals",
     "description": "Docs / Copy CSS, 3D Rig & Agent Prompt",
     "publicUrl": "/modules/cosy%203d%20pack%20of%20animals%20buttons/bunny%203d.html",
     "codeUrl": "/modules-code/cosy-3d-pack-of-animals-buttons-bunny-3d.json",
@@ -1384,7 +1384,7 @@ export const DISCOVERED_MODULES = [
       "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>"
     ],
     "scriptTagType": "<script src=\"./cosy-3d-pack-of-animals-buttons-bunny-3d.js\" defer></script>",
-    "installationPrompt": "Add the Animora Bunny Is Here — 3D Interactive Sticker & VFX Docs (3D Buttons) to my app.\n\nSource file: cosy 3d pack of animals buttons/bunny 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-bunny-3d.html, cosy-3d-pack-of-animals-buttons-bunny-3d.css, cosy-3d-pack-of-animals-buttons-bunny-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-bunny-3d.html, cosy-3d-pack-of-animals-buttons-bunny-3d.css, cosy-3d-pack-of-animals-buttons-bunny-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-bunny-3d.css`, and load `cosy-3d-pack-of-animals-buttons-bunny-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-bunny-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-bunny-3d.html` into your page template where the Bunny Is Here — 3D Interactive Sticker & VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--fur-cream, --bg-cream, --fur-mocha, --ear-pink, --flower-yellow, --dark-brown, --soft-sage, --sage-deep) or class tokens in `cosy-3d-pack-of-animals-buttons-bunny-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "installationPrompt": "Add the Animora Bunny Is Here — 3D Interactive Sticker & VFX Docs (Cozy 3D Animals) to my app.\n\nSource file: cosy 3d pack of animals buttons/bunny 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-bunny-3d.html, cosy-3d-pack-of-animals-buttons-bunny-3d.css, cosy-3d-pack-of-animals-buttons-bunny-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-bunny-3d.html, cosy-3d-pack-of-animals-buttons-bunny-3d.css, cosy-3d-pack-of-animals-buttons-bunny-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-bunny-3d.css`, and load `cosy-3d-pack-of-animals-buttons-bunny-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-bunny-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-bunny-3d.html` into your page template where the Bunny Is Here — 3D Interactive Sticker & VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--fur-cream, --bg-cream, --fur-mocha, --ear-pink, --flower-yellow, --dark-brown, --soft-sage, --sage-deep) or class tokens in `cosy-3d-pack-of-animals-buttons-bunny-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
     "studioTarget": null
   },
   {
@@ -1393,7 +1393,7 @@ export const DISCOVERED_MODULES = [
     "filename": "cat 3d.html",
     "originalPath": "cosy 3d pack of animals buttons/cat 3d.html",
     "folder": "cosy 3d pack of animals buttons",
-    "category": "3D Buttons",
+    "category": "Cozy 3D Animals",
     "description": "Docs / Copy CSS, SVG & Agent Prompt",
     "publicUrl": "/modules/cosy%203d%20pack%20of%20animals%20buttons/cat%203d.html",
     "codeUrl": "/modules-code/cosy-3d-pack-of-animals-buttons-cat-3d.json",
@@ -1466,7 +1466,7 @@ export const DISCOVERED_MODULES = [
       "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>"
     ],
     "scriptTagType": "<script src=\"./cosy-3d-pack-of-animals-buttons-cat-3d.js\" defer></script>",
-    "installationPrompt": "Add the Animora Cat Studio — 3D Calico Cat & Motion VFX Docs (3D Buttons) to my app.\n\nSource file: cosy 3d pack of animals buttons/cat 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-cat-3d.html, cosy-3d-pack-of-animals-buttons-cat-3d.css, cosy-3d-pack-of-animals-buttons-cat-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-cat-3d.html, cosy-3d-pack-of-animals-buttons-cat-3d.css, cosy-3d-pack-of-animals-buttons-cat-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-cat-3d.css`, and load `cosy-3d-pack-of-animals-buttons-cat-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-cat-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-cat-3d.html` into your page template where the Cat Studio — 3D Calico Cat & Motion VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--fur-cream, --bg-cream, --patch-orange, --dark-brown, --soft-teal, --teal-deep) or class tokens in `cosy-3d-pack-of-animals-buttons-cat-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "installationPrompt": "Add the Animora Cat Studio — 3D Calico Cat & Motion VFX Docs (Cozy 3D Animals) to my app.\n\nSource file: cosy 3d pack of animals buttons/cat 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-cat-3d.html, cosy-3d-pack-of-animals-buttons-cat-3d.css, cosy-3d-pack-of-animals-buttons-cat-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-cat-3d.html, cosy-3d-pack-of-animals-buttons-cat-3d.css, cosy-3d-pack-of-animals-buttons-cat-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-cat-3d.css`, and load `cosy-3d-pack-of-animals-buttons-cat-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-cat-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-cat-3d.html` into your page template where the Cat Studio — 3D Calico Cat & Motion VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--fur-cream, --bg-cream, --patch-orange, --dark-brown, --soft-teal, --teal-deep) or class tokens in `cosy-3d-pack-of-animals-buttons-cat-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
     "studioTarget": null
   },
   {
@@ -1475,7 +1475,7 @@ export const DISCOVERED_MODULES = [
     "filename": "frog 3d.html",
     "originalPath": "cosy 3d pack of animals buttons/frog 3d.html",
     "folder": "cosy 3d pack of animals buttons",
-    "category": "3D Buttons",
+    "category": "Cozy 3D Animals",
     "description": "Docs / Copy CSS, 3D Rig & Agent Prompt",
     "publicUrl": "/modules/cosy%203d%20pack%20of%20animals%20buttons/frog%203d.html",
     "codeUrl": "/modules-code/cosy-3d-pack-of-animals-buttons-frog-3d.json",
@@ -1550,7 +1550,7 @@ export const DISCOVERED_MODULES = [
       "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>"
     ],
     "scriptTagType": "<script src=\"./cosy-3d-pack-of-animals-buttons-frog-3d.js\" defer></script>",
-    "installationPrompt": "Add the Animora Frog Is Here — 3D Interactive Sticker & VFX Docs (3D Buttons) to my app.\n\nSource file: cosy 3d pack of animals buttons/frog 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-frog-3d.html, cosy-3d-pack-of-animals-buttons-frog-3d.css, cosy-3d-pack-of-animals-buttons-frog-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-frog-3d.html, cosy-3d-pack-of-animals-buttons-frog-3d.css, cosy-3d-pack-of-animals-buttons-frog-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-frog-3d.css`, and load `cosy-3d-pack-of-animals-buttons-frog-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-frog-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-frog-3d.html` into your page template where the Frog Is Here — 3D Interactive Sticker & VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--bg-cream, --card-cream, --frog-green, --belly-cream, --cheek-pink, --dark-brown, --lily-green, --lotus-pink) or class tokens in `cosy-3d-pack-of-animals-buttons-frog-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "installationPrompt": "Add the Animora Frog Is Here — 3D Interactive Sticker & VFX Docs (Cozy 3D Animals) to my app.\n\nSource file: cosy 3d pack of animals buttons/frog 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-frog-3d.html, cosy-3d-pack-of-animals-buttons-frog-3d.css, cosy-3d-pack-of-animals-buttons-frog-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-frog-3d.html, cosy-3d-pack-of-animals-buttons-frog-3d.css, cosy-3d-pack-of-animals-buttons-frog-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-frog-3d.css`, and load `cosy-3d-pack-of-animals-buttons-frog-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-frog-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-frog-3d.html` into your page template where the Frog Is Here — 3D Interactive Sticker & VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--bg-cream, --card-cream, --frog-green, --belly-cream, --cheek-pink, --dark-brown, --lily-green, --lotus-pink) or class tokens in `cosy-3d-pack-of-animals-buttons-frog-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
     "studioTarget": null
   },
   {
@@ -1559,7 +1559,7 @@ export const DISCOVERED_MODULES = [
     "filename": "hamster 3d.html",
     "originalPath": "cosy 3d pack of animals buttons/hamster 3d.html",
     "folder": "cosy 3d pack of animals buttons",
-    "category": "3D Buttons",
+    "category": "Cozy 3D Animals",
     "description": "Docs / Copy CSS, SVG & Agent Prompt",
     "publicUrl": "/modules/cosy%203d%20pack%20of%20animals%20buttons/hamster%203d.html",
     "codeUrl": "/modules-code/cosy-3d-pack-of-animals-buttons-hamster-3d.json",
@@ -1633,7 +1633,7 @@ export const DISCOVERED_MODULES = [
       "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>"
     ],
     "scriptTagType": "<script src=\"./cosy-3d-pack-of-animals-buttons-hamster-3d.js\" defer></script>",
-    "installationPrompt": "Add the Animora Guinea Pig — 3D Interactive Mascot & Cartoon-VFX Docs (3D Buttons) to my app.\n\nSource file: cosy 3d pack of animals buttons/hamster 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-hamster-3d.html, cosy-3d-pack-of-animals-buttons-hamster-3d.css, cosy-3d-pack-of-animals-buttons-hamster-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-hamster-3d.html, cosy-3d-pack-of-animals-buttons-hamster-3d.css, cosy-3d-pack-of-animals-buttons-hamster-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-hamster-3d.css`, and load `cosy-3d-pack-of-animals-buttons-hamster-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-hamster-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-hamster-3d.html` into your page template where the Guinea Pig — 3D Interactive Mascot & Cartoon-VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--fur-cream, --bg-cream, --patch-caramel, --accent-peach, --dark-brown, --soft-teal, --teal-deep) or class tokens in `cosy-3d-pack-of-animals-buttons-hamster-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "installationPrompt": "Add the Animora Guinea Pig — 3D Interactive Mascot & Cartoon-VFX Docs (Cozy 3D Animals) to my app.\n\nSource file: cosy 3d pack of animals buttons/hamster 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-hamster-3d.html, cosy-3d-pack-of-animals-buttons-hamster-3d.css, cosy-3d-pack-of-animals-buttons-hamster-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-hamster-3d.html, cosy-3d-pack-of-animals-buttons-hamster-3d.css, cosy-3d-pack-of-animals-buttons-hamster-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-hamster-3d.css`, and load `cosy-3d-pack-of-animals-buttons-hamster-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-hamster-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-hamster-3d.html` into your page template where the Guinea Pig — 3D Interactive Mascot & Cartoon-VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--fur-cream, --bg-cream, --patch-caramel, --accent-peach, --dark-brown, --soft-teal, --teal-deep) or class tokens in `cosy-3d-pack-of-animals-buttons-hamster-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
     "studioTarget": null
   },
   {
@@ -1642,7 +1642,7 @@ export const DISCOVERED_MODULES = [
     "filename": "puppy 3d.html",
     "originalPath": "cosy 3d pack of animals buttons/puppy 3d.html",
     "folder": "cosy 3d pack of animals buttons",
-    "category": "3D Buttons",
+    "category": "Cozy 3D Animals",
     "description": "Docs / Copy CSS, SVG & Agent Prompt",
     "publicUrl": "/modules/cosy%203d%20pack%20of%20animals%20buttons/puppy%203d.html",
     "codeUrl": "/modules-code/cosy-3d-pack-of-animals-buttons-puppy-3d.json",
@@ -1716,7 +1716,7 @@ export const DISCOVERED_MODULES = [
       "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>"
     ],
     "scriptTagType": "<script src=\"./cosy-3d-pack-of-animals-buttons-puppy-3d.js\" defer></script>",
-    "installationPrompt": "Add the Animora Puppy Studio — 3D Motion & VFX Docs (3D Buttons) to my app.\n\nSource file: cosy 3d pack of animals buttons/puppy 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-puppy-3d.html, cosy-3d-pack-of-animals-buttons-puppy-3d.css, cosy-3d-pack-of-animals-buttons-puppy-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-puppy-3d.html, cosy-3d-pack-of-animals-buttons-puppy-3d.css, cosy-3d-pack-of-animals-buttons-puppy-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-puppy-3d.css`, and load `cosy-3d-pack-of-animals-buttons-puppy-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-puppy-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-puppy-3d.html` into your page template where the Puppy Studio — 3D Motion & VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--bg-cream, --slate-blue, --slate-soft, --charcoal-navy, --coral-orange, --gold-tag, --tongue-pink) or class tokens in `cosy-3d-pack-of-animals-buttons-puppy-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "installationPrompt": "Add the Animora Puppy Studio — 3D Motion & VFX Docs (Cozy 3D Animals) to my app.\n\nSource file: cosy 3d pack of animals buttons/puppy 3d.html\nRequired files: cosy-3d-pack-of-animals-buttons-puppy-3d.html, cosy-3d-pack-of-animals-buttons-puppy-3d.css, cosy-3d-pack-of-animals-buttons-puppy-3d.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (cosy-3d-pack-of-animals-buttons-puppy-3d.html, cosy-3d-pack-of-animals-buttons-puppy-3d.css, cosy-3d-pack-of-animals-buttons-puppy-3d.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `cosy-3d-pack-of-animals-buttons-puppy-3d.css`, and load `cosy-3d-pack-of-animals-buttons-puppy-3d.js` using `<script src=\"./cosy-3d-pack-of-animals-buttons-puppy-3d.js\" defer></script>`.\n3. Paste the markup from `cosy-3d-pack-of-animals-buttons-puppy-3d.html` into your page template where the Puppy Studio — 3D Motion & VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D animal bounce, squash-and-stretch & splash VFX), pointerenter / pointerleave (wakes napping companion & spring tilt), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--bg-cream, --slate-blue, --slate-soft, --charcoal-navy, --coral-orange, --gold-tag, --tongue-pink) or class tokens in `cosy-3d-pack-of-animals-buttons-puppy-3d.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
     "studioTarget": null
   },
   {
@@ -1794,6 +1794,90 @@ export const DISCOVERED_MODULES = [
     ],
     "scriptTagType": "<script src=\"./hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup.js\" defer></script>",
     "installationPrompt": "Add the Animora Cozy Critter Mood Strands — Multi-Animal Interactive Vector Lineup (Hover Effects) to my app.\n\nSource file: Hover ui/cozy_critter_mood_strands_multi_animal_interactive_vector_lineup.html\nRequired files: hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup.html, hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup.css, hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup.js\nDependencies: Tailwind CSS (Play CDN)\n\n1. Create the component files (hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup.html, hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup.css, hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Tailwind CSS (Play CDN)), link `hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup.css`, and load `hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup.js` using `<script src=\"./hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup.js\" defer></script>`.\n3. Paste the markup from `hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup.html` into your page template where the Cozy Critter Mood Strands — Multi-Animal Interactive Vector Lineup should appear.\n4. Wire up the component's interactive lifecycle and events: pointerenter / pointerleave (critter mood wave), click (pin/set critter mood), touchmove (mobile sweep interaction).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--ink, --mood-fill, --mood-shade, --face-origin-y) or class tokens in `hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "studioTarget": null
+  },
+  {
+    "id": "loaders-panda-3d-loading",
+    "name": "Panda Loading — 3D Interactive Sticker & VFX Docs",
+    "filename": "panda 3d loading.html",
+    "originalPath": "Loaders/panda 3d loading.html",
+    "folder": "Loaders",
+    "category": "Loaders",
+    "description": "Docs / Copy CSS, 3D Rig & Agent Prompt",
+    "publicUrl": "/modules/Loaders/panda%203d%20loading.html",
+    "codeUrl": "/modules-code/loaders-panda-3d-loading.json",
+    "sourceKind": "module",
+    "emoji": "🐼",
+    "tone": "matcha",
+    "previewKind": "loader",
+    "standalone": false,
+    "dependencies": [
+      "Three.js r128",
+      "Tailwind CSS (Play CDN)",
+      "Web Audio API"
+    ],
+    "frameworks": [
+      "Vanilla HTML/CSS/JS"
+    ],
+    "formats": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "hasReact": false,
+    "hasThree": true,
+    "hasTailwind": true,
+    "requiredFiles": [
+      {
+        "name": "loaders-panda-3d-loading.html",
+        "role": "Component markup & mount structure"
+      },
+      {
+        "name": "loaders-panda-3d-loading.css",
+        "role": "Component styles, keyframes & reduced-motion rules"
+      },
+      {
+        "name": "loaders-panda-3d-loading.js",
+        "role": "Interactive state, animation loop & event bindings"
+      }
+    ],
+    "events": [
+      "click (triggers 3D panda bounce & loading pulse)",
+      "pointerenter / pointerleave (spring tilt & wake)",
+      "resize (syncs Three.js WebGL renderer)"
+    ],
+    "exportedSymbols": [
+      "renderDocTab",
+      "copyTextFallback",
+      "createToonGradient",
+      "createOutlinedMesh",
+      "createSittingLeg",
+      "createFrontArm"
+    ],
+    "cssVariables": [
+      "--bg-cream",
+      "--fur-cream",
+      "--espresso-brown",
+      "--sage-disc",
+      "--bamboo-green",
+      "--bamboo-node",
+      "--leaf-deep",
+      "--blush-pink"
+    ],
+    "installSteps": [
+      "Save the component files (`loaders-panda-3d-loading.html`, `loaders-panda-3d-loading.css`, `loaders-panda-3d-loading.js`) into your project's components or assets folder.",
+      "Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `loaders-panda-3d-loading.css`, and load `loaders-panda-3d-loading.js` using `<script src=\"./loaders-panda-3d-loading.js\" defer></script>`.",
+      "Paste the markup from `loaders-panda-3d-loading.html` into your page template where the Panda Loading — 3D Interactive Sticker & VFX Docs should appear.",
+      "Keep the component's key DOM selectors intact (#muteBtn, #soundOnIcon, #soundOffIcon, #webglCanvas, #particleLayer, #stage, #sageDisc, #pandaAnchor) so `loaders-panda-3d-loading.js` binds cleanly to click (triggers 3D panda bounce & loading pulse); pointerenter / pointerleave (spring tilt & wake); resize (syncs Three.js WebGL renderer).",
+      "Customize colors, sizing, and timing using the component's CSS custom properties (--bg-cream, --fur-cream, --espresso-brown, --sage-disc, --bamboo-green, --bamboo-node, --leaf-deep, --blush-pink) or class tokens in `loaders-panda-3d-loading.css`.",
+      "Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior."
+    ],
+    "headScripts": [
+      "<script src=\"https://cdn.tailwindcss.com\"></script>",
+      "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>"
+    ],
+    "scriptTagType": "<script src=\"./loaders-panda-3d-loading.js\" defer></script>",
+    "installationPrompt": "Add the Animora Panda Loading — 3D Interactive Sticker & VFX Docs (Loaders) to my app.\n\nSource file: Loaders/panda 3d loading.html\nRequired files: loaders-panda-3d-loading.html, loaders-panda-3d-loading.css, loaders-panda-3d-loading.js\nDependencies: Three.js r128, Tailwind CSS (Play CDN), Web Audio API\n\n1. Create the component files (loaders-panda-3d-loading.html, loaders-panda-3d-loading.css, loaders-panda-3d-loading.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128, Tailwind CSS (Play CDN)), link `loaders-panda-3d-loading.css`, and load `loaders-panda-3d-loading.js` using `<script src=\"./loaders-panda-3d-loading.js\" defer></script>`.\n3. Paste the markup from `loaders-panda-3d-loading.html` into your page template where the Panda Loading — 3D Interactive Sticker & VFX Docs should appear.\n4. Wire up the component's interactive lifecycle and events: click (triggers 3D panda bounce & loading pulse), pointerenter / pointerleave (spring tilt & wake), resize (syncs Three.js WebGL renderer).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--bg-cream, --fur-cream, --espresso-brown, --sage-disc, --bamboo-green, --bamboo-node, --leaf-deep, --blush-pink) or class tokens in `loaders-panda-3d-loading.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
     "studioTarget": null
   },
   {
@@ -3329,6 +3413,481 @@ export const DISCOVERED_MODULES = [
     ],
     "scriptTagType": "<script src=\"./toggle-buttons-3d-animated-bunny-day-night-ui-toggle-switch.js\" defer></script>",
     "installationPrompt": "Add the Animora 3D Animated Bunny Day/Night Toggle (Toggle Buttons) to my app.\n\nSource file: Toggle Buttons/3d_animated_bunny_day_night_ui_toggle_switch.html\nRequired files: toggle-buttons-3d-animated-bunny-day-night-ui-toggle-switch.html, toggle-buttons-3d-animated-bunny-day-night-ui-toggle-switch.css, toggle-buttons-3d-animated-bunny-day-night-ui-toggle-switch.js\nDependencies: Three.js r128, HTML5 Canvas 2D, Web Audio API\n\n1. Create the component files (toggle-buttons-3d-animated-bunny-day-night-ui-toggle-switch.html, toggle-buttons-3d-animated-bunny-day-night-ui-toggle-switch.css, toggle-buttons-3d-animated-bunny-day-night-ui-toggle-switch.js) in my project's components directory.\n2. Include the required runtime script(s) in `<head>` (Three.js r128), link `toggle-buttons-3d-animated-bunny-day-night-ui-toggle-switch.css`, and load `toggle-buttons-3d-animated-bunny-day-night-ui-toggle-switch.js` using `<script src=\"./toggle-buttons-3d-animated-bunny-day-night-ui-toggle-switch.js\" defer></script>`.\n3. Paste the markup from `toggle-buttons-3d-animated-bunny-day-night-ui-toggle-switch.html` into your page template where the 3D Animated Bunny Day/Night Toggle should appear.\n4. Wire up the component's interactive lifecycle and events: click (toggles day/night state), keydown (Space / Enter keyboard toggle), pointermove (cursor eye-tracking / 3D parallax).\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--dur-mult, --toggle-scale, --bg-top, --bg-bottom, --grid-line, --text-primary, --text-secondary, --surface-bg) or class tokens in `toggle-buttons-3d-animated-bunny-day-night-ui-toggle-switch.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nRequired head tags:\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "studioTarget": null
+  },
+  {
+    "id": "ui-kits-impact-studio-manga-ui-kit",
+    "name": "IMPACT STUDIO // ドン!! Shonen Manga VFX",
+    "filename": "impact_studio manga ui kit.html",
+    "originalPath": "ui kits/impact_studio manga ui kit.html",
+    "folder": "ui kits",
+    "category": "UI Kits",
+    "description": "TUFF SHONEN MANGA UI · IMPACT FRAMES · SPEEDLINES · VOLUMETRIC INK CLOUDS",
+    "publicUrl": "/modules/ui%20kits/impact_studio%20manga%20ui%20kit.html",
+    "codeUrl": "/modules-code/ui-kits-impact-studio-manga-ui-kit.json",
+    "sourceKind": "module",
+    "emoji": "🎨",
+    "tone": "lavender",
+    "previewKind": "module-ui-kit",
+    "standalone": true,
+    "dependencies": [
+      "Standalone (zero external packages)",
+      "HTML5 Canvas 2D",
+      "Web Audio API"
+    ],
+    "frameworks": [
+      "Vanilla HTML/CSS/JS"
+    ],
+    "formats": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "hasReact": false,
+    "hasThree": false,
+    "hasTailwind": false,
+    "requiredFiles": [
+      {
+        "name": "ui-kits-impact-studio-manga-ui-kit.html",
+        "role": "Component markup & mount structure"
+      },
+      {
+        "name": "ui-kits-impact-studio-manga-ui-kit.css",
+        "role": "Component styles, keyframes & reduced-motion rules"
+      },
+      {
+        "name": "ui-kits-impact-studio-manga-ui-kit.js",
+        "role": "Interactive state, animation loop & event bindings"
+      }
+    ],
+    "events": [
+      "click / hover across kit components",
+      "theme & state toggles",
+      "copy-ready snippet inspection"
+    ],
+    "exportedSymbols": [
+      "resize",
+      "ensureAudio",
+      "punchSound",
+      "slashSound",
+      "hitCombo",
+      "impactFlash"
+    ],
+    "cssVariables": [
+      "--paper",
+      "--ink",
+      "--crimson",
+      "--gold",
+      "--violet",
+      "--shadow"
+    ],
+    "installSteps": [
+      "Save the component files (`ui-kits-impact-studio-manga-ui-kit.html`, `ui-kits-impact-studio-manga-ui-kit.css`, `ui-kits-impact-studio-manga-ui-kit.js`) into your project's components or assets folder.",
+      "Load `ui-kits-impact-studio-manga-ui-kit.css` in your document `<head>` (`<link rel=\"stylesheet\" href=\"./ui-kits-impact-studio-manga-ui-kit.css\">`) and load `ui-kits-impact-studio-manga-ui-kit.js` before `</body>` using `<script src=\"./ui-kits-impact-studio-manga-ui-kit.js\" defer></script>` — no external packages or CDN scripts are required.",
+      "Paste the markup from `ui-kits-impact-studio-manga-ui-kit.html` into your page template where the IMPACT STUDIO // ドン!! Shonen Manga VFX should appear.",
+      "Keep the component's key DOM selectors intact (#vfx-canvas, #stage, #combo-badge, #sfx-btn, #smash-btn, #power-bar, #power-fill, #power-label) so `ui-kits-impact-studio-manga-ui-kit.js` binds cleanly to click / hover across kit components; theme & state toggles; copy-ready snippet inspection.",
+      "Customize colors, sizing, and timing using the component's CSS custom properties (--paper, --ink, --crimson, --gold, --violet, --shadow) or class tokens in `ui-kits-impact-studio-manga-ui-kit.css`.",
+      "Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior."
+    ],
+    "headScripts": [],
+    "scriptTagType": "<script src=\"./ui-kits-impact-studio-manga-ui-kit.js\" defer></script>",
+    "installationPrompt": "Add the Animora IMPACT STUDIO // ドン!! Shonen Manga VFX (UI Kits) to my app.\n\nSource file: ui kits/impact_studio manga ui kit.html\nRequired files: ui-kits-impact-studio-manga-ui-kit.html, ui-kits-impact-studio-manga-ui-kit.css, ui-kits-impact-studio-manga-ui-kit.js\nDependencies: Standalone (zero external packages), HTML5 Canvas 2D, Web Audio API\n\n1. Create the component files (ui-kits-impact-studio-manga-ui-kit.html, ui-kits-impact-studio-manga-ui-kit.css, ui-kits-impact-studio-manga-ui-kit.js) in my project's components directory.\n2. Load `ui-kits-impact-studio-manga-ui-kit.css` in your document `<head>` (`<link rel=\"stylesheet\" href=\"./ui-kits-impact-studio-manga-ui-kit.css\">`) and load `ui-kits-impact-studio-manga-ui-kit.js` before `</body>` using `<script src=\"./ui-kits-impact-studio-manga-ui-kit.js\" defer></script>` — no external packages or CDN scripts are required.\n3. Paste the markup from `ui-kits-impact-studio-manga-ui-kit.html` into your page template where the IMPACT STUDIO // ドン!! Shonen Manga VFX should appear.\n4. Wire up the component's interactive lifecycle and events: click / hover across kit components, theme & state toggles, copy-ready snippet inspection.\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--paper, --ink, --crimson, --gold, --violet, --shadow) or class tokens in `ui-kits-impact-studio-manga-ui-kit.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "studioTarget": null
+  },
+  {
+    "id": "ui-kits-kit-cyber-punk",
+    "name": "SAKUGA VFX MULTIVERSE // 5-World Interactive Playground",
+    "filename": "kit cyber punk.html",
+    "originalPath": "ui kits/kit cyber punk.html",
+    "folder": "ui kits",
+    "category": "UI Kits",
+    "description": "CYBERNETIC SAKUGA UI · HOLD, FLICK, SLASH & OVERCLOCK",
+    "publicUrl": "/modules/ui%20kits/kit%20cyber%20punk.html",
+    "codeUrl": "/modules-code/ui-kits-kit-cyber-punk.json",
+    "sourceKind": "module",
+    "emoji": "🎨",
+    "tone": "lavender",
+    "previewKind": "module-ui-kit",
+    "standalone": true,
+    "dependencies": [
+      "Standalone (zero external packages)",
+      "HTML5 Canvas 2D",
+      "Web Audio API"
+    ],
+    "frameworks": [
+      "Vanilla HTML/CSS/JS"
+    ],
+    "formats": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "hasReact": false,
+    "hasThree": false,
+    "hasTailwind": false,
+    "requiredFiles": [
+      {
+        "name": "ui-kits-kit-cyber-punk.html",
+        "role": "Component markup & mount structure"
+      },
+      {
+        "name": "ui-kits-kit-cyber-punk.css",
+        "role": "Component styles, keyframes & reduced-motion rules"
+      },
+      {
+        "name": "ui-kits-kit-cyber-punk.js",
+        "role": "Interactive state, animation loop & event bindings"
+      }
+    ],
+    "events": [
+      "click / hover across kit components",
+      "theme & state toggles",
+      "copy-ready snippet inspection"
+    ],
+    "exportedSymbols": [
+      "bumpCombo",
+      "resizeCanvas",
+      "ensureAudio",
+      "playTone",
+      "playNoise",
+      "addCSurge"
+    ],
+    "cssVariables": [],
+    "installSteps": [
+      "Save the component files (`ui-kits-kit-cyber-punk.html`, `ui-kits-kit-cyber-punk.css`, `ui-kits-kit-cyber-punk.js`) into your project's components or assets folder.",
+      "Load `ui-kits-kit-cyber-punk.css` in your document `<head>` (`<link rel=\"stylesheet\" href=\"./ui-kits-kit-cyber-punk.css\">`) and load `ui-kits-kit-cyber-punk.js` before `</body>` using `<script src=\"./ui-kits-kit-cyber-punk.js\" defer></script>` — no external packages or CDN scripts are required.",
+      "Paste the markup from `ui-kits-kit-cyber-punk.html` into your page template where the SAKUGA VFX MULTIVERSE // 5-World Interactive Playground should appear.",
+      "Keep the component's key DOM selectors intact (#vfx-canvas, #global-combo, #global-sfx, #stage, #world-cyber, #c-surge, #c-parts, #c-breach-btn) so `ui-kits-kit-cyber-punk.js` binds cleanly to click / hover across kit components; theme & state toggles; copy-ready snippet inspection.",
+      "Customize colors, spacing, and animation timing directly inside `ui-kits-kit-cyber-punk.css` and the configuration constants at the top of `ui-kits-kit-cyber-punk.js`.",
+      "Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior."
+    ],
+    "headScripts": [],
+    "scriptTagType": "<script src=\"./ui-kits-kit-cyber-punk.js\" defer></script>",
+    "installationPrompt": "Add the Animora SAKUGA VFX MULTIVERSE // 5-World Interactive Playground (UI Kits) to my app.\n\nSource file: ui kits/kit cyber punk.html\nRequired files: ui-kits-kit-cyber-punk.html, ui-kits-kit-cyber-punk.css, ui-kits-kit-cyber-punk.js\nDependencies: Standalone (zero external packages), HTML5 Canvas 2D, Web Audio API\n\n1. Create the component files (ui-kits-kit-cyber-punk.html, ui-kits-kit-cyber-punk.css, ui-kits-kit-cyber-punk.js) in my project's components directory.\n2. Load `ui-kits-kit-cyber-punk.css` in your document `<head>` (`<link rel=\"stylesheet\" href=\"./ui-kits-kit-cyber-punk.css\">`) and load `ui-kits-kit-cyber-punk.js` before `</body>` using `<script src=\"./ui-kits-kit-cyber-punk.js\" defer></script>` — no external packages or CDN scripts are required.\n3. Paste the markup from `ui-kits-kit-cyber-punk.html` into your page template where the SAKUGA VFX MULTIVERSE // 5-World Interactive Playground should appear.\n4. Wire up the component's interactive lifecycle and events: click / hover across kit components, theme & state toggles, copy-ready snippet inspection.\n5. Customize colors, spacing, and animation timing directly inside `ui-kits-kit-cyber-punk.css` and the configuration constants at the top of `ui-kits-kit-cyber-punk.js`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "studioTarget": null
+  },
+  {
+    "id": "ui-kits-mochi-pop-kawaii-jelly-vfx",
+    "name": "MOCHI POP!! ✨ Kawaii Jelly VFX",
+    "filename": "mochi_pop_kawaii_jelly_vfx.html",
+    "originalPath": "ui kits/mochi_pop_kawaii_jelly_vfx.html",
+    "folder": "ui kits",
+    "category": "UI Kits",
+    "description": "KAWAII JELLY PHYSICS · SQUISHY SPRINGS · MAGICAL GIRL SPARKLES",
+    "publicUrl": "/modules/ui%20kits/mochi_pop_kawaii_jelly_vfx.html",
+    "codeUrl": "/modules-code/ui-kits-mochi-pop-kawaii-jelly-vfx.json",
+    "sourceKind": "module",
+    "emoji": "🎨",
+    "tone": "lavender",
+    "previewKind": "module-ui-kit",
+    "standalone": true,
+    "dependencies": [
+      "Standalone (zero external packages)",
+      "HTML5 Canvas 2D",
+      "Web Audio API"
+    ],
+    "frameworks": [
+      "Vanilla HTML/CSS/JS"
+    ],
+    "formats": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "hasReact": false,
+    "hasThree": false,
+    "hasTailwind": false,
+    "requiredFiles": [
+      {
+        "name": "ui-kits-mochi-pop-kawaii-jelly-vfx.html",
+        "role": "Component markup & mount structure"
+      },
+      {
+        "name": "ui-kits-mochi-pop-kawaii-jelly-vfx.css",
+        "role": "Component styles, keyframes & reduced-motion rules"
+      },
+      {
+        "name": "ui-kits-mochi-pop-kawaii-jelly-vfx.js",
+        "role": "Interactive state, animation loop & event bindings"
+      }
+    ],
+    "events": [
+      "click / hover across kit components",
+      "theme & state toggles",
+      "copy-ready snippet inspection"
+    ],
+    "exportedSymbols": [
+      "resize",
+      "ensureAudio",
+      "playPop",
+      "playChime",
+      "addCount",
+      "spawnCandy"
+    ],
+    "cssVariables": [
+      "--cream",
+      "--plum",
+      "--pink",
+      "--mint",
+      "--butter",
+      "--lilac",
+      "--peach",
+      "--sky"
+    ],
+    "installSteps": [
+      "Save the component files (`ui-kits-mochi-pop-kawaii-jelly-vfx.html`, `ui-kits-mochi-pop-kawaii-jelly-vfx.css`, `ui-kits-mochi-pop-kawaii-jelly-vfx.js`) into your project's components or assets folder.",
+      "Load `ui-kits-mochi-pop-kawaii-jelly-vfx.css` in your document `<head>` (`<link rel=\"stylesheet\" href=\"./ui-kits-mochi-pop-kawaii-jelly-vfx.css\">`) and load `ui-kits-mochi-pop-kawaii-jelly-vfx.js` before `</body>` using `<script src=\"./ui-kits-mochi-pop-kawaii-jelly-vfx.js\" defer></script>` — no external packages or CDN scripts are required.",
+      "Paste the markup from `ui-kits-mochi-pop-kawaii-jelly-vfx.html` into your page template where the MOCHI POP!! ✨ Kawaii Jelly VFX should appear.",
+      "Keep the component's key DOM selectors intact (#vfx-canvas, #stage, #sparkle-pill, #sparkle-count, #sfx-btn, #mochi-btn, #taffy-toggle, #taffy-knob) so `ui-kits-mochi-pop-kawaii-jelly-vfx.js` binds cleanly to click / hover across kit components; theme & state toggles; copy-ready snippet inspection.",
+      "Customize colors, sizing, and timing using the component's CSS custom properties (--cream, --plum, --pink, --mint, --butter, --lilac, --peach, --sky) or class tokens in `ui-kits-mochi-pop-kawaii-jelly-vfx.css`.",
+      "Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior."
+    ],
+    "headScripts": [],
+    "scriptTagType": "<script src=\"./ui-kits-mochi-pop-kawaii-jelly-vfx.js\" defer></script>",
+    "installationPrompt": "Add the Animora MOCHI POP!! ✨ Kawaii Jelly VFX (UI Kits) to my app.\n\nSource file: ui kits/mochi_pop_kawaii_jelly_vfx.html\nRequired files: ui-kits-mochi-pop-kawaii-jelly-vfx.html, ui-kits-mochi-pop-kawaii-jelly-vfx.css, ui-kits-mochi-pop-kawaii-jelly-vfx.js\nDependencies: Standalone (zero external packages), HTML5 Canvas 2D, Web Audio API\n\n1. Create the component files (ui-kits-mochi-pop-kawaii-jelly-vfx.html, ui-kits-mochi-pop-kawaii-jelly-vfx.css, ui-kits-mochi-pop-kawaii-jelly-vfx.js) in my project's components directory.\n2. Load `ui-kits-mochi-pop-kawaii-jelly-vfx.css` in your document `<head>` (`<link rel=\"stylesheet\" href=\"./ui-kits-mochi-pop-kawaii-jelly-vfx.css\">`) and load `ui-kits-mochi-pop-kawaii-jelly-vfx.js` before `</body>` using `<script src=\"./ui-kits-mochi-pop-kawaii-jelly-vfx.js\" defer></script>` — no external packages or CDN scripts are required.\n3. Paste the markup from `ui-kits-mochi-pop-kawaii-jelly-vfx.html` into your page template where the MOCHI POP!! ✨ Kawaii Jelly VFX should appear.\n4. Wire up the component's interactive lifecycle and events: click / hover across kit components, theme & state toggles, copy-ready snippet inspection.\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--cream, --plum, --pink, --mint, --butter, --lilac, --peach, --sky) or class tokens in `ui-kits-mochi-pop-kawaii-jelly-vfx.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "studioTarget": null
+  },
+  {
+    "id": "ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit",
+    "name": "POW! STUDIO // CMYK Comic & Spider-Verse UI Kit",
+    "filename": "pow_studio_cmyk_comic_spider_verse_ui_kit.html",
+    "originalPath": "ui kits/pow_studio_cmyk_comic_spider_verse_ui_kit.html",
+    "folder": "ui kits",
+    "category": "UI Kits",
+    "description": "Spring squash-and-stretch buttons. Hold SUPERCHARGE to build CMYK sparks and unleash a massive screen-shaking KABOOM!!",
+    "publicUrl": "/modules/ui%20kits/pow_studio_cmyk_comic_spider_verse_ui_kit.html",
+    "codeUrl": "/modules-code/ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.json",
+    "sourceKind": "module",
+    "emoji": "🎨",
+    "tone": "lavender",
+    "previewKind": "module-ui-kit",
+    "standalone": true,
+    "dependencies": [
+      "Standalone (zero external packages)",
+      "HTML5 Canvas 2D",
+      "Web Audio API"
+    ],
+    "frameworks": [
+      "Vanilla HTML/CSS/JS"
+    ],
+    "formats": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "hasReact": false,
+    "hasThree": false,
+    "hasTailwind": false,
+    "requiredFiles": [
+      {
+        "name": "ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.html",
+        "role": "Component markup & mount structure"
+      },
+      {
+        "name": "ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.css",
+        "role": "Component styles, keyframes & reduced-motion rules"
+      },
+      {
+        "name": "ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.js",
+        "role": "Interactive state, animation loop & event bindings"
+      }
+    ],
+    "events": [
+      "click / hover across kit components",
+      "theme & state toggles",
+      "copy-ready snippet inspection"
+    ],
+    "exportedSymbols": [
+      "resize",
+      "ensureAudio",
+      "playThwack",
+      "playZap",
+      "playBoing",
+      "playClick"
+    ],
+    "cssVariables": [
+      "--ink",
+      "--cyan",
+      "--magenta",
+      "--yellow",
+      "--paper",
+      "--panel-bg",
+      "--panel-alt",
+      "--text"
+    ],
+    "installSteps": [
+      "Save the component files (`ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.html`, `ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.css`, `ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.js`) into your project's components or assets folder.",
+      "Load `ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.css` in your document `<head>` (`<link rel=\"stylesheet\" href=\"./ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.css\">`) and load `ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.js` before `</body>` using `<script src=\"./ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.js\" defer></script>` — no external packages or CDN scripts are required.",
+      "Paste the markup from `ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.html` into your page template where the POW! STUDIO // CMYK Comic & Spider-Verse UI Kit should appear.",
+      "Keep the component's key DOM selectors intact (#vfx-canvas, #toast-dock, #spread-backdrop, #spread-title, #close-spread, #stage, #on2s-btn, #hype-badge) so `ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.js` binds cleanly to click / hover across kit components; theme & state toggles; copy-ready snippet inspection.",
+      "Customize colors, sizing, and timing using the component's CSS custom properties (--ink, --cyan, --magenta, --yellow, --paper, --panel-bg, --panel-alt, --text) or class tokens in `ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.css`.",
+      "Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior."
+    ],
+    "headScripts": [],
+    "scriptTagType": "<script src=\"./ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.js\" defer></script>",
+    "installationPrompt": "Add the Animora POW! STUDIO // CMYK Comic & Spider-Verse UI Kit (UI Kits) to my app.\n\nSource file: ui kits/pow_studio_cmyk_comic_spider_verse_ui_kit.html\nRequired files: ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.html, ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.css, ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.js\nDependencies: Standalone (zero external packages), HTML5 Canvas 2D, Web Audio API\n\n1. Create the component files (ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.html, ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.css, ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.js) in my project's components directory.\n2. Load `ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.css` in your document `<head>` (`<link rel=\"stylesheet\" href=\"./ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.css\">`) and load `ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.js` before `</body>` using `<script src=\"./ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.js\" defer></script>` — no external packages or CDN scripts are required.\n3. Paste the markup from `ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.html` into your page template where the POW! STUDIO // CMYK Comic & Spider-Verse UI Kit should appear.\n4. Wire up the component's interactive lifecycle and events: click / hover across kit components, theme & state toggles, copy-ready snippet inspection.\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--ink, --cyan, --magenta, --yellow, --paper, --panel-bg, --panel-alt, --text) or class tokens in `ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "studioTarget": null
+  },
+  {
+    "id": "ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics",
+    "name": "PRISM KINETIC 3D // Liquid Glass & Chrome Optics",
+    "filename": "prism_kinetic_3d_liquid_glass_chrome_optics.html",
+    "originalPath": "ui kits/prism_kinetic_3d_liquid_glass_chrome_optics.html",
+    "folder": "ui kits",
+    "category": "UI Kits",
+    "description": "LIQUID GLASS 2.0 · REAL-TIME 3D SHATTER ENGINE · CHROME OPTICS",
+    "publicUrl": "/modules/ui%20kits/prism_kinetic_3d_liquid_glass_chrome_optics.html",
+    "codeUrl": "/modules-code/ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.json",
+    "sourceKind": "module",
+    "emoji": "🎨",
+    "tone": "lavender",
+    "previewKind": "module-ui-kit",
+    "standalone": true,
+    "dependencies": [
+      "Standalone (zero external packages)",
+      "HTML5 Canvas 2D",
+      "Web Audio API"
+    ],
+    "frameworks": [
+      "Vanilla HTML/CSS/JS"
+    ],
+    "formats": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "hasReact": false,
+    "hasThree": false,
+    "hasTailwind": false,
+    "requiredFiles": [
+      {
+        "name": "ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.html",
+        "role": "Component markup & mount structure"
+      },
+      {
+        "name": "ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.css",
+        "role": "Component styles, keyframes & reduced-motion rules"
+      },
+      {
+        "name": "ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.js",
+        "role": "Interactive state, animation loop & event bindings"
+      }
+    ],
+    "events": [
+      "click / hover across kit components",
+      "theme & state toggles",
+      "copy-ready snippet inspection"
+    ],
+    "exportedSymbols": [
+      "resizeOverlay",
+      "bumpRefraction",
+      "ensureAudio",
+      "glassChime",
+      "shatterArp",
+      "detentTick"
+    ],
+    "cssVariables": [
+      "--bg",
+      "--glass-bg",
+      "--glass-border",
+      "--text",
+      "--muted",
+      "--a1",
+      "--a2",
+      "--a3"
+    ],
+    "installSteps": [
+      "Save the component files (`ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.html`, `ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.css`, `ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.js`) into your project's components or assets folder.",
+      "Load `ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.css` in your document `<head>` (`<link rel=\"stylesheet\" href=\"./ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.css\">`) and load `ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.js` before `</body>` using `<script src=\"./ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.js\" defer></script>` — no external packages or CDN scripts are required.",
+      "Paste the markup from `ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.html` into your page template where the PRISM KINETIC 3D // Liquid Glass & Chrome Optics should appear.",
+      "Keep the component's key DOM selectors intact (#vfx-3d, #stage, #shard-hud, #sfx-chip, #prism-widget, #shape-pills, #holo-card, #holo-sheen) so `ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.js` binds cleanly to click / hover across kit components; theme & state toggles; copy-ready snippet inspection.",
+      "Customize colors, sizing, and timing using the component's CSS custom properties (--bg, --glass-bg, --glass-border, --text, --muted, --a1, --a2, --a3) or class tokens in `ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.css`.",
+      "Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior."
+    ],
+    "headScripts": [],
+    "scriptTagType": "<script src=\"./ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.js\" defer></script>",
+    "installationPrompt": "Add the Animora PRISM KINETIC 3D // Liquid Glass & Chrome Optics (UI Kits) to my app.\n\nSource file: ui kits/prism_kinetic_3d_liquid_glass_chrome_optics.html\nRequired files: ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.html, ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.css, ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.js\nDependencies: Standalone (zero external packages), HTML5 Canvas 2D, Web Audio API\n\n1. Create the component files (ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.html, ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.css, ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.js) in my project's components directory.\n2. Load `ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.css` in your document `<head>` (`<link rel=\"stylesheet\" href=\"./ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.css\">`) and load `ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.js` before `</body>` using `<script src=\"./ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.js\" defer></script>` — no external packages or CDN scripts are required.\n3. Paste the markup from `ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.html` into your page template where the PRISM KINETIC 3D // Liquid Glass & Chrome Optics should appear.\n4. Wire up the component's interactive lifecycle and events: click / hover across kit components, theme & state toggles, copy-ready snippet inspection.\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--bg, --glass-bg, --glass-border, --text, --muted, --a1, --a2, --a3) or class tokens in `ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nWhen you are done, show me where you installed the files and explain how the component works.",
+    "studioTarget": null
+  },
+  {
+    "id": "ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit",
+    "name": "SUMI-E NOIR // Pure B&W Seinen Manga UI Kit",
+    "filename": "sumi_e_noir_pure_b_w_seinen_manga_ui_kit.html",
+    "originalPath": "ui kits/sumi_e_noir_pure_b_w_seinen_manga_ui_kit.html",
+    "folder": "ui kits",
+    "category": "UI Kits",
+    "description": "Hold the primary button to charge ink bleed and screen tremor—release for a full sumi-e splatter & impact flash. Try the screentone & ghost slash buttons too.",
+    "publicUrl": "/modules/ui%20kits/sumi_e_noir_pure_b_w_seinen_manga_ui_kit.html",
+    "codeUrl": "/modules-code/ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.json",
+    "sourceKind": "module",
+    "emoji": "🎨",
+    "tone": "lavender",
+    "previewKind": "module-ui-kit",
+    "standalone": true,
+    "dependencies": [
+      "Standalone (zero external packages)",
+      "HTML5 Canvas 2D",
+      "Web Audio API"
+    ],
+    "frameworks": [
+      "Vanilla HTML/CSS/JS"
+    ],
+    "formats": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "hasReact": false,
+    "hasThree": false,
+    "hasTailwind": false,
+    "requiredFiles": [
+      {
+        "name": "ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.html",
+        "role": "Component markup & mount structure"
+      },
+      {
+        "name": "ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.css",
+        "role": "Component styles, keyframes & reduced-motion rules"
+      },
+      {
+        "name": "ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.js",
+        "role": "Interactive state, animation loop & event bindings"
+      }
+    ],
+    "events": [
+      "click / hover across kit components",
+      "theme & state toggles",
+      "copy-ready snippet inspection"
+    ],
+    "exportedSymbols": [
+      "resize",
+      "inkCol",
+      "paperCol",
+      "ensureAudio",
+      "taikoImpact",
+      "brushSwish"
+    ],
+    "cssVariables": [
+      "--paper",
+      "--surface",
+      "--surface-alt",
+      "--ink",
+      "--ink-soft",
+      "--ink-muted",
+      "--tone-dot",
+      "--tone-dot-heavy"
+    ],
+    "installSteps": [
+      "Save the component files (`ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.html`, `ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.css`, `ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.js`) into your project's components or assets folder.",
+      "Load `ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.css` in your document `<head>` (`<link rel=\"stylesheet\" href=\"./ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.css\">`) and load `ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.js` before `</body>` using `<script src=\"./ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.js\" defer></script>` — no external packages or CDN scripts are required.",
+      "Paste the markup from `ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.html` into your page template where the SUMI-E NOIR // Pure B&W Seinen Manga UI Kit should appear.",
+      "Keep the component's key DOM selectors intact (#vfx-canvas, #toast-container, #modal-backdrop, #modal-close, #modal-title, #modal-confirm, #stage, #combo-hud) so `ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.js` binds cleanly to click / hover across kit components; theme & state toggles; copy-ready snippet inspection.",
+      "Customize colors, sizing, and timing using the component's CSS custom properties (--paper, --surface, --surface-alt, --ink, --ink-soft, --ink-muted, --tone-dot, --tone-dot-heavy) or class tokens in `ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.css`.",
+      "Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior."
+    ],
+    "headScripts": [],
+    "scriptTagType": "<script src=\"./ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.js\" defer></script>",
+    "installationPrompt": "Add the Animora SUMI-E NOIR // Pure B&W Seinen Manga UI Kit (UI Kits) to my app.\n\nSource file: ui kits/sumi_e_noir_pure_b_w_seinen_manga_ui_kit.html\nRequired files: ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.html, ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.css, ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.js\nDependencies: Standalone (zero external packages), HTML5 Canvas 2D, Web Audio API\n\n1. Create the component files (ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.html, ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.css, ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.js) in my project's components directory.\n2. Load `ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.css` in your document `<head>` (`<link rel=\"stylesheet\" href=\"./ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.css\">`) and load `ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.js` before `</body>` using `<script src=\"./ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.js\" defer></script>` — no external packages or CDN scripts are required.\n3. Paste the markup from `ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.html` into your page template where the SUMI-E NOIR // Pure B&W Seinen Manga UI Kit should appear.\n4. Wire up the component's interactive lifecycle and events: click / hover across kit components, theme & state toggles, copy-ready snippet inspection.\n5. Customize colors, sizing, and timing using the component's CSS custom properties (--paper, --surface, --surface-alt, --ink, --ink-soft, --ink-muted, --tone-dot, --tone-dot-heavy) or class tokens in `ui-kits-sumi-e-noir-pure-b-w-seinen-manga-ui-kit.css`.\n6. Verify keyboard navigation (Tab / Space / Enter), responsive sizing on mobile viewports, and `prefers-reduced-motion: reduce` behavior.\n\nWhen you are done, show me where you installed the files and explain how the component works.",
     "studioTarget": null
   },
   {

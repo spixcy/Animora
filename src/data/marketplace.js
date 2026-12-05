@@ -6,7 +6,6 @@ export const NAV_LINKS = [
   { label: 'Explore', page: 'explore', href: '#explore', highlight: true },
   { label: 'Studio', page: 'studio', href: '#studio' },
   { label: 'Animations', page: 'animations', href: '#animations' },
-  { label: 'Resources', page: 'resources', href: '#resources' },
   { label: 'Community', page: 'community', href: '#community' },
 ];
 
@@ -17,6 +16,8 @@ export const ALL_ASSETS = [...DISCOVERED_MODULES, ...BUILTIN_ASSETS];
 export const CATEGORY_DEFINITIONS = [
   { id: 'All Assets', title: 'All Assets', icon: '✿', tone: 'matcha', description: 'Every module, widget, and cozy piece' },
   { id: '3D Buttons', title: '3D Buttons', icon: '🐾', tone: 'sky', description: 'Three.js character navs & sakuga buttons' },
+  { id: 'Cozy 3D Animals', title: 'Cozy 3D Animals', icon: '🐸', tone: 'butter', description: '3D animal sticker buttons with squash-and-stretch & VFX' },
+  { id: 'UI Kits', title: 'UI Kits', icon: '🎨', tone: 'lavender', description: 'Complete multi-component aesthetic kits & design systems' },
   { id: 'Animated Text', title: 'Animated Text', icon: '⌨️', tone: 'matcha', description: 'Typing companions perched on inputs' },
   { id: 'Hover Effects', title: 'Hover Effects', icon: '✨', tone: 'peach', description: 'Mood strands & interactive hover craft' },
   { id: 'Text Buttons', title: 'Text Buttons', icon: '🫧', tone: 'lavender', description: 'Caret-tracked kinetic canvas inputs' },
@@ -79,6 +80,8 @@ export const FEATURED_RESOURCE_IDS = [
 export const FEATURED_RESOURCES = FEATURED_RESOURCE_IDS.map((id) =>
   ALL_ASSETS.find((a) => a.id === id),
 ).filter(Boolean);
+
+export const UI_KIT_ASSETS = ALL_ASSETS.filter((a) => a.category === 'UI Kits');
 
 export const COLLECTIONS = [
   {

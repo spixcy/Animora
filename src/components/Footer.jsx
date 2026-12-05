@@ -80,11 +80,6 @@ export function Footer({ onNavigate, onSelectCategory }) {
                 Text Buttons
               </button>
             </li>
-            <li>
-              <button type="button" className="footer-link-btn" onClick={() => onNavigate('resources')}>
-                SVG &amp; Token Resources
-              </button>
-            </li>
           </ul>
         </div>
 
