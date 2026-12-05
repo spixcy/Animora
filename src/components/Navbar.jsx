@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NAV_LINKS } from '../data/marketplace';
-import { AnimoraLogo, HeartIcon, MenuIcon, SearchIcon, SquiggleLine, UserIcon } from './Icons';
+import { GITHUB_URLS } from '../lib/githubApi.js';
+import { AnimoraLogo, GitHubIcon, HeartIcon, MenuIcon, SearchIcon, SquiggleLine } from './Icons';
 
 export function Navbar({
   activePage,
@@ -101,18 +102,17 @@ export function Navbar({
             <span className="wishlist-badge">{wishlistCount}</span>
           </button>
 
-          <button
-            type="button"
-            className={`account-pill ${activePage === 'studio' ? 'account-pill--active' : ''}`}
-            aria-label="Open Animora Studio"
-            onClick={() => {
-              setMenuOpen(false);
-              onNavigate('studio');
-            }}
+          <a
+            href={GITHUB_URLS.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="account-pill github-nav-pill"
+            aria-label="Open Animora GitHub repository"
+            title="View spixcy/Animora on GitHub"
           >
-            <UserIcon />
-            <span className="account-label">Studio</span>
-          </button>
+            <GitHubIcon />
+            <span className="account-label">GitHub</span>
+          </a>
 
           <button
             type="button"
@@ -164,16 +164,15 @@ export function Navbar({
 
             <hr className="mobile-divider" />
 
-            <button
-              type="button"
+            <a
+              href={GITHUB_URLS.repo}
+              target="_blank"
+              rel="noopener noreferrer"
               className="mobile-link mobile-link-btn"
-              onClick={() => {
-                setMenuOpen(false);
-                onNavigate('studio');
-              }}
+              onClick={() => setMenuOpen(false)}
             >
-              Open Studio ↗
-            </button>
+              GitHub ↗
+            </a>
 
             <label className="mobile-search" aria-label="Search UI resources">
               <SearchIcon />

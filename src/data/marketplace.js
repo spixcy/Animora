@@ -4,7 +4,7 @@ import { BUILTIN_ASSETS } from './builtinAssets.js';
 export const NAV_LINKS = [
   { label: 'Home', page: 'home', href: '#home' },
   { label: 'Explore', page: 'explore', href: '#explore', highlight: true },
-  { label: 'Components', page: 'components', href: '#components' },
+  { label: 'Studio', page: 'studio', href: '#studio' },
   { label: 'Animations', page: 'animations', href: '#animations' },
   { label: 'Resources', page: 'resources', href: '#resources' },
   { label: 'Community', page: 'community', href: '#community' },

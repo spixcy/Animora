@@ -22,6 +22,7 @@ export function ExploreView({
   onQuickCopyAsset,
   onOpenInStudio,
   onClearFilters,
+  onBackHome,
   focusSearchTrigger,
 }) {
   const searchInputRef = useRef(null);
@@ -73,7 +74,20 @@ export function ExploreView({
       <div className="container">
         <div className="section-header">
           <div>
-            <span className="eyebrow-pill eyebrow-pill--matcha">{eyebrow}</span>
+            <div className="explore-eyebrow-row">
+              {onBackHome && (
+                <button
+                  type="button"
+                  className="back-home-symbol-btn"
+                  onClick={onBackHome}
+                  aria-label="Back to main page"
+                  title="Back to main page"
+                >
+                  <span aria-hidden="true">←</span>
+                </button>
+              )}
+              <span className="eyebrow-pill eyebrow-pill--matcha">{eyebrow}</span>
+            </div>
             <h1 className="section-title">{title}</h1>
             <p className="section-subtitle">{subtitle}</p>
           </div>

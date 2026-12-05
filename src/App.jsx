@@ -315,6 +315,7 @@ export default function App() {
             onQuickCopyAsset={handleQuickCopyAsset}
             onOpenInStudio={handleOpenInStudio}
             onClearFilters={handleClearFilters}
+            onBackHome={() => navigateTo('home')}
             focusSearchTrigger={focusSearchCounter}
           />
         )}

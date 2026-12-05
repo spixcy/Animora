@@ -1528,6 +1528,44 @@
   background: var(--accent-matcha);
 }
 
+.github-nav-pill {
+  background: var(--accent-butter);
+  color: var(--text-ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.github-nav-pill:hover {
+  background: var(--accent-butter-hover);
+}
+
+.explore-eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.back-home-symbol-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: var(--border-ink-thin);
+  background: var(--bg-cream);
+  color: var(--text-ink);
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--t-fast) var(--ease-cozy), background-color var(--t-fast) ease;
+}
+
+.back-home-symbol-btn:hover {
+  background: var(--accent-butter);
+  transform: translate(-1px, -1px);
+}
+
 .mobile-link-btn {
   border: 0;
   background: transparent;
