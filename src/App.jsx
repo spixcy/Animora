@@ -15,7 +15,7 @@ import { copyToClipboard } from './lib/clipboard';
 import { fetchAnimoraCommunityData } from './lib/githubApi';
 import { loadAssetSource } from './lib/moduleSourceLoader';
 
-const VALID_PAGES = new Set(['home', 'explore', 'components', 'animations', 'community', 'studio']);
+const VALID_PAGES = new Set(['home', 'explore', 'components', 'community', 'studio']);
 
 function getInitialPageFromHash() {
   if (typeof window === 'undefined') return 'home';
@@ -104,15 +104,13 @@ export default function App() {
       setActiveCategory(options.category);
     } else if (nextPage === 'components') {
       setActiveCategory('UI Components');
-    } else if (nextPage === 'animations') {
-      setActiveCategory('Animations');
     } else if (nextPage === 'explore' && options.resetCategory) {
       setActiveCategory('All Assets');
     }
 
     if (options.filterMode !== undefined) {
       setFilterMode(options.filterMode);
-    } else if (nextPage === 'explore' || nextPage === 'components' || nextPage === 'animations') {
+    } else if (nextPage === 'explore' || nextPage === 'components') {
       if (!options.keepFilterMode) setFilterMode('all');
     }
 
@@ -201,8 +199,7 @@ export default function App() {
     setStudioTarget(null);
   }, []);
 
-  const showingMarketplace =
-    activePage === 'explore' || activePage === 'components' || activePage === 'animations';
+  const showingMarketplace = activePage === 'explore' || activePage === 'components';
 
   return (
     <div className="app-shell">
@@ -268,26 +265,12 @@ export default function App() {
         {showingMarketplace && (
           <ExploreView
             assets={ALL_ASSETS}
-            eyebrow={
-              activePage === 'components'
-                ? 'the component cupboard'
-                : activePage === 'animations'
-                  ? 'the movement meadow'
-                  : 'the village marketplace'
-            }
-            title={
-              activePage === 'components'
-                ? 'Reusable UI building blocks.'
-                : activePage === 'animations'
-                  ? 'Playful motion & interactive scenes.'
-                  : 'Find your next little thing.'
-            }
+            eyebrow={activePage === 'components' ? 'the component cupboard' : 'the village marketplace'}
+            title={activePage === 'components' ? 'Reusable UI building blocks.' : 'Find your next little thing.'}
             subtitle={
               activePage === 'components'
                 ? 'Buttons, toggles, cards, inputs, loaders, and feedback pieces — inspect any item for live preview and copy-ready integration.'
-                : activePage === 'animations'
-                  ? 'Explore the 3D Froggy diorama, animated typing companions, hover mood strands, and spring micro-animations.'
-                  : 'Browse all discovered modules and handcrafted UI assets, try live previews, copy production code, and download standalone packages.'
+                : 'Browse all discovered modules and handcrafted UI assets, try live previews, copy production code, and download standalone packages.'
             }
             activeCategory={activeCategory}
             onSelectCategory={(cat) => {

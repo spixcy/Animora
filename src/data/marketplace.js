@@ -5,7 +5,6 @@ export const NAV_LINKS = [
   { label: 'Home', page: 'home', href: '#home' },
   { label: 'Explore', page: 'explore', href: '#explore', highlight: true },
   { label: 'Studio', page: 'studio', href: '#studio' },
-  { label: 'Animations', page: 'animations', href: '#animations' },
   { label: 'Community', page: 'community', href: '#community' },
 ];
 
@@ -28,7 +27,6 @@ export const CATEGORY_DEFINITIONS = [
   { id: 'Inputs', title: 'Inputs', icon: '✎', tone: 'peach', description: 'Rounded fields, checkboxes & forms' },
   { id: 'Loaders', title: 'Loaders', icon: '🌀', tone: 'matcha', description: 'Patient pond loaders & spinners' },
   { id: 'Feedback', title: 'Feedback', icon: '💬', tone: 'blush', description: 'Toasts, tooltips & sleepy empty states' },
-  { id: 'Animations', title: 'Animations', icon: '✦', tone: 'butter', description: '3D Froggy diorama & spring motion' },
   { id: 'Widgets', title: 'Widgets', icon: '☕', tone: 'blush', description: 'Pomodoro, music, mood & weather tiles' },
   { id: 'Backgrounds', title: 'Backgrounds', icon: '🧺', tone: 'lavender', description: 'Pure-CSS gingham, dots & floral patterns' },
   { id: 'SVGs', title: 'SVGs', icon: '❀', tone: 'peach', description: 'Crisp vector dividers & stickers' },
@@ -62,7 +60,6 @@ export const HOMEPAGE_CATEGORIES = [
   'Hover Effects',
   'Buttons',
   'Widgets',
-  'Animations',
 ].map((id) => CATEGORIES.find((c) => c.id === id)).filter(Boolean);
 
 // Featured drops shown on the homepage (mix of real modules + built-in classics)

@@ -45,11 +45,6 @@ export function Footer({ onNavigate, onSelectCategory }) {
               </button>
             </li>
             <li>
-              <button type="button" className="footer-link-btn" onClick={() => onNavigate('animations')}>
-                Animations
-              </button>
-            </li>
-            <li>
               <button type="button" className="footer-link-btn" onClick={() => onNavigate('studio')}>
                 Open Studio
               </button>
