@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { copyToClipboard } from '../lib/clipboard';
 import { loadAssetSource } from '../lib/moduleSourceLoader';
 import { buildZipBlob, triggerBlobDownload } from '../lib/zip';
@@ -6,19 +6,32 @@ import { HeartIcon } from './Icons';
 
 function highlightCode(code, lang) {
   if (!code) return null;
-  // Lightweight safe React-rendered syntax tokenizer (limits highlighting to first 45KB to keep modal snappy)
-  const sample = code.length > 45000 ? code.slice(0, 45000) + '\n/* ... truncated in syntax view; full source is copied & downloaded ... */' : code;
+  const sample =
+    code.length > 55000
+      ? code.slice(0, 55000) +
+        '\n/* ... truncated in syntax view; full source is copied & downloaded ... */'
+      : code;
   const lines = sample.split('\n');
   return lines.map((line, i) => {
     const trimmed = line.trimStart();
     let cls = 'tok-plain';
-    if (trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('*') || trimmed.startsWith('<!--')) {
+    if (
+      trimmed.startsWith('//') ||
+      trimmed.startsWith('/*') ||
+      trimmed.startsWith('*') ||
+      trimmed.startsWith('<!--')
+    ) {
       cls = 'tok-comment';
-    } else if (lang === 'html' && trimmed.startsWith('<')) {
+    } else if ((lang === 'html' || lang === 'svg') && trimmed.startsWith('<')) {
       cls = 'tok-tag';
     } else if (lang === 'css' && (trimmed.endsWith('{') || trimmed.startsWith('@'))) {
       cls = 'tok-sel';
-    } else if ((lang === 'js' || lang === 'react') && /^(import|export|const|let|var|function|return|if|else|for|switch|class)\b/.test(trimmed)) {
+    } else if (
+      (lang === 'js' || lang === 'react') &&
+      /^(import|export|const|let|var|function|async|return|if|else|for|switch|class|try|catch)\b/.test(
+        trimmed,
+      )
+    ) {
       cls = 'tok-kw';
     }
     return (
@@ -42,8 +55,13 @@ export function AssetDetailModal({
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState('');
   const [activeTab, setActiveTab] = useState('html');
-  const [tallPreview, setTallPreview] = useState(false);
+  const [stageMode, setStageMode] = useState('default'); // 'default' | 'expanded' | 'full'
+  const [reloadNonce, setReloadNonce] = useState(0);
+  const [iframeLoaded, setIframeLoaded] = useState(false);
   const [copiedKey, setCopiedKey] = useState('');
+
+  const codeSectionRef = useRef(null);
+  const previewCardRef = useRef(null);
 
   useEffect(() => {
     if (!asset) return undefined;
@@ -52,8 +70,13 @@ export function AssetDetailModal({
     setLoadError('');
     setPayload(null);
     setActiveTab('html');
-    setTallPreview(false);
+    setStageMode('default');
+    setReloadNonce(0);
+    setIframeLoaded(false);
     setCopiedKey('');
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
     loadAssetSource(asset)
       .then((data) => {
@@ -69,33 +92,62 @@ export function AssetDetailModal({
         }
       });
 
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
     return () => {
       cancelled = true;
-      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
     };
-  }, [asset, onClose]);
+  }, [asset]);
+
+  useEffect(() => {
+    if (!asset) return undefined;
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      if (stageMode === 'full') {
+        setStageMode('default');
+      } else {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [asset, stageMode, onClose]);
 
   const availableTabs = useMemo(() => {
     if (!asset) return [];
-    const tabs = [
-      { id: 'html', label: 'HTML', file: payload?.fileNames?.html || `${asset.id}.html` },
-      { id: 'css', label: 'CSS', file: payload?.fileNames?.css || `${asset.id}.css` },
-    ];
+    const tabs = [];
+    if (payload?.html && payload.html.trim()) {
+      tabs.push({ id: 'html', label: 'HTML', file: payload?.fileNames?.html || `${asset.id}.html` });
+    }
+    if (payload?.css && payload.css.trim()) {
+      tabs.push({ id: 'css', label: 'CSS', file: payload?.fileNames?.css || `${asset.id}.css` });
+    }
     if (payload?.js && payload.js.trim()) {
       tabs.push({ id: 'js', label: 'JavaScript', file: payload?.fileNames?.js || `${asset.id}.js` });
     }
+    if (payload?.svg && payload.svg.trim()) {
+      tabs.push({ id: 'svg', label: 'SVG', file: payload?.fileNames?.svg || `${asset.id}.svg` });
+    }
     if (payload?.react && payload.react.trim()) {
-      tabs.push({ id: 'react', label: 'React / JSX', file: payload?.fileNames?.react || 'Component.jsx' });
+      tabs.push({
+        id: 'react',
+        label: 'React / JSX',
+        file: payload?.fileNames?.react || 'Component.jsx',
+      });
     }
     tabs.push({ id: 'install', label: 'Installation Instructions', file: 'README.md' });
     return tabs;
   }, [asset, payload]);
 
+  useEffect(() => {
+    if (availableTabs.length && !availableTabs.some((t) => t.id === activeTab)) {
+      setActiveTab(availableTabs[0].id);
+    }
+  }, [availableTabs, activeTab]);
+
   if (!asset) return null;
+
+  const isFullDemo = stageMode === 'full';
+  const isExpanded = stageMode === 'expanded';
 
   const activeCodeText =
     activeTab === 'html'
@@ -104,9 +156,11 @@ export function AssetDetailModal({
         ? payload?.css || ''
         : activeTab === 'js'
           ? payload?.js || ''
-          : activeTab === 'react'
-            ? payload?.react || ''
-            : payload?.readme || asset.installationPrompt || '';
+          : activeTab === 'svg'
+            ? payload?.svg || ''
+            : activeTab === 'react'
+              ? payload?.react || ''
+              : payload?.readme || asset.installationPrompt || '';
 
   const activeFileName =
     availableTabs.find((t) => t.id === activeTab)?.file || `${asset.id}.txt`;
@@ -132,7 +186,9 @@ export function AssetDetailModal({
       return;
     }
     try {
-      triggerBlobDownload(new Blob([activeCodeText], { type: 'text/plain;charset=utf-8' }), activeFileName);
+      const mime =
+        activeTab === 'svg' ? 'image/svg+xml;charset=utf-8' : 'text/plain;charset=utf-8';
+      triggerBlobDownload(new Blob([activeCodeText], { type: mime }), activeFileName);
       onToast?.(`Downloaded ${activeFileName}!`);
     } catch {
       onToast?.('Download failed in this browser.');
@@ -146,13 +202,16 @@ export function AssetDetailModal({
     }
     try {
       const files = [
-        ['index.html', payload.packagedIndexHtml || payload.standaloneHtml || payload.html],
+        ['index.html', payload.packagedIndexHtml || payload.standaloneHtml || payload.html || ''],
         [payload.fileNames?.html || `${asset.id}.html`, payload.html || ''],
         [payload.fileNames?.css || `${asset.id}.css`, payload.css || ''],
         ['README.md', payload.readme || asset.installationPrompt || ''],
       ];
       if (payload.js && payload.js.trim()) {
         files.push([payload.fileNames?.js || `${asset.id}.js`, payload.js]);
+      }
+      if (payload.svg && payload.svg.trim()) {
+        files.push([payload.fileNames?.svg || `${asset.id}.svg`, payload.svg]);
       }
       if (payload.react && payload.react.trim()) {
         files.push([payload.fileNames?.react || `${asset.id}.jsx`, payload.react]);
@@ -165,20 +224,54 @@ export function AssetDetailModal({
     }
   };
 
+  const handleResetDemo = () => {
+    setIframeLoaded(false);
+    setReloadNonce((n) => n + 1);
+  };
+
+  const handleToggleExpand = () => {
+    setStageMode((prev) => (prev === 'expanded' ? 'default' : 'expanded'));
+  };
+
+  const handleEnterFullDemo = () => {
+    setStageMode('full');
+  };
+
+  const handleExitFullDemo = () => {
+    setStageMode('default');
+  };
+
+  const runtimeChip = asset.hasThree
+    ? 'Three.js 3D'
+    : asset.dependencies?.includes('HTML5 Canvas 2D')
+      ? 'Canvas 2D'
+      : asset.standalone
+        ? 'Zero Dependencies'
+        : 'Interactive';
+
   return (
     <div
-      className="animora-modal-backdrop"
+      className={`animora-modal-backdrop ${isFullDemo ? 'is-fulldemo' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="detailModalTitle"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) {
+          if (isFullDemo) {
+            handleExitFullDemo();
+          } else {
+            onClose();
+          }
+        }
       }}
     >
-      <div className="animora-modal">
-        {/* Modal Header */}
-        <div className="animora-modal-head">
-          <div>
+      <div className={`animora-modal ${isFullDemo ? 'animora-modal--fulldemo' : ''}`}>
+        {/* 1. Component Header */}
+        <div
+          key="modal-head"
+          className={`animora-modal-head ${isFullDemo ? 'is-hidden-in-fulldemo' : ''}`}
+        >
+          <div className="animora-modal-head-info">
             <div className="animora-modal-badges">
               <span className="eyebrow-pill eyebrow-pill--matcha">{asset.category}</span>
               <span className="eyebrow-pill eyebrow-pill--butter">
@@ -201,6 +294,7 @@ export function AssetDetailModal({
               onClick={() => onToggleFavorite(asset.id)}
               aria-label={isFavorite ? 'Remove from favorites' : 'Save to favorites'}
               aria-pressed={isFavorite}
+              title={isFavorite ? 'Remove from favorites' : 'Save to favorites'}
             >
               <HeartIcon filled={isFavorite} />
             </button>
@@ -208,63 +302,153 @@ export function AssetDetailModal({
               type="button"
               className="animora-close-btn"
               onClick={onClose}
-              aria-label="Close component details"
+              aria-label="Close component studio"
+              title="Close (Esc)"
             >
               ✕
             </button>
           </div>
         </div>
 
-        {/* A. Live Interactive Preview */}
-        <div className="modal-section-card">
-          <div className="modal-bar">
-            <span className="modal-bar-title">LIVE INTERACTIVE PREVIEW</span>
-            <div className="modal-bar-actions">
-              <button
-                type="button"
-                className="tiny-action-btn"
-                onClick={() => setTallPreview((p) => !p)}
-              >
-                {tallPreview ? 'Compact stage' : 'Expand stage ↕'}
-              </button>
-              {asset.publicUrl && (
-                <a
-                  href={asset.publicUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="tiny-action-btn"
-                >
-                  Open full demo ↗
-                </a>
-              )}
-            </div>
+        {/* 2. Large Interactive Live Preview Studio (stays mounted cleanly across modes) */}
+        <div
+          key="modal-preview"
+          ref={previewCardRef}
+          className={`modal-section-card studio-preview-card ${isFullDemo ? 'is-fulldemo' : ''}`}
+        >
+          <div className="modal-bar studio-preview-bar">
+            {isFullDemo ? (
+              <>
+                <div className="studio-bar-left">
+                  <button
+                    type="button"
+                    className="studio-ctrl-btn studio-ctrl-btn--butter"
+                    onClick={handleExitFullDemo}
+                  >
+                    ← Back to Workspace
+                  </button>
+                  <span className="studio-fulldemo-title">
+                    {asset.emoji} {asset.name}
+                  </span>
+                  <span className="studio-tech-chip">{asset.category}</span>
+                </div>
+
+                <div className="modal-bar-actions">
+                  <button
+                    type="button"
+                    className="studio-ctrl-btn"
+                    onClick={handleResetDemo}
+                    title="Reset live preview state"
+                  >
+                    ↻ Reset
+                  </button>
+                  <button
+                    type="button"
+                    className="studio-ctrl-btn studio-ctrl-btn--matcha"
+                    onClick={handleDownloadZip}
+                    disabled={!payload}
+                  >
+                    ⬇ Download ZIP
+                  </button>
+                  <button
+                    type="button"
+                    className="animora-close-btn studio-bar-close"
+                    onClick={onClose}
+                    aria-label="Close component studio"
+                    title="Close modal"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="studio-bar-left">
+                  <span className="studio-live-indicator">
+                    <span className="studio-live-dot" aria-hidden="true" />
+                    LIVE INTERACTIVE PREVIEW
+                  </span>
+                  <span className="studio-tech-chip">{runtimeChip}</span>
+                </div>
+
+                <div className="modal-bar-actions">
+                  <button
+                    type="button"
+                    className="studio-ctrl-btn"
+                    onClick={handleResetDemo}
+                    title="Reset preview interactive state"
+                  >
+                    ↻ Reset
+                  </button>
+                  <button
+                    type="button"
+                    className={`studio-ctrl-btn ${isExpanded ? 'studio-ctrl-btn--active' : ''}`}
+                    onClick={handleToggleExpand}
+                    aria-pressed={isExpanded}
+                  >
+                    {isExpanded ? '⤡ Restore Stage' : '⤢ Expand Stage'}
+                  </button>
+                  <button
+                    type="button"
+                    className="studio-ctrl-btn studio-ctrl-btn--butter"
+                    onClick={handleEnterFullDemo}
+                  >
+                    ⛶ Open Full Demo
+                  </button>
+                </div>
+              </>
+            )}
           </div>
 
-          <div className={`modal-preview-frame-wrap ${tallPreview ? 'is-tall' : ''}`}>
+          <div
+            className={`modal-preview-frame-wrap ${
+              isFullDemo ? 'is-fulldemo' : isExpanded ? 'is-expanded' : ''
+            }`}
+          >
+            {!iframeLoaded && (
+              <div className="modal-preview-loading" aria-live="polite">
+                Warming up interactive preview…
+              </div>
+            )}
+
             {asset.publicUrl ? (
               <iframe
-                key={asset.id}
+                key={`${asset.id}-${reloadNonce}`}
                 src={asset.publicUrl}
                 title={`${asset.name} interactive preview`}
                 className="modal-live-iframe"
                 loading="eager"
+                onLoad={() => setIframeLoaded(true)}
               />
             ) : payload?.standaloneHtml ? (
               <iframe
-                key={asset.id}
+                key={`${asset.id}-${reloadNonce}`}
                 srcDoc={payload.standaloneHtml}
                 title={`${asset.name} interactive preview`}
                 className="modal-live-iframe"
                 sandbox="allow-scripts"
+                onLoad={() => setIframeLoaded(true)}
               />
             ) : (
-              <div className="modal-preview-loading">Preparing live interactive preview…</div>
+              <div className="modal-preview-loading">Preparing standalone component sandbox…</div>
             )}
           </div>
         </div>
 
-        {/* Sakuga-style Primary Action Strip */}
-        <div className="modal-sakuga-actions">
+        {/* 3. Primary Actions & Download Strip */}
+        <div
+          key="modal-actions"
+          className={`modal-sakuga-actions ${isFullDemo ? 'is-hidden-in-fulldemo' : ''}`}
+        >
+          <button
+            type="button"
+            className="btn btn--matcha"
+            onClick={handleDownloadZip}
+            disabled={!payload}
+          >
+            ⬇ Download ZIP
+          </button>
+
           <button
             type="button"
             className="btn btn--butter"
@@ -281,8 +465,14 @@ export function AssetDetailModal({
               : '📋 Copy Installation Instructions'}
           </button>
 
-          <button type="button" className="btn btn--matcha" onClick={handleDownloadZip} disabled={!payload}>
-            ⬇ Download ZIP
+          <button
+            type="button"
+            className="btn"
+            onClick={() =>
+              codeSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }
+          >
+            &lt;/&gt; View Source Code
           </button>
 
           {asset.studioTarget && (
@@ -294,16 +484,23 @@ export function AssetDetailModal({
                 onOpenInStudio(asset.studioTarget, asset.name);
               }}
             >
-              ✎ Open in Studio
+              ✎ Customize in Studio
             </button>
           )}
         </div>
 
-        {/* B. Component Information */}
-        <div className="modal-info-grid">
+        {/* 4. Component Information & Dependencies */}
+        <div
+          key="modal-info"
+          className={`modal-info-grid ${isFullDemo ? 'is-hidden-in-fulldemo' : ''}`}
+        >
           <div className="modal-info-box">
             <h3>Component Specs</h3>
             <dl className="modal-spec-list">
+              <div>
+                <dt>Category</dt>
+                <dd>{asset.category}</dd>
+              </div>
               <div>
                 <dt>Standalone</dt>
                 <dd>{asset.standalone ? 'Yes — zero npm or CDN packages' : 'Uses external runtime CDN'}</dd>
@@ -336,6 +533,13 @@ export function AssetDetailModal({
                   <span> — {f.role}</span>
                 </li>
               ))}
+              {payload?.svg &&
+                !asset.requiredFiles.some((f) => f.name.endsWith('.svg')) && (
+                  <li>
+                    <code>{payload.fileNames?.svg || `${asset.id}.svg`}</code>
+                    <span> — Extracted standalone vector artwork</span>
+                  </li>
+                )}
             </ul>
             {asset.events?.length > 0 && (
               <p className="modal-events-note">
@@ -345,8 +549,13 @@ export function AssetDetailModal({
           </div>
         </div>
 
-        {/* C. Code Tabs & Integration Guide */}
-        <div className="modal-section-card">
+        {/* 5. Spacious Code Editor & Source Exporter */}
+        <div
+          key="modal-code"
+          id="modal-code-explorer"
+          ref={codeSectionRef}
+          className={`modal-section-card ${isFullDemo ? 'is-hidden-in-fulldemo' : ''}`}
+        >
           <div className="modal-code-header">
             <div className="modal-code-tabs" role="tablist" aria-label="Component source tabs">
               {availableTabs.map((tab) => (
@@ -396,7 +605,22 @@ export function AssetDetailModal({
             <div className="modal-code-error">{loadError}</div>
           ) : activeTab === 'install' ? (
             <div className="modal-install-guide">
-              <h4>How to integrate {asset.name}</h4>
+              <div className="modal-install-top">
+                <h4>How to integrate {asset.name}</h4>
+                <button
+                  type="button"
+                  className="tiny-action-btn"
+                  onClick={() =>
+                    handleCopy(
+                      payload?.installationPrompt || asset.installationPrompt,
+                      'Installation guide copied!',
+                      'install-tab-copy',
+                    )
+                  }
+                >
+                  {copiedKey === 'install-tab-copy' ? '✓ Copied Prompt' : '📋 Copy Guide'}
+                </button>
+              </div>
               <ol>
                 {asset.installSteps.map((step, idx) => (
                   <li key={idx}>{step}</li>
@@ -406,7 +630,9 @@ export function AssetDetailModal({
               {asset.headScripts?.length > 0 && (
                 <div className="modal-install-block">
                   <strong>Required &lt;head&gt; tags:</strong>
-                  <pre className="modal-code-pre">{asset.headScripts.join('\n')}</pre>
+                  <pre className="modal-code-pre modal-code-pre--compact">
+                    {asset.headScripts.join('\n')}
+                  </pre>
                 </div>
               )}
 
