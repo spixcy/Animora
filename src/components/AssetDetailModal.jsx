@@ -62,6 +62,8 @@ export function AssetDetailModal({
 
   const codeSectionRef = useRef(null);
   const previewCardRef = useRef(null);
+  const iframeRef = useRef(null);
+  const iframeCleanupRef = useRef(null);
 
   useEffect(() => {
     if (!asset) return undefined;
@@ -95,6 +97,8 @@ export function AssetDetailModal({
     return () => {
       cancelled = true;
       document.body.style.overflow = prevOverflow;
+      iframeCleanupRef.current?.();
+      iframeCleanupRef.current = null;
     };
   }, [asset]);
 
@@ -111,6 +115,37 @@ export function AssetDetailModal({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [asset, stageMode, onClose]);
+
+  const stageModeRef = useRef(stageMode);
+  stageModeRef.current = stageMode;
+
+  const handleIframeLoad = () => {
+    setIframeLoaded(true);
+    iframeCleanupRef.current?.();
+    iframeCleanupRef.current = null;
+    try {
+      const win = iframeRef.current?.contentWindow;
+      if (!win) return;
+      const onFrameKeyDown = (e) => {
+        if (e.key !== 'Escape') return;
+        if (stageModeRef.current === 'full') {
+          setStageMode('default');
+        } else {
+          onClose();
+        }
+      };
+      win.addEventListener('keydown', onFrameKeyDown);
+      iframeCleanupRef.current = () => {
+        try {
+          win.removeEventListener('keydown', onFrameKeyDown);
+        } catch {
+          // ignore if frame navigated away
+        }
+      };
+    } catch {
+      // Ignore cross-origin / sandboxed srcDoc frames without weakening sandbox security
+    }
+  };
 
   const availableTabs = useMemo(() => {
     if (!asset) return [];
@@ -413,21 +448,23 @@ export function AssetDetailModal({
 
             {asset.publicUrl ? (
               <iframe
+                ref={iframeRef}
                 key={`${asset.id}-${reloadNonce}`}
                 src={asset.publicUrl}
                 title={`${asset.name} interactive preview`}
                 className="modal-live-iframe"
                 loading="eager"
-                onLoad={() => setIframeLoaded(true)}
+                onLoad={handleIframeLoad}
               />
             ) : payload?.standaloneHtml ? (
               <iframe
+                ref={iframeRef}
                 key={`${asset.id}-${reloadNonce}`}
                 srcDoc={payload.standaloneHtml}
                 title={`${asset.name} interactive preview`}
                 className="modal-live-iframe"
                 sandbox="allow-scripts"
-                onLoad={() => setIframeLoaded(true)}
+                onLoad={handleIframeLoad}
               />
             ) : (
               <div className="modal-preview-loading">Preparing standalone component sandbox…</div>
