@@ -60,7 +60,7 @@
 
   /* Layout & Spacing — full-width responsive framing */
   --container-max: min(1760px, 100%);
-  --nav-height: 68px;
+  --nav-height: 76px;
   --section-py: 4rem;
 
   /* Motion */

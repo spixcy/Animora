@@ -1,7 +1,16 @@
 import { useEffect, useState } from 'react';
 import { NAV_LINKS } from '../data/marketplace';
 import { GITHUB_URLS } from '../lib/githubApi.js';
-import { AnimoraLogo, GitHubIcon, HeartIcon, MenuIcon, SearchIcon, SquiggleLine } from './Icons';
+import {
+  AnimoraLogo,
+  GitHubIcon,
+  HeartIcon,
+  MenuIcon,
+  NavIcon,
+  PeekingFrogMascot,
+  SearchIcon,
+  SparkleDecorIcon,
+} from './Icons';
 
 export function Navbar({
   activePage,
@@ -37,21 +46,27 @@ export function Navbar({
   return (
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="container navbar-inner">
-        <a
-          href="#home"
-          className="brand"
-          onClick={(e) => {
-            e.preventDefault();
-            setMenuOpen(false);
-            onNavigate('home');
-          }}
-        >
-          <AnimoraLogo size={36} />
-          <span className="brand-wordmark">
-            <span className="brand-name">animora</span>
-            <span className="brand-tag">cozy ui shop ♡</span>
+        <div className="brand-cluster">
+          <span className="nav-brand-sparkle" aria-hidden="true">
+            <SparkleDecorIcon size={18} outlined={false} />
           </span>
-        </a>
+          <a
+            href="#home"
+            className="brand"
+            onClick={(e) => {
+              e.preventDefault();
+              setMenuOpen(false);
+              onNavigate('home');
+            }}
+          >
+            <AnimoraLogo size={38} />
+            <span className="brand-wordmark">
+              <span className="brand-name">animora</span>
+              <span className="brand-tag">cozy ui shop ♡</span>
+            </span>
+          </a>
+          <span className="brand-divider" aria-hidden="true" />
+        </div>
 
         <nav className="nav-links" aria-label="Main navigation">
           {NAV_LINKS.map((item) => {
@@ -61,11 +76,11 @@ export function Navbar({
                 key={item.label}
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
-                className={`nav-link ${item.highlight || isActive ? 'nav-link--highlight' : ''}`}
+                className={`nav-link ${isActive ? 'nav-link--active' : ''}`}
                 onClick={(e) => handleLinkClick(e, item)}
               >
+                <NavIcon page={item.page} />
                 <span>{item.label}</span>
-                {isActive && <SquiggleLine width={54} />}
               </a>
             );
           })}
@@ -102,17 +117,20 @@ export function Navbar({
             <span className="wishlist-badge">{wishlistCount}</span>
           </button>
 
-          <a
-            href={GITHUB_URLS.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="account-pill github-nav-pill"
-            aria-label="Open Animora GitHub repository"
-            title="View spixcy/Animora on GitHub"
-          >
-            <GitHubIcon />
-            <span className="account-label">GitHub</span>
-          </a>
+          <div className="nav-right-mascot-wrap">
+            <PeekingFrogMascot />
+            <a
+              href={GITHUB_URLS.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="account-pill github-nav-pill"
+              aria-label="Open Animora GitHub repository"
+              title="View spixcy/Animora on GitHub"
+            >
+              <GitHubIcon />
+              <span className="account-label">GitHub</span>
+            </a>
+          </div>
 
           <button
             type="button"
@@ -152,11 +170,11 @@ export function Navbar({
                   <a
                     key={item.label}
                     href={item.href}
-                    className={`mobile-link ${isActive ? 'mobile-link--highlight' : ''}`}
+                    className={`mobile-link ${isActive ? 'mobile-link--active' : ''}`}
                     onClick={(e) => handleLinkClick(e, item)}
                   >
+                    <NavIcon page={item.page} />
                     <span>{item.label}</span>
-                    {isActive && <SquiggleLine width={84} />}
                   </a>
                 );
               })}
