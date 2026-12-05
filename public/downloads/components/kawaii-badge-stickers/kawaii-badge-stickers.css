@@ -1,0 +1,11 @@
+.animora-stickers { display: flex; gap: 10px; flex-wrap: wrap; }
+.animora-sticker {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 2px solid #1a1a12;
+  background: #fffdf8;
+  box-shadow: 2px 2px 0 #1a1a12;
+  font: 800 12px 'Fredoka', sans-serif;
+  transform: rotate(-3deg);
+}
+.animora-sticker--butter { background: #ffe66d; transform: rotate(3deg); }

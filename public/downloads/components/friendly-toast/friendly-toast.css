@@ -1,0 +1,18 @@
+.animora-toast-trigger {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid #1a1a12;
+  background: #ffe66d;
+  font: 700 13px 'Fredoka', ui-rounded, sans-serif;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #1a1a12;
+}
+.animora-toast {
+  margin-top: 10px;
+  background: #422c1d;
+  color: #fff2d2;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 2px solid #1a1a12;
+  font: 700 12px/1.4 system-ui, sans-serif;
+}

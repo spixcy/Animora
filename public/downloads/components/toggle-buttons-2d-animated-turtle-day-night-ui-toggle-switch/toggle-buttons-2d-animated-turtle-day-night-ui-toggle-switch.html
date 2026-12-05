@@ -1,0 +1,100 @@
+<!-- Smooth cross-fading full-page backgrounds -->
+  <div class="bg-layer bg-day" aria-hidden="true"></div>
+  <div class="bg-layer bg-night" aria-hidden="true"></div>
+
+  <main class="showcase-shell">
+    <!-- Header with Live Telemetry State Pill -->
+    <header class="page-header">
+      <h1 class="page-title">2D Animated Turtle Toggle</h1>
+      <div class="status-pill" id="statusPill" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText">Awake · Sunlit Day</span>
+      </div>
+    </header>
+
+    <!-- Hero Showcase Card -->
+    <section class="hero-card" aria-label="Hero Turtle Day/Night Toggle">
+      <div class="hero-stage">
+        <div class="ambient-glow" aria-hidden="true"></div>
+        <div class="hero-scale-wrapper" id="heroScaleWrapper">
+          <div id="heroToggleMount"></div>
+        </div>
+      </div>
+
+      <p class="interaction-hint">
+        Move cursor to catch its eye · Hover while tucked to make it peek · Try <strong>0.4x Slow-Mo</strong> or <strong>Shell Boop!</strong>
+      </p>
+    </section>
+
+    <!-- Compact Interactive Control Bar -->
+    <section class="control-bar" aria-label="Showcase Controls">
+      <!-- Speed Toggle -->
+      <div class="ctrl-group" role="group" aria-label="Animation Speed">
+        <button type="button" class="ctrl-btn is-active" data-speed="1">1x Normal</button>
+        <button type="button" class="ctrl-btn" data-speed="2.5">0.4x Slow-Mo</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Size Presets -->
+      <div class="ctrl-group" role="group" aria-label="Toggle Size">
+        <button type="button" class="ctrl-btn" data-size="0.54">Standard UI</button>
+        <button type="button" class="ctrl-btn" data-size="0.78">Medium</button>
+        <button type="button" class="ctrl-btn is-active" data-size="1">Showcase Hero</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Shell Boop Action -->
+      <button type="button" class="ctrl-btn ctrl-btn--accent" id="btnShellBoop">
+        Shell Boop!
+      </button>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Sound Toggle -->
+      <button type="button" class="ctrl-btn is-active" id="btnSound" aria-pressed="true" title="Toggle procedural Web Audio">
+        <svg id="iconSound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span id="labelSound">Sound ON</span>
+      </button>
+    </section>
+
+    <!-- Synced Live UI Usage Preview Card ("Lagoon Studio Settings") -->
+    <section class="preview-card" aria-label="Lagoon Studio Settings">
+      <div class="preview-header">
+        <span>Lagoon Studio Settings</span>
+        <span class="preview-pill" id="previewBadge">Sunlit Cove</span>
+      </div>
+
+      <!-- Row 1: Synced Compact Turtle Toggle -->
+      <div class="setting-row">
+        <div class="setting-text">
+          <h3>Coastal Theme</h3>
+          <p>Bidirectionally synced compact 120×46 replica running the same 60fps Canvas engine.</p>
+        </div>
+        <div id="compactToggleMount"></div>
+      </div>
+
+      <!-- Row 2: Bioluminescent Glow -->
+      <div class="setting-row">
+        <div class="setting-text">
+          <h3>Bioluminescent Glow</h3>
+          <p>Drift teal-gold sea-sparkles across the moonlit cove during Night Mode.</p>
+        </div>
+        <button type="button" class="mini-switch" id="switchBio" role="switch" aria-checked="true" aria-label="Toggle Bioluminescent Glow"></button>
+      </div>
+
+      <!-- Row 3: Ambient Cove Audio -->
+      <div class="setting-row">
+        <div class="setting-text">
+          <h3>Ambient Cove Audio</h3>
+          <p>Procedural marimba chimes, sand-pat footsteps, and wooden shell-knock acoustics.</p>
+        </div>
+        <button type="button" class="mini-switch" id="switchAudio" role="switch" aria-checked="true" aria-label="Toggle Ambient Cove Audio"></button>
+      </div>
+    </section>
+  </main>

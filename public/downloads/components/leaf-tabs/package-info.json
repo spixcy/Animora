@@ -1,0 +1,24 @@
+{
+  "id": "leaf-tabs",
+  "name": "Leafy Tabs",
+  "description": "Soft rounded pill tabs with keyboard arrow support for browsing collections.",
+  "category": "Navigation",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "inline",
+  "events": [
+    "click (switches active tab and updates aria-selected)",
+    "ArrowLeft / ArrowRight keyboard navigation"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

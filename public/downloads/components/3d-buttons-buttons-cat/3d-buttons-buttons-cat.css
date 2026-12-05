@@ -1,0 +1,370 @@
+:root {
+            --bg-cream: #FAF9F5;
+            --ink-navy: #231F42;
+            --periwinkle: #B8B5E8;
+            --periwinkle-soft: #ECEBFA;
+            --star-gold: #F5D77F;
+            --calico-orange: #F4A246;
+            --blush-pink: #FFB5C2;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg-cream);
+            color: var(--ink-navy);
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Subtle polka-dot paper grain background */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(184, 181, 232, 0.28) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Transparent WebGL overlay aligned seamlessly over the UI */
+        #webglCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 25;
+            display: block;
+        }
+
+        /* 2D Sakuga VFX layer (Zzz, whoosh, stars, paw bursts) */
+        #vfxLayer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 30;
+            overflow: hidden;
+        }
+
+        /* =========================================================
+           3D SEGMENTED PILL NAVIGATION BAR
+           ========================================================= */
+        .pill-stage {
+            position: relative;
+            z-index: 15;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 0 16px;
+        }
+
+        .pill-nav-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            /* Extra top room for the 3D cat sitting on top */
+            margin-top: 96px;
+        }
+
+        /* Extruded 3D periwinkle shadow base */
+        .pill-shadow-base {
+            position: absolute;
+            inset: 0;
+            transform: translate(7px, 9px);
+            background: var(--periwinkle);
+            border-radius: 26px;
+            z-index: 0;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Decorative anime motion speed lines on bottom-right of pill */
+        .pill-speed-lines {
+            position: absolute;
+            right: -18px;
+            bottom: -18px;
+            width: 110px;
+            height: 44px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .pill-nav {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: #FFFFFF;
+            border: 3.5px solid var(--ink-navy);
+            border-radius: 24px;
+            overflow: visible;
+        }
+
+        .pill-segment {
+            position: relative;
+            appearance: none;
+            border: none;
+            background: #FFFFFF;
+            color: var(--ink-navy);
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(1.05rem, 2.8vw, 1.4rem);
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            padding: 22px 10px;
+            cursor: pointer;
+            outline: none;
+            transition:
+                transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.22s ease,
+                box-shadow 0.22s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .pill-segment:first-child {
+            border-radius: 20px 0 0 20px;
+        }
+
+        .pill-segment:last-child {
+            border-radius: 0 20px 20px 0;
+        }
+
+        .pill-segment:not(:last-child) {
+            border-right: 3.5px solid var(--ink-navy);
+        }
+
+        .pill-segment:hover:not(.is-active) {
+            background-color: #F7F6FD;
+        }
+
+        /* Elevated active segment matching the 3D sticker aesthetic */
+        .pill-segment.is-active {
+            background: linear-gradient(180deg, #FFFFFF 0%, var(--periwinkle-soft) 100%);
+            font-weight: 700;
+            transform: translateY(-9px);
+            border: 3.5px solid var(--ink-navy);
+            border-radius: 20px;
+            z-index: 5;
+            box-shadow: 0 9px 0 -2px var(--periwinkle), 0 9px 0 1px var(--ink-navy);
+        }
+
+        /* Physical paw-press squash animation */
+        .pill-segment.is-pressed {
+            animation: sakugaButtonPress 0.36s cubic-bezier(0.22, 1.4, 0.36, 1);
+        }
+
+        @keyframes sakugaButtonPress {
+            0%   { transform: translateY(-4px) scale(1, 1); }
+            30%  { transform: translateY(7px) scale(1.03, 0.90); }
+            65%  { transform: translateY(-12px) scale(0.98, 1.04); }
+            100% { transform: translateY(-9px) scale(1, 1); }
+        }
+
+        /* Floating ambient decorative stars */
+        .ambient-star {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatTwinkle var(--dur, 4.5s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes floatTwinkle {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.82; }
+            50% { transform: translateY(-10px) rotate(12deg) scale(1.12); opacity: 1; }
+        }
+
+        /* =========================================================
+           2D SAKUGA VFX PARTICLES (Zzz, Whoosh, Stars, Paws)
+           ========================================================= */
+        .zzz-particle {
+            position: fixed;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: var(--ink-navy);
+            opacity: 0;
+            pointer-events: none;
+            text-shadow: 2px 2px 0 #FFFFFF, -1px -1px 0 #FFFFFF;
+            animation: zzzFloat 2.1s ease-out forwards;
+        }
+
+        @keyframes zzzFloat {
+            0%   { opacity: 0; transform: translate(0, 0) scale(0.55) rotate(-10deg); }
+            22%  { opacity: 0.95; transform: translate(8px, -16px) scale(1) rotate(4deg); }
+            100% { opacity: 0; transform: translate(26px, -62px) scale(1.22) rotate(14deg); }
+        }
+
+        .whoosh-text {
+            position: fixed;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--ink-navy);
+            background: #FFFFFF;
+            border: 2.5px solid var(--ink-navy);
+            border-radius: 999px;
+            padding: 2px 10px;
+            box-shadow: 3px 3px 0 var(--periwinkle);
+            pointer-events: none;
+            animation: whooshPop 0.68s cubic-bezier(0.22, 1.3, 0.36, 1) forwards;
+        }
+
+        @keyframes whooshPop {
+            0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.4) rotate(-14deg); }
+            28%  { opacity: 1; transform: translate(-50%, -18px) scale(1.12) rotate(-6deg); }
+            100% { opacity: 0; transform: translate(-50%, -44px) scale(0.9) rotate(4deg); }
+        }
+
+        .vfx-burst {
+            position: fixed;
+            pointer-events: none;
+            animation: burstFly var(--dur, 0.65s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstFly {
+            0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.35) rotate(0deg); }
+            70%  { opacity: 1; }
+            100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.1) rotate(var(--rot)); }
+        }
+
+        /* =========================================================
+           SAKUGA-VFX DOCS DRAWER
+           ========================================================= */
+        .docs-dock {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 720px;
+            z-index: 40;
+        }
+
+        .docs-shell {
+            background: #FFFFFF;
+            border: 3px solid var(--ink-navy);
+            border-radius: 22px;
+            box-shadow: 0 7px 0 var(--periwinkle), 0 12px 28px rgba(35, 31, 66, 0.12);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .docs-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 18px;
+            background: #FFFFFF;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.2s ease;
+        }
+
+        .docs-header:hover {
+            background: #F8F7FE;
+        }
+
+        .docs-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--ink-navy);
+            color: var(--star-gold);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            padding: 4px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .docs-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            border-top: 0 solid var(--ink-navy);
+        }
+
+        .docs-shell.is-open .docs-body {
+            max-height: 430px;
+            border-top: 2.5px solid var(--ink-navy);
+        }
+
+        .docs-chevron {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .docs-shell.is-open .docs-chevron {
+            transform: rotate(180deg);
+        }
+
+        .docs-tab {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 7px 13px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            color: #5C577D;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .docs-tab:hover {
+            background: var(--periwinkle-soft);
+            color: var(--ink-navy);
+        }
+
+        .docs-tab.is-active {
+            background: var(--periwinkle-soft);
+            border-color: var(--ink-navy);
+            color: var(--ink-navy);
+            box-shadow: 2px 2px 0 var(--periwinkle);
+        }
+
+        .code-viewport {
+            background: #1B1834;
+            color: #F3F1FF;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            line-height: 1.55;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 2px solid var(--ink-navy);
+            max-height: 235px;
+            overflow: auto;
+            white-space: pre;
+            user-select: text;
+        }
+
+        /* Custom sleek scrollbar for docs */
+        .code-viewport::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .code-viewport::-webkit-scrollbar-thumb {
+            background: #48427A;
+            border-radius: 999px;
+        }
+        .code-viewport::-webkit-scrollbar-track {
+            background: #141127;
+        }

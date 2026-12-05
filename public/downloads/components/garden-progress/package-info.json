@@ -1,0 +1,23 @@
+{
+  "id": "garden-progress",
+  "name": "Little Habit Garden",
+  "description": "Interactive habit checklist that grows a tiny progress bar and sprout state.",
+  "category": "Widgets",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "inline",
+  "events": [
+    "change on checkboxes (updates progress percentage and status message)"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

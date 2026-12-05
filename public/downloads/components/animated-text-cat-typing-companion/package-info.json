@@ -1,0 +1,35 @@
+{
+  "id": "animated-text-cat-typing-companion",
+  "name": "Cat Typing Companion",
+  "description": "An ultra-cute 2.5D-shaded orange tabby kitten perched on your text box—naps softly when idle, leaps awake on keystroke, scribbles with a firmly gripped pencil, and yawns back …",
+  "category": "Animated Text",
+  "dependencies": [
+    "Standalone (zero external packages)",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "iframe",
+  "events": [
+    "input / keyup (triggers active typing companion animation)",
+    "focus / blur (wakes companion or transitions to sleep)",
+    "prefers-reduced-motion media query"
+  ],
+  "customization": [
+    "--bg-page",
+    "--surface",
+    "--surface-soft",
+    "--border-subtle",
+    "--border-strong",
+    "--ink-primary",
+    "--ink-secondary",
+    "--ink-muted"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

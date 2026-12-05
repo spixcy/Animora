@@ -1,0 +1,686 @@
+/* ==========================================================================
+       1. DESIGN TOKENS & GHIBLI-INSPIRED BAMBOO GROVE THEME
+       ========================================================================== */
+    :root {
+      --dur-mult: 1;
+      --toggle-scale: 1;
+
+      /* Day Theme: Sunlit Misty Bamboo Parchment */
+      --bg-top: #eff5ea;
+      --bg-bottom: #e2ecd9;
+      --grid-line: rgba(68, 112, 74, 0.075);
+      --text-primary: #1e3325;
+      --text-secondary: #4e6b56;
+      --surface-bg: rgba(252, 254, 249, 0.86);
+      --surface-border: rgba(66, 114, 72, 0.16);
+      --surface-shadow: 0 18px 42px -12px rgba(34, 68, 42, 0.14), 0 2px 6px rgba(34, 68, 42, 0.05);
+      --pill-bg: rgba(252, 255, 249, 0.96);
+      --pill-border: #3a6b44;
+      --accent-glow: rgba(123, 201, 80, 0.34);
+      --accent-primary: #3b8c47;
+      --accent-soft: rgba(59, 140, 71, 0.13);
+      --btn-hover: rgba(46, 102, 56, 0.09);
+      --btn-active-bg: #2e6638;
+      --btn-active-text: #f7fcf8;
+      --badge-dot: #f5a623;
+      --widget-bg: rgba(66, 114, 72, 0.055);
+      --switch-off: rgba(66, 114, 72, 0.22);
+    }
+
+    body.night {
+      /* Night Theme: Serene Lantern-Lit Bamboo Midnight */
+      --bg-top: #0d181f;
+      --bg-bottom: #13242e;
+      --grid-line: rgba(138, 214, 174, 0.05);
+      --text-primary: #eef7f0;
+      --text-secondary: #92b3a4;
+      --surface-bg: rgba(16, 30, 39, 0.82);
+      --surface-border: rgba(132, 206, 168, 0.18);
+      --surface-shadow: 0 20px 50px -10px rgba(3, 9, 14, 0.84), 0 2px 8px rgba(0, 0, 0, 0.42);
+      --pill-bg: rgba(19, 36, 46, 0.94);
+      --pill-border: rgba(136, 212, 168, 0.4);
+      --accent-glow: rgba(245, 194, 91, 0.24);
+      --accent-primary: #7bc950;
+      --accent-soft: rgba(123, 201, 80, 0.16);
+      --btn-hover: rgba(136, 212, 168, 0.12);
+      --btn-active-bg: #7bc950;
+      --btn-active-text: #0b1912;
+      --badge-dot: #fde047;
+      --widget-bg: rgba(132, 206, 168, 0.07);
+      --switch-off: rgba(132, 206, 168, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'SF Pro Rounded', 'Nunito', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 48px;
+      position: relative;
+      overflow-x: hidden;
+      background-color: var(--bg-top);
+      transition: color calc(0.7s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Smooth cross-fading full-page backgrounds */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      transition: opacity calc(0.7s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .bg-day {
+      background:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(circle at 50% 16%, #f9fcf5 0%, #eff5ea 48%, #e2ecd9 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      opacity: 1;
+    }
+
+    .bg-night {
+      background:
+        linear-gradient(to right, rgba(138, 214, 174, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(138, 214, 174, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 50% 18%, #1a3340 0%, #13242e 52%, #0d181f 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      opacity: 0;
+    }
+
+    body.night .bg-day { opacity: 0; }
+    body.night .bg-night { opacity: 1; }
+
+    /* ==========================================================================
+       2. SHOWCASE LAYOUT & HERO CARD
+       ========================================================================== */
+    .showcase-shell {
+      width: 100%;
+      max-width: 740px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      z-index: 1;
+    }
+
+    .page-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 2px solid var(--pill-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.01em;
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease,
+                  color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--badge-dot);
+      box-shadow: 0 0 10px var(--badge-dot);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .status-pill.is-rolling .status-dot {
+      background: #7bc950;
+      box-shadow: 0 0 12px #7bc950;
+    }
+
+    .page-title {
+      font-size: clamp(1.5rem, 3.3vw, 1.92rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-top: 2px;
+    }
+
+    .page-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.5;
+      transition: color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .hero-card {
+      width: 100%;
+      border-radius: 28px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 26px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transition: background calc(0.6s * var(--dur-mult)) ease,
+                  border-color calc(0.6s * var(--dur-mult)) ease,
+                  box-shadow calc(0.6s * var(--dur-mult)) ease;
+    }
+
+    .hero-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 184px;
+      width: 100%;
+      padding: 12px 0;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      width: 350px;
+      height: 155px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      filter: blur(48px);
+      pointer-events: none;
+      z-index: 0;
+      transition: background calc(0.7s * var(--dur-mult)) ease;
+    }
+
+    .hero-scale-wrapper {
+      position: relative;
+      z-index: 2;
+      transform: scale(var(--toggle-scale));
+      transition: transform calc(0.45s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1);
+      will-change: transform;
+    }
+
+    .interaction-hint {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.5;
+      transition: color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    /* ==========================================================================
+       3. 2D ANIMATED PANDA TOGGLE COMPONENT (320 x 124 LOGICAL SPACE)
+       ========================================================================== */
+    .panda-toggle {
+      --w: 320px;
+      --h: 124px;
+
+      position: relative;
+      width: var(--w);
+      height: var(--h);
+      border-radius: 999px;
+      border: 3.5px solid #355e3c;
+      padding: 0;
+      background: #89cfe0;
+      cursor: pointer;
+      outline: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow:
+        0 18px 38px -6px rgba(32, 66, 40, 0.28),
+        0 4px 12px rgba(32, 66, 40, 0.14),
+        inset 0 4px 10px rgba(0, 0, 0, 0.14);
+      transition:
+        border-color calc(0.7s * var(--dur-mult)) ease,
+        box-shadow calc(0.7s * var(--dur-mult)) ease,
+        transform 0.14s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+
+    .panda-toggle:hover {
+      transform: translateY(-1px);
+    }
+
+    .panda-toggle:active {
+      transform: scale(0.974);
+    }
+
+    .panda-toggle:focus-visible {
+      box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.92),
+        0 0 0 7px #3b8c47,
+        0 18px 38px -6px rgba(32, 66, 40, 0.28);
+    }
+
+    .panda-toggle.is-night {
+      border-color: #294c48;
+      box-shadow:
+        0 18px 42px -6px rgba(4, 12, 16, 0.84),
+        0 4px 18px rgba(123, 201, 80, 0.2),
+        inset 0 4px 14px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(146, 218, 172, 0.22);
+    }
+
+    .panda-toggle.is-night:focus-visible {
+      box-shadow:
+        0 0 0 4px rgba(13, 24, 31, 0.94),
+        0 0 0 7px #7bc950,
+        0 18px 42px -6px rgba(4, 12, 16, 0.84);
+    }
+
+    /* Compact 120 x 46 Replica for Live UI Usage Preview */
+    .panda-toggle--compact {
+      --w: 120px;
+      --h: 46px;
+      border-width: 2.2px;
+      box-shadow:
+        0 6px 14px -3px rgba(32, 66, 40, 0.22),
+        inset 0 2px 5px rgba(0, 0, 0, 0.14);
+    }
+
+    .panda-toggle--compact.is-night {
+      box-shadow:
+        0 6px 16px -3px rgba(4, 12, 16, 0.68),
+        inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .panda-track-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .panda-track-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* High-DPI 2D Canvas Layer aligned 1:1 with SVG track */
+    .panda-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Crisp Inner Shadow & Top Specular Rim Highlight */
+    .panda-track-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.42),
+        inset 0 -4px 9px rgba(0, 0, 0, 0.18);
+      transition: box-shadow calc(0.7s * var(--dur-mult)) ease;
+    }
+
+    .panda-toggle.is-night .panda-track-rim {
+      box-shadow:
+        inset 0 2px 5px rgba(178, 232, 206, 0.22),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.52);
+    }
+
+    /* ==========================================================================
+       4. ILLUSTRATED BAMBOO GROVE SVG ATMOSPHERIC TRANSITIONS
+       ========================================================================== */
+    .sky-night-layer,
+    .lantern-glow-layer {
+      opacity: 0;
+      transition: opacity calc(0.75s * var(--dur-mult)) ease;
+    }
+    .panda-toggle.is-night .sky-night-layer,
+    .panda-toggle.is-night .lantern-glow-layer {
+      opacity: 1;
+    }
+
+    /* Rotating Golden Sun (Day) */
+    .sun-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(0px) scale(1);
+      opacity: 1;
+      transition:
+        transform calc(0.72s * var(--dur-mult)) cubic-bezier(0.34, 1.3, 0.64, 1),
+        opacity calc(0.5s * var(--dur-mult)) ease;
+    }
+    .panda-toggle.is-night .sun-group {
+      transform: translateY(60px) scale(0.5);
+      opacity: 0;
+    }
+    .sun-rays {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow calc(26s * var(--dur-mult)) linear infinite;
+    }
+
+    /* Drifting Fluffy Clouds (Day) */
+    .clouds-day {
+      transform: translateX(0px);
+      opacity: 1;
+      transition:
+        transform calc(0.7s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1),
+        opacity calc(0.48s * var(--dur-mult)) ease;
+    }
+    .panda-toggle.is-night .clouds-day {
+      transform: translateX(48px);
+      opacity: 0;
+    }
+    .cloud-drift-1 { animation: cloudDriftA calc(8.5s * var(--dur-mult)) ease-in-out infinite alternate; }
+    .cloud-drift-2 { animation: cloudDriftB calc(10.5s * var(--dur-mult)) ease-in-out infinite alternate; }
+
+    /* Luminous Crescent Moon (Night) */
+    .moon-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(56px) rotate(-32deg) scale(0.55);
+      opacity: 0;
+      transition:
+        transform calc(0.75s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1),
+        opacity calc(0.55s * var(--dur-mult)) ease;
+    }
+    .panda-toggle.is-night .moon-group {
+      transform: translateY(0px) rotate(0deg) scale(1);
+      opacity: 1;
+    }
+
+    /* Twinkling Stars (Night) */
+    .stars-night {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition:
+        opacity calc(0.65s * var(--dur-mult)) ease calc(0.14s * var(--dur-mult)),
+        transform calc(0.65s * var(--dur-mult)) ease;
+    }
+    .panda-toggle.is-night .stars-night {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+    .star-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle calc(2.8s * var(--dur-mult)) ease-in-out infinite;
+    }
+    .star-twinkle.s2 { animation-delay: calc(0.7s * var(--dur-mult)); animation-duration: calc(3.4s * var(--dur-mult)); }
+    .star-twinkle.s3 { animation-delay: calc(1.3s * var(--dur-mult)); animation-duration: calc(2.4s * var(--dur-mult)); }
+    .star-twinkle.s4 { animation-delay: calc(1.9s * var(--dur-mult)); animation-duration: calc(3.8s * var(--dur-mult)); }
+
+    /* Drifting Golden Fireflies (Night) */
+    .fireflies-night {
+      opacity: 0;
+      transition: opacity calc(0.7s * var(--dur-mult)) ease calc(0.15s * var(--dur-mult));
+    }
+    .panda-toggle.is-night .fireflies-night {
+      opacity: 1;
+    }
+    .firefly {
+      animation: fireflyFloat calc(4.2s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .firefly.f2 { animation-duration: calc(5.2s * var(--dur-mult)); animation-delay: calc(0.6s * var(--dur-mult)); }
+    .firefly.f3 { animation-duration: calc(4.5s * var(--dur-mult)); animation-delay: calc(1.3s * var(--dur-mult)); }
+
+    /* Misty Guilin Karst Mountains, Bamboo Stalks & Mossy Path */
+    .karst-far { fill: #a7d1b6; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .karst-near { fill: #84b898; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .bamboo-bg-stalk { stroke: #5a9c64; transition: stroke calc(0.75s * var(--dur-mult)) ease; }
+    .bamboo-fg-stalk { stroke: #3d8c45; transition: stroke calc(0.75s * var(--dur-mult)) ease; }
+    .bamboo-fg-node { stroke: #c8e6a0; transition: stroke calc(0.75s * var(--dur-mult)) ease; }
+    .bamboo-fg-leaf { fill: #62b850; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .ground-moss { fill: #69ab58; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .ground-hollow { fill: #529144; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .ground-path { fill: #c6b08a; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+
+    .panda-toggle.is-night .karst-far { fill: #18303b; }
+    .panda-toggle.is-night .karst-near { fill: #132833; }
+    .panda-toggle.is-night .bamboo-bg-stalk { stroke: #1a403a; }
+    .panda-toggle.is-night .bamboo-fg-stalk { stroke: #245c44; }
+    .panda-toggle.is-night .bamboo-fg-node { stroke: #76b87c; }
+    .panda-toggle.is-night .bamboo-fg-leaf { fill: #357d52; }
+    .panda-toggle.is-night .ground-moss { fill: #1c4239; }
+    .panda-toggle.is-night .ground-hollow { fill: #15332d; }
+    .panda-toggle.is-night .ground-path { fill: #263842; }
+
+    /* Gentle Sway for Background & Foreground Bamboo */
+    .bamboo-sway-1 {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: bambooSway calc(5.5s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .bamboo-sway-2 {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: bambooSway calc(6.5s * var(--dur-mult)) ease-in-out infinite alternate-reverse;
+    }
+
+    /* Rustle Impulse on Right Bamboo Clump when Panda Arrives */
+    .bamboo-cluster-right {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+    }
+    .bamboo-cluster-right.is-rustling {
+      animation: bambooRustle calc(0.55s * var(--dur-mult)) cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes cloudDriftA {
+      from { transform: translateX(-5px); }
+      to { transform: translateX(7px); }
+    }
+    @keyframes cloudDriftB {
+      from { transform: translateX(6px); }
+      to { transform: translateX(-6px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    @keyframes fireflyFloat {
+      0% { transform: translate(0px, 0px); opacity: 0.35; }
+      50% { opacity: 0.98; }
+      100% { transform: translate(9px, -7px); opacity: 0.45; }
+    }
+    @keyframes bambooSway {
+      from { transform: rotate(-2.2deg); }
+      to { transform: rotate(2.2deg); }
+    }
+    @keyframes bambooRustle {
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(6deg); }
+      45% { transform: rotate(-4.5deg); }
+      70% { transform: rotate(2.5deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* ==========================================================================
+       5. CONTROL BAR & BAMBOO GROVE STUDIO PREFERENCES CARD
+       ========================================================================== */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 12px;
+      background: rgba(128, 128, 128, 0.08);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+    }
+
+    .ctrl-btn:hover { background: var(--btn-hover); }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn.is-active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .ctrl-btn--accent {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+    body.night .ctrl-btn--accent {
+      color: #0b1912;
+    }
+    .ctrl-btn--accent:hover {
+      background: var(--accent-primary);
+      opacity: 0.9;
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--surface-border);
+      margin: 0 2px;
+    }
+
+    /* Live UI Usage Preview Card */
+    .preview-card {
+      width: 100%;
+      border-radius: 24px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .preview-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: var(--widget-bg);
+      border: 1px solid var(--surface-border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .setting-text h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .setting-text p {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    .mini-switch {
+      position: relative;
+      width: 44px;
+      height: 26px;
+      border-radius: 999px;
+      border: none;
+      background: var(--switch-off);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.25s ease;
+    }
+    .mini-switch[aria-checked="true"] {
+      background: var(--accent-primary);
+    }
+    .mini-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .mini-switch[aria-checked="true"]::after {
+      transform: translateX(18px);
+    }
+
+    @media (max-width: 580px) {
+      .ctrl-divider { display: none; }
+      .hero-stage { min-height: 156px; }
+    }

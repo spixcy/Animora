@@ -1,0 +1,23 @@
+{
+  "id": "mood-check",
+  "name": "Daily Mood Picker",
+  "description": "An accessible radio-group mood check-in with cozy emoji options.",
+  "category": "Widgets",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "inline",
+  "events": [
+    "click (updates selected radio aria-checked state)"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

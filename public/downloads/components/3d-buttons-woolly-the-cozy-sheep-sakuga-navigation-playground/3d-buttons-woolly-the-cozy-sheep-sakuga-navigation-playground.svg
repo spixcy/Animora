@@ -1,0 +1,23 @@
+<!-- Vector 1 -->
+<svg id="soundOnIcon" class="w-5 h-5 text-[#231F42]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+        </svg>
+
+<!-- Vector 2 -->
+<svg id="soundOffIcon" class="w-5 h-5 text-[#9B97B8] hidden" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"/>
+        </svg>
+
+<!-- Vector 3 -->
+<svg class="pill-speed-lines" viewBox="0 0 110 44" fill="none" aria-hidden="true">
+                <path d="M12 34 H82 Q100 34 100 16 V6" stroke="#B8B5E8" stroke-width="3" stroke-linecap="round"/>
+                <path d="M36 41 H88 Q106 41 106 23 V14" stroke="#B8B5E8" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+            </svg>
+
+<!-- Vector 4 -->
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                            </svg>

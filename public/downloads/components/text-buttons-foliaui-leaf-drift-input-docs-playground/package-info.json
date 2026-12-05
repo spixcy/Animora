@@ -1,0 +1,49 @@
+{
+  "id": "text-buttons-foliaui-leaf-drift-input-docs-playground",
+  "name": "Leaf Drift Input",
+  "description": "A serene, botanical caret-tracking input component that releases vector-drawn leaves, sakura petals, bioluminescent fireflies, or dandelion seeds directly from your cursor wit…",
+  "category": "Text Buttons",
+  "dependencies": [
+    "Tailwind CSS (Play CDN)",
+    "HTML5 Canvas 2D",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [
+    {
+      "url": "https://cdn.tailwindcss.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.gstatic.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
+      "source": "Referenced by original component source"
+    }
+  ],
+  "integrationMode": "iframe",
+  "events": [
+    "input (spawns caret-tracked canvas particles)",
+    "keydown (mode & burst physics)",
+    "resize / devicePixelRatio canvas scaling"
+  ],
+  "customization": [
+    "--bg-page",
+    "--bg-surface",
+    "--text-primary",
+    "--dot-color"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

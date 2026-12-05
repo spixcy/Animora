@@ -1,0 +1,391 @@
+:root {
+    --paper: #f8f5ee;
+    --ink: #111116;
+    --crimson: #e61938;
+    --gold: #ffbe0b;
+    --violet: #7b2cbf;
+    --shadow: 6px 6px 0 #111116;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Impact', 'Arial Black', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    /* Subtle dual halftone manga paper dot pattern */
+    background-image:
+      radial-gradient(rgba(17, 17, 22, 0.11) 1.2px, transparent 1.2px),
+      radial-gradient(rgba(17, 17, 22, 0.06) 1.2px, transparent 1.2px);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+  }
+
+  /* Full-screen high-DPI sakuga VFX canvas */
+  #vfx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+  }
+
+  /* Stage wrapper for directional screen shake & 2-frame impact flashes */
+  #stage {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 22px 84px;
+    position: relative;
+    z-index: 2;
+    will-change: transform, filter;
+  }
+
+  .impact-invert {
+    filter: invert(1) contrast(3.2) !important;
+  }
+
+  /* Header & HUD */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 34px;
+    border-bottom: 5px solid var(--ink);
+  }
+
+  .title-box h1 {
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    transform: skewX(-8deg);
+    text-shadow: 4px 4px 0 var(--crimson);
+  }
+
+  .title-box p {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 800;
+    font-size: 0.84rem;
+    margin-top: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .combo-hud {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .combo-badge {
+    background: var(--ink);
+    color: var(--gold);
+    padding: 8px 18px;
+    border: 3px solid var(--ink);
+    transform: skewX(-10deg);
+    box-shadow: 4px 4px 0 var(--crimson);
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    transition: transform 0.08s ease-out;
+  }
+
+  .sfx-btn {
+    cursor: pointer;
+    background: var(--paper);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    padding: 9px 15px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    letter-spacing: 0.06em;
+    box-shadow: 4px 4px 0 var(--ink);
+    transform: skewX(-10deg);
+    transition: transform 0.08s, box-shadow 0.08s, background 0.12s;
+  }
+
+  .sfx-btn:hover {
+    background: #fff;
+  }
+
+  .sfx-btn:active {
+    transform: skewX(-10deg) translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  /* Responsive 3-column comic panel grid */
+  .manga-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 28px 24px;
+  }
+
+  .panel {
+    background: #fffdf8;
+    border: 4px solid var(--ink);
+    box-shadow: var(--shadow);
+    padding: 24px 20px 28px;
+    position: relative;
+  }
+
+  .panel-tag {
+    position: absolute;
+    top: -15px;
+    left: 16px;
+    background: var(--ink);
+    color: #fff;
+    padding: 3px 12px;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    transform: skewX(-10deg);
+  }
+
+  .panel h2 {
+    font-size: 1.28rem;
+    letter-spacing: 0.04em;
+    margin-top: 4px;
+  }
+
+  .panel p {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    font-size: 0.81rem;
+    color: #3f3f46;
+    margin: 6px 0 22px;
+    line-height: 1.45;
+  }
+
+  .arena {
+    min-height: 102px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  /* CH. 01: Smash Confirm Button */
+  .smash-btn {
+    cursor: pointer;
+    background: var(--crimson);
+    color: #fff;
+    border: 4px solid var(--ink);
+    padding: 15px 36px;
+    font-family: inherit;
+    font-size: 1.22rem;
+    letter-spacing: 0.1em;
+    box-shadow: 6px 6px 0 var(--ink);
+    transform: skewX(-8deg);
+    will-change: transform;
+  }
+
+  .smash-btn:hover {
+    background: #ff1e42;
+  }
+
+  /* CH. 02: Katana Checklist */
+  .slash-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 245px;
+  }
+
+  .slash-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 9px 12px;
+    border: 3px solid var(--ink);
+    background: #fff;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 900;
+    font-size: 0.88rem;
+    position: relative;
+    transition: background 0.12s, transform 0.08s;
+  }
+
+  .slash-item:active {
+    transform: translate(1px, 1px);
+  }
+
+  .slash-box {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--ink);
+    display: grid;
+    place-items: center;
+    background: var(--paper);
+    font-size: 1rem;
+    color: var(--crimson);
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .slash-item.checked {
+    background: #fff0f3;
+  }
+
+  .slash-item.checked .slash-box {
+    background: var(--crimson);
+    color: #fff;
+  }
+
+  /* CH. 03: Limit-Break Meter */
+  .power-wrap {
+    width: 100%;
+    max-width: 264px;
+  }
+
+  .power-bar {
+    height: 32px;
+    border: 4px solid var(--ink);
+    background: #fff;
+    box-shadow: 4px 4px 0 var(--ink);
+    overflow: hidden;
+    transform: skewX(-12deg);
+    cursor: pointer;
+    position: relative;
+  }
+
+  .power-fill {
+    height: 100%;
+    width: 20%;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--crimson) 0px,
+      var(--crimson) 12px,
+      #ff4d6d 12px,
+      #ff4d6d 24px
+    );
+    transition: width 0.08s ease-out;
+  }
+
+  .power-label {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* CH. 04: Wall-Slam Toggle */
+  .slam-toggle {
+    width: 120px;
+    height: 52px;
+    border: 4px solid var(--ink);
+    background: #fff;
+    box-shadow: 5px 5px 0 var(--ink);
+    position: relative;
+    cursor: pointer;
+    transition: background 0.14s;
+  }
+
+  .slam-toggle.on {
+    background: var(--gold);
+  }
+
+  .slam-knob {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 44px;
+    height: 36px;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    will-change: transform;
+  }
+
+  .slam-toggle.on .slam-knob {
+    background: var(--crimson);
+  }
+
+  /* CH. 05: Skid-Smoke Slider */
+  .drift-track {
+    width: 100%;
+    max-width: 245px;
+    height: 14px;
+    border: 3px solid var(--ink);
+    background: #fff;
+    position: relative;
+    cursor: ew-resize;
+    touch-action: none;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .drift-fill {
+    height: 100%;
+    width: 40%;
+    background: var(--ink);
+  }
+
+  .drift-knob {
+    position: absolute;
+    top: 50%;
+    left: 40%;
+    width: 26px;
+    height: 36px;
+    margin: -18px 0 0 -13px;
+    background: var(--gold);
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: skewX(-10deg);
+    will-change: transform, left;
+  }
+
+  /* CH. 06: Battle Grade */
+  .rank-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .rank-btn {
+    width: 44px;
+    height: 48px;
+    border: 3px solid var(--ink);
+    background: #fff;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-family: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transform: skewX(-8deg);
+    transition: background 0.1s, color 0.1s, transform 0.08s;
+  }
+
+  .rank-btn:active {
+    transform: skewX(-8deg) translate(1px, 1px);
+  }
+
+  .rank-btn.lit {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  .rank-btn.sss {
+    background: var(--crimson);
+    color: #fff;
+  }
+
+  .bg-tip {
+    margin-top: 32px;
+    text-align: center;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #4b4b55;
+  }

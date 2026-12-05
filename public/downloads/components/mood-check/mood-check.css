@@ -1,0 +1,47 @@
+.animora-radio__wrap {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-family: ui-rounded,system-ui,sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #493021;
+}
+
+.animora-radio__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.animora-radio__dot {
+  flex: none;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  background: #ffffff;
+  border: 2px solid #c9b78f;
+  border-radius: 50%;
+  transition: border-color .2s ease,background .2s ease;
+}
+
+.animora-radio__dot[aria-checked="true"] {
+  border-color: #487d4e;
+  background: radial-gradient(circle,#487d4e 0 40%,#ffffff 45%);
+}
+
+.animora-radio__dot:focus-visible {
+  outline: 3px solid #487d4e;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animora-radio__dot {
+    transition: none;
+  }
+}

@@ -1,0 +1,995 @@
+/* ==========================================================================
+       1. DESIGN TOKENS & AMBIENT THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --dur-mult: 1;
+      --toggle-scale: 1;
+
+      /* Day Theme Palette (Warm Sunlit Morning Meadow & Cream) */
+      --bg-top: #f7f4ea;
+      --bg-bottom: #e5eee1;
+      --grid-line: rgba(98, 126, 94, 0.085);
+      --text-primary: #3b322b;
+      --text-secondary: #6d6157;
+      --surface-bg: rgba(255, 253, 247, 0.82);
+      --surface-border: rgba(94, 82, 68, 0.15);
+      --surface-shadow: 0 14px 34px -8px rgba(72, 68, 52, 0.12), 0 2px 6px rgba(72, 68, 52, 0.05);
+      --pill-bg: rgba(255, 252, 244, 0.92);
+      --pill-border: #4d3f35;
+      --accent-glow: rgba(255, 206, 96, 0.45);
+      --accent-primary: #e88a2e;
+      --accent-soft: rgba(232, 138, 46, 0.14);
+      --btn-hover: rgba(77, 63, 53, 0.08);
+      --btn-active-bg: #4d3f35;
+      --btn-active-text: #fdfaf3;
+      --badge-dot: #f59e0b;
+      --widget-bg: rgba(120, 110, 95, 0.06);
+    }
+
+    body.night {
+      /* Night Theme Palette (Cozy Deep Twilight & Midnight Pond) */
+      --bg-top: #0b1424;
+      --bg-bottom: #122438;
+      --grid-line: rgba(130, 196, 235, 0.055);
+      --text-primary: #eef6ff;
+      --text-secondary: #92adc8;
+      --surface-bg: rgba(17, 32, 52, 0.76);
+      --surface-border: rgba(145, 198, 238, 0.16);
+      --surface-shadow: 0 18px 44px -10px rgba(2, 8, 18, 0.72), 0 2px 8px rgba(0, 0, 0, 0.35);
+      --pill-bg: rgba(19, 36, 58, 0.92);
+      --pill-border: rgba(154, 210, 245, 0.35);
+      --accent-glow: rgba(78, 174, 224, 0.3);
+      --accent-primary: #5cc4e8;
+      --accent-soft: rgba(92, 196, 232, 0.16);
+      --btn-hover: rgba(154, 210, 245, 0.12);
+      --btn-active-bg: #5cc4e8;
+      --btn-active-text: #081321;
+      --badge-dot: #fde047;
+      --widget-bg: rgba(145, 198, 238, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 44px;
+      position: relative;
+      overflow-x: hidden;
+      background-color: var(--bg-top);
+      transition: color calc(0.65s * var(--dur-mult)) ease;
+    }
+
+    /* Smooth cross-fading full-page backgrounds */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      transition: opacity calc(0.75s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .bg-day {
+      background:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(circle at 50% 18%, #fff8e6 0%, #f5f0e1 48%, #e4ede0 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      opacity: 1;
+    }
+
+    .bg-night {
+      background:
+        linear-gradient(to right, rgba(130, 196, 235, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(130, 196, 235, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 50% 22%, #193452 0%, #0f2036 52%, #091220 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      opacity: 0;
+    }
+
+    body.night .bg-day { opacity: 0; }
+    body.night .bg-night { opacity: 1; }
+
+    /* ==========================================================================
+       2. LAYOUT & HERO SHOWCASE CARD
+       ========================================================================== */
+    .showcase-shell {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      z-index: 1;
+    }
+
+    .hero-card {
+      width: 100%;
+      border-radius: 28px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 28px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      transition: background calc(0.55s * var(--dur-mult)) ease,
+                  border-color calc(0.55s * var(--dur-mult)) ease,
+                  box-shadow calc(0.55s * var(--dur-mult)) ease;
+    }
+
+    .status-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 2px solid var(--pill-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      font-family: 'Nunito', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease,
+                  color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--badge-dot);
+      box-shadow: 0 0 10px var(--badge-dot);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .hero-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 170px;
+      width: 100%;
+      padding: 12px 0;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      width: 310px;
+      height: 150px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      filter: blur(46px);
+      pointer-events: none;
+      z-index: 0;
+      transition: background calc(0.7s * var(--dur-mult)) ease;
+    }
+
+    .hero-scale-wrapper {
+      position: relative;
+      z-index: 2;
+      transform: scale(var(--toggle-scale));
+      transition: transform calc(0.45s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1);
+      will-change: transform;
+    }
+
+    .interaction-hint {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.5;
+      transition: color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    /* ==========================================================================
+       3. 2D ANIMATED DUCK TOGGLE COMPONENT
+       ========================================================================== */
+    .duck-toggle {
+      --w: 262px;
+      --h: 118px;
+      --pad: 9px;
+      --thumb: 100px;
+      --travel: calc(var(--w) - var(--thumb) - (var(--pad) * 2));
+
+      position: relative;
+      width: var(--w);
+      height: var(--h);
+      border-radius: 999px;
+      border: 3.5px solid #4c3d34;
+      padding: 0;
+      background: #87d1f0;
+      cursor: pointer;
+      outline: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow:
+        0 14px 32px -6px rgba(58, 54, 42, 0.26),
+        0 4px 10px rgba(58, 54, 42, 0.14),
+        inset 0 4px 10px rgba(0, 0, 0, 0.14);
+      transition:
+        border-color calc(0.6s * var(--dur-mult)) ease,
+        box-shadow calc(0.6s * var(--dur-mult)) ease,
+        transform 0.14s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+
+    .duck-toggle:focus-visible {
+      box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.88),
+        0 0 0 7px #f59e0b,
+        0 14px 32px -6px rgba(58, 54, 42, 0.26);
+    }
+
+    .duck-toggle.is-night:focus-visible {
+      box-shadow:
+        0 0 0 4px rgba(12, 22, 38, 0.92),
+        0 0 0 7px #5cc4e8,
+        0 16px 36px -4px rgba(4, 12, 26, 0.72);
+    }
+
+    .duck-toggle:active {
+      transform: scale(0.965);
+    }
+
+    .duck-toggle.is-night {
+      border-color: #294666;
+      box-shadow:
+        0 16px 38px -6px rgba(3, 9, 20, 0.75),
+        0 4px 16px rgba(84, 178, 224, 0.18),
+        inset 0 4px 14px rgba(0, 0, 0, 0.48),
+        0 0 0 1px rgba(154, 210, 245, 0.2);
+    }
+
+    /* Compact replica for Live UI Usage Preview */
+    .duck-toggle--compact {
+      --w: 88px;
+      --h: 42px;
+      --pad: 4px;
+      --thumb: 34px;
+      border-width: 2.2px;
+      box-shadow:
+        0 6px 14px -3px rgba(58, 54, 42, 0.22),
+        inset 0 2px 5px rgba(0, 0, 0, 0.14);
+    }
+
+    .duck-toggle--compact.is-night {
+      box-shadow:
+        0 6px 16px -3px rgba(3, 9, 20, 0.65),
+        inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .duck-track-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .duck-track-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .duck-track-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.36),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.15);
+      transition: box-shadow calc(0.6s * var(--dur-mult)) ease;
+    }
+
+    .duck-toggle.is-night .duck-track-rim {
+      box-shadow:
+        inset 0 2px 5px rgba(168, 218, 255, 0.2),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.44);
+    }
+
+    /* ==========================================================================
+       4. SCENIC POND TRACK ANIMATIONS (SKY, SUN, MOON, REEDS, LOTUS, WAVES)
+       ========================================================================== */
+    .sky-night-layer,
+    .water-night-layer,
+    .moon-reflection {
+      opacity: 0;
+      transition: opacity calc(0.65s * var(--dur-mult)) ease;
+    }
+    .duck-toggle.is-night .sky-night-layer,
+    .duck-toggle.is-night .water-night-layer,
+    .duck-toggle.is-night .moon-reflection {
+      opacity: 1;
+    }
+
+    /* Sun */
+    .sun-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(0px) scale(1);
+      opacity: 1;
+      transition:
+        transform calc(0.68s * var(--dur-mult)) cubic-bezier(0.34, 1.3, 0.64, 1),
+        opacity calc(0.45s * var(--dur-mult)) ease;
+    }
+    .duck-toggle.is-night .sun-group {
+      transform: translateY(58px) scale(0.5);
+      opacity: 0;
+    }
+    .sun-rays {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow calc(24s * var(--dur-mult)) linear infinite;
+    }
+
+    /* Clouds */
+    .clouds-day {
+      transform: translateX(0px);
+      opacity: 1;
+      transition:
+        transform calc(0.65s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1),
+        opacity calc(0.45s * var(--dur-mult)) ease;
+    }
+    .duck-toggle.is-night .clouds-day {
+      transform: translateX(48px);
+      opacity: 0;
+    }
+    .cloud-drift-1 { animation: cloudDriftA calc(7.5s * var(--dur-mult)) ease-in-out infinite alternate; }
+    .cloud-drift-2 { animation: cloudDriftB calc(9.5s * var(--dur-mult)) ease-in-out infinite alternate; }
+
+    /* Moon */
+    .moon-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(54px) rotate(-35deg) scale(0.55);
+      opacity: 0;
+      transition:
+        transform calc(0.72s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1),
+        opacity calc(0.5s * var(--dur-mult)) ease;
+    }
+    .duck-toggle.is-night .moon-group {
+      transform: translateY(0px) rotate(0deg) scale(1);
+      opacity: 1;
+    }
+
+    /* Stars */
+    .stars-night {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition:
+        opacity calc(0.6s * var(--dur-mult)) ease calc(0.12s * var(--dur-mult)),
+        transform calc(0.6s * var(--dur-mult)) ease;
+    }
+    .duck-toggle.is-night .stars-night {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+    .star-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle calc(2.8s * var(--dur-mult)) ease-in-out infinite;
+    }
+    .star-twinkle.s2 { animation-delay: calc(0.7s * var(--dur-mult)); animation-duration: calc(3.4s * var(--dur-mult)); }
+    .star-twinkle.s3 { animation-delay: calc(1.3s * var(--dur-mult)); animation-duration: calc(2.4s * var(--dur-mult)); }
+    .star-twinkle.s4 { animation-delay: calc(1.9s * var(--dur-mult)); animation-duration: calc(3.8s * var(--dur-mult)); }
+
+    /* Fireflies */
+    .fireflies-night {
+      opacity: 0;
+      transition: opacity calc(0.65s * var(--dur-mult)) ease calc(0.15s * var(--dur-mult));
+    }
+    .duck-toggle.is-night .fireflies-night {
+      opacity: 1;
+    }
+    .firefly {
+      animation: fireflyFloat calc(4s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .firefly.f2 { animation-duration: calc(5.2s * var(--dur-mult)); animation-delay: calc(0.8s * var(--dur-mult)); }
+    .firefly.f3 { animation-duration: calc(4.6s * var(--dur-mult)); animation-delay: calc(1.5s * var(--dur-mult)); }
+
+    /* Swaying Reeds & Cattails */
+    .reed-sway-l {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: reedSway calc(4.4s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .reed-sway-r {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: reedSway calc(5.1s * var(--dur-mult)) ease-in-out infinite alternate-reverse;
+    }
+    .reed-stem {
+      stroke: #5b8b5c;
+      transition: stroke calc(0.65s * var(--dur-mult)) ease;
+    }
+    .reed-head {
+      fill: #8d5c3e;
+      stroke: #4c3d34;
+      transition: fill calc(0.65s * var(--dur-mult)) ease, stroke calc(0.65s * var(--dur-mult)) ease;
+    }
+    .duck-toggle.is-night .reed-stem { stroke: #2b505d; }
+    .duck-toggle.is-night .reed-head { fill: #3c3a52; stroke: #1a283c; }
+
+    /* Lily Pad & Blooming Lotus */
+    .lily-pad {
+      fill: #6db36f;
+      stroke: #3f5c41;
+      transition: fill calc(0.65s * var(--dur-mult)) ease, stroke calc(0.65s * var(--dur-mult)) ease;
+    }
+    .duck-toggle.is-night .lily-pad {
+      fill: #2d5e5f;
+      stroke: #18363b;
+    }
+    .lotus-flower {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      transform: scale(1);
+      transition: transform calc(0.65s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1),
+                  filter calc(0.65s * var(--dur-mult)) ease;
+    }
+    .duck-toggle.is-night .lotus-flower {
+      transform: scale(0.76, 0.65) translateY(2px);
+      filter: brightness(0.72) saturate(0.8);
+    }
+
+    /* Dual-layered undulating water waves */
+    .wave-back {
+      animation: waveSlideA calc(5.8s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .wave-front {
+      animation: waveSlideB calc(4.2s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+
+    /* ==========================================================================
+       5. SLIDING 2D DUCK THUMB & CHARACTER ANIMATIONS
+       ========================================================================== */
+    .duck-thumb-track {
+      position: absolute;
+      top: var(--pad);
+      left: var(--pad);
+      width: var(--thumb);
+      height: var(--thumb);
+      pointer-events: none;
+      transform: translateX(0);
+      transition: transform calc(0.64s * var(--dur-mult)) cubic-bezier(0.34, 1.38, 0.64, 1);
+      will-change: transform;
+      z-index: 3;
+    }
+
+    .duck-toggle.is-night .duck-thumb-track {
+      transform: translateX(var(--travel));
+    }
+
+    .duck-thumb-body {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Soft translucent water-bubble framing that blends into pond */
+      background: radial-gradient(circle at 36% 28%, rgba(255, 254, 248, 0.72) 0%, rgba(236, 249, 255, 0.35) 68%, rgba(114, 206, 232, 0.25) 100%);
+      border: 2.2px solid rgba(76, 61, 52, 0.28);
+      box-shadow:
+        0 6px 14px rgba(32, 68, 86, 0.22),
+        inset 0 2px 5px rgba(255, 255, 255, 0.7);
+      transition:
+        background calc(0.6s * var(--dur-mult)) ease,
+        border-color calc(0.6s * var(--dur-mult)) ease,
+        box-shadow calc(0.6s * var(--dur-mult)) ease;
+    }
+
+    .duck-toggle--compact .duck-thumb-body {
+      border-width: 1.5px;
+    }
+
+    .duck-toggle.is-night .duck-thumb-body {
+      background: radial-gradient(circle at 32% 24%, rgba(62, 108, 152, 0.58) 0%, rgba(24, 46, 76, 0.52) 72%, rgba(12, 26, 46, 0.65) 100%);
+      border-color: rgba(138, 204, 245, 0.45);
+      box-shadow:
+        0 6px 18px rgba(3, 10, 22, 0.62),
+        inset 0 2px 6px rgba(178, 224, 255, 0.32),
+        0 0 14px rgba(92, 196, 232, 0.28);
+    }
+
+    /* Glide hop/dip choreography */
+    .duck-toggle.is-gliding-right .duck-thumb-body {
+      animation: duckGlideRight calc(0.6s * var(--dur-mult)) cubic-bezier(0.34, 1.38, 0.64, 1);
+    }
+    .duck-toggle.is-gliding-left .duck-thumb-body {
+      animation: duckGlideLeft calc(0.6s * var(--dur-mult)) cubic-bezier(0.34, 1.38, 0.64, 1);
+    }
+
+    .duck-char-svg {
+      width: 96%;
+      height: 96%;
+      overflow: visible;
+    }
+
+    /* Continuous gentle water-bobbing */
+    .duck-whole {
+      transform-box: fill-box;
+      transform-origin: 50% 78%;
+      animation: duckBob calc(2.8s * var(--dur-mult)) ease-in-out infinite;
+      transition: transform calc(0.4s * var(--dur-mult)) cubic-bezier(0.34, 1.5, 0.64, 1);
+    }
+
+    /* Awake hover: cheerful bounce */
+    .duck-toggle:not(.is-night):hover .duck-whole {
+      animation: duckHappyBounce calc(0.55s * var(--dur-mult)) cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Head nestles slightly lower when sleeping in Night Mode */
+    .duck-head-group {
+      transform-box: fill-box;
+      transform-origin: 50% 70%;
+      transform: translateY(0px) rotate(0deg);
+      transition: transform calc(0.5s * var(--dur-mult)) cubic-bezier(0.34, 1.3, 0.64, 1);
+    }
+    .duck-toggle.is-night .duck-head-group {
+      transform: translateY(3.5px) rotate(-4deg);
+    }
+
+    /* Wing flap during transition */
+    .duck-wing {
+      transform-box: fill-box;
+      transform-origin: 72% 35%;
+    }
+    .duck-toggle.is-flapping .duck-wing {
+      animation: duckWingFlap calc(0.55s * var(--dur-mult)) ease-in-out;
+    }
+
+    /* Tail wiggle */
+    .duck-tail {
+      transform-box: fill-box;
+      transform-origin: 20% 75%;
+    }
+    .duck-toggle:not(.is-night).is-wagging .duck-tail,
+    .duck-toggle:not(.is-night):hover .duck-tail {
+      animation: tailWag calc(0.48s * var(--dur-mult)) ease-in-out;
+    }
+
+    /* Bill lower jaw quack animation */
+    .duck-bill-lower {
+      transform-box: fill-box;
+      transform-origin: 18% 20%;
+      transform: rotate(0deg);
+      transition: transform 0.1s ease;
+    }
+    .duck-toggle.is-quacking .duck-bill-lower,
+    .duck-toggle:not(.is-night):hover .duck-bill-lower {
+      animation: billQuack calc(0.46s * var(--dur-mult)) ease-in-out;
+    }
+
+    /* Eyes: Awake in Day Mode (Left), Sleeping in Night Mode (Right) */
+    .eyes-awake {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scaleY(1);
+      opacity: 1;
+      transition:
+        transform calc(0.3s * var(--dur-mult)) cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity calc(0.2s * var(--dur-mult)) ease;
+    }
+    .duck-toggle.is-night .eyes-awake {
+      transform: scaleY(0.05);
+      opacity: 0;
+    }
+
+    /* Natural randomized blink in Day Mode */
+    .duck-toggle:not(.is-night).is-blinking .eyes-awake {
+      transform: scaleY(0.06);
+      transition: transform 0.085s ease-in-out;
+    }
+
+    .eyes-sleep {
+      opacity: 0;
+      transition: opacity calc(0.22s * var(--dur-mult)) ease;
+    }
+    .duck-toggle.is-night .eyes-sleep {
+      opacity: 1;
+    }
+
+    /* Sleeping Hover Micro-interaction: One eyelid peeks open! */
+    .eye-peek {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scaleY(0.1);
+      transition:
+        opacity calc(0.22s * var(--dur-mult)) ease,
+        transform calc(0.26s * var(--dur-mult)) cubic-bezier(0.34, 1.5, 0.64, 1);
+    }
+    .duck-toggle.is-night:hover .eye-sleep-front {
+      opacity: 0;
+    }
+    .duck-toggle.is-night:hover .eye-peek {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    /* Floating 'z Z' sleep letters (Visible in Night Mode) */
+    .sleep-zzz {
+      position: absolute;
+      top: -6px;
+      right: -2px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity calc(0.35s * var(--dur-mult)) ease;
+    }
+    .duck-toggle.is-night .sleep-zzz {
+      opacity: 1;
+    }
+    .duck-toggle--compact .sleep-zzz {
+      opacity: 0 !important;
+    }
+    .z-char {
+      position: absolute;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      color: #cfe9ff;
+      text-shadow: 0 1px 4px rgba(8, 20, 38, 0.6);
+      opacity: 0;
+      animation: floatZ calc(2.8s * var(--dur-mult)) ease-out infinite;
+    }
+    .z-char.z1 { font-size: 13px; right: 2px; top: 8px; animation-delay: 0s; }
+    .z-char.z2 { font-size: 17px; right: -8px; top: -2px; animation-delay: calc(0.95s * var(--dur-mult)); }
+    .z-char.z3 { font-size: 11px; right: 10px; top: 14px; animation-delay: calc(1.9s * var(--dur-mult)); }
+
+    /* Splash Droplets & Expanding Wake Ripple Particles */
+    .particle-layer {
+      position: absolute;
+      inset: -20px;
+      pointer-events: none;
+      z-index: 5;
+      overflow: visible;
+    }
+
+    .splash-drop {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: splashArc calc(0.62s * var(--dur-mult)) cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+    }
+
+    .wake-ripple {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.78);
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.25);
+      animation: rippleExpand calc(0.75s * var(--dur-mult)) ease-out forwards;
+    }
+
+    /* ==========================================================================
+       6. KEYFRAMES
+       ========================================================================== */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes cloudDriftA {
+      from { transform: translateX(-4px); }
+      to { transform: translateX(6px); }
+    }
+
+    @keyframes cloudDriftB {
+      from { transform: translateX(5px); }
+      to { transform: translateX(-5px); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    @keyframes fireflyFloat {
+      0% { transform: translate(0px, 0px); opacity: 0.35; }
+      50% { opacity: 0.95; }
+      100% { transform: translate(8px, -7px); opacity: 0.45; }
+    }
+
+    @keyframes reedSway {
+      from { transform: rotate(-4deg); }
+      to { transform: rotate(4deg); }
+    }
+
+    @keyframes waveSlideA {
+      from { transform: translateX(-10px); }
+      to { transform: translateX(10px); }
+    }
+
+    @keyframes waveSlideB {
+      from { transform: translateX(12px); }
+      to { transform: translateX(-12px); }
+    }
+
+    @keyframes duckBob {
+      0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+      50% { transform: translateY(-2.8px) rotate(1.4deg); }
+    }
+
+    @keyframes duckHappyBounce {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      35% { transform: translateY(-6px) scale(1.04, 0.97); }
+      70% { transform: translateY(1.5px) scale(0.98, 1.02); }
+    }
+
+    @keyframes duckGlideRight {
+      0% { transform: translateY(0) rotate(0deg); }
+      30% { transform: translateY(-7px) rotate(7deg); }
+      68% { transform: translateY(3px) rotate(-4deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    @keyframes duckGlideLeft {
+      0% { transform: translateY(0) rotate(0deg); }
+      30% { transform: translateY(-7px) rotate(-7deg); }
+      68% { transform: translateY(3px) rotate(4deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    @keyframes duckWingFlap {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-34deg) translateY(-2px); }
+      55% { transform: rotate(10deg); }
+      80% { transform: rotate(-22deg); }
+    }
+
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-16deg); }
+      55% { transform: rotate(12deg); }
+      80% { transform: rotate(-10deg); }
+    }
+
+    @keyframes billQuack {
+      0%, 100% { transform: rotate(0deg); }
+      22% { transform: rotate(26deg); }
+      45% { transform: rotate(4deg); }
+      70% { transform: rotate(22deg); }
+    }
+
+    @keyframes floatZ {
+      0% { transform: translate(0, 4px) scale(0.65) rotate(-8deg); opacity: 0; }
+      25% { opacity: 0.9; }
+      80% { opacity: 0.65; }
+      100% { transform: translate(12px, -22px) scale(1.1) rotate(10deg); opacity: 0; }
+    }
+
+    @keyframes splashArc {
+      0% { transform: translate(0, 0) scale(0.45); opacity: 1; }
+      45% { transform: translate(calc(var(--dx) * 0.55), var(--dy-peak)) scale(1.05); opacity: 0.95; }
+      100% { transform: translate(var(--dx), var(--dy-end)) scale(0.5); opacity: 0; }
+    }
+
+    @keyframes rippleExpand {
+      0% { transform: translate(-50%, -50%) scale(0.25, 0.14); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(2.1, 0.85); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       7. CONTROL BAR & LIVE UI USAGE PREVIEW CARD
+       ========================================================================== */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 12px;
+      background: rgba(128, 128, 128, 0.08);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+    }
+
+    .ctrl-btn:hover { background: var(--btn-hover); }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn.is-active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--surface-border);
+      margin: 0 2px;
+    }
+
+    /* Synced Live UI Preview Card */
+    .preview-card {
+      width: 100%;
+      border-radius: 24px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .preview-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--widget-bg);
+      border: 1px solid var(--surface-border);
+    }
+
+    .preview-row-text h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .preview-row-text p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    .mock-widgets {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+    }
+
+    .mock-reading-card {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--widget-bg);
+      border: 1px solid var(--surface-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mock-reading-card h4 {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .mock-reading-card p {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .mock-actions {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--widget-bg);
+      border: 1px solid var(--surface-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mock-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      color: var(--text-secondary);
+    }
+
+    .mock-cta {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.12s ease;
+    }
+
+    body.night .mock-cta {
+      color: #081321;
+    }
+
+    .mock-cta:hover { opacity: 0.9; }
+    .mock-cta:active { transform: scale(0.97); }
+
+    @media (max-width: 560px) {
+      .ctrl-divider { display: none; }
+      .mock-widgets { grid-template-columns: 1fr; }
+      .hero-stage { min-height: 150px; }
+    }

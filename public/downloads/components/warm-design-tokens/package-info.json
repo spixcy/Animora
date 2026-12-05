@@ -1,0 +1,31 @@
+{
+  "id": "warm-design-tokens",
+  "name": "Warm Design Tokens",
+  "description": "The core Animora color, border, radius, and hard-offset shadow CSS custom properties.",
+  "category": "Design Tokens",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "iframe",
+  "events": [
+    "CSS hover/focus transitions"
+  ],
+  "customization": [
+    "--bg-page",
+    "--bg-cream",
+    "--sage-dark",
+    "--accent-butter",
+    "--accent-matcha",
+    "--accent-blush",
+    "--shadow-card"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

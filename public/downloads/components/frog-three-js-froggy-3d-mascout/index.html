@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Froggy Puddle Store — 3D Interactive Diorama — Animora Component</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+</script>
+  <link rel="stylesheet" href="./frog-three-js-froggy-3d-mascout.css" />
+</head>
+<body>
+<!-- Main Responsive Layout Wrapper -->
+  <div id="page-shell" class="relative w-full min-h-screen flex flex-col">
+
+    <!-- Minimal Cozy Navbar (visible in Hero Website Mode) -->
+    <header id="hero-header" class="w-full max-w-7xl mx-auto px-5 sm:px-8 pt-5 pb-2 flex items-center justify-between z-20 transition-opacity duration-300">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-[#6fa86b] border-2 border-[#422c1d] flex items-center justify-center shadow-sm">
+          <!-- Cute inline frog emblem SVG -->
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="4.5" fill="#8ec47a" stroke="#422c1d" stroke-width="2"/>
+            <circle cx="22" cy="10" r="4.5" fill="#8ec47a" stroke="#422c1d" stroke-width="2"/>
+            <ellipse cx="16" cy="18" rx="11" ry="8.5" fill="#8ec47a" stroke="#422c1d" stroke-width="2"/>
+            <circle cx="10.2" cy="10.4" r="1.7" fill="#422c1d"/>
+            <circle cx="21.8" cy="10.4" r="1.7" fill="#422c1d"/>
+            <ellipse cx="9.2" cy="18.2" rx="2.1" ry="1.2" fill="#f4978e"/>
+            <ellipse cx="22.8" cy="18.2" rx="2.1" ry="1.2" fill="#f4978e"/>
+            <path d="M12.8 18.2 Q14.4 20.2 16 18.5 Q17.6 20.2 19.2 18.2" stroke="#422c1d" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <span class="font-display font-bold text-lg tracking-tight text-[#422c1d]">Froggy Puddle</span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-[#6c4c34]">
+        <a href="#scene" class="hover:text-[#4e8550] transition-colors">The Shop</a>
+        <a href="#scene" class="hover:text-[#4e8550] transition-colors">Storybooks</a>
+        <a href="#scene" class="hover:text-[#4e8550] transition-colors">Tea &amp; Honey</a>
+        <span class="px-3.5 py-1.5 rounded-full bg-[#fdf6e3] border-2 border-[#422c1d]/20 text-[#4e8550] text-xs font-extrabold shadow-sm">
+          Open Today
+        </span>
+      </nav>
+    </header>
+
+    <!-- Main Hero Grid / Fullscreen Stage -->
+    <main id="hero-main" class="flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 py-4 lg:py-0 flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-6 relative">
+
+      <!-- Left Hero Copy Column (visible in Hero Website Mode) -->
+      <section id="hero-copy" class="w-full lg:w-[42%] z-20 flex flex-col items-start text-left pt-2 lg:pt-0 pb-2 lg:pb-12 transition-all duration-300">
+        <div class="badge-float inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fdf6e3]/90 border-2 border-[#6fa86b]/40 text-[#4e8550] text-xs sm:text-sm font-extrabold mb-4 shadow-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#6fa86b] animate-pulse"></span>
+          Interactive 3D Storybook Diorama
+        </div>
+
+        <h1 class="font-display font-bold text-4xl sm:text-5xl xl:text-[3.55rem] leading-[1.06] text-[#422c1d] tracking-tight mb-4">
+          Froggy Puddle
+          <span class="block text-[#4e8550]">Store</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#694c37] font-semibold leading-relaxed max-w-md mb-6">
+          Step into a floating rainy-day nook filled with warm lantern glow, hand-bound storybooks, honey jars, and two busy little frogs.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 mb-7">
+          <button id="btn-meet-reader" type="button" class="px-5 py-3 rounded-2xl bg-[#4e8550] hover:bg-[#3f7242] active:scale-[0.98] text-[#fdf6e3] font-display font-semibold text-base border-2 border-[#355c37] shadow-md transition-all cursor-pointer">
+            Meet the Reader Frog
+          </button>
+          <button id="btn-meet-shopkeeper" type="button" class="px-5 py-3 rounded-2xl bg-[#fdf6e3] hover:bg-[#f6d57a]/40 active:scale-[0.98] text-[#422c1d] font-display font-semibold text-base border-2 border-[#7d5232]/35 shadow-sm transition-all cursor-pointer">
+            Watch Shopkeeper
+          </button>
+        </div>
+
+        <!-- Subtle Interaction Guide Pills -->
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-[#7d5232]">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/60 border border-[#7d5232]/15">
+            <svg class="w-3.5 h-3.5 text-[#4e8550]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+            Drag to Orbit
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/60 border border-[#7d5232]/15">
+            <svg class="w-3.5 h-3.5 text-[#4e8550]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+            Scroll to Zoom
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/60 border border-[#7d5232]/15">
+            <svg class="w-3.5 h-3.5 text-[#4e8550]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+            Mouse Parallax
+          </span>
+        </div>
+      </section>
+
+      <!-- Right 3D Transparent Diorama Stage -->
+      <section id="scene-wrapper" class="w-full lg:w-[58%] h-[54vh] sm:h-[62vh] lg:h-[82vh] min-h-[380px] relative flex items-center justify-center z-10 transition-all duration-300">
+        <div id="canvas-stage" class="w-full h-full rounded-3xl">
+          <!-- WebGL Canvas mounts here -->
+        </div>
+
+        <!-- Subtle Loading Overlay -->
+        <div id="scene-loader" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none transition-opacity duration-500">
+          <div class="px-5 py-3 rounded-2xl inspector-card flex items-center gap-3">
+            <div class="w-5 h-5 rounded-full border-2 border-[#4e8550] border-t-transparent animate-spin"></div>
+            <span class="font-display font-semibold text-sm text-[#422c1d]">Crafting Froggy Puddle Store...</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Collapsible Floating "3D & Rig Inspector" Panel (Bottom-Right) -->
+  <aside id="qa-inspector-root" class="fixed bottom-4 right-4 z-40 flex flex-col items-end max-w-[calc(100vw-2rem)]">
+
+    <!-- Expanded Inspector Body -->
+    <div id="qa-panel-body" class="inspector-card rounded-3xl p-4 w-[310px] sm:w-[332px] mb-2.5 max-h-[74vh] overflow-y-auto inspector-scroll transition-all duration-250 origin-bottom-right">
+
+      <!-- Header + Live Performance Readout -->
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#7d5232]/15">
+        <div>
+          <h2 class="font-display font-bold text-sm text-[#422c1d] leading-tight">3D &amp; Rig Inspector</h2>
+          <p class="text-[11px] font-bold text-[#7d5232]/80">Three.js Diorama QA Controls</p>
+        </div>
+        <div class="flex items-center gap-1.5 text-[11px] font-extrabold">
+          <span id="stat-fps" class="px-2 py-0.5 rounded-lg bg-[#6fa86b]/20 text-[#3c6c3e] tabular-nums">-- FPS</span>
+          <span id="stat-tris" class="px-2 py-0.5 rounded-lg bg-[#f6d57a]/35 text-[#6b4825] tabular-nums">-- tris</span>
+        </div>
+      </div>
+
+      <!-- 1. Background Mode Toggle -->
+      <div class="mb-3.5">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#7d5232] mb-1.5">Background Mode</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-bg="hero" class="bg-mode-btn qa-chip active px-2 py-1.5 rounded-xl text-xs font-bold border border-[#7d5232]/20 bg-white/70 text-[#422c1d] cursor-pointer">
+            Hero Web
+          </button>
+          <button type="button" data-bg="transparent" class="bg-mode-btn qa-chip px-2 py-1.5 rounded-xl text-xs font-bold border border-[#7d5232]/20 bg-white/70 text-[#422c1d] cursor-pointer">
+            Alpha Grid
+          </button>
+          <button type="button" data-bg="studio" class="bg-mode-btn qa-chip px-2 py-1.5 rounded-xl text-xs font-bold border border-[#7d5232]/20 bg-white/70 text-[#422c1d] cursor-pointer">
+            Studio
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Independent Animation Clip Toggles -->
+      <div class="mb-3.5">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#7d5232] mb-1.5">Animation Clips</div>
+        <div class="space-y-1.5">
+          <button type="button" id="toggle-store-idle" aria-pressed="true" class="toggle-btn w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/65 hover:bg-white/90 border border-[#7d5232]/15 text-left transition-colors cursor-pointer">
+            <div>
+              <div class="text-xs font-extrabold text-[#422c1d]">Store_Idle</div>
+              <div class="text-[10px] font-semibold text-[#7d5232]">Float, lanterns, leaves &amp; awning</div>
+            </div>
+            <span class="toggle-pill"></span>
+          </button>
+
+          <button type="button" id="toggle-reader-idle" aria-pressed="true" class="toggle-btn w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/65 hover:bg-white/90 border border-[#7d5232]/15 text-left transition-colors cursor-pointer">
+            <div>
+              <div class="text-xs font-extrabold text-[#422c1d]">Frog_Reader_Idle</div>
+              <div class="text-[10px] font-semibold text-[#7d5232]">Breathing, blink, head &amp; book scan</div>
+            </div>
+            <span class="toggle-pill"></span>
+          </button>
+
+          <button type="button" id="toggle-shopkeeper-idle" aria-pressed="true" class="toggle-btn w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/65 hover:bg-white/90 border border-[#7d5232]/15 text-left transition-colors cursor-pointer">
+            <div>
+              <div class="text-xs font-extrabold text-[#422c1d]">Frog_Shopkeeper_Idle</div>
+              <div class="text-[10px] font-semibold text-[#7d5232]">Breathing, blink &amp; tidying jar</div>
+            </div>
+            <span class="toggle-pill"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Camera QA Views -->
+      <div class="mb-3.5">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#7d5232] mb-1.5">Camera QA Views</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-cam="hero" class="cam-view-btn qa-chip active px-2 py-1.5 rounded-xl text-[11px] font-bold border border-[#7d5232]/20 bg-white/70 text-[#422c1d] cursor-pointer">Hero</button>
+          <button type="button" data-cam="front" class="cam-view-btn qa-chip px-2 py-1.5 rounded-xl text-[11px] font-bold border border-[#7d5232]/20 bg-white/70 text-[#422c1d] cursor-pointer">Front</button>
+          <button type="button" data-cam="threeQuarter" class="cam-view-btn qa-chip px-2 py-1.5 rounded-xl text-[11px] font-bold border border-[#7d5232]/20 bg-white/70 text-[#422c1d] cursor-pointer">3/4 View</button>
+          <button type="button" data-cam="left" class="cam-view-btn qa-chip px-2 py-1.5 rounded-xl text-[11px] font-bold border border-[#7d5232]/20 bg-white/70 text-[#422c1d] cursor-pointer">Left Side</button>
+          <button type="button" data-cam="right" class="cam-view-btn qa-chip px-2 py-1.5 rounded-xl text-[11px] font-bold border border-[#7d5232]/20 bg-white/70 text-[#422c1d] cursor-pointer">Right Side</button>
+          <button type="button" data-cam="reader" class="cam-view-btn qa-chip px-2 py-1.5 rounded-xl text-[11px] font-bold border border-[#7d5232]/20 bg-white/70 text-[#422c1d] cursor-pointer">Reader</button>
+          <button type="button" data-cam="shopkeeper" class="cam-view-btn qa-chip col-span-3 px-2 py-1.5 rounded-xl text-[11px] font-bold border border-[#7d5232]/20 bg-white/70 text-[#422c1d] cursor-pointer">Shopkeeper Close-up</button>
+        </div>
+      </div>
+
+      <!-- 4. Rig Verification Toggle -->
+      <div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#7d5232] mb-1.5">Skeleton Verification</div>
+        <button type="button" id="toggle-rig-overlay" aria-pressed="false" class="toggle-btn rig-toggle w-full flex items-center justify-between px-3 py-2 rounded-xl bg-sky-50/80 hover:bg-sky-100/80 border border-sky-500/25 text-left transition-colors cursor-pointer">
+          <div>
+            <div class="text-xs font-extrabold text-[#1e3a5f]">Show Rig Bones &amp; Joints</div>
+            <div class="text-[10px] font-semibold text-[#3b6998]">Inspect both frog armatures live</div>
+          </div>
+          <span class="toggle-pill"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Collapse/Expand Pill Button -->
+    <button id="qa-toggle-btn" type="button" class="inspector-card px-4 py-2.5 rounded-full flex items-center gap-2 text-xs sm:text-sm font-display font-semibold text-[#422c1d] hover:bg-[#fdf6e3] active:scale-[0.98] transition-all cursor-pointer">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#4e8550]"></span>
+      <span>3D &amp; Rig Inspector</span>
+      <svg id="qa-chevron" class="w-4 h-4 text-[#7d5232] transition-transform duration-200 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 15l-6-6-6 6"/>
+      </svg>
+    </button>
+  </aside>
+
+  <!-- Main Three.js Application Module -->
+<script type="module" src="./frog-three-js-froggy-3d-mascout.js"></script>
+</body>
+</html>

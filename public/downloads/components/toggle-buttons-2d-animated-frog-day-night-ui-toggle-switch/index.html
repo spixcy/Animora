@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2D Animated Frog Day/Night UI Toggle Switch — Animora Component</title>
+  
+  <link rel="stylesheet" href="./toggle-buttons-2d-animated-frog-day-night-ui-toggle-switch.css" />
+</head>
+<body>
+<!-- Smooth cross-fading full-page backgrounds -->
+  <div class="bg-layer bg-day" aria-hidden="true"></div>
+  <div class="bg-layer bg-night" aria-hidden="true"></div>
+
+  <main class="showcase-shell">
+    <!-- Header -->
+    <header class="page-header">
+      <h1 class="page-title">2D Animated Frog Day/Night Toggle</h1>
+      <p class="page-subtitle">
+        A nocturnal pond UI switch with 2D squash-and-stretch leap physics, cursor-tracking eyes, and procedural Web Audio croaks.
+      </p>
+    </header>
+
+    <!-- Hero Showcase Card -->
+    <section class="hero-card" aria-label="Hero Frog Day/Night Toggle">
+      <div class="status-pill" id="statusPill" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText">Daylight Nap · Day Mode</span>
+      </div>
+
+      <div class="hero-stage">
+        <div class="ambient-glow" aria-hidden="true"></div>
+        <div class="hero-scale-wrapper" id="heroScaleWrapper">
+          <div id="heroToggleMount"></div>
+        </div>
+      </div>
+
+      <p class="interaction-hint">
+        Hover frog to peek or flick tongue · Move cursor to catch its eye · Press Space or Enter to toggle
+      </p>
+    </section>
+
+    <!-- Control Bar -->
+    <section class="control-bar" aria-label="Showcase Controls">
+      <!-- Sound Toggle -->
+      <button type="button" class="ctrl-btn is-active" id="btnSound" aria-pressed="true" title="Toggle synthesized Web Audio sound effects">
+        <svg id="iconSound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span id="labelSound">Sound ON</span>
+      </button>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Speed Toggle -->
+      <div class="ctrl-group" role="group" aria-label="Animation Speed">
+        <button type="button" class="ctrl-btn is-active" data-speed="1">1x Normal</button>
+        <button type="button" class="ctrl-btn" data-speed="2.5">0.4x Slow-Mo</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Size Presets -->
+      <div class="ctrl-group" role="group" aria-label="Toggle Size">
+        <button type="button" class="ctrl-btn" data-size="0.52">Standard UI</button>
+        <button type="button" class="ctrl-btn" data-size="0.78">Medium</button>
+        <button type="button" class="ctrl-btn is-active" data-size="1">Showcase Hero</button>
+      </div>
+    </section>
+
+    <!-- Synced Live UI Usage Preview Card -->
+    <section class="preview-card" aria-label="Pond Appearance Settings Preview">
+      <div class="preview-header">
+        <span>Pond Appearance Settings</span>
+        <span class="preview-pill" id="previewBadge">Daylight Nap Active</span>
+      </div>
+
+      <div class="preview-row">
+        <div class="preview-row-text">
+          <h3>Midnight Ribbit Theme</h3>
+          <p>Toggle between sunlit sage daylight and starry midnight pond dark mode.</p>
+        </div>
+        <div id="compactToggleMount"></div>
+      </div>
+
+      <div class="mock-widgets">
+        <div class="mock-notif-card">
+          <h4 id="notifTitle">Sunlit Pond Quiet Hours</h4>
+          <p id="notifBody">Soft sage surfaces and crisp contrast keep daytime interfaces calm while the frog naps.</p>
+        </div>
+        <div class="mock-actions">
+          <div class="mock-pills">
+            <span class="mini-tag" id="tagFrog">Frog: Napping</span>
+            <span class="mini-tag" id="tagCritter">Dragonfly: Out</span>
+          </div>
+          <button type="button" class="mock-cta" id="btnRibbitAction">Wake Up &amp; Ribbit</button>
+        </div>
+      </div>
+    </section>
+  </main>
+<script src="./toggle-buttons-2d-animated-frog-day-night-ui-toggle-switch.js" defer></script>
+</body>
+</html>

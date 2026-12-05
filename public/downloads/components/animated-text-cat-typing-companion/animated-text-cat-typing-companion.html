@@ -1,0 +1,896 @@
+<main class="page-shell">
+
+    <!-- =======================================================================
+         TOP HEADER: TITLE, LIVE STATE BADGE, PLAY DEMO, SFX & RESET
+         ======================================================================= -->
+    <header class="top-header">
+      <div class="header-brand">
+        <div class="brand-title-row">
+          <h1 class="brand-title">Cat Typing Companion</h1>
+          <div id="state-pill" class="state-pill" role="status" aria-live="polite">
+            <span class="state-dot"></span>
+            <span id="state-pill-text">Sleeping</span>
+          </div>
+        </div>
+        <p class="brand-subtitle">
+          An ultra-cute 2.5D-shaded orange tabby kitten perched on your text box—naps softly when idle, leaps awake on keystroke, scribbles with a firmly gripped pencil, and yawns back to sleep.
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="demo-btn" class="pill-btn pill-btn-primary">
+          <svg id="demo-play-icon" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M3.5 2.5L13.5 8L3.5 13.5V2.5Z"></path>
+          </svg>
+          <svg id="demo-stop-icon" class="hidden" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="3" y="3" width="10" height="10" rx="1.8"></rect>
+          </svg>
+          <span id="demo-btn-label">Play Demo</span>
+        </button>
+
+        <button type="button" id="sound-btn" class="pill-btn" aria-pressed="false">
+          <svg id="sound-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg id="sound-on-icon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="sound-btn-label">SFX Off</span>
+        </button>
+
+        <button type="button" id="header-reset-btn" class="pill-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         4-TAB DEVELOPER PLAYGROUND
+         ======================================================================= -->
+    <section class="playground-card" aria-label="Cat Typing Companion Playground">
+
+      <!-- Tab Bar -->
+      <div class="tabs-bar">
+        <div class="segmented-tabs" role="tablist" aria-label="Playground sections">
+          <button type="button" role="tab" id="tab-preview" class="tab-btn active" aria-selected="true" aria-controls="panel-preview" data-tab="panel-preview">Preview</button>
+          <button type="button" role="tab" id="tab-customize" class="tab-btn" aria-selected="false" aria-controls="panel-customize" data-tab="panel-customize">Customize</button>
+          <button type="button" role="tab" id="tab-code" class="tab-btn" aria-selected="false" aria-controls="panel-code" data-tab="panel-code">Code</button>
+          <button type="button" role="tab" id="tab-docs" class="tab-btn" aria-selected="false" aria-controls="panel-docs" data-tab="panel-docs">Documentation</button>
+        </div>
+        <span class="badge-tag">
+          <span class="badge-dot"></span>
+          Locked 2.5D SVG Rig · Zero Dependencies
+        </span>
+      </div>
+
+      <!-- =====================================================================
+           TAB 1: LIVE INTERACTIVE PREVIEW
+           ===================================================================== -->
+      <div id="panel-preview" role="tabpanel" aria-labelledby="tab-preview" class="tab-panel">
+
+        <div class="preview-stage">
+          <!-- Floating Hand-Drawn Stars & Hearts -->
+          <div class="deco-layer" aria-hidden="true">
+            <svg class="deco-float deco-1" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5L14.2 9.2L21 11.4L14.2 13.6L12 20.5L9.8 13.6L3 11.4L9.8 9.2L12 2.5Z" fill="#F2EFFF" stroke="#B4A8F8" stroke-width="1.8" stroke-linejoin="round"></path>
+            </svg>
+            <svg class="deco-float deco-2" width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 20C12 20 4.5 14.8 4.5 9.2C4.5 6.4 6.7 4.5 9.1 4.5C10.6 4.5 11.5 5.3 12 6.3C12.5 5.3 13.4 4.5 14.9 4.5C17.3 4.5 19.5 6.4 19.5 9.2C19.5 14.8 12 20 12 20Z" fill="#FDECF2" stroke="#F8BBD0" stroke-width="1.8" stroke-linejoin="round"></path>
+            </svg>
+            <svg class="deco-float deco-3" width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L13.8 10.2L21 12L13.8 13.8L12 21L10.2 13.8L3 12L10.2 10.2L12 3Z" fill="#FFF3E0" stroke="#F5A352" stroke-width="1.8" stroke-linejoin="round"></path>
+            </svg>
+            <svg class="deco-float deco-4" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5L14.2 9.2L21 11.4L14.2 13.6L12 20.5L9.8 13.6L3 11.4L9.8 9.2L12 2.5Z" fill="#FDECF2" stroke="#F8BBD0" stroke-width="1.8" stroke-linejoin="round"></path>
+            </svg>
+            <svg class="deco-float deco-5" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 19.5C12 19.5 5 14.6 5 9.4C5 6.8 7 5 9.2 5C10.6 5 11.5 5.7 12 6.6C12.5 5.7 13.4 5 14.8 5C17 5 19 6.8 19 9.4C19 14.6 12 19.5 12 19.5Z" fill="#F2EFFF" stroke="#B4A8F8" stroke-width="1.8" stroke-linejoin="round"></path>
+            </svg>
+            <svg class="deco-float deco-6" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="4" fill="#FFF3E0" stroke="#F5A352" stroke-width="1.8"></circle>
+            </svg>
+          </div>
+
+          <!-- LIVE CAT TYPING WIDGET -->
+          <div class="cat-widget">
+            <div class="cat-stage">
+              <svg
+                id="cat-svg"
+                class="cat-svg state-sleeping"
+                viewBox="0 0 320 225"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <!-- ===========================================================
+                     2.5D VOLUMETRIC GRADIENTS (Soft Storybook Plush Shading)
+                     =========================================================== -->
+                <defs>
+                  <radialGradient id="grad-head" cx="36%" cy="28%" r="72%" fx="32%" fy="24%">
+                    <stop offset="0%" stop-color="var(--fur-light)" />
+                    <stop offset="56%" stop-color="var(--fur-main)" />
+                    <stop offset="100%" stop-color="var(--fur-shadow)" />
+                  </radialGradient>
+
+                  <radialGradient id="grad-body" cx="38%" cy="25%" r="76%">
+                    <stop offset="0%" stop-color="var(--fur-light)" />
+                    <stop offset="54%" stop-color="var(--fur-main)" />
+                    <stop offset="100%" stop-color="var(--fur-shadow)" />
+                  </radialGradient>
+
+                  <radialGradient id="grad-belly" cx="44%" cy="32%" r="70%">
+                    <stop offset="0%" stop-color="var(--belly-light)" />
+                    <stop offset="100%" stop-color="var(--belly-shadow)" />
+                  </radialGradient>
+
+                  <linearGradient id="grad-ear" x1="25%" y1="10%" x2="80%" y2="95%">
+                    <stop offset="0%" stop-color="var(--fur-light)" />
+                    <stop offset="58%" stop-color="var(--fur-main)" />
+                    <stop offset="100%" stop-color="var(--fur-shadow)" />
+                  </linearGradient>
+
+                  <linearGradient id="grad-ear-inner" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#FFC7D8" />
+                    <stop offset="100%" stop-color="#EE8FA8" />
+                  </linearGradient>
+
+                  <radialGradient id="grad-paw" cx="36%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="var(--fur-light)" />
+                    <stop offset="60%" stop-color="var(--fur-main)" />
+                    <stop offset="100%" stop-color="var(--fur-shadow)" />
+                  </radialGradient>
+
+                  <linearGradient id="grad-tail" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="var(--fur-light)" />
+                    <stop offset="52%" stop-color="var(--fur-main)" />
+                    <stop offset="100%" stop-color="var(--fur-shadow)" />
+                  </linearGradient>
+
+                  <radialGradient id="grad-iris" cx="50%" cy="42%" r="58%">
+                    <stop offset="0%" stop-color="#4A2E20" />
+                    <stop offset="68%" stop-color="#2D1A12" />
+                    <stop offset="100%" stop-color="#1C0F0A" />
+                  </radialGradient>
+
+                  <radialGradient id="grad-blush" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FF8DA8" stop-opacity="0.72" />
+                    <stop offset="65%" stop-color="#FFA6BC" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="#FFA6BC" stop-opacity="0" />
+                  </radialGradient>
+
+                  <radialGradient id="grad-bubble" cx="35%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+                    <stop offset="48%" stop-color="#CBEBFF" stop-opacity="0.78" />
+                    <stop offset="100%" stop-color="#8FD4FC" stop-opacity="0.68" />
+                  </radialGradient>
+
+                  <linearGradient id="grad-pencil-shaft" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#D9981F" />
+                    <stop offset="48%" stop-color="#F6BE3B" />
+                    <stop offset="100%" stop-color="#FFE07D" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Ground Contact Shadow on Textbox Top Border (y=188) -->
+                <ellipse id="cat-shadow" cx="160" cy="188" rx="60" ry="7.5" fill="#3B2846" fill-opacity="0.14" />
+
+                <!-- Small Cream Paper Sheet Overlapping Top Edge (x=122..198, y=175..205) -->
+                <g id="cat-paper">
+                  <!-- Soft paper shadow -->
+                  <path d="M124 178 L200 178 L197 208 L121 208 Z" fill="#3B2846" fill-opacity="0.10" />
+                  <!-- Cream paper sheet -->
+                  <path d="M124 175 L198 175 L195 205 L122 205 Z" fill="#FFFDF9" stroke="var(--cat-outline)" stroke-width="3.5" stroke-linejoin="round" />
+                  <!-- 3 Horizontal Ruled Lines (y=183, 190, 197) -->
+                  <g stroke="#E9DFD3" stroke-width="1.4" stroke-linecap="round">
+                    <line x1="130" y1="183" x2="190" y2="183" />
+                    <line x1="129" y1="190" x2="189" y2="190" />
+                    <line x1="128" y1="197" x2="188" y2="197" />
+                  </g>
+                  <!-- 3 Progressive Amber Ink Scribble Paths (y=183, 190, 197) -->
+                  <g stroke="#DF8738" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                    <path id="ink-1" class="paper-ink" d="M132 183 Q138 180 144 183 T156 183 T168 183 T184 183" />
+                    <path id="ink-2" class="paper-ink" d="M131 190 Q137 187 143 190 T155 190 T167 190 T183 190" />
+                    <path id="ink-3" class="paper-ink" d="M130 197 Q136 194 142 197 T154 197 T166 197 T182 197" />
+                  </g>
+
+                  <!-- Resting Pencil on Paper (Visible ONLY during Sleeping & Jumping) -->
+                  <g id="paper-resting-pencil">
+                    <!-- Pink eraser -->
+                    <path d="M138 193 L144 193 L144 200 L138 200 C135.5 200 135.5 193 138 193 Z" fill="#F8BBD0" stroke="var(--cat-outline)" stroke-width="2.4" stroke-linejoin="round" />
+                    <!-- Silver ferrule -->
+                    <rect x="144" y="193" width="4" height="7" fill="#E6E2EE" stroke="var(--cat-outline)" stroke-width="2.2" />
+                    <!-- Yellow shaft -->
+                    <rect x="148" y="193" width="23" height="7" fill="#F6BE3B" stroke="var(--cat-outline)" stroke-width="2.4" />
+                    <!-- Wood cone -->
+                    <polygon points="171,193 171,200 180,196.5" fill="#FDEBD0" stroke="var(--cat-outline)" stroke-width="2.4" stroke-linejoin="round" />
+                    <!-- Graphite tip -->
+                    <polygon points="177,195.2 177,197.8 180,196.5" fill="var(--cat-outline)" />
+                  </g>
+                </g>
+
+                <!-- ===========================================================
+                     MASTER HIERARCHICAL KITTEN RIG (origin: 160px 188px)
+                     =========================================================== -->
+                <g id="cat-root">
+
+                  <!-- 1. FLUFFY STRIPED TAIL (Behind Torso, origin: 198px 168px) -->
+                  <g id="cat-tail">
+                    <path
+                      d="M196 172
+                         C220 172 240 158 246 138
+                         C249 128 241 120 232 125
+                         C226 129 224 140 217 149
+                         C211 157 203 160 193 160"
+                      fill="url(#grad-tail)"
+                      stroke="var(--cat-outline)"
+                      stroke-width="3.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <!-- Cream tail tip -->
+                    <path
+                      d="M232 125 C241 120 249 128 246 138 C245 142 243 145 239 147 C233 143 230 137 229 131 C230 128 231 126 232 125 Z"
+                      fill="url(#grad-belly)"
+                      stroke="var(--cat-outline)"
+                      stroke-width="2.8"
+                      stroke-linejoin="round"
+                    />
+                    <!-- Tail tabby stripes -->
+                    <path d="M223 145 L233 152" stroke="var(--stripe-color)" stroke-width="4.4" stroke-linecap="round" />
+                    <path d="M212 156 L221 164" stroke="var(--stripe-color)" stroke-width="4.4" stroke-linecap="round" />
+                    <!-- Subtle rim highlight -->
+                    <path d="M237 129 C240 130 242 134 240 138" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+                  </g>
+
+                  <!-- 2. HIND PAWS WITH PINK TOE BEANS (Visible ONLY During Jump) -->
+                  <g id="cat-hind-paws" opacity="0">
+                    <ellipse cx="136" cy="186" rx="11.5" ry="14" fill="url(#grad-paw)" stroke="var(--cat-outline)" stroke-width="3.6" />
+                    <ellipse cx="136" cy="191" rx="6.2" ry="4.8" fill="#F8BBD0" />
+                    <circle cx="131.5" cy="186" r="2" fill="#F8BBD0" />
+                    <circle cx="136" cy="184" r="2" fill="#F8BBD0" />
+                    <circle cx="140.5" cy="186" r="2" fill="#F8BBD0" />
+
+                    <ellipse cx="184" cy="186" rx="11.5" ry="14" fill="url(#grad-paw)" stroke="var(--cat-outline)" stroke-width="3.6" />
+                    <ellipse cx="184" cy="191" rx="6.2" ry="4.8" fill="#F8BBD0" />
+                    <circle cx="179.5" cy="186" r="2" fill="#F8BBD0" />
+                    <circle cx="184" cy="184" r="2" fill="#F8BBD0" />
+                    <circle cx="188.5" cy="186" r="2" fill="#F8BBD0" />
+                  </g>
+
+                  <!-- 3. PLUMP PEAR-SHAPED BODY (Clearly Smaller Than Head) -->
+                  <g id="cat-torso">
+                    <path
+                      d="M116 184
+                         C112 168 116 146 128 135
+                         C138 126 149 124 160 124
+                         C171 124 182 126 192 135
+                         C204 146 208 168 204 184
+                         C190 188 130 188 116 184
+                         Z"
+                      fill="url(#grad-body)"
+                      stroke="var(--cat-outline)"
+                      stroke-width="3.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <!-- Flank tabby stripes -->
+                    <path d="M117 156 C123 155 128 157 132 159" stroke="var(--stripe-color)" stroke-width="4.2" stroke-linecap="round" opacity="0.85" />
+                    <path d="M115 169 C121 168 127 170 130 172" stroke="var(--stripe-color)" stroke-width="4.2" stroke-linecap="round" opacity="0.85" />
+                    <path d="M203 156 C197 155 192 157 188 159" stroke="var(--stripe-color)" stroke-width="4.2" stroke-linecap="round" opacity="0.85" />
+                    <path d="M205 169 C199 168 193 170 190 172" stroke="var(--stripe-color)" stroke-width="4.2" stroke-linecap="round" opacity="0.85" />
+
+                    <!-- Soft cream belly oval -->
+                    <ellipse cx="160" cy="166" rx="27" ry="17" fill="url(#grad-belly)" />
+
+                    <!-- Under-chin ambient occlusion shadow cast by head -->
+                    <path
+                      d="M128 136 C142 147 178 147 192 136 C182 131 138 131 128 136 Z"
+                      fill="#4A2E20"
+                      opacity="0.18"
+                    />
+                  </g>
+
+                  <!-- 4. OVERSIZED CHUBBY KAWAII HEAD RIG (origin: 160px 128px) -->
+                  <g id="cat-head-rig">
+
+                    <!-- Left Perky Ear (origin: 122px 80px) -->
+                    <g id="cat-ear-left">
+                      <path
+                        d="M107 91
+                           C100 72 101 51 111 47
+                           C121 43 137 57 144 70
+                           Z"
+                        fill="url(#grad-ear)"
+                        stroke="var(--cat-outline)"
+                        stroke-width="3.8"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M113 82
+                           C109 70 110 58 115 56
+                           C121 54 130 63 134 72
+                           Z"
+                        fill="url(#grad-ear-inner)"
+                      />
+                      <path
+                        d="M114 80 C112 71 113 62 116 60 C119 59 123 64 125 70"
+                        stroke="#D9738E"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        opacity="0.45"
+                      />
+                    </g>
+
+                    <!-- Right Perky Ear (origin: 198px 80px) -->
+                    <g id="cat-ear-right">
+                      <path
+                        d="M213 91
+                           C220 72 219 51 209 47
+                           C199 43 183 57 176 70
+                           Z"
+                        fill="url(#grad-ear)"
+                        stroke="var(--cat-outline)"
+                        stroke-width="3.8"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M207 82
+                           C211 70 210 58 205 56
+                           C199 54 190 63 186 72
+                           Z"
+                        fill="url(#grad-ear-inner)"
+                      />
+                      <path
+                        d="M206 80 C208 71 207 62 204 60 C201 59 197 64 195 70"
+                        stroke="#D9738E"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        opacity="0.45"
+                      />
+                    </g>
+
+                    <!-- Rounded Chubby Kitten Head with Fluffy Cheek Tufts -->
+                    <path
+                      d="M160 62
+                         C192 62 214 76 218 98
+                         C222 100 225 104 222 108
+                         C225 113 223 120 217 123
+                         C209 136 187 141 160 141
+                         C133 141 111 136 103 123
+                         C97 120 95 113 98 108
+                         C95 104 98 100 102 98
+                         C106 76 128 62 160 62
+                         Z"
+                      fill="url(#grad-head)"
+                      stroke="var(--cat-outline)"
+                      stroke-width="3.8"
+                      stroke-linejoin="round"
+                    />
+
+                    <!-- Soft 2.5D Crown Rim Highlight -->
+                    <path
+                      d="M126 73 C136 68 148 66 158 66"
+                      stroke="#FFFFFF"
+                      stroke-width="3.2"
+                      stroke-linecap="round"
+                      opacity="0.35"
+                    />
+
+                    <!-- 3 Forehead Tabby Stripes + 2 Cheek Stripes Per Side -->
+                    <g stroke="var(--stripe-color)" stroke-linecap="round" opacity="0.9">
+                      <path d="M160 64 L160 82" stroke-width="5.2" />
+                      <path d="M148 66 C149 73 150 78 151 82" stroke-width="4.4" />
+                      <path d="M172 66 C171 73 170 78 169 82" stroke-width="4.4" />
+                      <path d="M104 102 L114 104" stroke-width="3.8" />
+                      <path d="M102 112 L112 112" stroke-width="3.8" />
+                      <path d="M216 102 L206 104" stroke-width="3.8" />
+                      <path d="M218 112 L208 112" stroke-width="3.8" />
+                    </g>
+
+                    <!-- Soft Cream Muzzle Glow -->
+                    <ellipse cx="160" cy="122" rx="19" ry="11" fill="var(--belly-light)" opacity="0.68" />
+
+                    <!-- Soft Radial Pink Blush Cheeks -->
+                    <ellipse cx="115" cy="118" rx="13" ry="8" fill="url(#grad-blush)" />
+                    <ellipse cx="205" cy="118" rx="13" ry="8" fill="url(#grad-blush)" />
+
+                    <!-- 3 Curved Whiskers Per Cheek -->
+                    <g stroke="var(--cat-outline)" stroke-width="2.1" stroke-linecap="round" opacity="0.88">
+                      <path d="M104 110 Q92 107 81 106" />
+                      <path d="M103 117 Q90 117 79 118" />
+                      <path d="M105 124 Q94 126 84 129" />
+
+                      <path d="M216 110 Q228 107 239 106" />
+                      <path d="M217 117 Q230 117 241 118" />
+                      <path d="M215 124 Q226 126 236 129" />
+                    </g>
+
+                    <!-- Tiny Pink Triangle Nose -->
+                    <path
+                      d="M156.2 111.5 Q160 110.5 163.8 111.5 Q162.8 115.2 160 116 Q157.2 115.2 156.2 111.5 Z"
+                      fill="#FF9AB2"
+                      stroke="var(--cat-outline)"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    />
+
+                    <!-- EYES 1: SLEEPING -->
+                    <g id="cat-eyes-sleeping" stroke="var(--cat-outline)" stroke-width="3.5" stroke-linecap="round">
+                      <path d="M121 107 Q131 114 141 107" />
+                      <path d="M179 107 Q189 114 199 107" />
+                      <path d="M121 107 L118 109" stroke-width="2.4" />
+                      <path d="M199 107 L202 109" stroke-width="2.4" />
+                    </g>
+
+                    <!-- EYES 2: SURPRISED (Jumping) -->
+                    <g id="cat-eyes-surprised" opacity="0">
+                      <circle cx="131" cy="106" r="12.2" fill="#FFFFFF" stroke="var(--cat-outline)" stroke-width="3.2" />
+                      <circle cx="132" cy="106" r="8" fill="url(#grad-iris)" />
+                      <path d="M127.5 110.5 Q132 113.5 136.5 110.5" stroke="#F4A853" stroke-width="2" stroke-linecap="round" opacity="0.82" />
+                      <circle cx="128.5" cy="102.5" r="3.2" fill="#FFFFFF" />
+                      <circle cx="135.5" cy="109.5" r="1.5" fill="#FFFFFF" />
+
+                      <circle cx="189" cy="106" r="12.2" fill="#FFFFFF" stroke="var(--cat-outline)" stroke-width="3.2" />
+                      <circle cx="188" cy="106" r="8" fill="url(#grad-iris)" />
+                      <path d="M183.5 110.5 Q188 113.5 192.5 110.5" stroke="#F4A853" stroke-width="2" stroke-linecap="round" opacity="0.82" />
+                      <circle cx="184.5" cy="102.5" r="3.2" fill="#FFFFFF" />
+                      <circle cx="191.5" cy="109.5" r="1.5" fill="#FFFFFF" />
+                    </g>
+
+                    <!-- EYES 3: BIG GLOSSY AWAKE EYES (Writing, supports blinking) -->
+                    <g id="cat-eyes-awake" opacity="0">
+                      <circle cx="131" cy="107" r="10.6" fill="url(#grad-iris)" />
+                      <path d="M125 112.5 Q131 116.5 137 112.5" stroke="#F5AC54" stroke-width="2.3" stroke-linecap="round" opacity="0.85" />
+                      <circle cx="127" cy="103" r="3.8" fill="#FFFFFF" />
+                      <circle cx="135" cy="111" r="1.7" fill="#FFFFFF" />
+
+                      <circle cx="189" cy="107" r="10.6" fill="url(#grad-iris)" />
+                      <path d="M183 112.5 Q189 116.5 195 112.5" stroke="#F5AC54" stroke-width="2.3" stroke-linecap="round" opacity="0.85" />
+                      <circle cx="185" cy="103" r="3.8" fill="#FFFFFF" />
+                      <circle cx="193" cy="111" r="1.7" fill="#FFFFFF" />
+                    </g>
+
+                    <!-- EYES 4: SLEEPY HALF-LIDS (Falling Asleep) -->
+                    <g id="cat-eyes-sleepy" opacity="0">
+                      <path d="M122 107 C125 114 137 114 140 107 Z" fill="url(#grad-iris)" />
+                      <circle cx="128" cy="109.5" r="1.6" fill="#FFFFFF" />
+                      <path d="M120 106.5 Q131 109 142 106.5" stroke="var(--cat-outline)" stroke-width="3.5" stroke-linecap="round" />
+
+                      <path d="M180 107 C183 114 195 114 198 107 Z" fill="url(#grad-iris)" />
+                      <circle cx="186" cy="109.5" r="1.6" fill="#FFFFFF" />
+                      <path d="M178 106.5 Q189 109 200 106.5" stroke="var(--cat-outline)" stroke-width="3.5" stroke-linecap="round" />
+                    </g>
+
+                    <!-- MOUTH 1: SLEEPING ':3' -->
+                    <g id="cat-mouth-sleeping" stroke="var(--cat-outline)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M153.5 120 Q156.8 123 160 118.8 Q163.2 123 166.5 120" />
+                    </g>
+
+                    <!-- MOUTH 2: SURPRISED 'o' -->
+                    <g id="cat-mouth-surprised" opacity="0">
+                      <ellipse cx="160" cy="122.5" rx="5.2" ry="6.2" fill="#F88FA6" stroke="var(--cat-outline)" stroke-width="2.8" />
+                    </g>
+
+                    <!-- MOUTH 3: HAPPY ':3' AWAKE -->
+                    <g id="cat-mouth-awake" opacity="0">
+                      <path d="M155.5 120 Q160 127.5 164.5 120 Z" fill="#F88FA6" stroke="var(--cat-outline)" stroke-width="2.2" stroke-linejoin="round" />
+                      <path d="M151.5 119 Q155.8 123.8 160 118.4 Q164.2 123.8 168.5 119" stroke="var(--cat-outline)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+
+                    <!-- MOUTH 4: ADORABLE YAWN WITH PINK TONGUE -->
+                    <g id="cat-mouth-yawn" opacity="0">
+                      <ellipse cx="160" cy="123.5" rx="8.5" ry="10.2" fill="#8C334C" stroke="var(--cat-outline)" stroke-width="3" />
+                      <path d="M153.5 127.5 Q160 122 166.5 127.5 Q160 133.5 153.5 127.5 Z" fill="#FFA0B6" />
+                    </g>
+
+                    <!-- TRANSLUCENT SLEEP BUBBLE (State 1) -->
+                    <g id="sleep-bubble">
+                      <path
+                        d="M165 115
+                           C169 104 167 87 181 81
+                           C195 75 207 88 200 103
+                           C194 113 175 118 165 115 Z"
+                        fill="url(#grad-bubble)"
+                        stroke="var(--cat-outline)"
+                        stroke-width="2.8"
+                        stroke-linejoin="round"
+                      />
+                      <path d="M177 90 C180 86 186 85 189 87" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.95" />
+                      <circle cx="176" cy="97" r="1.7" fill="#FFFFFF" opacity="0.95" />
+                    </g>
+                  </g>
+
+                  <!-- 5. JUMPING RAISED PAWS WITH PINK TOE BEANS (Visible ONLY During Jump) -->
+                  <g id="cat-jump-paws" opacity="0">
+                    <!-- Left raised paw -->
+                    <path
+                      d="M118 158 C104 152 94 140 99 131 C104 122 117 125 124 137 L130 148"
+                      fill="url(#grad-paw)"
+                      stroke="var(--cat-outline)"
+                      stroke-width="3.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <ellipse cx="109" cy="139" rx="5.2" ry="4.2" fill="#F8BBD0" />
+                    <circle cx="103.5" cy="134.5" r="2" fill="#F8BBD0" />
+                    <circle cx="108" cy="131.5" r="2" fill="#F8BBD0" />
+                    <circle cx="113" cy="133" r="2" fill="#F8BBD0" />
+
+                    <!-- Right raised paw -->
+                    <path
+                      d="M202 158 C216 152 226 140 221 131 C216 122 203 125 196 137 L190 148"
+                      fill="url(#grad-paw)"
+                      stroke="var(--cat-outline)"
+                      stroke-width="3.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <ellipse cx="211" cy="139" rx="5.2" ry="4.2" fill="#F8BBD0" />
+                    <circle cx="216.5" cy="134.5" r="2" fill="#F8BBD0" />
+                    <circle cx="212" cy="131.5" r="2" fill="#F8BBD0" />
+                    <circle cx="207" cy="133" r="2" fill="#F8BBD0" />
+                  </g>
+
+                  <!-- 6. RIGHT PAW HOLDING PAPER CORNER STEADY (cx=193, cy=179) -->
+                  <g id="cat-paw-right">
+                    <ellipse cx="193" cy="179" rx="15" ry="11" fill="url(#grad-paw)" stroke="var(--cat-outline)" stroke-width="3.6" />
+                    <path d="M181 183 C185 189 201 189 205 183 C199 179 187 179 181 183 Z" fill="url(#grad-belly)" />
+                    <path d="M189 184 L189 189 M197 184 L197 189" stroke="var(--cat-outline)" stroke-width="2.1" stroke-linecap="round" />
+                  </g>
+
+                  <!-- =========================================================
+                       7. UNIFIED LOCKED WRITING PAW + PENCIL RIG
+                       Origin: 126px 172px — ZERO SVG transform attributes!
+                       Layer 1: Back thumb/palm pad behind pencil shaft
+                       Layer 2: Yellow wooden pencil passing directly through paw
+                       Layer 3: Front chubby paw mitten gripping OVER pencil
+                       ========================================================= -->
+                  <g id="cat-writing-paw-rig">
+                    <!-- Layer 1: Back Thumb / Palm Pad Behind Pencil Shaft -->
+                    <ellipse cx="132" cy="175" rx="10" ry="8" fill="var(--fur-shadow)" stroke="var(--cat-outline)" stroke-width="3.2" />
+
+                    <!-- Layer 2: Yellow Wooden Pencil (Direct Coordinates, Tip at 146,188) -->
+                    <g id="cat-pencil" opacity="0">
+                      <!-- Pink Eraser (top-left at ~111,145) -->
+                      <path
+                        d="M111.9 153.4 L119.1 147.6 L114.6 142.1 Q110.2 138.8 106.8 142.2 Q104.2 144.8 107.4 147.9 Z"
+                        fill="#F8BBD0"
+                        stroke="var(--cat-outline)"
+                        stroke-width="2.8"
+                        stroke-linejoin="round"
+                      />
+                      <!-- Silver Ferrule -->
+                      <polygon
+                        points="111.9,153.4 119.1,147.6 121.8,150.9 114.6,156.7"
+                        fill="#E6E2EE"
+                        stroke="var(--cat-outline)"
+                        stroke-width="2.6"
+                        stroke-linejoin="round"
+                      />
+                      <!-- Yellow Pencil Barrel (passes directly through paw center 129,169) -->
+                      <polygon
+                        points="114.6,156.7 121.8,150.9 142.6,176.5 135.4,182.3"
+                        fill="url(#grad-pencil-shaft)"
+                        stroke="var(--cat-outline)"
+                        stroke-width="2.8"
+                        stroke-linejoin="round"
+                      />
+                      <!-- Subtle barrel facet ridge -->
+                      <line x1="118.2" y1="153.8" x2="139" y2="179.4" stroke="#FFF4B8" stroke-width="1.4" opacity="0.7" />
+                      <!-- Sharpened Wood Cone (from 139,179 to tip 146,188) -->
+                      <polygon
+                        points="135.4,182.3 142.6,176.5 146,188"
+                        fill="#FDEBD0"
+                        stroke="var(--cat-outline)"
+                        stroke-width="2.8"
+                        stroke-linejoin="round"
+                      />
+                      <!-- Graphite Tip Touching Paper Ink Lines at (146,188) -->
+                      <polygon
+                        points="142.1,185.9 144.8,183.8 146,188"
+                        fill="var(--cat-outline)"
+                      />
+                    </g>
+
+                    <!-- Layer 3: Front Chubby Paw Mitten Wrapping OVER Pencil Barrel -->
+                    <ellipse cx="128" cy="173" rx="15" ry="11" fill="url(#grad-paw)" stroke="var(--cat-outline)" stroke-width="3.6" />
+                    <!-- Soft cream toe tip shading -->
+                    <path d="M116 177 C120 183 136 183 140 177 C134 173 122 173 116 177 Z" fill="url(#grad-belly)" />
+                    <!-- Cute curved toe lines -->
+                    <path d="M124 178 Q123.5 181 124 183.5 M132 178 Q131.5 181 132 183.5" stroke="var(--cat-outline)" stroke-width="2.1" stroke-linecap="round" />
+                  </g>
+                </g>
+
+                <!-- ===========================================================
+                     OVERLAY FX LAYERS (Zzz, Wake/Jump Lines, Scribble Motion)
+                     =========================================================== -->
+                <g id="zzz-group" stroke="var(--cat-outline)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path id="zzz-1" d="M222 70 L234 70 L222 82 L234 82" opacity="0" />
+                  <path id="zzz-2" d="M238 48 L252 48 L238 62 L252 62" opacity="0" />
+                  <path id="zzz-3" d="M255 26 L271 26 L255 42 L271 42" opacity="0" />
+                </g>
+
+                <g id="wake-motion-lines" opacity="0">
+                  <path d="M72 46 L78 74" stroke="var(--cat-outline)" stroke-width="5.8" stroke-linecap="round" />
+                  <circle cx="80" cy="86" r="3.6" fill="var(--cat-outline)" />
+                  <path d="M234 50 L248 40" stroke="var(--cat-outline)" stroke-width="3.6" stroke-linecap="round" />
+                  <path d="M242 66 L257 61" stroke="var(--cat-outline)" stroke-width="3.6" stroke-linecap="round" />
+                  <path d="M240 81 L252 85" stroke="var(--cat-outline)" stroke-width="3.6" stroke-linecap="round" />
+                  <path d="M148 184 Q145 172 148 162" stroke="var(--cat-outline)" stroke-width="2.4" stroke-linecap="round" opacity="0.65" />
+                  <path d="M172 184 Q175 172 172 162" stroke="var(--cat-outline)" stroke-width="2.4" stroke-linecap="round" opacity="0.65" />
+                  <path d="M96 34 L98 39 L103 41 L98 43 L96 48 L94 43 L89 41 L94 39 Z" fill="#F8BBD0" stroke="var(--cat-outline)" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M224 30 L225.5 34 L229.5 35.5 L225.5 37 L224 41 L222.5 37 L218.5 35.5 L222.5 34 Z" fill="#C9C2FF" stroke="var(--cat-outline)" stroke-width="1.5" stroke-linejoin="round" />
+                </g>
+
+                <g id="scribble-fx" opacity="0" stroke="var(--cat-outline)" stroke-width="2.5" stroke-linecap="round">
+                  <path d="M96 164 Q90 172 95 180" />
+                  <path d="M88 168 Q84 173 88 179" />
+                  <path d="M224 170 Q229 177 225 184" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Large Rounded Cream Textarea -->
+            <div class="cat-textbox-shell">
+              <label for="cat-textarea" class="sr-only">Type something to wake me up</label>
+              <textarea
+                id="cat-textarea"
+                class="cat-textarea"
+                rows="4"
+                maxlength="320"
+                placeholder="Type something to wake me up..."
+              ></textarea>
+              <div class="textbox-footer">
+                <span>Pause ~2s to watch the kitten yawn &amp; drift back to sleep</span>
+                <span id="char-count" class="font-mono">0 / 320</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-hint-bar">
+          <span>Type fast or slow—the gripped pencil traces the paper in sync with your rhythm.</span>
+          <span><strong>Sleeping</strong> → <strong>Waking Jump</strong> → <strong>Writing</strong> → <strong>Falling Asleep</strong></span>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           TAB 2: CUSTOMIZE PLAYGROUND
+           ===================================================================== -->
+      <div id="panel-customize" role="tabpanel" aria-labelledby="tab-customize" class="tab-panel panel-pad hidden">
+        <div class="customize-grid">
+
+          <!-- Fur Color Presets + Custom Picker -->
+          <div class="control-card">
+            <div class="control-header">
+              <label for="opt-fur" class="control-label">Fur Color (Auto 2.5D Shading)</label>
+              <span id="val-fur" class="control-value font-mono">#F5A352</span>
+            </div>
+            <div class="color-row">
+              <div class="color-picker-wrap">
+                <input id="opt-fur" type="color" value="#F5A352" aria-label="Choose custom fur color" />
+              </div>
+              <div class="preset-pills" id="fur-presets">
+                <button type="button" class="preset-chip active" data-fur="#F5A352"><span class="preset-dot" style="background:#F5A352"></span>Orange Tabby</button>
+                <button type="button" class="preset-chip" data-fur="#F6BE9A"><span class="preset-dot" style="background:#F6BE9A"></span>Peach Cream</button>
+                <button type="button" class="preset-chip" data-fur="#F09A6E"><span class="preset-dot" style="background:#F09A6E"></span>Calico Apricot</button>
+                <button type="button" class="preset-chip" data-fur="#A9B0BE"><span class="preset-dot" style="background:#A9B0BE"></span>Silver Grey</button>
+                <button type="button" class="preset-chip" data-fur="#A5C99A"><span class="preset-dot" style="background:#A5C99A"></span>Matcha Mochi</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Textbox Background Color -->
+          <div class="control-card">
+            <div class="control-header">
+              <label for="opt-textbox-bg" class="control-label">Textbox Background</label>
+              <span id="val-textbox-bg" class="control-value font-mono">#FFFDF9</span>
+            </div>
+            <div class="color-row">
+              <div class="color-picker-wrap">
+                <input id="opt-textbox-bg" type="color" value="#FFFDF9" aria-label="Choose textbox background color" />
+              </div>
+              <div class="swatch-list" data-swatch-group="textboxBg">
+                <button type="button" class="swatch-btn active" style="background:#FFFDF9" title="Warm Cream" data-color="#FFFDF9"></button>
+                <button type="button" class="swatch-btn" style="background:#FFFFFF" title="Pure White" data-color="#FFFFFF"></button>
+                <button type="button" class="swatch-btn" style="background:#FDF4F8" title="Blush Milk" data-color="#FDF4F8"></button>
+                <button type="button" class="swatch-btn" style="background:#F5F2FF" title="Soft Lavender" data-color="#F5F2FF"></button>
+                <button type="button" class="swatch-btn" style="background:#FEFCE8" title="Buttercream" data-color="#FEFCE8"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Offset Shadow Color -->
+          <div class="control-card">
+            <div class="control-header">
+              <label for="opt-shadow-color" class="control-label">Offset Shadow Color</label>
+              <span id="val-shadow-color" class="control-value font-mono">#C9C2FF</span>
+            </div>
+            <div class="color-row">
+              <div class="color-picker-wrap">
+                <input id="opt-shadow-color" type="color" value="#C9C2FF" aria-label="Choose offset shadow color" />
+              </div>
+              <div class="swatch-list" data-swatch-group="shadowColor">
+                <button type="button" class="swatch-btn active" style="background:#C9C2FF" title="Pastel Lavender" data-color="#C9C2FF"></button>
+                <button type="button" class="swatch-btn" style="background:#F8BBD0" title="Blush Pink" data-color="#F8BBD0"></button>
+                <button type="button" class="swatch-btn" style="background:#FDE68A" title="Honey Pastel" data-color="#FDE68A"></button>
+                <button type="button" class="swatch-btn" style="background:#BAE6FD" title="Sky Blue" data-color="#BAE6FD"></button>
+                <button type="button" class="swatch-btn" style="background:#BBF7D0" title="Mint Leaf" data-color="#BBF7D0"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animation Speed & SFX Toggle -->
+          <div class="control-card">
+            <div class="control-header">
+              <label for="opt-speed" class="control-label">Animation Speed</label>
+              <span id="val-speed" class="control-value font-mono">1.0x</span>
+            </div>
+            <input id="opt-speed" class="range-input" type="range" min="0.6" max="1.6" step="0.1" value="1.0" />
+            <div class="range-ticks">
+              <span>0.6x Cozy</span>
+              <span>1.0x Normal</span>
+              <span>1.6x Bouncy</span>
+            </div>
+
+            <div class="toggle-row">
+              <span class="control-label">Web Audio SFX</span>
+              <button type="button" id="customize-sound-switch" class="switch-btn" aria-pressed="false" aria-label="Toggle sound effects">
+                <span class="switch-knob"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="customize-footer">
+          <p style="font-size:13px; color:var(--ink-secondary);">
+            Every change auto-computes 2.5D highlights, form shadows, and tabby stripes, and updates the <strong>Code</strong> tab live.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="customize-reset-btn" class="pill-btn">Reset Defaults</button>
+            <button type="button" class="pill-btn pill-btn-primary" data-jump-preview>Back to Preview</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           TAB 3: LIVE-GENERATED STANDALONE SOURCE CODE
+           ===================================================================== -->
+      <div id="panel-code" role="tabpanel" aria-labelledby="tab-code" class="tab-panel panel-pad hidden">
+        <div class="code-toolbar">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="code-file-chip font-mono">cat-typing-companion.html</span>
+            <span style="font-size:12.5px; color:var(--ink-secondary);">Complete standalone HTML/CSS/JS with your current customization</span>
+          </div>
+
+          <button type="button" class="pill-btn pill-btn-primary" data-copy-code>
+            <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg class="icon-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span class="copy-label">Copy Code</span>
+          </button>
+        </div>
+
+        <div class="code-box">
+          <pre id="generated-code" class="code-pre font-mono"></pre>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           TAB 4: DOCUMENTATION
+           ===================================================================== -->
+      <div id="panel-docs" role="tabpanel" aria-labelledby="tab-docs" class="tab-panel panel-pad hidden">
+        <div class="doc-stack">
+          <div class="doc-section">
+            <h3>How to Embed in Any Website</h3>
+            <p>
+              This component is 100% self-contained—pure HTML, CSS, vanilla JavaScript, inline SVG, and Web Audio API with zero external libraries or image assets.
+            </p>
+            <ol class="doc-steps">
+              <li>Pick your coat color, textbox background, shadow color, and speed in the <strong>Customize</strong> tab.</li>
+              <li>Open the <strong>Code</strong> tab and click <strong>Copy Code</strong>.</li>
+              <li>Paste the <code>&lt;style&gt;</code>, <code>&lt;div class="cat-widget"&gt;</code>, and <code>&lt;script&gt;</code> into any page (or save as a standalone <code>.html</code> file).</li>
+              <li>Keep at least <code>190px</code> of top space above <code>.cat-widget</code> so the kitten's jump apex never clips.</li>
+            </ol>
+          </div>
+
+          <div class="doc-section">
+            <h3>4-State Animation Lifecycle</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>State</th>
+                    <th>Class</th>
+                    <th>Trigger</th>
+                    <th>Visual Motion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1. Idle / Sleeping</td>
+                    <td><code>.state-sleeping</code></td>
+                    <td>Initial load, empty input, or post-yawn</td>
+                    <td>Closed curved eyes, gentle 3.2s breathing, subtle head tilt, periodic tail twitch, inflating sleep bubble, floating <code>Zzz</code>, and pencil resting neatly on paper.</td>
+                  </tr>
+                  <tr>
+                    <td>2. Waking / Jumping</td>
+                    <td><code>.state-waking</code></td>
+                    <td>First keystroke from sleep or falling-asleep</td>
+                    <td>Wide surprised eyes, popped ears, crisp 520ms squash-and-stretch jump with raised pink toe-bean paws, dangling hind feet, upward tail swing, shrinking shadow, and comic <code>!</code> lines.</td>
+                  </tr>
+                  <tr>
+                    <td>3. Writing / Typing</td>
+                    <td><code>.state-writing</code></td>
+                    <td>Automatically upon landing from jump</td>
+                    <td>Unified locked paw+pencil rig (<code>#cat-writing-paw-rig</code>) scribbles directly across the paper ink lines in sync with typing cadence, progressive ink draws, head bobs, tail sways, and eyes blink naturally.</td>
+                  </tr>
+                  <tr>
+                    <td>4. Falling Asleep</td>
+                    <td><code>.state-falling-asleep</code></td>
+                    <td>~2.0s typing pause or textarea <code>blur</code></td>
+                    <td>Pencil slows and stops, eyes become drowsy half-lids, kitten performs a 1.3s open-mouth yawn with pink tongue, head drops gently, and returns smoothly to Sleeping.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="doc-section">
+            <h3>CSS Custom Properties</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Variable</th>
+                    <th>Default</th>
+                    <th>Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>--fur-light</code> / <code>--fur-main</code> / <code>--fur-shadow</code></td>
+                    <td><code>#FFD096</code> / <code>#F5A352</code> / <code>#D87A2E</code></td>
+                    <td>Drives all 2.5D radial &amp; linear SVG gradients across the head, ears, pear body, paws, and tail.</td>
+                  </tr>
+                  <tr>
+                    <td><code>--stripe-color</code></td>
+                    <td><code>#B85B1C</code></td>
+                    <td>Forehead, cheek, flank, and tail tabby stripes.</td>
+                  </tr>
+                  <tr>
+                    <td><code>--textbox-bg</code></td>
+                    <td><code>#FFFDF9</code></td>
+                    <td>Rounded textarea container background fill.</td>
+                  </tr>
+                  <tr>
+                    <td><code>--shadow-color</code></td>
+                    <td><code>#C9C2FF</code></td>
+                    <td>Thick pastel offset shadow beneath the textbox.</td>
+                  </tr>
+                  <tr>
+                    <td><code>--speed-scale</code></td>
+                    <td><code>1</code></td>
+                    <td>Scales all CSS keyframe durations and JS state timers (<code>0.6</code>–<code>1.6</code>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>

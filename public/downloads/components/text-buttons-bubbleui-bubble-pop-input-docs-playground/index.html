@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bubble Pop Input — Animora Component</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./text-buttons-bubbleui-bubble-pop-input-docs-playground.css" />
+</head>
+<body>
+<!-- =========================================================
+       TOP STICKY NAVBAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Menu + Brand + Nav -->
+      <div class="flex items-center gap-6">
+        <button id="mobile-menu-btn" class="lg:hidden p-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+
+        <a href="#" class="flex items-center gap-2.5 group">
+          <span class="relative flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-tr from-pink-500 via-violet-500 to-cyan-400 shadow-md shadow-pink-500/20 logo-bubble">
+            <span class="w-2.5 h-2.5 rounded-full bg-white/85 -translate-x-0.5 -translate-y-0.5 blur-[0.3px]"></span>
+          </span>
+          <span class="font-bold tracking-tight text-base text-zinc-900 dark:text-white">BubbleUI</span>
+          <span class="text-[11px] font-mono font-medium px-1.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">v2.4</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-5 text-sm font-medium">
+          <a href="#installation" class="text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Docs</a>
+          <a href="#preview" class="text-zinc-900 dark:text-white font-semibold">Components</a>
+          <a href="#playground" class="text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Playground</a>
+          <a href="#variants" class="text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Showcase</a>
+        </nav>
+      </div>
+
+      <!-- Right: Search, Sound, Theme -->
+      <div class="flex items-center gap-2">
+        <button id="open-search-btn" class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"></path>
+          </svg>
+          <span class="hidden sm:inline">Search docs...</span>
+          <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded text-zinc-500 dark:text-zinc-400">⌘K</kbd>
+        </button>
+
+        <button id="nav-sound-btn" class="p-2 rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-700 transition-colors" title="Toggle Web Audio Sound FX" aria-label="Toggle Sound">
+          <svg id="nav-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+          </svg>
+          <svg id="nav-sound-off" class="w-4 h-4 hidden opacity-50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"></path>
+          </svg>
+        </button>
+
+        <button id="theme-toggle-btn" class="p-2 rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-700 transition-colors" title="Toggle Dark / Light Mode" aria-label="Toggle Theme">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="theme-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="theme-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3-COLUMN DOCUMENTATION SHELL
+  ========================================================== -->
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 flex items-start gap-8">
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="left-sidebar" class="hidden lg:block sticky top-14 w-60 shrink-0 h-[calc(100vh-3.5rem)] overflow-y-auto py-8 pr-4 border-r border-zinc-200/80 dark:border-zinc-800/80">
+      <div class="space-y-6 text-sm">
+        <div>
+          <h4 class="font-semibold text-zinc-900 dark:text-zinc-100 mb-2 px-2">Getting Started</h4>
+          <ul class="space-y-1">
+            <li><a href="#preview" class="block px-2 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">Introduction</a></li>
+            <li><a href="#installation" class="block px-2 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">Installation</a></li>
+            <li><a href="#props" class="block px-2 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">Particle Engine</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-zinc-900 dark:text-zinc-100 mb-2 px-2">Text & Input Effects</h4>
+          <ul class="space-y-1">
+            <li>
+              <button data-preset="bubbles" class="sidebar-preset-btn w-full text-left flex items-center justify-between px-2 py-1.5 rounded-md font-medium bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-500/20">
+                <span>Bubble Pop Input</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-pink-500"></span>
+              </button>
+            </li>
+            <li>
+              <button data-preset="fizz" class="sidebar-preset-btn w-full text-left flex items-center justify-between px-2 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+                <span>Fizz & Sparkle Box</span>
+              </button>
+            </li>
+            <li>
+              <button data-preset="confetti" class="sidebar-preset-btn w-full text-left flex items-center justify-between px-2 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+                <span>Prism Confetti Field</span>
+              </button>
+            </li>
+            <li>
+              <button data-preset="puffs" class="sidebar-preset-btn w-full text-left flex items-center justify-between px-2 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+                <span>Color Cloud Puffs</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-zinc-900 dark:text-zinc-100 mb-2 px-2">Examples</h4>
+          <ul class="space-y-1">
+            <li><a href="#variants" class="block px-2 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">Search Bar Variant</a></li>
+            <li><a href="#variants" class="block px-2 py-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">Chat Composer Variant</a></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE SIDEBAR DRAWER -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
+      <div class="fixed top-0 left-0 bottom-0 w-72 bg-white dark:bg-zinc-950 border-r border-zinc-200 dark:border-zinc-800 p-6 overflow-y-auto">
+        <div class="flex items-center justify-between mb-6">
+          <span class="font-bold text-base">BubbleUI Docs</span>
+          <button id="close-mobile-drawer" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <div class="space-y-4 text-sm">
+          <button data-preset="bubbles" class="mobile-preset-btn block w-full text-left px-3 py-2 rounded-lg bg-pink-500/10 text-pink-500 font-medium">Bubble Pop Input</button>
+          <button data-preset="fizz" class="mobile-preset-btn block w-full text-left px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900">Fizz & Sparkle Box</button>
+          <button data-preset="confetti" class="mobile-preset-btn block w-full text-left px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900">Prism Confetti Field</button>
+          <button data-preset="puffs" class="mobile-preset-btn block w-full text-left px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900">Color Cloud Puffs</button>
+          <hr class="border-zinc-200 dark:border-zinc-800" />
+          <a href="#installation" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900">Installation</a>
+          <a href="#usage" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900">Usage</a>
+          <a href="#variants" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900">Variants</a>
+          <a href="#props" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900">Props API</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         CENTER MAIN CONTENT COLUMN
+    ========================================================== -->
+    <main class="flex-1 min-w-0 max-w-[860px] mx-auto py-8 sm:py-10 space-y-12">
+
+      <!-- Breadcrumb + Header -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <span>Docs</span>
+          <span>/</span>
+          <span>Components</span>
+          <span>/</span>
+          <span class="text-zinc-900 dark:text-zinc-100">Bubble Pop Input</span>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white">Bubble Pop Input</h1>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-500/20">Interactive</span>
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">60fps Canvas</span>
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20">Web Audio</span>
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Zero Deps</span>
+            </div>
+          </div>
+          <p class="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+            A tactile, high-DPI canvas input component where colorful glossy bubbles, sparkles, confetti, or cloud puffs burst directly from each typed character and pop cleanly inside the container.
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PRIMARY PREVIEW / CODE CARD
+      ========================================================== -->
+      <section id="preview" class="scroll-mt-20 space-y-4">
+        <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden shadow-sm">
+          <!-- Card Top Tab Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50">
+            <div class="flex items-center gap-1 p-0.5 rounded-lg bg-zinc-200/70 dark:bg-zinc-800/80">
+              <button id="tab-preview-btn" class="px-3 py-1 rounded-md text-xs font-semibold bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white shadow-sm transition-all">Preview</button>
+              <button id="tab-code-btn" class="px-3 py-1 rounded-md text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all">Code</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="replay-demo-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                <svg class="w-3.5 h-3.5 text-pink-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                Replay Demo
+              </button>
+              <button id="clear-input-btn" class="px-2.5 py-1 rounded-md text-xs font-medium text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                Clear
+              </button>
+              <button id="card-sound-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                <span id="card-sound-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span id="card-sound-label">Sound ON</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PREVIEW TAB CONTENT: THE CONTAINED COMPONENT BOX -->
+          <div id="panel-preview" class="relative">
+            <div id="main-stage-box" class="relative h-[380px] w-full stage-dot-grid overflow-hidden flex items-center justify-center p-4 sm:p-8 select-none">
+              <!-- Subtle Ambient Glow Behind Input -->
+              <div class="pointer-events-none absolute w-72 h-72 rounded-full bg-pink-500/15 dark:bg-pink-500/10 blur-3xl -top-10 -left-10"></div>
+              <div class="pointer-events-none absolute w-72 h-72 rounded-full bg-cyan-500/15 dark:bg-cyan-500/10 blur-3xl -bottom-10 -right-10"></div>
+
+              <!-- Bounded High-DPI Particle Canvas (Overlay) -->
+              <canvas id="main-canvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
+
+              <!-- Centered Glassmorphic Typing Box -->
+              <div class="relative z-10 w-full max-w-[560px]">
+                <div class="bubble-input-shell p-4 sm:p-5">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">BubblePopInput</span>
+                    <span class="text-[11px] text-zinc-400 dark:text-zinc-500">Click bubbles to pop • Space = Hero</span>
+                  </div>
+                  <textarea
+                    id="main-textarea"
+                    rows="3"
+                    placeholder="Type something magical here..."
+                    class="w-full bg-transparent resize-none outline-none text-lg sm:text-xl font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 leading-relaxed"
+                    spellcheck="false"
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Corner Hint Pill -->
+              <div class="absolute bottom-3 left-3 z-30 pointer-events-none flex items-center gap-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400 bg-white/80 dark:bg-zinc-900/80 backdrop-blur px-2.5 py-1 rounded-full border border-zinc-200 dark:border-zinc-800">
+                <span>Active: <strong id="stat-active" class="text-zinc-900 dark:text-white">0</strong></span>
+                <span class="opacity-40">|</span>
+                <span>Popped: <strong id="stat-popped" class="text-pink-500">0</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CODE TAB CONTENT -->
+          <div id="panel-code" class="hidden relative bg-zinc-950 text-zinc-100">
+            <button data-copy-target="component-code-block" class="copy-btn absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
+              <span>Copy</span>
+            </button>
+            <pre id="component-code-block" class="p-5 text-xs sm:text-[13px] font-mono leading-relaxed overflow-x-auto max-h-[380px]"><code><span class="tok-kw">import</span> React, { useRef, useEffect } <span class="tok-kw">from</span> <span class="tok-str">'react'</span>;
+<span class="tok-kw">import</span> { useBubbleEngine } <span class="tok-kw">from</span> <span class="tok-str">'@bubble-ui/core'</span>;
+
+<span class="tok-kw">export interface</span> <span class="tok-fn">BubblePopInputProps</span> {
+  particleMode?: <span class="tok-str">'bubbles'</span> | <span class="tok-str">'fizz'</span> | <span class="tok-str">'confetti'</span> | <span class="tok-str">'puffs'</span>;
+  palette?: <span class="tok-str">'rainbow'</span> | <span class="tok-str">'neon'</span> | <span class="tok-str">'cotton'</span> | <span class="tok-str">'tropical'</span>;
+  burstCount?: <span class="tok-fn">number</span>;
+  soundEffects?: <span class="tok-fn">boolean</span>;
+  placeholder?: <span class="tok-fn">string</span>;
+}
+
+<span class="tok-kw">export function</span> <span class="tok-fn">BubblePopInput</span>({
+  particleMode = <span class="tok-str">'bubbles'</span>,
+  palette = <span class="tok-str">'rainbow'</span>,
+  burstCount = <span class="tok-num">4</span>,
+  soundEffects = <span class="tok-kw">true</span>,
+  placeholder = <span class="tok-str">'Type something magical...'</span>,
+}: <span class="tok-fn">BubblePopInputProps</span>) {
+  <span class="tok-kw">const</span> containerRef = <span class="tok-fn">useRef</span>&lt;<span class="tok-fn">HTMLDivElement</span>&gt;(<span class="tok-kw">null</span>);
+  <span class="tok-kw">const</span> canvasRef = <span class="tok-fn">useRef</span>&lt;<span class="tok-fn">HTMLCanvasElement</span>&gt;(<span class="tok-kw">null</span>);
+  <span class="tok-kw">const</span> { spawnAtCaret, popAtPoint } = <span class="tok-fn">useBubbleEngine</span>(canvasRef, {
+    particleMode, palette, burstCount, soundEffects
+  });
+
+  <span class="tok-kw">return</span> (
+    &lt;<span class="tok-tag">div</span> <span class="tok-attr">ref</span>={containerRef} <span class="tok-attr">className</span>=<span class="tok-str">"relative overflow-hidden rounded-2xl border p-6"</span>&gt;
+      &lt;<span class="tok-tag">canvas</span> <span class="tok-attr">ref</span>={canvasRef} <span class="tok-attr">className</span>=<span class="tok-str">"pointer-events-none absolute inset-0"</span> /&gt;
+      &lt;<span class="tok-tag">textarea</span>
+        <span class="tok-attr">placeholder</span>={placeholder}
+        <span class="tok-attr">onInput</span>={(e) =&gt; <span class="tok-fn">spawnAtCaret</span>(e.currentTarget)}
+        <span class="tok-attr">className</span>=<span class="tok-str">"relative z-10 w-full bg-transparent outline-none"</span>
+      /&gt;
+    &lt;/<span class="tok-tag">div</span>&gt;
+  );
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             COMPACT INTERACTIVE PLAYGROUND BAR
+        ========================================================== -->
+        <div id="playground" class="scroll-mt-20 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <!-- Particle Type Pills -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 mr-1">Mode:</span>
+              <button data-mode="bubbles" class="mode-pill px-3 py-1 rounded-full text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-sm transition-all">Bubbles</button>
+              <button data-mode="fizz" class="mode-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 hover:border-zinc-400 transition-all">Fizz & Sparkles</button>
+              <button data-mode="confetti" class="mode-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 hover:border-zinc-400 transition-all">Pop Confetti</button>
+              <button data-mode="puffs" class="mode-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 hover:border-zinc-400 transition-all">Color Puffs</button>
+            </div>
+
+            <!-- Palette Swatches -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 mr-1">Palette:</span>
+              <button data-palette="rainbow" class="palette-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-zinc-800 border-2 border-pink-500 text-zinc-900 dark:text-white transition-all">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-pink-500 via-yellow-400 to-cyan-400"></span>
+                Rainbow Pop
+              </button>
+              <button data-palette="neon" class="palette-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 transition-all">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-cyan-400 via-fuchsia-500 to-lime-400"></span>
+                Neon Cyber
+              </button>
+              <button data-palette="cotton" class="palette-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 transition-all">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-pink-300 via-purple-300 to-sky-300"></span>
+                Cotton Candy
+              </button>
+              <button data-palette="tropical" class="palette-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 transition-all">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-orange-400 via-rose-400 to-teal-400"></span>
+                Tropical Sunset
+              </button>
+            </div>
+          </div>
+
+          <!-- Sliders Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-zinc-200/70 dark:border-zinc-800">
+            <label class="flex flex-col gap-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium text-zinc-600 dark:text-zinc-400">Burst Count</span>
+                <span id="val-burst" class="font-mono font-semibold text-zinc-900 dark:text-white">4 / key</span>
+              </div>
+              <input id="slider-burst" type="range" min="1" max="8" value="4" class="doc-slider w-full" />
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium text-zinc-600 dark:text-zinc-400">Bubble Size</span>
+                <span id="val-size" class="font-mono font-semibold text-zinc-900 dark:text-white">Medium</span>
+              </div>
+              <input id="slider-size" type="range" min="0.7" max="1.5" step="0.1" value="1" class="doc-slider w-full" />
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium text-zinc-600 dark:text-zinc-400">Pop Speed</span>
+                <span id="val-speed" class="font-mono font-semibold text-zinc-900 dark:text-white">Normal</span>
+              </div>
+              <input id="slider-speed" type="range" min="0.6" max="1.6" step="0.1" value="1" class="doc-slider w-full" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           INSTALLATION SECTION
+      ========================================================== -->
+      <section id="installation" class="scroll-mt-20 space-y-4">
+        <h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white border-b border-zinc-200 dark:border-zinc-800 pb-2">Installation</h2>
+
+        <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950 text-zinc-100 overflow-hidden">
+          <div class="flex items-center justify-between px-3 py-2 border-b border-zinc-800 bg-zinc-900/70">
+            <div class="flex items-center gap-1 text-xs font-mono">
+              <button data-pm="npm" class="pm-tab px-2.5 py-1 rounded bg-zinc-800 text-white font-semibold">npm</button>
+              <button data-pm="pnpm" class="pm-tab px-2.5 py-1 rounded text-zinc-400 hover:text-white">pnpm</button>
+              <button data-pm="yarn" class="pm-tab px-2.5 py-1 rounded text-zinc-400 hover:text-white">yarn</button>
+              <button data-pm="bun" class="pm-tab px-2.5 py-1 rounded text-zinc-400 hover:text-white">bun</button>
+            </div>
+            <button data-copy-target="install-cmd-text" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs text-zinc-300 hover:bg-zinc-800 transition-colors">
+              <span>Copy</span>
+            </button>
+          </div>
+          <div class="p-4 font-mono text-xs sm:text-sm overflow-x-auto">
+            <code id="install-cmd-text"><span class="text-pink-400">npx</span> bubble-ui@latest add bubble-pop-input</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           USAGE SECTION
+      ========================================================== -->
+      <section id="usage" class="scroll-mt-20 space-y-4">
+        <h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white border-b border-zinc-200 dark:border-zinc-800 pb-2">Usage</h2>
+
+        <div class="relative rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950 text-zinc-100 overflow-hidden">
+          <button data-copy-target="usage-code-block" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-md text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition-colors">
+            <span>Copy</span>
+          </button>
+          <pre id="usage-code-block" class="p-4 sm:p-5 text-xs sm:text-sm font-mono leading-relaxed overflow-x-auto"><code><span class="tok-kw">import</span> { BubblePopInput } <span class="tok-kw">from</span> <span class="tok-str">"@/components/ui/bubble-pop-input"</span>
+
+<span class="tok-kw">export default function</span> <span class="tok-fn">Demo</span>() {
+  <span class="tok-kw">return</span> (
+    &lt;<span class="tok-tag">BubblePopInput</span>
+      <span class="tok-attr">particleMode</span>=<span class="tok-str">"bubbles"</span>
+      <span class="tok-attr">palette</span>=<span class="tok-str">"rainbow"</span>
+      <span class="tok-attr">burstCount</span>={<span class="tok-num">4</span>}
+      <span class="tok-attr">popOnClick</span>
+      <span class="tok-attr">soundEffects</span>
+      <span class="tok-attr">placeholder</span>=<span class="tok-str">"Type something colorful..."</span>
+    /&gt;
+  )
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           INTERACTIVE VARIANTS / MINI BOX EXAMPLES
+      ========================================================== -->
+      <section id="variants" class="scroll-mt-20 space-y-4">
+        <div class="border-b border-zinc-200 dark:border-zinc-800 pb-2">
+          <h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">Interactive Variants</h2>
+          <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Each box below runs its own isolated, bounded 60fps canvas instance. Try typing in either one!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Variant 1: Compact Search Input Box -->
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden flex flex-col">
+            <div class="px-4 py-2.5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 flex items-center justify-between">
+              <span class="text-xs font-semibold text-zinc-800 dark:text-zinc-200">Compact Search Bar</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-500">Neon Cyber</span>
+            </div>
+            <div id="search-stage-box" class="relative h-52 stage-dot-grid overflow-hidden flex items-center justify-center p-5">
+              <canvas id="search-canvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
+              <div class="relative z-10 w-full max-w-xs">
+                <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/90 dark:bg-zinc-900/90 border border-zinc-300 dark:border-zinc-700 focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-400/25 shadow-lg transition-all">
+                  <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"></path>
+                  </svg>
+                  <input
+                    id="search-variant-input"
+                    type="text"
+                    placeholder="Search components..."
+                    class="w-full bg-transparent outline-none text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Variant 2: Chat Message Composer Box -->
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden flex flex-col">
+            <div class="px-4 py-2.5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 flex items-center justify-between">
+              <span class="text-xs font-semibold text-zinc-800 dark:text-zinc-200">Chat Message Composer</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-400">Cotton Candy</span>
+            </div>
+            <div id="chat-stage-box" class="relative h-52 stage-dot-grid overflow-hidden flex flex-col justify-end p-4">
+              <canvas id="chat-canvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
+              <div id="chat-toast" class="relative z-10 mb-3 self-end px-3 py-1.5 rounded-2xl rounded-br-sm bg-gradient-to-r from-pink-500 to-violet-500 text-white text-xs font-medium shadow-md opacity-0 translate-y-2 transition-all duration-300">
+                Message sent! ✨
+              </div>
+              <form id="chat-variant-form" class="relative z-10 flex items-center gap-2 p-1.5 pl-3.5 rounded-2xl bg-white/90 dark:bg-zinc-900/90 border border-zinc-300 dark:border-zinc-700 focus-within:border-pink-400 focus-within:ring-2 focus-within:ring-pink-400/20 shadow-lg transition-all">
+                <input
+                  id="chat-variant-input"
+                  type="text"
+                  placeholder="Say hello & hit Send..."
+                  class="flex-1 bg-transparent outline-none text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400"
+                  autocomplete="off"
+                />
+                <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-violet-500 hover:opacity-90 text-white text-xs font-semibold shadow-sm transition-opacity">
+                  Send
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PROPS / API REFERENCE TABLE
+      ========================================================== -->
+      <section id="props" class="scroll-mt-20 space-y-4 pb-16">
+        <h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white border-b border-zinc-200 dark:border-zinc-800 pb-2">Props API</h2>
+
+        <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-zinc-50 dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800 text-xs uppercase font-semibold text-zinc-500 dark:text-zinc-400">
+                <tr>
+                  <th class="px-4 py-3">Prop</th>
+                  <th class="px-4 py-3">Type</th>
+                  <th class="px-4 py-3">Default</th>
+                  <th class="px-4 py-3">Description</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-950 text-xs sm:text-sm">
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-pink-600 dark:text-pink-400">particleMode</td>
+                  <td class="px-4 py-3 font-mono text-zinc-600 dark:text-zinc-400">'bubbles' | 'fizz' | 'confetti' | 'puffs'</td>
+                  <td class="px-4 py-3 font-mono text-zinc-500">'bubbles'</td>
+                  <td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">Selects the particle renderer and pop burst style.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-pink-600 dark:text-pink-400">palette</td>
+                  <td class="px-4 py-3 font-mono text-zinc-600 dark:text-zinc-400">'rainbow' | 'neon' | 'cotton' | 'tropical'</td>
+                  <td class="px-4 py-3 font-mono text-zinc-500">'rainbow'</td>
+                  <td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">Color palette applied to bubbles, rims, and pop droplets.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-pink-600 dark:text-pink-400">burstCount</td>
+                  <td class="px-4 py-3 font-mono text-zinc-600 dark:text-zinc-400">number</td>
+                  <td class="px-4 py-3 font-mono text-zinc-500">4</td>
+                  <td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">Number of particles spawned at the caret per keystroke (1–8).</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-pink-600 dark:text-pink-400">minRadius</td>
+                  <td class="px-4 py-3 font-mono text-zinc-600 dark:text-zinc-400">number</td>
+                  <td class="px-4 py-3 font-mono text-zinc-500">8</td>
+                  <td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">Minimum particle radius in CSS pixels.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-pink-600 dark:text-pink-400">maxRadius</td>
+                  <td class="px-4 py-3 font-mono text-zinc-600 dark:text-zinc-400">number</td>
+                  <td class="px-4 py-3 font-mono text-zinc-500">20</td>
+                  <td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">Maximum particle radius before hero-bubble scaling.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-pink-600 dark:text-pink-400">popOnClick</td>
+                  <td class="px-4 py-3 font-mono text-zinc-600 dark:text-zinc-400">boolean</td>
+                  <td class="px-4 py-3 font-mono text-zinc-500">true</td>
+                  <td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">Allows clicking floating bubbles inside the container to pop them.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-pink-600 dark:text-pink-400">soundEffects</td>
+                  <td class="px-4 py-3 font-mono text-zinc-600 dark:text-zinc-400">boolean</td>
+                  <td class="px-4 py-3 font-mono text-zinc-500">true</td>
+                  <td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">Enables synthesized Web Audio bloop and pop sound effects.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-pink-600 dark:text-pink-400">maxParticles</td>
+                  <td class="px-4 py-3 font-mono text-zinc-600 dark:text-zinc-400">number</td>
+                  <td class="px-4 py-3 font-mono text-zinc-500">120</td>
+                  <td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">Performance cap for simultaneous active particles per canvas.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-pink-600 dark:text-pink-400">placeholder</td>
+                  <td class="px-4 py-3 font-mono text-zinc-600 dark:text-zinc-400">string</td>
+                  <td class="px-4 py-3 font-mono text-zinc-500">""</td>
+                  <td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">Placeholder text displayed inside the input field.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-pink-600 dark:text-pink-400">className</td>
+                  <td class="px-4 py-3 font-mono text-zinc-600 dark:text-zinc-400">string</td>
+                  <td class="px-4 py-3 font-mono text-zinc-500">undefined</td>
+                  <td class="px-4 py-3 text-zinc-600 dark:text-zinc-400">Additional Tailwind or custom CSS classes for the outer box.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         RIGHT STICKY SIDEBAR ("ON THIS PAGE")
+    ========================================================== -->
+    <aside class="hidden xl:block sticky top-14 w-52 shrink-0 py-10 pl-4">
+      <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-3">On This Page</h4>
+      <ul id="toc-list" class="space-y-2 text-xs font-medium border-l border-zinc-200 dark:border-zinc-800">
+        <li><a href="#preview" class="toc-link block pl-3 -ml-px border-l-2 border-pink-500 text-pink-600 dark:text-pink-400">Preview</a></li>
+        <li><a href="#playground" class="toc-link block pl-3 -ml-px border-l-2 border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Playground</a></li>
+        <li><a href="#installation" class="toc-link block pl-3 -ml-px border-l-2 border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Installation</a></li>
+        <li><a href="#usage" class="toc-link block pl-3 -ml-px border-l-2 border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Usage</a></li>
+        <li><a href="#variants" class="toc-link block pl-3 -ml-px border-l-2 border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Variants</a></li>
+        <li><a href="#props" class="toc-link block pl-3 -ml-px border-l-2 border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Props</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       QUICK-JUMP SEARCH MODAL (⌘K)
+  ========================================================== -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-24 px-4">
+    <div id="search-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-2.5 px-4 py-3 border-b border-zinc-200 dark:border-zinc-800">
+        <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"></path></svg>
+        <input id="modal-search-input" type="text" placeholder="Jump to section or preset..." class="flex-1 bg-transparent outline-none text-sm text-zinc-900 dark:text-white" />
+        <kbd class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500">ESC</kbd>
+      </div>
+      <div id="modal-search-results" class="p-2 max-h-64 overflow-y-auto text-sm space-y-1">
+        <button data-jump="#preview" class="search-item w-full text-left px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900 flex justify-between"><span>Bubble Pop Input Preview</span><span class="text-xs text-zinc-400">Section</span></button>
+        <button data-jump="#playground" class="search-item w-full text-left px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900 flex justify-between"><span>Interactive Playground Controls</span><span class="text-xs text-zinc-400">Section</span></button>
+        <button data-jump="#installation" class="search-item w-full text-left px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900 flex justify-between"><span>Installation CLI</span><span class="text-xs text-zinc-400">Docs</span></button>
+        <button data-jump="#variants" class="search-item w-full text-left px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900 flex justify-between"><span>Search Bar & Chat Variants</span><span class="text-xs text-zinc-400">Examples</span></button>
+        <button data-jump="#props" class="search-item w-full text-left px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900 flex justify-between"><span>Props API Reference</span><span class="text-xs text-zinc-400">API</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APPLICATION SCRIPT
+  ========================================================== -->
+<script src="./text-buttons-bubbleui-bubble-pop-input-docs-playground.js" defer></script>
+</body>
+</html>

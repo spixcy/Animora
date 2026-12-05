@@ -1,0 +1,1439 @@
+/* =========================================================================
+       DESIGN TOKENS & 2.5D VOLUMETRIC PALETTE (Zero External Dependencies)
+       ========================================================================= */
+    :root {
+      --bg-page: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-soft: #FDFBF8;
+      --border-subtle: #EAE2F0;
+      --border-strong: #3B2846;
+      --ink-primary: #3B2846;
+      --ink-secondary: #6C5A78;
+      --ink-muted: #9687A3;
+      --lavender: #C9C2FF;
+      --lavender-soft: #F2EFFF;
+      --blush: #F8BBD0;
+      --blush-soft: #FDECF2;
+
+      /* Dynamic 2.5D Kitten Shading Tokens */
+      --fur-light: #FFD096;
+      --fur-main: #F5A352;
+      --fur-shadow: #D87A2E;
+      --stripe-color: #B85B1C;
+      --belly-light: #FFF9F0;
+      --belly-shadow: #F3E2C7;
+      --cat-outline: #4A2E20;
+
+      /* Textbox & Motion Tokens */
+      --textbox-bg: #FFFDF9;
+      --shadow-color: #C9C2FF;
+      --speed-scale: 1;
+      --scribble-speed: 0.26s;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px 56px;
+      font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Quicksand', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      background-image: radial-gradient(#E4D9EC 1.35px, transparent 1.35px);
+      background-size: 22px 22px;
+      color: var(--ink-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    code, pre, .font-mono {
+      font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =========================================================================
+       MARKETPLACE LAYOUT & HEADER CONTROLS
+       ========================================================================= */
+    .page-shell {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 530px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: clamp(1.45rem, 3vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .brand-subtitle {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    /* Live State Pill */
+    .state-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid #D8E6FF;
+      background: #EFF5FF;
+      color: #26489A;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+
+    .state-pill.is-waking {
+      background: #FEF9D7;
+      border-color: #F6DE7A;
+      color: #8A520B;
+    }
+
+    .state-pill.is-writing {
+      background: #EAFBF2;
+      border-color: #9FE3BF;
+      color: #0F6544;
+    }
+
+    .state-pill.is-falling-asleep {
+      background: #FDEBF2;
+      border-color: #F5BDD2;
+      color: #9A2256;
+    }
+
+    .state-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: currentColor;
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(0.72); opacity: 0.45; }
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Rounded Pill Buttons */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #DDD2EA;
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  border-color 0.18s ease,
+                  box-shadow 0.18s ease,
+                  background-color 0.18s ease,
+                  color 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 3px 0 0 var(--lavender);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 0 var(--lavender);
+    }
+
+    .pill-btn-primary {
+      background: var(--border-strong);
+      border-color: var(--border-strong);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 0 var(--lavender);
+    }
+
+    .pill-btn-primary:hover {
+      background: #523861;
+      border-color: #523861;
+      box-shadow: 0 4px 0 0 var(--lavender);
+    }
+
+    .pill-btn.is-copied {
+      background: #ECFDF5 !important;
+      border-color: #10B981 !important;
+      color: #047857 !important;
+      box-shadow: 0 3px 0 0 #A7F3D0 !important;
+    }
+
+    .pill-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       PLAYGROUND CARD & 4-TAB BAR
+       ========================================================================= */
+    .playground-card {
+      background: var(--surface);
+      border: 2px solid var(--border-subtle);
+      border-radius: 26px;
+      box-shadow: 0 2px 4px rgba(59, 40, 70, 0.04), 0 20px 42px -20px rgba(59, 40, 70, 0.13);
+      overflow: hidden;
+    }
+
+    .tabs-bar {
+      padding: 14px 20px;
+      border-bottom: 1.5px solid #F0EAF6;
+      background: #FFFFFF;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .segmented-tabs {
+      display: inline-grid;
+      grid-template-columns: repeat(4, auto);
+      gap: 4px;
+      padding: 4px;
+      background: #F4EFFA;
+      border: 1.5px solid #E7DFF3;
+      border-radius: 15px;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .tab-btn:hover:not(.active) {
+      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      box-shadow: 0 2px 6px rgba(59, 40, 70, 0.09), 0 0 0 1px rgba(59, 40, 70, 0.05);
+    }
+
+    .badge-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--fur-main);
+      box-shadow: 0 0 0 3px var(--blush-soft);
+    }
+
+    .tab-panel {
+      animation: panelReveal 0.22s ease-out;
+    }
+
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       TAB 1: PREVIEW STAGE & FLOATING DECORATIONS
+       ========================================================================= */
+    .preview-stage {
+      position: relative;
+      padding: 215px 24px 52px;
+      background-color: #FCF8F2;
+      background-image: radial-gradient(#E6DDF0 1.35px, transparent 1.35px);
+      background-size: 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .deco-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .deco-float {
+      position: absolute;
+      opacity: 0.78;
+      animation: gentleFloat 5.8s ease-in-out infinite;
+    }
+
+    .deco-1 { top: 26px; left: 9%; animation-delay: 0s; }
+    .deco-2 { top: 44px; right: 11%; animation-delay: 1.3s; }
+    .deco-3 { top: 142px; left: 6%; animation-delay: 2.2s; }
+    .deco-4 { top: 128px; right: 7%; animation-delay: 0.7s; }
+    .deco-5 { bottom: 34px; left: 11%; animation-delay: 1.9s; }
+    .deco-6 { bottom: 38px; right: 12%; animation-delay: 2.9s; }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%      { transform: translateY(-8px) rotate(6deg); }
+    }
+
+    .preview-hint-bar {
+      padding: 12px 20px;
+      border-top: 1.5px solid #F0EAF6;
+      background: #FFFFFF;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .preview-hint-bar strong {
+      color: var(--ink-primary);
+    }
+
+    /* =========================================================================
+       CAT TYPING WIDGET (TEXTBOX + 2.5D INLINE SVG KITTEN)
+       ========================================================================= */
+    .cat-widget {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      z-index: 2;
+    }
+
+    /* Positioned so SVG y=188 sits flush with the top border of the textarea */
+    .cat-stage {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% - 32px);
+      transform: translateX(-50%);
+      width: 280px;
+      max-width: 82vw;
+      pointer-events: none;
+      user-select: none;
+      z-index: 5;
+    }
+
+    .cat-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .cat-textbox-shell {
+      position: relative;
+      background: var(--textbox-bg);
+      border: 2.5px solid var(--border-strong);
+      border-radius: 24px;
+      box-shadow: 0 8px 0 0 var(--shadow-color), 0 18px 34px -14px rgba(59, 40, 70, 0.16);
+      padding: 18px 18px 12px;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.2s ease;
+    }
+
+    .cat-textbox-shell:hover {
+      transform: translateY(-1px);
+    }
+
+    .cat-textbox-shell:focus-within {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 0 0 var(--shadow-color), 0 22px 38px -12px rgba(96, 68, 146, 0.22);
+    }
+
+    .cat-textarea {
+      width: 100%;
+      min-height: 104px;
+      border: 0;
+      outline: none;
+      resize: none;
+      background: transparent;
+      font-size: 15.5px;
+      line-height: 1.6;
+      font-weight: 500;
+      color: var(--ink-primary);
+      padding: 4px 6px;
+    }
+
+    .cat-textarea::placeholder {
+      color: #9A8BA8;
+    }
+
+    .textbox-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 6px 0;
+      margin-top: 6px;
+      border-top: 1px dashed rgba(59, 40, 70, 0.12);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       LOCKED HIERARCHICAL SVG RIG (viewBox="0 0 320 225")
+       NOTE: Zero SVG transform="" attributes on CSS-animated elements!
+       ========================================================================= */
+    .cat-svg g,
+    .cat-svg ellipse {
+      transform-box: view-box;
+    }
+
+    #cat-shadow {
+      transform-origin: 160px 188px;
+      transition: transform 0.26s ease, opacity 0.26s ease;
+    }
+
+    #cat-root {
+      transform-origin: 160px 188px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+    }
+
+    #cat-tail {
+      transform-origin: 198px 168px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #cat-hind-paws {
+      transform-origin: 160px 182px;
+      transition: opacity 0.12s ease, transform 0.24s ease;
+    }
+
+    #cat-torso {
+      transform-origin: 160px 178px;
+      transition: transform 0.28s ease;
+    }
+
+    #cat-head-rig {
+      transform-origin: 160px 128px;
+      transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #cat-ear-left {
+      transform-origin: 122px 80px;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #cat-ear-right {
+      transform-origin: 198px 80px;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* UNIFIED LOCKED PAW + PENCIL RIG */
+    #cat-writing-paw-rig {
+      transform-origin: 126px 172px;
+      transition: opacity 0.12s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+    }
+
+    #cat-paw-right {
+      transform-origin: 193px 179px;
+      transition: opacity 0.12s ease, transform 0.24s ease;
+    }
+
+    #cat-jump-paws {
+      transform-origin: 160px 150px;
+      transition: opacity 0.12s ease, transform 0.22s ease;
+    }
+
+    #cat-pencil,
+    #paper-resting-pencil {
+      transition: opacity 0.14s ease;
+    }
+
+    #sleep-bubble {
+      transform-origin: 165px 115px;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    #cat-eyes-awake {
+      transform-origin: 160px 107px;
+    }
+
+    #cat-mouth-yawn {
+      transform-origin: 160px 123px;
+    }
+
+    #cat-eyes-sleeping,
+    #cat-eyes-surprised,
+    #cat-eyes-awake,
+    #cat-eyes-sleepy,
+    #cat-mouth-sleeping,
+    #cat-mouth-surprised,
+    #cat-mouth-awake,
+    #cat-mouth-yawn {
+      transition: opacity 0.14s ease;
+    }
+
+    .paper-ink {
+      stroke-dasharray: 56;
+      stroke-dashoffset: 56;
+      transition: stroke-dashoffset 0.18s ease-out;
+    }
+
+    /* =========================================================================
+       STATE 1 — IDLE / SLEEPING (.state-sleeping)
+       ========================================================================= */
+    .cat-svg.state-sleeping #cat-root {
+      animation: catBreathe calc(3.2s / var(--speed-scale)) ease-in-out infinite;
+    }
+
+    .cat-svg.state-sleeping #cat-head-rig {
+      animation: catSleepTilt calc(6.4s / var(--speed-scale)) ease-in-out infinite;
+    }
+
+    .cat-svg.state-sleeping #cat-ear-left {
+      transform: rotate(-6deg) translateY(1.5px);
+    }
+
+    .cat-svg.state-sleeping #cat-ear-right {
+      transform: rotate(6deg) translateY(1.5px);
+    }
+
+    .cat-svg.state-sleeping #cat-tail {
+      animation: catTailTwitch calc(4.8s / var(--speed-scale)) ease-in-out infinite;
+    }
+
+    .cat-svg.state-sleeping #sleep-bubble {
+      opacity: 1;
+      animation: bubbleInflate calc(3.2s / var(--speed-scale)) ease-in-out infinite;
+    }
+
+    .cat-svg.state-sleeping #zzz-group {
+      opacity: 1;
+    }
+
+    .cat-svg.state-sleeping #zzz-1 { animation: zzzFloat calc(2.9s / var(--speed-scale)) ease-out infinite 0s; }
+    .cat-svg.state-sleeping #zzz-2 { animation: zzzFloat calc(2.9s / var(--speed-scale)) ease-out infinite calc(0.95s / var(--speed-scale)); }
+    .cat-svg.state-sleeping #zzz-3 { animation: zzzFloat calc(2.9s / var(--speed-scale)) ease-out infinite calc(1.9s / var(--speed-scale)); }
+
+    .cat-svg.state-sleeping #cat-writing-paw-rig {
+      opacity: 1;
+      transform: translate(0px, 4px) rotate(3deg);
+    }
+
+    .cat-svg.state-sleeping #cat-paw-right {
+      opacity: 1;
+    }
+
+    .cat-svg.state-sleeping #paper-resting-pencil,
+    .cat-svg.state-sleeping #cat-eyes-sleeping,
+    .cat-svg.state-sleeping #cat-mouth-sleeping {
+      opacity: 1;
+    }
+
+    .cat-svg.state-sleeping #cat-pencil,
+    .cat-svg.state-sleeping #cat-jump-paws,
+    .cat-svg.state-sleeping #cat-hind-paws,
+    .cat-svg.state-sleeping #cat-eyes-awake,
+    .cat-svg.state-sleeping #cat-eyes-surprised,
+    .cat-svg.state-sleeping #cat-eyes-sleepy,
+    .cat-svg.state-sleeping #cat-mouth-awake,
+    .cat-svg.state-sleeping #cat-mouth-surprised,
+    .cat-svg.state-sleeping #cat-mouth-yawn,
+    .cat-svg.state-sleeping #wake-motion-lines,
+    .cat-svg.state-sleeping #scribble-fx {
+      opacity: 0;
+    }
+
+    /* =========================================================================
+       STATE 2 — WAKING UP / JUMPING (.state-waking)
+       ========================================================================= */
+    .cat-svg.state-waking #cat-root {
+      animation: catJumpArc calc(0.52s / var(--speed-scale)) linear forwards;
+    }
+
+    .cat-svg.state-waking #cat-shadow {
+      animation: shadowJump calc(0.52s / var(--speed-scale)) linear forwards;
+    }
+
+    .cat-svg.state-waking #cat-ear-left {
+      transform: rotate(11deg) translateY(-4px);
+    }
+
+    .cat-svg.state-waking #cat-ear-right {
+      transform: rotate(-11deg) translateY(-4px);
+    }
+
+    .cat-svg.state-waking #cat-tail {
+      animation: tailJumpUp calc(0.52s / var(--speed-scale)) ease-out forwards;
+    }
+
+    .cat-svg.state-waking #cat-jump-paws {
+      opacity: 1;
+      animation: jumpPawsCheer calc(0.52s / var(--speed-scale)) ease-out forwards;
+    }
+
+    .cat-svg.state-waking #cat-hind-paws {
+      opacity: 1;
+      animation: hindPawsDangle calc(0.52s / var(--speed-scale)) ease-out forwards;
+    }
+
+    .cat-svg.state-waking #wake-motion-lines {
+      opacity: 1;
+      animation: wakeLinesBurst calc(0.5s / var(--speed-scale)) ease-out forwards;
+    }
+
+    .cat-svg.state-waking #paper-resting-pencil,
+    .cat-svg.state-waking #cat-eyes-surprised,
+    .cat-svg.state-waking #cat-mouth-surprised {
+      opacity: 1;
+    }
+
+    /* Hide sitting paws & gripped pencil during jump so nothing floats in mid-air */
+    .cat-svg.state-waking #cat-writing-paw-rig,
+    .cat-svg.state-waking #cat-paw-right,
+    .cat-svg.state-waking #cat-pencil,
+    .cat-svg.state-waking #cat-eyes-sleeping,
+    .cat-svg.state-waking #cat-eyes-awake,
+    .cat-svg.state-waking #cat-eyes-sleepy,
+    .cat-svg.state-waking #cat-mouth-sleeping,
+    .cat-svg.state-waking #cat-mouth-awake,
+    .cat-svg.state-waking #cat-mouth-yawn,
+    .cat-svg.state-waking #sleep-bubble,
+    .cat-svg.state-waking #zzz-group,
+    .cat-svg.state-waking #scribble-fx {
+      opacity: 0;
+    }
+
+    /* =========================================================================
+       STATE 3 — WRITING / TYPING (.state-writing)
+       ========================================================================= */
+    .cat-svg.state-writing #cat-head-rig {
+      animation: headWriteBob calc(var(--scribble-speed) * 1.9 / var(--speed-scale)) ease-in-out infinite;
+    }
+
+    .cat-svg.state-writing #cat-torso {
+      animation: torsoWriteBob calc(var(--scribble-speed) * 1.9 / var(--speed-scale)) ease-in-out infinite;
+    }
+
+    .cat-svg.state-writing #cat-ear-left {
+      transform: rotate(3.5deg) translateY(-1px);
+    }
+
+    .cat-svg.state-writing #cat-ear-right {
+      transform: rotate(-3.5deg) translateY(-1px);
+    }
+
+    .cat-svg.state-writing #cat-tail {
+      animation: tailWriteSway calc(1.35s / var(--speed-scale)) ease-in-out infinite;
+    }
+
+    .cat-svg.state-writing #cat-writing-paw-rig {
+      opacity: 1;
+      animation: pawPencilScribble calc(var(--scribble-speed) / var(--speed-scale)) ease-in-out infinite;
+    }
+
+    .cat-svg.state-writing #cat-paw-right {
+      opacity: 1;
+      transform: translate(-1px, 1px) rotate(-2deg);
+    }
+
+    .cat-svg.state-writing #cat-pencil,
+    .cat-svg.state-writing #cat-eyes-awake,
+    .cat-svg.state-writing #cat-mouth-awake {
+      opacity: 1;
+    }
+
+    .cat-svg.state-writing #scribble-fx {
+      opacity: 1;
+      animation: scribbleFxPulse calc(var(--scribble-speed) / var(--speed-scale)) ease-in-out infinite;
+    }
+
+    .cat-svg.state-writing #paper-resting-pencil,
+    .cat-svg.state-writing #cat-jump-paws,
+    .cat-svg.state-writing #cat-hind-paws,
+    .cat-svg.state-writing #cat-eyes-sleeping,
+    .cat-svg.state-writing #cat-eyes-surprised,
+    .cat-svg.state-writing #cat-eyes-sleepy,
+    .cat-svg.state-writing #cat-mouth-sleeping,
+    .cat-svg.state-writing #cat-mouth-surprised,
+    .cat-svg.state-writing #cat-mouth-yawn,
+    .cat-svg.state-writing #sleep-bubble,
+    .cat-svg.state-writing #zzz-group,
+    .cat-svg.state-writing #wake-motion-lines {
+      opacity: 0;
+    }
+
+    .cat-svg.state-writing.is-key-pulse #cat-root {
+      transform: translateY(1.4px) scaleX(1.012) scaleY(0.99);
+    }
+
+    .cat-svg.is-blinking #cat-eyes-awake {
+      transform: scaleY(0.1);
+      transition: transform 0.08s ease-in-out;
+    }
+
+    /* =========================================================================
+       STATE 4 — FALLING ASLEEP (.state-falling-asleep)
+       ========================================================================= */
+    .cat-svg.state-falling-asleep #cat-head-rig {
+      animation: headYawnDrop calc(1.3s / var(--speed-scale)) ease-in-out forwards;
+    }
+
+    .cat-svg.state-falling-asleep #cat-torso {
+      animation: torsoYawnStretch calc(1.3s / var(--speed-scale)) ease-in-out forwards;
+    }
+
+    .cat-svg.state-falling-asleep #cat-ear-left {
+      transform: rotate(-5deg) translateY(2px);
+    }
+
+    .cat-svg.state-falling-asleep #cat-ear-right {
+      transform: rotate(5deg) translateY(2px);
+    }
+
+    .cat-svg.state-falling-asleep #cat-tail {
+      transform: rotate(-6deg);
+    }
+
+    .cat-svg.state-falling-asleep #cat-writing-paw-rig {
+      opacity: 1;
+      transform: translate(2px, 4px) rotate(3deg);
+    }
+
+    .cat-svg.state-falling-asleep #cat-paw-right {
+      opacity: 1;
+    }
+
+    .cat-svg.state-falling-asleep #cat-pencil,
+    .cat-svg.state-falling-asleep #cat-eyes-sleepy,
+    .cat-svg.state-falling-asleep #cat-mouth-yawn {
+      opacity: 1;
+    }
+
+    .cat-svg.state-falling-asleep #cat-mouth-yawn {
+      animation: yawnMouthAnim calc(1.3s / var(--speed-scale)) ease-in-out forwards;
+    }
+
+    .cat-svg.state-falling-asleep #paper-resting-pencil,
+    .cat-svg.state-falling-asleep #cat-jump-paws,
+    .cat-svg.state-falling-asleep #cat-hind-paws,
+    .cat-svg.state-falling-asleep #cat-eyes-sleeping,
+    .cat-svg.state-falling-asleep #cat-eyes-surprised,
+    .cat-svg.state-falling-asleep #cat-eyes-awake,
+    .cat-svg.state-falling-asleep #cat-mouth-sleeping,
+    .cat-svg.state-falling-asleep #cat-mouth-surprised,
+    .cat-svg.state-falling-asleep #cat-mouth-awake,
+    .cat-svg.state-falling-asleep #sleep-bubble,
+    .cat-svg.state-falling-asleep #zzz-group,
+    .cat-svg.state-falling-asleep #wake-motion-lines,
+    .cat-svg.state-falling-asleep #scribble-fx {
+      opacity: 0;
+    }
+
+    /* =========================================================================
+       KEYFRAME ANIMATIONS
+       ========================================================================= */
+    @keyframes catBreathe {
+      0%, 100% { transform: scaleX(1) scaleY(1) translateY(0px); }
+      50%      { transform: scaleX(1.026) scaleY(0.97) translateY(2px); }
+    }
+
+    @keyframes catSleepTilt {
+      0%, 100% { transform: translateY(3px) rotate(-1.4deg); }
+      40%      { transform: translateY(5px) rotate(2.2deg); }
+      74%      { transform: translateY(4px) rotate(-2.4deg); }
+    }
+
+    @keyframes catTailTwitch {
+      0%, 74%, 100% { transform: rotate(0deg); }
+      81%           { transform: rotate(13deg); }
+      88%           { transform: rotate(-4deg); }
+      94%           { transform: rotate(6deg); }
+    }
+
+    @keyframes bubbleInflate {
+      0%, 100% { transform: scale(0.42) rotate(-4deg); opacity: 0.74; }
+      50%      { transform: scale(1.08) rotate(3deg); opacity: 0.96; }
+      58%      { transform: scale(1.13) rotate(4deg); opacity: 0.98; }
+    }
+
+    @keyframes zzzFloat {
+      0%   { opacity: 0; transform: translate(0px, 8px) scale(0.58) rotate(-8deg); }
+      25%  { opacity: 0.92; }
+      75%  { opacity: 0.78; }
+      100% { opacity: 0; transform: translate(18px, -30px) scale(1.16) rotate(10deg); }
+    }
+
+    /* State 2: Crisp 520ms Squash-and-Stretch Jump */
+    @keyframes catJumpArc {
+      0% {
+        transform: translateY(4px) scaleX(1.13) scaleY(0.85);
+        animation-timing-function: cubic-bezier(0.2, 0.85, 0.35, 1);
+      }
+      18% {
+        transform: translateY(-16px) scaleX(0.89) scaleY(1.13) rotate(-1.2deg);
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      45% {
+        transform: translateY(-40px) scaleX(0.96) scaleY(1.04) rotate(-2deg);
+        animation-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+      }
+      74% {
+        transform: translateY(-6px) scaleX(0.91) scaleY(1.09) rotate(1deg);
+        animation-timing-function: ease-out;
+      }
+      88% {
+        transform: translateY(5.5px) scaleX(1.14) scaleY(0.84) rotate(0deg);
+        animation-timing-function: ease-in-out;
+      }
+      100% {
+        transform: translateY(0px) scaleX(1) scaleY(1) rotate(0deg);
+      }
+    }
+
+    @keyframes shadowJump {
+      0%   { transform: scale(1.12); opacity: 0.95; }
+      45%  { transform: scale(0.52); opacity: 0.34; }
+      88%  { transform: scale(1.14); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.9; }
+    }
+
+    @keyframes tailJumpUp {
+      0%   { transform: rotate(-6deg); }
+      40%  { transform: rotate(28deg); }
+      78%  { transform: rotate(14deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes jumpPawsCheer {
+      0%   { transform: translateY(10px) scale(0.92); }
+      30%  { transform: translateY(-4px) scale(1.04); }
+      70%  { transform: translateY(-2px) scale(1.02); }
+      100% { transform: translateY(8px) scale(0.95); }
+    }
+
+    @keyframes hindPawsDangle {
+      0%   { transform: translateY(-4px) scaleY(0.85); }
+      38%  { transform: translateY(7px) scaleY(1.08); }
+      78%  { transform: translateY(3px) scaleY(1.0); }
+      100% { transform: translateY(-2px) scaleY(0.9); }
+    }
+
+    @keyframes wakeLinesBurst {
+      0%   { opacity: 0; transform: scale(0.65); }
+      22%  { opacity: 1; transform: scale(1.05); }
+      76%  { opacity: 0.9; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.1) translateY(-4px); }
+    }
+
+    /* State 3: Locked Paw + Pencil Scribble Across Paper Ink Lines */
+    @keyframes pawPencilScribble {
+      0%   { transform: translate(0px, 0px) rotate(-4deg); }
+      25%  { transform: translate(10px, -2px) rotate(5deg); }
+      50%  { transform: translate(5px, 3px) rotate(-5deg); }
+      75%  { transform: translate(14px, 1px) rotate(6deg); }
+      100% { transform: translate(0px, 0px) rotate(-4deg); }
+    }
+
+    @keyframes headWriteBob {
+      0%, 100% { transform: translateY(1px) rotate(-1.2deg); }
+      50%      { transform: translateY(3.2px) rotate(1.4deg); }
+    }
+
+    @keyframes torsoWriteBob {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50%      { transform: translateY(1.4px) scaleY(0.988); }
+    }
+
+    @keyframes tailWriteSway {
+      0%, 100% { transform: rotate(-6deg); }
+      50%      { transform: rotate(14deg); }
+    }
+
+    @keyframes scribbleFxPulse {
+      0%, 100% { opacity: 0.35; transform: translateX(0px); }
+      50%      { opacity: 0.95; transform: translateX(-2px); }
+    }
+
+    /* State 4: Falling Asleep & Yawn */
+    @keyframes headYawnDrop {
+      0%   { transform: translateY(1px) rotate(0deg); }
+      32%  { transform: translateY(-4px) rotate(-3deg); }
+      62%  { transform: translateY(-1px) rotate(-1deg); }
+      100% { transform: translateY(4.5px) rotate(-1.4deg); }
+    }
+
+    @keyframes torsoYawnStretch {
+      0%   { transform: scale(1, 1); }
+      34%  { transform: scale(0.97, 1.04); }
+      70%  { transform: scale(1.02, 0.98); }
+      100% { transform: scale(1.02, 0.97) translateY(1.5px); }
+    }
+
+    @keyframes yawnMouthAnim {
+      0%   { transform: scale(0.3); opacity: 0.4; }
+      32%  { transform: scale(1.12); opacity: 1; }
+      65%  { transform: scale(1.0); opacity: 1; }
+      100% { transform: scale(0.25); opacity: 0.2; }
+    }
+
+    /* =========================================================================
+       TAB 2: CUSTOMIZE PANEL
+       ========================================================================= */
+    .panel-pad {
+      padding: 24px;
+    }
+
+    .customize-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 18px;
+    }
+
+    .control-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .control-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .control-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .control-value {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: #FFFFFF;
+      border: 1px solid #E5DDF0;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .color-picker-wrap {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid var(--border-strong);
+      overflow: hidden;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .color-picker-wrap input[type="color"] {
+      position: absolute;
+      inset: -6px;
+      width: 48px;
+      height: 48px;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      background: none;
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .preset-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #E3DAE8;
+      background: #FFFFFF;
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .preset-chip:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .preset-chip.active {
+      border-color: var(--border-strong);
+      background: var(--lavender-soft);
+      color: var(--ink-primary);
+    }
+
+    .preset-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(59, 40, 70, 0.35);
+      flex-shrink: 0;
+    }
+
+    .swatch-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid rgba(59, 40, 70, 0.25);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .swatch-btn.active {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--border-strong);
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: #6B4EE6;
+      cursor: pointer;
+    }
+
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed #E5DDF0;
+    }
+
+    .switch-btn {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid var(--border-strong);
+      background: #E8E1F0;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      padding: 0;
+    }
+
+    .switch-btn[aria-pressed="true"] {
+      background: #A7F3D0;
+    }
+
+    .switch-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2px solid var(--border-strong);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .switch-btn[aria-pressed="true"] .switch-knob {
+      transform: translateX(20px);
+    }
+
+    .customize-footer {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1.5px solid #F0EAF6;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       TAB 3: CODE VIEWER
+       ========================================================================= */
+    .code-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .code-file-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: var(--lavender-soft);
+      border: 1px solid #DCD3FA;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .code-box {
+      background: #1B1826;
+      color: #EAE6F7;
+      border-radius: 16px;
+      border: 1.5px solid #2D2740;
+      overflow: hidden;
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: 18px;
+      max-height: 440px;
+      overflow: auto;
+      font-size: 12px;
+      line-height: 1.6;
+      white-space: pre;
+      tab-size: 2;
+      scrollbar-width: thin;
+      scrollbar-color: #463D63 #1B1826;
+    }
+
+    /* =========================================================================
+       TAB 4: DOCUMENTATION
+       ========================================================================= */
+    .doc-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .doc-section h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .doc-section p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .doc-steps {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    .doc-steps code,
+    .doc-table code {
+      background: var(--lavender-soft);
+      color: #5B438A;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .doc-table-wrap {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow-x: auto;
+    }
+
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .doc-table th {
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 1.5px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .doc-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #F1ECF7;
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .doc-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .doc-table td:first-child {
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 18px 12px 44px;
+      }
+      .segmented-tabs {
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .preview-stage {
+        padding: 196px 14px 38px;
+      }
+      .panel-pad {
+        padding: 16px;
+      }
+    }
+
+:root {
+      --fur-light: ${pal.light};
+      --fur-main: ${pal.main};
+      --fur-shadow: ${pal.shadow};
+      --stripe-color: ${pal.stripe};
+      --belly-light: #FFF9F0;
+      --belly-shadow: #F3E2C7;
+      --cat-outline: #4A2E20;
+      --textbox-bg: ${config.textboxBg.toUpperCase()};
+      --shadow-color: ${config.shadowColor.toUpperCase()};
+      --speed-scale: ${config.speed.toFixed(1)};
+      --scribble-speed: 0.26s;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 210px 16px 40px;
+      background: #FAF6F0 radial-gradient(#E4D9EC 1.35px, transparent 1.35px) 0 0 / 22px 22px;
+      font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
+    }
+    .cat-widget { position: relative; width: 100%; max-width: 480px; }
+    .cat-stage {
+      position: absolute; left: 50%; bottom: calc(100% - 32px);
+      transform: translateX(-50%); width: 280px; max-width: 82vw;
+      pointer-events: none; user-select: none; z-index: 5;
+    }
+    .cat-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .cat-svg g, .cat-svg ellipse { transform-box: view-box; }
+    .cat-box {
+      background: var(--textbox-bg);
+      border: 2.5px solid #3B2846;
+      border-radius: 24px;
+      box-shadow: 0 8px 0 0 var(--shadow-color), 0 18px 34px -14px rgba(59, 40, 70, 0.16);
+      padding: 18px 18px 14px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .cat-box:focus-within { transform: translateY(-2px); box-shadow: 0 10px 0 0 var(--shadow-color); }
+    .cat-textarea {
+      width: 100%; min-height: 104px; border: 0; outline: none; resize: none;
+      background: transparent; font: 500 15.5px/1.6 inherit; color: #3B2846;
+    }
+    .cat-textarea::placeholder { color: #9A8BA8; }
+
+    /* Transform Origins (viewBox 0 0 320 225) */
+    #cat-shadow { transform-origin: 160px 188px; transition: transform 0.26s ease, opacity 0.26s ease; }
+    #cat-root { transform-origin: 160px 188px; transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+    #cat-tail { transform-origin: 198px 168px; transition: transform 0.3s ease; }
+    #cat-hind-paws { transform-origin: 160px 182px; transition: opacity 0.12s ease; }
+    #cat-torso { transform-origin: 160px 178px; }
+    #cat-head-rig { transform-origin: 160px 128px; transition: transform 0.34s ease; }
+    #cat-ear-left { transform-origin: 122px 80px; transition: transform 0.24s ease; }
+    #cat-ear-right { transform-origin: 198px 80px; transition: transform 0.24s ease; }
+    #cat-writing-paw-rig { transform-origin: 126px 172px; transition: opacity 0.12s ease, transform 0.24s ease; }
+    #cat-paw-right { transform-origin: 193px 179px; transition: opacity 0.12s ease, transform 0.24s ease; }
+    #cat-jump-paws { transform-origin: 160px 150px; transition: opacity 0.12s ease; }
+    #sleep-bubble { transform-origin: 165px 115px; transition: opacity 0.18s ease; }
+    #cat-eyes-awake { transform-origin: 160px 107px; }
+    #cat-mouth-yawn { transform-origin: 160px 123px; }
+    .paper-ink { stroke-dasharray: 56; stroke-dashoffset: 56; transition: stroke-dashoffset 0.18s ease-out; }
+
+    /* State 1: Sleeping */
+    .state-sleeping #cat-root { animation: catBreathe calc(3.2s / var(--speed-scale)) ease-in-out infinite; }
+    .state-sleeping #cat-head-rig { animation: catSleepTilt calc(6.4s / var(--speed-scale)) ease-in-out infinite; }
+    .state-sleeping #cat-ear-left { transform: rotate(-6deg) translateY(1.5px); }
+    .state-sleeping #cat-ear-right { transform: rotate(6deg) translateY(1.5px); }
+    .state-sleeping #cat-tail { animation: catTailTwitch calc(4.8s / var(--speed-scale)) ease-in-out infinite; }
+    .state-sleeping #sleep-bubble { opacity: 1; animation: bubbleInflate calc(3.2s / var(--speed-scale)) ease-in-out infinite; }
+    .state-sleeping #zzz-1 { animation: zzzFloat calc(2.9s / var(--speed-scale)) ease-out infinite 0s; }
+    .state-sleeping #zzz-2 { animation: zzzFloat calc(2.9s / var(--speed-scale)) ease-out infinite calc(0.95s / var(--speed-scale)); }
+    .state-sleeping #zzz-3 { animation: zzzFloat calc(2.9s / var(--speed-scale)) ease-out infinite calc(1.9s / var(--speed-scale)); }
+    .state-sleeping #cat-writing-paw-rig { opacity: 1; transform: translate(0, 4px) rotate(3deg); }
+    .state-sleeping #cat-paw-right, .state-sleeping #paper-resting-pencil, .state-sleeping #cat-eyes-sleeping, .state-sleeping #cat-mouth-sleeping { opacity: 1; }
+    .state-sleeping #cat-pencil, .state-sleeping #cat-jump-paws, .state-sleeping #cat-hind-paws,
+    .state-sleeping #cat-eyes-awake, .state-sleeping #cat-eyes-surprised, .state-sleeping #cat-eyes-sleepy,
+    .state-sleeping #cat-mouth-awake, .state-sleeping #cat-mouth-surprised, .state-sleeping #cat-mouth-yawn,
+    .state-sleeping #wake-motion-lines, .state-sleeping #scribble-fx { opacity: 0; }
+
+    /* State 2: Waking / Jumping */
+    .state-waking #cat-root { animation: catJumpArc calc(0.52s / var(--speed-scale)) linear forwards; }
+    .state-waking #cat-shadow { animation: shadowJump calc(0.52s / var(--speed-scale)) linear forwards; }
+    .state-waking #cat-ear-left { transform: rotate(11deg) translateY(-4px); }
+    .state-waking #cat-ear-right { transform: rotate(-11deg) translateY(-4px); }
+    .state-waking #cat-tail { animation: tailJumpUp calc(0.52s / var(--speed-scale)) ease-out forwards; }
+    .state-waking #cat-jump-paws, .state-waking #cat-hind-paws, .state-waking #wake-motion-lines,
+    .state-waking #paper-resting-pencil, .state-waking #cat-eyes-surprised, .state-waking #cat-mouth-surprised { opacity: 1; }
+    .state-waking #cat-writing-paw-rig, .state-waking #cat-paw-right, .state-waking #cat-pencil,
+    .state-waking #cat-eyes-sleeping, .state-waking #cat-eyes-awake, .state-waking #cat-eyes-sleepy,
+    .state-waking #cat-mouth-sleeping, .state-waking #cat-mouth-awake, .state-waking #cat-mouth-yawn,
+    .state-waking #sleep-bubble, .state-waking #zzz-group, .state-waking #scribble-fx { opacity: 0; }
+
+    /* State 3: Writing */
+    .state-writing #cat-head-rig { animation: headWriteBob calc(var(--scribble-speed) * 1.9 / var(--speed-scale)) ease-in-out infinite; }
+    .state-writing #cat-tail { animation: tailWriteSway calc(1.35s / var(--speed-scale)) ease-in-out infinite; }
+    .state-writing #cat-writing-paw-rig { opacity: 1; animation: pawPencilScribble calc(var(--scribble-speed) / var(--speed-scale)) ease-in-out infinite; }
+    .state-writing #cat-paw-right, .state-writing #cat-pencil, .state-writing #cat-eyes-awake, .state-writing #cat-mouth-awake, .state-writing #scribble-fx { opacity: 1; }
+    .state-writing #paper-resting-pencil, .state-writing #cat-jump-paws, .state-writing #cat-hind-paws,
+    .state-writing #cat-eyes-sleeping, .state-writing #cat-eyes-surprised, .state-writing #cat-eyes-sleepy,
+    .state-writing #cat-mouth-sleeping, .state-writing #cat-mouth-surprised, .state-writing #cat-mouth-yawn,
+    .state-writing #sleep-bubble, .state-writing #zzz-group, .state-writing #wake-motion-lines { opacity: 0; }
+    .is-blinking #cat-eyes-awake { transform: scaleY(0.1); }
+
+    /* State 4: Falling Asleep */
+    .state-falling-asleep #cat-head-rig { animation: headYawnDrop calc(1.3s / var(--speed-scale)) ease-in-out forwards; }
+    .state-falling-asleep #cat-writing-paw-rig { opacity: 1; transform: translate(2px, 4px) rotate(3deg); }
+    .state-falling-asleep #cat-paw-right, .state-falling-asleep #cat-pencil, .state-falling-asleep #cat-eyes-sleepy, .state-falling-asleep #cat-mouth-yawn { opacity: 1; }
+    .state-falling-asleep #cat-mouth-yawn { animation: yawnMouthAnim calc(1.3s / var(--speed-scale)) ease-in-out forwards; }
+    .state-falling-asleep #paper-resting-pencil, .state-falling-asleep #cat-jump-paws, .state-falling-asleep #cat-hind-paws,
+    .state-falling-asleep #cat-eyes-sleeping, .state-falling-asleep #cat-eyes-surprised, .state-falling-asleep #cat-eyes-awake,
+    .state-falling-asleep #cat-mouth-sleeping, .state-falling-asleep #cat-mouth-surprised, .state-falling-asleep #cat-mouth-awake,
+    .state-falling-asleep #sleep-bubble, .state-falling-asleep #zzz-group, .state-falling-asleep #wake-motion-lines, .state-falling-asleep #scribble-fx { opacity: 0; }
+
+    @keyframes catBreathe { 0%,100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.026,0.97) translateY(2px); } }
+    @keyframes catSleepTilt { 0%,100% { transform: translateY(3px) rotate(-1.4deg); } 50% { transform: translateY(5px) rotate(2.2deg); } }
+    @keyframes catTailTwitch { 0%,74%,100% { transform: rotate(0); } 81% { transform: rotate(13deg); } 88% { transform: rotate(-4deg); } }
+    @keyframes bubbleInflate { 0%,100% { transform: scale(0.42); opacity: 0.74; } 50% { transform: scale(1.1); opacity: 0.96; } }
+    @keyframes zzzFloat { 0% { opacity: 0; transform: translate(0,8px) scale(0.58); } 25% { opacity: 0.92; } 100% { opacity: 0; transform: translate(18px,-30px) scale(1.16); } }
+    @keyframes catJumpArc {
+      0% { transform: translateY(4px) scale(1.13,0.85); }
+      18% { transform: translateY(-16px) scale(0.89,1.13); }
+      45% { transform: translateY(-40px) scale(0.96,1.04) rotate(-2deg); }
+      74% { transform: translateY(-6px) scale(0.91,1.09); }
+      88% { transform: translateY(5.5px) scale(1.14,0.84); }
+      100% { transform: translateY(0) scale(1,1); }
+    }
+    @keyframes shadowJump { 0% { transform: scale(1.12); } 45% { transform: scale(0.52); opacity: 0.34; } 88% { transform: scale(1.14); } 100% { transform: scale(1); } }
+    @keyframes tailJumpUp { 0% { transform: rotate(-6deg); } 40% { transform: rotate(28deg); } 100% { transform: rotate(0); } }
+    @keyframes pawPencilScribble { 0%,100% { transform: translate(0,0) rotate(-4deg); } 25% { transform: translate(10px,-2px) rotate(5deg); } 50% { transform: translate(5px,3px) rotate(-5deg); } 75% { transform: translate(14px,1px) rotate(6deg); } }
+    @keyframes headWriteBob { 0%,100% { transform: translateY(1px) rotate(-1.2deg); } 50% { transform: translateY(3.2px) rotate(1.4deg); } }
+    @keyframes tailWriteSway { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(14deg); } }
+    @keyframes headYawnDrop { 0% { transform: translateY(1px); } 32% { transform: translateY(-4px) rotate(-3deg); } 100% { transform: translateY(4.5px) rotate(-1.4deg); } }
+    @keyframes yawnMouthAnim { 0% { transform: scale(0.3); } 32% { transform: scale(1.12); } 100% { transform: scale(0.25); opacity: 0.2; } }

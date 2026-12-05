@@ -1,0 +1,36 @@
+{
+  "id": "toggle-buttons-2d-animated-cat-day-night-ui-toggle-switch",
+  "name": "2D Animated Cat Day/Night UI Toggle Switch",
+  "description": "A warm ginger-cream tabby rendered at 60fps with zero-disjoint Bezier anatomy, a 4-beat feline walk cycle, travelling-wave tail, and procedural Web Audio.",
+  "category": "Toggle Buttons",
+  "dependencies": [
+    "Standalone (zero external packages)",
+    "HTML5 Canvas 2D",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "iframe",
+  "events": [
+    "click (toggles day/night state)",
+    "keydown (Space / Enter keyboard toggle)",
+    "pointermove (cursor eye-tracking / 3D parallax)"
+  ],
+  "customization": [
+    "--dur-mult",
+    "--toggle-scale",
+    "--bg-top",
+    "--bg-bottom",
+    "--grid-line",
+    "--text-primary",
+    "--text-secondary",
+    "--surface-bg"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

@@ -1,0 +1,96 @@
+.animora-form {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 360px;
+  max-width: 100%;
+  margin: 0;
+  padding: 24px;
+  background: #fffbef;
+  border: 1px solid #eadbbd;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(73,48,33,.1);
+  font-family: ui-rounded,system-ui,sans-serif;
+}
+
+.animora-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #493021;
+}
+
+.animora-form__inp {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 11px 14px;
+  font-family: ui-rounded,system-ui,sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #493021;
+  background: #ffffff;
+  border: 2px solid #e6d9bd;
+  border-radius: 16px;
+  outline: none;
+  resize: vertical;
+  transition: border-color .2s ease,box-shadow .2s ease;
+}
+
+.animora-form__inp:focus-visible {
+  border-color: #487d4e;
+  box-shadow: 0 0 0 4px #487d4e44;
+}
+
+.animora-form__btn {
+  align-self: flex-start;
+  margin: 0;
+  padding: 12px 22px;
+  cursor: pointer;
+  font-family: ui-rounded,system-ui,sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+  background: #487d4e;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #265b2c;
+  transition: transform .2s ease,box-shadow .2s ease;
+}
+
+.animora-form__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #265b2c;
+}
+
+.animora-form__btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #265b2c;
+}
+
+.animora-form__btn:focus-visible {
+  outline: 3px solid #487d4e;
+  outline-offset: 3px;
+}
+
+.animora-form__ok {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #d5e9bf;
+  color: #315f39;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animora-form__inp {
+    transition: none;
+  }
+  .animora-form__btn {
+    transition: none;
+  }
+}

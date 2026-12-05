@@ -1,0 +1,399 @@
+<!-- =======================================================================
+       STICKY TOP NAVBAR
+  ======================================================================= -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Sidebar">☰</button>
+        <a href="#overview" class="brand">
+          <span class="chop-seal" aria-hidden="true">龙</span>
+          <span class="brand-title">LoongUI</span>
+          <span class="brand-cn">龙韵UI</span>
+          <span class="ver-badge">v3.0.0</span>
+        </a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="open-cmd" class="nav-btn" title="Quick Jump (Cmd/Ctrl+K)">
+          <span class="hide-sm">Quick Jump</span>
+          <span class="kbd">⌘K</span>
+        </button>
+        <button id="sfx-nav-btn" class="nav-btn active" title="Toggle Guzheng Web Audio">
+          Guzheng SFX: ON
+        </button>
+        <button id="theme-toggle" class="nav-btn" title="Switch Theme">
+          Imperial Night
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       DOCS SHELL (LEFT SIDEBAR + MAIN COLUMN)
+  ======================================================================= -->
+  <div class="docs-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Documentation Navigation">
+      <div>
+        <div class="side-group-title">Documentation</div>
+        <nav class="side-nav" id="side-nav">
+          <a href="#overview" class="side-link active" data-spy="overview">Overview <span class="side-cn">概览</span></a>
+          <a href="#stage" class="side-link" data-spy="stage">Interactive Stage <span class="side-cn">演武台</span></a>
+          <a href="#integration" class="side-link" data-spy="integration">Standalone Code <span class="side-cn">接入</span></a>
+          <a href="#variants" class="side-link" data-spy="variants">Live Variants <span class="side-cn">变体</span></a>
+          <a href="#props-api" class="side-link" data-spy="props-api">Props API <span class="side-cn">接口</span></a>
+        </nav>
+      </div>
+
+      <div class="side-card">
+        <strong>ZERO DEPENDENCIES</strong>
+        Pure Vanilla HTML, CSS &amp; Canvas2D. Copy any snippet directly into your project—no npm packages required.
+      </div>
+    </aside>
+
+    <main class="main-col">
+
+      <!-- ===================================================================
+           SECTION 1: OVERVIEW
+      =================================================================== -->
+      <section id="overview" class="doc-section hero">
+        <div class="hero-eyebrow">CHINESE GUOCHAO &amp; IMPERIAL KINETIC INPUT · 龙韵华章</div>
+        <h1>Imperial craft meets <span>60fps kinetic</span> typography.</h1>
+        <p>
+          LoongUI transforms standard text inputs into living Chinese ink-and-lantern canvases. Every keystroke tracks your exact blinking caret to launch glowing Kongming sky lanterns, crackling firecrackers, jade dragons, auspicious clouds, Qinghua porcelain petals, or carved cinnabar seals—scored by a synthesized pentatonic Guzheng.
+        </p>
+        <div class="hero-badges">
+          <span class="meta-chip">6 Vector Particle Engines</span>
+          <span class="meta-chip">Exact Caret Tracking</span>
+          <span class="meta-chip">Web Audio Guzheng + Bianzhong</span>
+          <span class="meta-chip">High-DPI ResizeObserver</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 2: HERO CONTAINED COMPONENT PREVIEW STAGE
+      =================================================================== -->
+      <section id="stage" class="doc-section">
+        <div class="section-head">
+          <h2 class="section-title">Interactive Stage <span class="section-cn">演武台</span></h2>
+        </div>
+
+        <div class="stage-card">
+          <!-- Stage Toolbar -->
+          <div class="stage-toolbar">
+            <div class="tab-group" role="tablist">
+              <button class="tab-btn active" data-stage-tab="preview">Preview</button>
+              <button class="tab-btn" data-stage-tab="vanilla">Vanilla Drop-in</button>
+              <button class="tab-btn" data-stage-tab="react">React / TSX</button>
+            </div>
+            <button id="copy-stage-code" class="btn-primary">Copy Code</button>
+          </div>
+
+          <!-- TAB 1: LIVE PREVIEW -->
+          <div id="panel-preview" class="stage-panel active">
+            <div id="main-stage" class="preview-stage">
+              <div class="stage-bg-grid"></div>
+              <div id="stage-cloud-pattern" class="stage-cloud-pattern"></div>
+              <div id="stage-glow" class="stage-glow"></div>
+
+              <!-- Geometric Fretwork (回纹) Corner Ornaments -->
+              <svg class="corner-fret tl" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2 34V2h32M8 28V8h20v12H14v-6h8" />
+              </svg>
+              <svg class="corner-fret tr" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2 34V2h32M8 28V8h20v12H14v-6h8" />
+              </svg>
+              <svg class="corner-fret bl" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2 34V2h32M8 28V8h20v12H14v-6h8" />
+              </svg>
+              <svg class="corner-fret br" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2 34V2h32M8 28V8h20v12H14v-6h8" />
+              </svg>
+
+              <!-- Vertical Calligraphy Accent -->
+              <div class="cn-vertical">龙韵华章 · 动效输入</div>
+
+              <!-- Top HUD -->
+              <div class="stage-hud">
+                <div class="hud-group">
+                  <span class="hud-pill"><span class="hud-dot"></span><strong id="hud-mode">天灯 Sky Lanterns</strong></span>
+                  <span class="hud-pill">Particles: <strong id="hud-count">0</strong></span>
+                </div>
+                <div class="hud-group">
+                  <button id="auto-demo-btn" class="stage-act-btn">Auto-Type Demo</button>
+                  <button id="clear-main-btn" class="stage-act-btn">Clear</button>
+                </div>
+              </div>
+
+              <!-- High-DPI Canvas -->
+              <canvas id="main-canvas" class="particle-canvas"></canvas>
+
+              <!-- Centered Glassmorphic / Lacquer Input -->
+              <div class="input-shell">
+                <div class="loong-input-wrap">
+                  <span class="input-prefix-seal">龙</span>
+                  <input id="main-input" class="loong-input" type="text" placeholder="Type here... (Space = Hero • Backspace = Vortex • Enter = Seal)" autocomplete="off" />
+                  <button id="main-stamp-btn" class="stamp-action-btn" title="Send & Stamp Imperial Seal">Stamp 印</button>
+                </div>
+                <div class="input-hints">
+                  <span>Key = Burst + Guzheng</span>
+                  <span>•</span>
+                  <span>Space = Hero + Tanggu</span>
+                  <span>•</span>
+                  <span>Backspace = Taiji Vortex</span>
+                  <span>•</span>
+                  <span>Click Stage = Pop</span>
+                </div>
+              </div>
+
+              <!-- Animated Cinnabar Imperial Chop Seal -->
+              <div id="main-chop" class="imperial-chop">御印</div>
+            </div>
+
+            <!-- Playground Controls Panel -->
+            <div class="controls-panel">
+              <div class="ctrl-flex">
+                <div>
+                  <span class="ctrl-block-label">Particle Mode (6 Vector Engines)</span>
+                  <div class="pill-row" id="mode-pills">
+                    <button class="mode-pill active" data-mode="lanterns"><span class="cn">天灯</span>Sky Lanterns</button>
+                    <button class="mode-pill" data-mode="firecrackers"><span class="cn">爆竹</span>Firecracker Pops</button>
+                    <button class="mode-pill" data-mode="dragon"><span class="cn">墨龙</span>Jade &amp; Ink Dragon</button>
+                    <button class="mode-pill" data-mode="clouds"><span class="cn">祥云</span>Auspicious Clouds</button>
+                    <button class="mode-pill" data-mode="qinghua"><span class="cn">青花</span>Qinghua Porcelain</button>
+                    <button class="mode-pill" data-mode="hanzi"><span class="cn">印章</span>Hanzi &amp; Seals</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="ctrl-block-label">Color Palette</span>
+                  <div class="pill-row" id="palette-pills">
+                    <button class="palette-swatch active" data-palette="forbidden">
+                      <span class="sw-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></span>
+                      Forbidden Gold
+                    </button>
+                    <button class="palette-swatch" data-palette="qinghua">
+                      <span class="sw-dots"><span style="background:#1d4ed8"></span><span style="background:#3b82f6"></span><span style="background:#6366f1"></span></span>
+                      Qinghua Porcelain
+                    </button>
+                    <button class="palette-swatch" data-palette="jade">
+                      <span class="sw-dots"><span style="background:#059669"></span><span style="background:#34d399"></span><span style="background:#fde68a"></span></span>
+                      Celadon Jade
+                    </button>
+                    <button class="palette-swatch" data-palette="shanghai">
+                      <span class="sw-dots"><span style="background:#ff2a5f"></span><span style="background:#00f0ff"></span><span style="background:#ffd000"></span></span>
+                      Neo-Shanghai
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sliders-row">
+                <div class="slider-box">
+                  <div class="slider-head"><span>Burst Count</span><strong id="val-burst">6</strong></div>
+                  <input id="sl-burst" class="loong-range" type="range" min="2" max="14" step="1" value="6" />
+                </div>
+                <div class="slider-box">
+                  <div class="slider-head"><span>Lift &amp; Breeze</span><strong id="val-drift">1.0x</strong></div>
+                  <input id="sl-drift" class="loong-range" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
+                </div>
+                <div class="slider-box">
+                  <div class="slider-head"><span>Particle Scale</span><strong id="val-scale">1.0x</strong></div>
+                  <input id="sl-scale" class="loong-range" type="range" min="0.6" max="1.8" step="0.1" value="1.0" />
+                </div>
+                <div class="toggles-row">
+                  <button id="tog-cloud" class="toggle-btn active"><span class="dot"></span>Cloud Pattern</button>
+                  <button id="tog-glow" class="toggle-btn active"><span class="dot"></span>Ink Glow</button>
+                  <button id="tog-sfx" class="toggle-btn active"><span class="dot"></span>Guzheng SFX</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: DYNAMIC VANILLA DROP-IN -->
+          <div id="panel-vanilla" class="stage-panel">
+            <pre id="dynamic-vanilla-pre" class="code-pre" style="background:var(--code-bg); color:#f3ece1;"></pre>
+          </div>
+
+          <!-- TAB 3: DYNAMIC REACT / TSX -->
+          <div id="panel-react" class="stage-panel">
+            <pre id="dynamic-react-pre" class="code-pre" style="background:var(--code-bg); color:#f3ece1;"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 3: QUICK INTEGRATION (COPY-PASTE READY)
+      =================================================================== -->
+      <section id="integration" class="doc-section">
+        <div class="section-head">
+          <h2 class="section-title">Quick Integration (Copy-Paste Ready) <span class="section-cn">接入指南</span></h2>
+          <span class="meta-chip">Zero external packages — copy &amp; drop in</span>
+        </div>
+
+        <div class="code-card">
+          <div class="code-head">
+            <div class="code-tabs" id="integ-tabs">
+              <button class="code-tab active" data-integ="html">Standalone HTML</button>
+              <button class="code-tab" data-integ="vanilla">Vanilla JS Class</button>
+              <button class="code-tab" data-integ="react">React Component</button>
+            </div>
+            <button id="copy-integ-btn" class="code-copy">Copy</button>
+          </div>
+          <pre id="integ-pre" class="code-pre"></pre>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 4: LIVE MINI VARIANTS
+      =================================================================== -->
+      <section id="variants" class="doc-section">
+        <div class="section-head">
+          <h2 class="section-title">Live Mini Variants <span class="section-cn">实用变体</span></h2>
+        </div>
+
+        <div class="variants-grid">
+          <!-- Variant A: Tea House Search Bar -->
+          <div class="variant-card">
+            <div class="variant-head">
+              <span class="variant-title">Tea House Search Bar <span class="section-cn" style="font-size:15px;">茶馆搜寻</span></span>
+              <button class="code-copy" style="color:var(--text-dim); border-color:var(--border-strong);" data-var-code="teahouse">[ &lt;&gt; Copy Code ]</button>
+            </div>
+            <div id="tea-stage" class="variant-stage">
+              <canvas id="tea-canvas" class="particle-canvas"></canvas>
+              <div class="pill-search-wrap">
+                <span style="font-family:var(--font-calligraphy); font-size:18px; color:var(--jade);">茶</span>
+                <input id="tea-input" class="loong-input" type="text" placeholder="Search imperial archives..." autocomplete="off" />
+              </div>
+              <div class="chips-row">
+                <button class="prompt-chip" data-tea-chip="Dragon Well">Dragon Well</button>
+                <button class="prompt-chip" data-tea-chip="Forbidden City">Forbidden City</button>
+                <button class="prompt-chip" data-tea-chip="Porcelain">Porcelain</button>
+                <button class="prompt-chip" data-tea-chip="Silk Road">Silk Road</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Variant B: Imperial Scroll Composer -->
+          <div class="variant-card">
+            <div class="variant-head">
+              <span class="variant-title">Imperial Scroll Composer <span class="section-cn" style="font-size:15px;">锦书传信</span></span>
+              <button class="code-copy" style="color:var(--text-dim); border-color:var(--border-strong);" data-var-code="scroll">[ &lt;&gt; Copy Code ]</button>
+            </div>
+            <div id="scroll-stage" class="variant-stage">
+              <canvas id="scroll-canvas" class="particle-canvas"></canvas>
+              <textarea id="scroll-input" class="scroll-textarea" placeholder="Compose your imperial dispatch..."></textarea>
+              <div class="composer-foot">
+                <span id="scroll-char-count">0 chars · Sky Lanterns</span>
+                <button id="release-lanterns-btn" class="stamp-action-btn">Release Lanterns (传书)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 5: PROPS & CONFIGURATION API
+      =================================================================== -->
+      <section id="props-api" class="doc-section">
+        <div class="section-head">
+          <h2 class="section-title">Props &amp; Configuration API <span class="section-cn">配置接口</span></h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="props-table">
+            <thead>
+              <tr>
+                <th>Option / Prop</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="prop-name">mode</td>
+                <td><span class="type-badge">'lanterns' | 'firecrackers' | 'dragon' | 'clouds' | 'qinghua' | 'hanzi'</span></td>
+                <td class="def-val">'lanterns'</td>
+                <td>Selects one of the 6 pure Canvas2D Chinese vector particle engines.</td>
+              </tr>
+              <tr>
+                <td class="prop-name">palette</td>
+                <td><span class="type-badge">'forbidden' | 'qinghua' | 'jade' | 'shanghai'</span></td>
+                <td class="def-val">'forbidden'</td>
+                <td>Applies a curated Guochao or imperial color palette to all particles.</td>
+              </tr>
+              <tr>
+                <td class="prop-name">burstCount</td>
+                <td><span class="type-badge">number (2–14)</span></td>
+                <td class="def-val">6</td>
+                <td>Number of vector particles emitted at the exact caret per keystroke.</td>
+              </tr>
+              <tr>
+                <td class="prop-name">driftSpeed</td>
+                <td><span class="type-badge">number (0.2–2.5)</span></td>
+                <td class="def-val">1.0</td>
+                <td>Multiplier for upward lantern lift, firecracker velocity, and breeze drift.</td>
+              </tr>
+              <tr>
+                <td class="prop-name">scale</td>
+                <td><span class="type-badge">number (0.6–1.8)</span></td>
+                <td class="def-val">1.0</td>
+                <td>Global visual scale factor for all rendered vector shapes and calligraphy.</td>
+              </tr>
+              <tr>
+                <td class="prop-name">enableAudio</td>
+                <td><span class="type-badge">boolean</span></td>
+                <td class="def-val">true</td>
+                <td>Enables Web Audio pentatonic Guzheng, Tanggu drum, and Bianzhong bell SFX.</td>
+              </tr>
+              <tr>
+                <td class="prop-name">sealOnEnter</td>
+                <td><span class="type-badge">boolean</span></td>
+                <td class="def-val">true</td>
+                <td>Stamps an animated glowing cinnabar Imperial Chop Seal on Enter or Stamp click.</td>
+              </tr>
+              <tr>
+                <td class="prop-name">showCloudGrid</td>
+                <td><span class="type-badge">boolean</span></td>
+                <td class="def-val">true</td>
+                <td>Displays the subtle Auspicious Cloud (祥云) SVG background pattern inside the stage.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Offscreen Caret Measurement Mirror -->
+  <span id="caret-mirror" class="caret-mirror"></span>
+
+  <!-- ⌘K Quick-Jump Modal -->
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Quick Jump">
+    <div class="modal-panel">
+      <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to section, switch particle mode, or toggle theme..." autocomplete="off" />
+      <div id="cmd-list" class="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Variant Code Modal -->
+  <div id="var-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Variant Code">
+    <div class="modal-panel" style="max-width:640px;">
+      <div class="code-head" style="background:var(--bg-elev); border-bottom:1px solid var(--border);">
+        <span id="var-modal-title" style="font-family:var(--font-display); font-weight:700; font-size:14px;">Variant Code</span>
+        <div style="display:flex; gap:8px;">
+          <button id="copy-var-modal" class="btn-primary" style="padding:5px 12px; font-size:12px;">Copy Code</button>
+          <button id="close-var-modal" class="stage-act-btn">✕</button>
+        </div>
+      </div>
+      <pre id="var-modal-pre" class="code-pre" style="background:var(--code-bg); color:#f3ece1;"></pre>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box">Copied to clipboard!</div>
+
+  <!-- =======================================================================
+       PURE VANILLA JAVASCRIPT: WEB AUDIO, 6 VECTOR ENGINES, CARET TRACKER
+  ======================================================================= -->

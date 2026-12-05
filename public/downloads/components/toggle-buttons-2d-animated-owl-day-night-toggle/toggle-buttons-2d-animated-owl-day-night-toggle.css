@@ -1,0 +1,855 @@
+/* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      /* Animation speed multiplier: 1 = normal, 2.5 = 0.4x slow-mo */
+      --dur-mult: 1;
+      --toggle-scale: 1;
+
+      /* Day Theme Palette (Warm Sunlit Parchment) */
+      --bg-top: #f6f0e6;
+      --bg-bottom: #e9decb;
+      --grid-line: rgba(139, 115, 85, 0.09);
+      --text-primary: #46352c;
+      --text-secondary: #7a6456;
+      --surface-bg: rgba(255, 252, 246, 0.78);
+      --surface-border: rgba(114, 88, 69, 0.16);
+      --surface-shadow: 0 12px 32px -8px rgba(92, 68, 48, 0.12), 0 2px 6px rgba(92, 68, 48, 0.05);
+      --pill-bg: rgba(255, 250, 242, 0.9);
+      --pill-border: #5a4438;
+      --accent-glow: rgba(255, 198, 108, 0.45);
+      --btn-hover: rgba(90, 68, 56, 0.08);
+      --btn-active-bg: #5a4438;
+      --btn-active-text: #fdf9f3;
+      --badge-dot: #f59e0b;
+    }
+
+    body.night {
+      /* Night Theme Palette (Cozy Midnight Indigo) */
+      --bg-top: #0d1324;
+      --bg-bottom: #18223d;
+      --grid-line: rgba(148, 179, 255, 0.06);
+      --text-primary: #eef3ff;
+      --text-secondary: #98a8cc;
+      --surface-bg: rgba(22, 32, 58, 0.72);
+      --surface-border: rgba(154, 180, 245, 0.16);
+      --surface-shadow: 0 18px 42px -10px rgba(3, 6, 16, 0.65), 0 2px 8px rgba(0, 0, 0, 0.35);
+      --pill-bg: rgba(24, 35, 64, 0.92);
+      --pill-border: rgba(173, 198, 255, 0.35);
+      --accent-glow: rgba(102, 146, 255, 0.32);
+      --btn-hover: rgba(173, 198, 255, 0.12);
+      --btn-active-bg: #6b8cff;
+      --btn-active-text: #0b1120;
+      --badge-dot: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 40px;
+      position: relative;
+      overflow-x: hidden;
+      background-color: var(--bg-top);
+      transition: color calc(0.65s * var(--dur-mult)) ease;
+    }
+
+    /* Smooth cross-fading layered backgrounds for Day & Night */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      transition: opacity calc(0.75s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .bg-day {
+      background:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(160deg, #f6f0e6 0%, #e9decb 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      opacity: 1;
+    }
+
+    .bg-night {
+      background:
+        linear-gradient(to right, rgba(148, 179, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 179, 255, 0.055) 1px, transparent 1px),
+        radial-gradient(circle at 50% 25%, #1e2d54 0%, #121b33 55%, #0b1020 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      opacity: 0;
+    }
+
+    body.night .bg-day { opacity: 0; }
+    body.night .bg-night { opacity: 1; }
+
+    /* ==========================================================================
+       2. LAYOUT & HEADER
+       ========================================================================== */
+    .showcase-shell {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      z-index: 1;
+    }
+
+    .status-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 2px solid var(--pill-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      font-family: 'Nunito', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease,
+                  color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--badge-dot);
+      box-shadow: 0 0 10px var(--badge-dot);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 440px;
+      line-height: 1.5;
+      transition: color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    /* ==========================================================================
+       3. HERO STAGE & AMBIENT GLOW
+       ========================================================================== */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 185px;
+      width: 100%;
+      padding: 16px 0;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      width: 320px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      filter: blur(48px);
+      pointer-events: none;
+      z-index: 0;
+      transition: background calc(0.7s * var(--dur-mult)) ease,
+                  transform calc(0.6s * var(--dur-mult)) ease;
+    }
+
+    .hero-scale-wrapper {
+      position: relative;
+      z-index: 2;
+      transform: scale(var(--toggle-scale));
+      transition: transform calc(0.45s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1);
+      will-change: transform;
+    }
+
+    /* ==========================================================================
+       4. 2D ANIMATED OWL TOGGLE COMPONENT
+       ========================================================================== */
+    .owl-toggle {
+      --w: 256px;
+      --h: 116px;
+      --pad: 9px;
+      --thumb: 98px;
+      --travel: calc(var(--w) - var(--thumb) - (var(--pad) * 2));
+
+      position: relative;
+      width: var(--w);
+      height: var(--h);
+      border-radius: 999px;
+      border: 3.5px solid #4d3b32;
+      padding: 0;
+      background: #89c9e8;
+      cursor: pointer;
+      outline: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow:
+        0 14px 32px -6px rgba(68, 49, 36, 0.28),
+        0 4px 10px rgba(68, 49, 36, 0.14),
+        inset 0 4px 10px rgba(0, 0, 0, 0.14);
+      transition:
+        border-color calc(0.6s * var(--dur-mult)) ease,
+        box-shadow calc(0.6s * var(--dur-mult)) ease,
+        transform 0.14s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+
+    .owl-toggle:focus-visible {
+      box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.85),
+        0 0 0 7px #f59e0b,
+        0 14px 32px -6px rgba(68, 49, 36, 0.28);
+    }
+
+    .owl-toggle.is-night:focus-visible {
+      box-shadow:
+        0 0 0 4px rgba(15, 23, 42, 0.9),
+        0 0 0 7px #7aa2ff,
+        0 16px 36px -4px rgba(6, 12, 32, 0.72);
+    }
+
+    /* Tactile press compression */
+    .owl-toggle:active {
+      transform: scale(0.965);
+    }
+
+    .owl-toggle.is-night {
+      border-color: #2b3a63;
+      box-shadow:
+        0 16px 38px -6px rgba(4, 8, 22, 0.72),
+        0 4px 14px rgba(102, 146, 255, 0.16),
+        inset 0 4px 14px rgba(0, 0, 0, 0.48),
+        0 0 0 1px rgba(164, 192, 255, 0.18);
+    }
+
+    /* Compact variant for the Live UI Preview */
+    .owl-toggle--compact {
+      --w: 88px;
+      --h: 42px;
+      --pad: 4px;
+      --thumb: 34px;
+      border-width: 2.2px;
+      box-shadow:
+        0 6px 14px -3px rgba(68, 49, 36, 0.22),
+        inset 0 2px 5px rgba(0, 0, 0, 0.14);
+    }
+
+    .owl-toggle--compact.is-night {
+      box-shadow:
+        0 6px 16px -3px rgba(3, 6, 18, 0.6),
+        inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Track Scenic Viewport */
+    .owl-track-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .owl-track-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Inner rim highlight for tactile depth */
+    .owl-track-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.35),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.14);
+      transition: box-shadow calc(0.6s * var(--dur-mult)) ease;
+    }
+
+    .owl-toggle.is-night .owl-track-rim {
+      box-shadow:
+        inset 0 2px 5px rgba(180, 208, 255, 0.2),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.42);
+    }
+
+    /* ==========================================================================
+       5. SCENIC TRACK ANIMATIONS (SKY, SUN, CLOUDS, MOON, STARS, BRANCH)
+       ========================================================================== */
+    .sky-night-layer {
+      opacity: 0;
+      transition: opacity calc(0.65s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .sky-night-layer {
+      opacity: 1;
+    }
+
+    /* Sun group */
+    .sun-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(0px) scale(1);
+      opacity: 1;
+      transition:
+        transform calc(0.68s * var(--dur-mult)) cubic-bezier(0.34, 1.3, 0.64, 1),
+        opacity calc(0.45s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .sun-group {
+      transform: translateY(58px) scale(0.55);
+      opacity: 0;
+    }
+
+    .sun-rays {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow calc(24s * var(--dur-mult)) linear infinite;
+    }
+
+    /* Clouds */
+    .clouds-day {
+      transform: translateX(0px);
+      opacity: 1;
+      transition:
+        transform calc(0.65s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1),
+        opacity calc(0.45s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .clouds-day {
+      transform: translateX(46px);
+      opacity: 0;
+    }
+
+    .cloud-drift-1 {
+      animation: cloudDriftA calc(7.5s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .cloud-drift-2 {
+      animation: cloudDriftB calc(9.5s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+
+    /* Moon group */
+    .moon-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(54px) rotate(-35deg) scale(0.55);
+      opacity: 0;
+      transition:
+        transform calc(0.72s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1),
+        opacity calc(0.5s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .moon-group {
+      transform: translateY(0px) rotate(0deg) scale(1);
+      opacity: 1;
+    }
+
+    /* Stars */
+    .stars-night {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition:
+        opacity calc(0.6s * var(--dur-mult)) ease calc(0.12s * var(--dur-mult)),
+        transform calc(0.6s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .stars-night {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+
+    .star-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle calc(2.8s * var(--dur-mult)) ease-in-out infinite;
+    }
+    .star-twinkle.s2 { animation-delay: calc(0.7s * var(--dur-mult)); animation-duration: calc(3.4s * var(--dur-mult)); }
+    .star-twinkle.s3 { animation-delay: calc(1.3s * var(--dur-mult)); animation-duration: calc(2.4s * var(--dur-mult)); }
+    .star-twinkle.s4 { animation-delay: calc(1.9s * var(--dur-mult)); animation-duration: calc(3.8s * var(--dur-mult)); }
+
+    /* Fireflies */
+    .fireflies-night {
+      opacity: 0;
+      transition: opacity calc(0.65s * var(--dur-mult)) ease calc(0.15s * var(--dur-mult));
+    }
+    .owl-toggle.is-night .fireflies-night {
+      opacity: 1;
+    }
+    .firefly {
+      animation: fireflyFloat calc(4.2s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .firefly.f2 {
+      animation-duration: calc(5.4s * var(--dur-mult));
+      animation-delay: calc(0.8s * var(--dur-mult));
+    }
+
+    /* Illustrated Branch & Leaves Color Shift */
+    .branch-wood {
+      fill: #8c6244;
+      stroke: #4d3b32;
+      transition: fill calc(0.65s * var(--dur-mult)) ease, stroke calc(0.65s * var(--dur-mult)) ease;
+    }
+    .branch-leaf {
+      fill: #84b587;
+      stroke: #4d3b32;
+      transition: fill calc(0.65s * var(--dur-mult)) ease, stroke calc(0.65s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .branch-wood {
+      fill: #32415e;
+      stroke: #1b243b;
+    }
+    .owl-toggle.is-night .branch-leaf {
+      fill: #3e6b7a;
+      stroke: #1b243b;
+    }
+
+    /* ==========================================================================
+       6. SLIDING OWL THUMB & CHARACTER ANIMATIONS
+       ========================================================================== */
+    .owl-thumb-track {
+      position: absolute;
+      top: var(--pad);
+      left: var(--pad);
+      width: var(--thumb);
+      height: var(--thumb);
+      pointer-events: none;
+      transform: translateX(0);
+      transition: transform calc(0.62s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1);
+      will-change: transform;
+      z-index: 3;
+    }
+
+    .owl-toggle.is-night .owl-thumb-track {
+      transform: translateX(var(--travel));
+    }
+
+    /* Inner wrapper for hop/tilt during travel */
+    .owl-thumb-body {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      background: radial-gradient(circle at 35% 28%, #fffdf8 0%, #f3eadc 70%, #e4d6c0 100%);
+      border: 2.5px solid #4d3b32;
+      box-shadow:
+        0 6px 14px rgba(58, 41, 30, 0.28),
+        inset 0 3px 5px rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        background calc(0.6s * var(--dur-mult)) ease,
+        border-color calc(0.6s * var(--dur-mult)) ease,
+        box-shadow calc(0.6s * var(--dur-mult)) ease;
+    }
+
+    .owl-toggle--compact .owl-thumb-body {
+      border-width: 1.6px;
+    }
+
+    .owl-toggle.is-night .owl-thumb-body {
+      background: radial-gradient(circle at 30% 25%, #2d3e69 0%, #1d2948 72%, #131c33 100%);
+      border-color: #6f8ed6;
+      box-shadow:
+        0 6px 18px rgba(4, 9, 24, 0.65),
+        inset 0 2px 6px rgba(176, 206, 255, 0.38),
+        0 0 14px rgba(122, 162, 255, 0.32);
+    }
+
+    /* Playful hop & tilt triggered on toggle */
+    .owl-toggle.is-hopping-right .owl-thumb-body {
+      animation: owlHopRight calc(0.58s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .owl-toggle.is-hopping-left .owl-thumb-body {
+      animation: owlHopLeft calc(0.58s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .owl-char-svg {
+      width: 92%;
+      height: 92%;
+      overflow: visible;
+    }
+
+    /* Owl Character Parts */
+    .owl-whole {
+      transform-box: fill-box;
+      transform-origin: 50% 82%;
+      animation: owlBreathe calc(3.4s * var(--dur-mult)) ease-in-out infinite;
+      transition: transform calc(0.35s * var(--dur-mult)) cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Awake hover: gentle head tilt */
+    .owl-toggle.is-night:hover .owl-whole {
+      animation: none;
+      transform: rotate(-5deg) scale(1.03);
+    }
+
+    /* Moonlit rim highlight on owl in Night Mode */
+    .owl-rim-glow {
+      opacity: 0;
+      transition: opacity calc(0.55s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .owl-rim-glow {
+      opacity: 0.85;
+    }
+
+    /* Ear Tufts (Plumicorns): relaxed in Day, perked in Night */
+    .ear-left {
+      transform-box: fill-box;
+      transform-origin: 85% 85%;
+      transform: rotate(-16deg) translateY(3px);
+      transition: transform calc(0.45s * var(--dur-mult)) cubic-bezier(0.34, 1.6, 0.64, 1);
+    }
+    .ear-right {
+      transform-box: fill-box;
+      transform-origin: 15% 85%;
+      transform: rotate(16deg) translateY(3px);
+      transition: transform calc(0.45s * var(--dur-mult)) cubic-bezier(0.34, 1.6, 0.64, 1);
+    }
+    .owl-toggle.is-night .ear-left {
+      transform: rotate(4deg) translateY(-1px);
+    }
+    .owl-toggle.is-night .ear-right {
+      transform: rotate(-4deg) translateY(-1px);
+    }
+    /* Hover ear twitch in Night Mode */
+    .owl-toggle.is-night:hover .ear-left {
+      animation: earTwitchL calc(0.45s * var(--dur-mult)) ease-in-out;
+    }
+    .owl-toggle.is-night:hover .ear-right {
+      animation: earTwitchR calc(0.45s * var(--dur-mult)) ease-in-out;
+    }
+
+    /* Wings: tucked at rest, crisp flap during travel */
+    .wing-left {
+      transform-box: fill-box;
+      transform-origin: 85% 22%;
+    }
+    .wing-right {
+      transform-box: fill-box;
+      transform-origin: 15% 22%;
+    }
+    .owl-toggle.is-flapping .wing-left {
+      animation: wingFlapL calc(0.52s * var(--dur-mult)) ease-in-out;
+    }
+    .owl-toggle.is-flapping .wing-right {
+      animation: wingFlapR calc(0.52s * var(--dur-mult)) ease-in-out;
+    }
+
+    /* Eyes: Sleeping vs Awake */
+    .eyes-awake {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scaleY(0.05);
+      opacity: 0;
+      transition:
+        transform calc(0.32s * var(--dur-mult)) cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity calc(0.22s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .eyes-awake {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+
+    /* Periodic natural blink in Night Mode */
+    .owl-toggle.is-night.is-blinking .eyes-awake {
+      transform: scaleY(0.06);
+      transition: transform 0.09s ease-in-out;
+    }
+
+    .eyes-sleep {
+      opacity: 1;
+      transition: opacity calc(0.22s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .eyes-sleep {
+      opacity: 0;
+    }
+
+    /* Sleeping Hover Micro-interaction: Right eye peeks half-open! */
+    .eye-peek {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scaleY(0.1);
+      transition:
+        opacity calc(0.22s * var(--dur-mult)) ease,
+        transform calc(0.26s * var(--dur-mult)) cubic-bezier(0.34, 1.5, 0.64, 1);
+    }
+    .owl-toggle:not(.is-night):hover .eye-sleep-right {
+      opacity: 0;
+    }
+    .owl-toggle:not(.is-night):hover .eye-peek {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    /* Floating 'z Z' sleep letters */
+    .sleep-zzz {
+      position: absolute;
+      top: -6px;
+      right: -2px;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity calc(0.3s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .sleep-zzz,
+    .owl-toggle--compact .sleep-zzz {
+      opacity: 0;
+    }
+    .z-char {
+      position: absolute;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      color: #5a4438;
+      opacity: 0;
+      animation: floatZ calc(2.8s * var(--dur-mult)) ease-out infinite;
+    }
+    .z-char.z1 { font-size: 13px; right: 2px; top: 8px; animation-delay: 0s; }
+    .z-char.z2 { font-size: 17px; right: -8px; top: -2px; animation-delay: calc(0.95s * var(--dur-mult)); }
+    .z-char.z3 { font-size: 11px; right: 10px; top: 14px; animation-delay: calc(1.9s * var(--dur-mult)); }
+
+    /* Burst Particles Container */
+    .particle-layer {
+      position: absolute;
+      inset: -24px;
+      pointer-events: none;
+      z-index: 5;
+      overflow: visible;
+    }
+
+    .burst-particle {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: particleFly calc(0.68s * var(--dur-mult)) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* ==========================================================================
+       7. KEYFRAME ANIMATIONS
+       ========================================================================== */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes cloudDriftA {
+      from { transform: translateX(-4px); }
+      to { transform: translateX(6px); }
+    }
+
+    @keyframes cloudDriftB {
+      from { transform: translateX(5px); }
+      to { transform: translateX(-5px); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    @keyframes fireflyFloat {
+      0% { transform: translate(0px, 0px); opacity: 0.35; }
+      50% { opacity: 0.95; }
+      100% { transform: translate(8px, -7px); opacity: 0.45; }
+    }
+
+    @keyframes owlBreathe {
+      0%, 100% { transform: scale(1, 1); }
+      50% { transform: scale(1.03, 0.975); }
+    }
+
+    @keyframes owlHopRight {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      35% { transform: translateY(-9px) rotate(8deg) scale(1.04, 0.97); }
+      72% { transform: translateY(2px) rotate(-3deg) scale(0.98, 1.02); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+
+    @keyframes owlHopLeft {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      35% { transform: translateY(-9px) rotate(-8deg) scale(1.04, 0.97); }
+      72% { transform: translateY(2px) rotate(3deg) scale(0.98, 1.02); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+
+    @keyframes wingFlapL {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(36deg); }
+      55% { transform: rotate(-6deg); }
+      80% { transform: rotate(22deg); }
+    }
+
+    @keyframes wingFlapR {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-36deg); }
+      55% { transform: rotate(6deg); }
+      80% { transform: rotate(-22deg); }
+    }
+
+    @keyframes earTwitchL {
+      0%, 100% { transform: rotate(4deg) translateY(-1px); }
+      40% { transform: rotate(-10deg) translateY(-3px); }
+    }
+
+    @keyframes earTwitchR {
+      0%, 100% { transform: rotate(-4deg) translateY(-1px); }
+      40% { transform: rotate(10deg) translateY(-3px); }
+    }
+
+    @keyframes floatZ {
+      0% { transform: translate(0, 4px) scale(0.65) rotate(-8deg); opacity: 0; }
+      25% { opacity: 0.85; }
+      80% { opacity: 0.65; }
+      100% { transform: translate(12px, -22px) scale(1.1) rotate(10deg); opacity: 0; }
+    }
+
+    @keyframes particleFly {
+      0% {
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      70% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(1.05) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================================================
+       8. CONTROL BAR & LIVE UI PREVIEW CARD
+       ========================================================================== */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 12px;
+      background: rgba(128, 128, 128, 0.08);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--btn-hover);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.96);
+    }
+
+    .ctrl-btn.is-active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--surface-border);
+      margin: 0 2px;
+    }
+
+    /* Live UI Usage Preview Card */
+    .preview-card {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 22px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 18px 20px;
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .preview-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(128, 128, 128, 0.06);
+      border: 1px solid var(--surface-border);
+    }
+
+    .preview-row-text h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .preview-row-text p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    @media (max-width: 520px) {
+      .ctrl-divider { display: none; }
+      .hero-stage { min-height: 160px; }
+    }

@@ -1,0 +1,43 @@
+.animora-checkbox__wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-family: ui-rounded,system-ui,sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #493021;
+}
+
+.animora-checkbox__box {
+  flex: none;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  cursor: inherit;
+  background: #ffffff;
+  border: 2px solid #789f61;
+  border-radius: 7px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 72%;
+  transition: background-color .15s ease;
+}
+
+.animora-checkbox__box[aria-checked="true"] {
+  background-color: #789f61;
+  background-image: url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20d%3D%27M3%208.5l3.2%203.2L13%204.8%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E);
+}
+
+.animora-checkbox__box:focus-visible {
+  outline: 3px solid #487d4e;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animora-checkbox__box {
+    transition: none;
+  }
+}

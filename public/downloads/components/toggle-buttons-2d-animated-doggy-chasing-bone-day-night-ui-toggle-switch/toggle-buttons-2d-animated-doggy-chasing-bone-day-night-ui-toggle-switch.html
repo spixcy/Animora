@@ -1,0 +1,104 @@
+<!-- Smooth cross-fading full-page backgrounds -->
+  <div class="bg-layer bg-day" aria-hidden="true"></div>
+  <div class="bg-layer bg-night" aria-hidden="true"></div>
+
+  <main class="showcase-shell">
+    <!-- Header with Live Telemetry Badge -->
+    <header class="page-header">
+      <div class="header-badges">
+        <span class="craft-badge">60fps Storybook Canvas</span>
+        <div class="status-pill" id="statusPill" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="statusText">Sunny Play · Day</span>
+        </div>
+      </div>
+      <h1 class="page-title">Doggy Day/Night UI Toggle</h1>
+      <p class="page-subtitle">
+        A cohesive, hand-illustrated golden puppy with one-piece curved legs, spring-physics floppy ears, and a joyful rotary gallop chasing its flying bone.
+      </p>
+    </header>
+
+    <!-- Hero Showcase Stage -->
+    <section class="hero-card" aria-label="Hero Doggy Day/Night Toggle">
+      <div class="hero-stage">
+        <div class="ambient-glow" aria-hidden="true"></div>
+        <div class="hero-scale-wrapper" id="heroScaleWrapper">
+          <div id="heroToggleMount"></div>
+        </div>
+      </div>
+
+      <p class="interaction-hint">
+        Hover in Day Mode for excited bounces &amp; eye tracking · Hover at Night for a sleepy ear lift &amp; peek · Inspect the stride in <strong>0.4x Slow-Mo</strong> or click <strong>Toss Bone!</strong>
+      </p>
+    </section>
+
+    <!-- Interactive Control Bar -->
+    <section class="control-bar" aria-label="Showcase Controls">
+      <!-- Speed Toggle -->
+      <div class="ctrl-group" role="group" aria-label="Animation Speed">
+        <button type="button" class="ctrl-btn is-active" data-speed="1">1x Normal</button>
+        <button type="button" class="ctrl-btn" data-speed="2.5">0.4x Slow-Mo</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Size Presets -->
+      <div class="ctrl-group" role="group" aria-label="Toggle Size">
+        <button type="button" class="ctrl-btn" data-size="0.65">Standard UI</button>
+        <button type="button" class="ctrl-btn" data-size="0.85">Medium</button>
+        <button type="button" class="ctrl-btn is-active" data-size="1">Showcase Hero</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Toss Bone! Action Button -->
+      <button type="button" class="ctrl-btn ctrl-btn--accent" id="btnTossBone">
+        Toss Bone!
+      </button>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Sound Toggle -->
+      <button type="button" class="ctrl-btn is-active" id="btnSound" aria-pressed="true" title="Toggle synthesized Web Audio">
+        <svg id="iconSound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span id="labelSound">Sound ON</span>
+      </button>
+    </section>
+
+    <!-- Bidirectionally Synced Live UI Usage Preview Card -->
+    <section class="preview-card" aria-label="Parkside Studio Workspace Appearance">
+      <div class="preview-header">
+        <span>Parkside Studio · Workspace Appearance</span>
+        <span class="preview-pill" id="previewBadge">Sunny Meadow</span>
+      </div>
+
+      <!-- Synced Compact 120 x 46 Doggy Toggle -->
+      <div class="setting-row">
+        <div class="setting-text">
+          <h3>Starlit Backyard Theme</h3>
+          <p>Compact 120×46 replica running the exact same high-DPI 60fps Canvas DogEngine.</p>
+        </div>
+        <div id="compactToggleMount"></div>
+      </div>
+
+      <!-- Live Adapting Theme Chips -->
+      <div class="metrics-strip">
+        <div class="metric-chip">
+          <span>Appearance</span>
+          <strong id="metricAppearance">Sunlit Parchment</strong>
+        </div>
+        <div class="metric-chip">
+          <span>Puppy Mood</span>
+          <strong id="metricMood">Playful &amp; Alert</strong>
+        </div>
+        <div class="metric-chip">
+          <span>Park Sky</span>
+          <strong id="metricSky">Clear Meadow</strong>
+        </div>
+      </div>
+    </section>
+  </main>

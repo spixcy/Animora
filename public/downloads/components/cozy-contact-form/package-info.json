@@ -1,0 +1,23 @@
+{
+  "id": "cozy-contact-form",
+  "name": "Cozy Contact Form",
+  "description": "A complete accessible form card with validation and warm confirmation note.",
+  "category": "Inputs",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "inline",
+  "events": [
+    "submit (validates inputs and reveals status note)"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

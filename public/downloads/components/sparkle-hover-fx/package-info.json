@@ -1,0 +1,23 @@
+{
+  "id": "sparkle-hover-fx",
+  "name": "Starlight Hover Effects",
+  "description": "Playful glossy sheen sweep and sparkle lift for buttons and badges.",
+  "category": "Hover Effects",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "inline",
+  "events": [
+    "CSS hover/focus transitions"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

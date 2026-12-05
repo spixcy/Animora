@@ -1,0 +1,34 @@
+{
+  "id": "ui-kits-impact-studio-manga-ui-kit",
+  "name": "IMPACT STUDIO // ドン!! Shonen Manga VFX",
+  "description": "TUFF SHONEN MANGA UI · IMPACT FRAMES · SPEEDLINES · VOLUMETRIC INK CLOUDS",
+  "category": "UI Kits",
+  "dependencies": [
+    "Standalone (zero external packages)",
+    "HTML5 Canvas 2D",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "iframe",
+  "events": [
+    "click / hover across kit components",
+    "theme & state toggles",
+    "copy-ready snippet inspection"
+  ],
+  "customization": [
+    "--paper",
+    "--ink",
+    "--crimson",
+    "--gold",
+    "--violet",
+    "--shadow"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

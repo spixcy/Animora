@@ -1,0 +1,23 @@
+{
+  "id": "animal-avatar",
+  "name": "Animal Avatar Button",
+  "description": "A character-led pill button with a cozy icon badge and shrink press.",
+  "category": "Buttons",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "inline",
+  "events": [
+    "CSS :hover / :active / :focus-visible pseudo-classes (zero JS required)"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

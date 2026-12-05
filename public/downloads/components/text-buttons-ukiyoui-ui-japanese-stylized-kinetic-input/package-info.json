@@ -1,0 +1,53 @@
+{
+  "id": "text-buttons-ukiyoui-ui-japanese-stylized-kinetic-input",
+  "name": "UkiyoUI (浮世UI) — Japanese Stylized Kinetic Input",
+  "description": "Drop-in stylized text input that tracks your exact blinking caret and bursts Hanabi fireworks, Sakura petals, Sumi ink, Origami cranes, Matsuri lanterns, or Ukiyo-e waves — co…",
+  "category": "Text Buttons",
+  "dependencies": [
+    "Standalone (zero external packages)",
+    "HTML5 Canvas 2D",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [
+    {
+      "url": "https://fonts.googleapis.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.gstatic.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700;800&display=swap",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://unpkg.com/@ukiyo-ui/kinetic-input@2.1.0/dist/ukiyo.min.js",
+      "source": "Referenced by original component source"
+    }
+  ],
+  "integrationMode": "iframe",
+  "events": [
+    "input (spawns caret-tracked canvas particles)",
+    "keydown (mode & burst physics)",
+    "resize / devicePixelRatio canvas scaling"
+  ],
+  "customization": [
+    "--font-serif",
+    "--font-sans",
+    "--font-mono",
+    "--bg",
+    "--bg-elev",
+    "--bg-card",
+    "--bg-stage",
+    "--bg-input"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "music-player",
+  "name": "Mini Music Player",
+  "description": "Cozy lo-fi player card with interactive play/pause toggle and progress state.",
+  "category": "Widgets",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "inline",
+  "events": [
+    "click Play/Pause button (toggles playing visual state)"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

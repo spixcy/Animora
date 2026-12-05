@@ -1,0 +1,412 @@
+<!-- World 1 Ambient Layers -->
+  <div class="cyber-bg-grid"></div>
+  <div class="cyber-scanlines"></div>
+
+  <!-- Global Overlay VFX Canvas -->
+  <canvas id="vfx-canvas"></canvas>
+
+  <!-- Sticky Top World Switcher Dock -->
+  <nav class="world-dock" aria-label="World Switcher">
+    <div class="dock-tabs">
+      <button class="dock-btn active" data-w="cyber">⚡ Cyber</button>
+      <button class="dock-btn" data-w="manga">💥 Manga</button>
+      <button class="dock-btn" data-w="mochi">✨ Mochi</button>
+      <button class="dock-btn" data-w="prism">💎 Prism 3D</button>
+      <button class="dock-btn" data-w="retro">👾 16-Bit</button>
+    </div>
+    <div class="dock-meta">
+      <div class="dock-stat">COMBO <strong id="global-combo">0</strong></div>
+      <button class="dock-sfx" id="global-sfx">SFX: ON</button>
+    </div>
+  </nav>
+
+  <!-- Main Stage -->
+  <div id="stage">
+    <!-- ==================== WORLD 1: CYBER OVERDRIVE ==================== -->
+    <div class="world-view active" id="world-cyber">
+      <header class="cyber-header">
+        <div>
+          <h1>NEON BREACH // 2099</h1>
+          <p>CYBERNETIC SAKUGA UI · HOLD, FLICK, SLASH &amp; OVERCLOCK</p>
+        </div>
+        <div class="cyber-pills">
+          <div class="cyber-pill">SURGE <strong id="c-surge">0</strong>%</div>
+          <div class="cyber-pill">VFX <strong id="c-parts">0</strong></div>
+        </div>
+      </header>
+
+      <main class="cyber-grid">
+        <section class="cyber-card" data-code="SYS-01">
+          <h2>01 · Plasma Breach Button</h2>
+          <p class="hint">Click for instant EMP burst, or <strong>HOLD</strong> to overcharge and trigger a 1-frame impact breach.</p>
+          <div class="cyber-zone">
+            <button class="cyber-btn" id="c-breach-btn">
+              <div class="charge-fill" id="c-charge-fill"></div>
+              <span>EXECUTE BREACH</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="cyber-card" data-code="SYS-02">
+          <h2>02 · Ice-Breaker Relay</h2>
+          <p class="hint">Flip the magnetic relay to fire a horizontal laser sweep and shatter hexagonal firewall shards.</p>
+          <div class="cyber-zone">
+            <div class="relay-wrap">
+              <div class="relay-toggle" id="c-relay" role="switch" aria-checked="false" tabindex="0">
+                <div class="relay-knob" id="c-relay-knob"></div>
+              </div>
+              <div class="relay-status" id="c-relay-status">STANDBY</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cyber-card" data-code="SYS-03">
+          <h2>03 · Overclock Plasma Slider</h2>
+          <p class="hint">Whip the thumb fast to vent neon plasma sparks. Push past 85% to enter critical lightning redline.</p>
+          <div class="cyber-zone">
+            <div class="c-slider-shell">
+              <div class="c-slider-track" id="c-slider-track">
+                <div class="c-slider-fill" id="c-slider-fill"></div>
+                <div class="c-slider-thumb" id="c-slider-thumb"></div>
+              </div>
+            </div>
+            <div class="c-slider-readout"><span>CORE VOLTAGE</span><strong id="c-slider-val">35%</strong></div>
+          </div>
+        </section>
+
+        <section class="cyber-card" data-code="SYS-04">
+          <h2>04 · Neural Keystroke Input</h2>
+          <p class="hint">Type commands below. Every keystroke ejects phosphor hex bytes and lime sparks at the caret.</p>
+          <div class="cyber-zone">
+            <input class="cyber-input" id="c-input" type="text" placeholder="TYPE_OVERRIDE..." autocomplete="off" />
+          </div>
+        </section>
+
+        <section class="cyber-card" data-code="SYS-05">
+          <h2>05 · Hyper-Warp Tabs</h2>
+          <p class="hint">Switch sectors to launch a rubber-band neon plasma beam with live arc-lightning.</p>
+          <div class="cyber-zone">
+            <div class="c-tabs-bar">
+              <div class="c-tab-ind" id="c-tab-ind"></div>
+              <button class="c-tab-btn active" data-idx="0">NETRUN</button>
+              <button class="c-tab-btn" data-idx="1">OPTICS</button>
+              <button class="c-tab-btn" data-idx="2">KERNEL</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="cyber-card" data-code="SYS-06">
+          <h2>06 · Hex Node Locks</h2>
+          <p class="hint">Toggle all 3 security nodes to link them with crackling acid-green lightning and unlock the vault.</p>
+          <div class="cyber-zone">
+            <div class="node-row">
+              <button class="hex-node" data-n="0">N-01</button>
+              <button class="hex-node" data-n="1">N-02</button>
+              <button class="hex-node" data-n="2">N-03</button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <p class="cyber-tip">PRO TIP: CLICK ANYWHERE ON THE EMPTY BACKGROUND FOR FREE CYBER-SLASHES</p>
+    </div>
+
+    <!-- ==================== WORLD 2: TUFF SHONEN MANGA ==================== -->
+    <div class="world-view" id="world-manga">
+      <header class="manga-header">
+        <div>
+          <h1>IMPACT STUDIO // ドン!!</h1>
+          <p>TUFF SHONEN MANGA UI · IMPACT FRAMES · SPEEDLINES · VOLUMETRIC INK CLOUDS</p>
+        </div>
+        <div class="manga-combo" id="m-combo-badge">0 HITS</div>
+      </header>
+
+      <main class="manga-grid">
+        <section class="manga-panel">
+          <div class="manga-tag">CH. 01 · HEAVY HIT</div>
+          <h2>SMASH CONFIRM</h2>
+          <p>Triggers a full-screen 2-frame B&amp;W impact flash, radial speedlines, ink debris, and massive manga lettering.</p>
+          <div class="manga-arena">
+            <button class="smash-btn" id="m-smash-btn">DETROIT SMASH!</button>
+          </div>
+        </section>
+
+        <section class="manga-panel">
+          <div class="manga-tag">CH. 02 · BLADE</div>
+          <h2>KATANA CHECKLIST</h2>
+          <p>Slices diagonally across each task with a razor crescent arc, paper slivers, and a crimson 斬 stamp.</p>
+          <div class="manga-arena">
+            <div class="slash-list">
+              <div class="slash-item"><div class="slash-box"></div><span>BREAK LIMITER</span></div>
+              <div class="slash-item"><div class="slash-box"></div><span>UNLEASH BANKAI</span></div>
+              <div class="slash-item"><div class="slash-box"></div><span>DEFY GRAVITY</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="manga-panel">
+          <div class="manga-tag">CH. 03 · SURGE</div>
+          <h2>LIMIT-BREAK METER</h2>
+          <p>Mash the bar rapidly to charge ki puffs. Hit 100% for a screen-cracking ULTIMATE speedline burst!</p>
+          <div class="manga-arena">
+            <div class="power-wrap">
+              <div class="power-bar" id="m-power-bar"><div class="power-fill" id="m-power-fill"></div></div>
+              <div class="power-label" id="m-power-label">CLICK RAPIDLY TO CHARGE (20%)</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="manga-panel">
+          <div class="manga-tag">CH. 04 · SMEAR</div>
+          <h2>WALL-SLAM TOGGLE</h2>
+          <p>Knob stretches into an anime motion smear, slams the frame with dust clouds and "BAM!!" lettering.</p>
+          <div class="manga-arena">
+            <div class="slam-toggle" id="m-slam-toggle"><div class="slam-knob" id="m-slam-knob"></div></div>
+          </div>
+        </section>
+
+        <section class="manga-panel">
+          <div class="manga-tag">CH. 05 · DRIFT</div>
+          <h2>SKID-SMOKE SLIDER</h2>
+          <p>Whip the knob back and forth to kick up billowing two-tone anime smoke clouds and "ZUZAA!" skids.</p>
+          <div class="manga-arena">
+            <div class="drift-track" id="m-drift-track">
+              <div class="drift-fill" id="m-drift-fill"></div>
+              <div class="drift-knob" id="m-drift-knob"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="manga-panel">
+          <div class="manga-tag">CH. 06 · RANK</div>
+          <h2>BATTLE GRADE</h2>
+          <p>Rate your power level. Selecting <strong>S</strong> unleashes a golden shonen aura impact burst!</p>
+          <div class="manga-arena">
+            <div class="rank-row">
+              <button class="rank-btn" data-r="1">D</button>
+              <button class="rank-btn" data-r="2">C</button>
+              <button class="rank-btn" data-r="3">B</button>
+              <button class="rank-btn" data-r="4">A</button>
+              <button class="rank-btn" data-r="5">S</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== WORLD 3: CUTE KAWAII JELLY ==================== -->
+    <div class="world-view" id="world-mochi">
+      <header class="mochi-header">
+        <div>
+          <h1>MOCHI POP!! ✨</h1>
+          <p>KAWAII JELLY PHYSICS · SQUISHY SPRINGS · MAGICAL GIRL SPARKLES</p>
+        </div>
+        <div class="happy-pill">SPARKLES: <span id="k-sparkle-count">0</span> ★</div>
+      </header>
+
+      <main class="mochi-grid">
+        <section class="mochi-card">
+          <span class="mochi-badge" style="background:#ffe066">01 · JELLY SQUISH</span>
+          <h2>Squishy Mochi Button</h2>
+          <p>Press &amp; release for ultra-bouncy jelly wobble, glossy hearts, pastel confetti, and bubbly pop SFX!</p>
+          <div class="mochi-zone">
+            <button class="mochi-btn" id="k-mochi-btn">SQUISH ME ♡</button>
+          </div>
+        </section>
+
+        <section class="mochi-card">
+          <span class="mochi-badge" style="background:#5ce1c6">02 · TAFFY SNAP</span>
+          <h2>Bubblegum Toggle</h2>
+          <p>Stretches like sticky pink mochi across the track and pops with smiling droplets and star eyes!</p>
+          <div class="mochi-zone">
+            <div class="taffy-toggle" id="k-taffy-toggle"><div class="taffy-knob" id="k-taffy-knob">😴</div></div>
+          </div>
+        </section>
+
+        <section class="mochi-card">
+          <span class="mochi-badge" style="background:#ffd1e6">03 · RAINBOW HALO</span>
+          <h2>Magical Girl Rating</h2>
+          <p>Plays a pentatonic xylophone scale! Click the <strong>5th Star</strong> for a full Magical Girl Rainbow Burst!</p>
+          <div class="mochi-zone">
+            <div class="stars">
+              <button class="star-btn" data-s="1">☆</button>
+              <button class="star-btn" data-s="2">☆</button>
+              <button class="star-btn" data-s="3">☆</button>
+              <button class="star-btn" data-s="4">☆</button>
+              <button class="star-btn" data-s="5">☆</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="mochi-card">
+          <span class="mochi-badge" style="background:#c8a2ff">04 · LIVING BLOB</span>
+          <h2>Mochi Mood Slider</h2>
+          <p>Drag fast to stretch the little mochi face into goofy expressions while leaving a pastel rainbow ribbon!</p>
+          <div class="mochi-zone">
+            <div class="mood-track" id="k-mood-track">
+              <div class="mood-fill" id="k-mood-fill"></div>
+              <div class="mood-face" id="k-mood-face">•ᴗ•</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mochi-card">
+          <span class="mochi-badge" style="background:#ff9e7d">05 · RUBBER STAMP</span>
+          <h2>Sticker Stamps</h2>
+          <p>Tap any sticker to stamp it down with soft squish overshoot and a burst of candy flowers.</p>
+          <div class="mochi-zone">
+            <div class="stamps">
+              <button class="stamp-card" data-ico="🍓"><span class="ico">🍓</span><span>BERRY</span></button>
+              <button class="stamp-card" data-ico="🍡"><span class="ico">🍡</span><span>MOCHI</span></button>
+              <button class="stamp-card" data-ico="🎀"><span class="ico">🎀</span><span>RIBBON</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="mochi-card">
+          <span class="mochi-badge" style="background:#ffe066">06 · BOUNCE PILL</span>
+          <h2>Candy Pop Tabs</h2>
+          <p>Elastic jelly indicator overshoots and wobbles into place, popping pastel boba pearls on arrival.</p>
+          <div class="mochi-zone">
+            <div class="candy-tabs">
+              <div class="candy-pill" id="k-candy-pill"></div>
+              <button class="candy-tab" data-i="0">PEACH</button>
+              <button class="candy-tab" data-i="1">MATCHA</button>
+              <button class="candy-tab" data-i="2">TARO</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== WORLD 4: STYLISH 3D CHROME ==================== -->
+    <div class="world-view" id="world-prism">
+      <header class="prism-header">
+        <div>
+          <h1>PRISM KINETIC 3D</h1>
+          <p>REAL-TIME 3D SHATTER ENGINE · CHROME OPTICS · HOLOGRAPHIC GLASS UI</p>
+        </div>
+      </header>
+
+      <main class="prism-grid">
+        <section class="glass-card">
+          <div class="glass-num">01 / 3D GEOMETRY</div>
+          <h2>Shatter Prism Reactor</h2>
+          <p>Move cursor to orbit the real-time 3D icosahedron. <strong>Click</strong> to violently shatter all 20 glass faces into 3D space before they magnetically reassemble.</p>
+          <div class="prism-zone">
+            <canvas id="prism-widget" width="440" height="360"></canvas>
+          </div>
+        </section>
+
+        <section class="glass-card">
+          <div class="glass-num">02 / CSS 3D OPTICS</div>
+          <h2>Iridescent Foil Card</h2>
+          <p>Tilts in true 3D perspective with live chromatic dispersion. <strong>Click</strong> for a 360° kinetic flip and 3D orbital refraction burst.</p>
+          <div class="prism-zone">
+            <div class="holo-card" id="p-holo-card">
+              <div class="holo-sheen" id="p-holo-sheen"></div>
+              <div class="holo-top"><span>AETHER // 01</span><span>◈ CHROME</span></div>
+              <div class="holo-mid">PRISM PASS</div>
+              <div class="holo-bot"><span>KINETIC TIER</span><span>∞ 2099</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-card">
+          <div class="glass-num">03 / INERTIA CONTROL</div>
+          <h2>Chrome Magnetic Dial</h2>
+          <p>Drag in a circle to spin the weighted chrome dial. High angular velocity throws 3D prism streaks and crystalline harmonics.</p>
+          <div class="prism-zone">
+            <div class="dial-outer" id="p-dial-outer">
+              <div class="dial-inner" id="p-dial-inner">
+                <div class="dial-dot"></div>
+                <div class="dial-read" id="p-dial-read">0°</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-card">
+          <div class="glass-num">04 / METALLIC FLUID</div>
+          <h2>Liquid Mercury Tabs</h2>
+          <p>Switch modes to stretch the liquid-chrome pill with high-inertia spring bounce and rainbow light flares.</p>
+          <div class="prism-zone">
+            <div class="merc-tabs">
+              <div class="merc-pill" id="p-merc-pill"></div>
+              <button class="merc-btn active" data-i="0">CHROME</button>
+              <button class="merc-btn" data-i="1">GLASS</button>
+              <button class="merc-btn" data-i="2">PRISM</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== WORLD 5: RETRO 16-BIT ARCADE ==================== -->
+    <div class="world-view" id="world-retro">
+      <header class="retro-header px-box">
+        <div>
+          <h1>HYPER PIXEL // 16-BIT</h1>
+          <p>AUTHENTIC LOW-RES PIXEL VFX · CHIPTUNE AUDIO · CRIT NUMBERS &amp; HIT-STOP</p>
+        </div>
+        <div class="score-box">SCORE: <span id="r-score">000000</span></div>
+      </header>
+
+      <main class="arcade-grid">
+        <section class="cabinet px-box">
+          <h2>01 · SUPER COMBO ATTACK</h2>
+          <p>Mash to unleash 16-bit pixel explosions, bouncing CRIT damage numbers, and arcade hit-stop shake!</p>
+          <div class="retro-zone">
+            <button class="super-btn" id="r-super-btn">HADOUKEN!! [ATK]</button>
+          </div>
+        </section>
+
+        <section class="cabinet px-box">
+          <h2>02 · FIGHTER BOSS HP BAR</h2>
+          <p>Classic fighting-game yellow delayed damage drain! Drain to 0% for a massive pixel K.O. detonation.</p>
+          <div class="retro-zone">
+            <div class="hp-wrap">
+              <div class="hp-frame">
+                <div class="hp-delay" id="r-hp-delay"></div>
+                <div class="hp-real" id="r-hp-real"></div>
+              </div>
+              <div class="hp-actions">
+                <button class="mini-px" id="r-hit-btn" style="background:#ff2e63">STRIKE -25%</button>
+                <button class="mini-px" id="r-heal-btn" style="background:#42e695;color:#000">POTION +35%</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cabinet px-box">
+          <h2>03 · TURBO THRUSTER SLIDER</h2>
+          <p>Drag fast to ignite chunky pixel jet-flames shooting behind the booster block!</p>
+          <div class="retro-zone">
+            <div class="px-track" id="r-px-track">
+              <div class="px-fill" id="r-px-fill"></div>
+              <div class="px-thumb" id="r-px-thumb"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cabinet px-box">
+          <h2>04 · MECHA OVERDRIVE SWITCH</h2>
+          <p>Stepped 4-frame arcade lever flip that blasts jagged pixel lightning bolts across the housing.</p>
+          <div class="retro-zone">
+            <div class="mecha-toggle" id="r-mecha-toggle"><div class="mecha-lever"></div></div>
+          </div>
+        </section>
+
+        <section class="cabinet px-box">
+          <h2>05 · SELECT YOUR FIGHTER</h2>
+          <p>Teleports between fighters with a vertical pixel warp beam and classic 8-bit arpeggio fanfare!</p>
+          <div class="retro-zone">
+            <div class="select-bar">
+              <button class="fighter-tab active" data-c="#08d9d6">CYBER-X</button>
+              <button class="fighter-tab" data-c="#ff2e63">BLAZE</button>
+              <button class="fighter-tab" data-c="#ffd93d">VOLT</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>

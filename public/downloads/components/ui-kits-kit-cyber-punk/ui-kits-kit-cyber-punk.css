@@ -1,0 +1,544 @@
+/* ==========================================================================
+     1. GLOBAL RESET, DOCK & SHARED LAYOUT
+     ========================================================================== */
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { min-height: 100vh; overflow-x: hidden; user-select: none; }
+
+  /* Full-Screen Overlay VFX Canvas */
+  #vfx-canvas {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    z-index: 9999; pointer-events: none;
+  }
+  #vfx-canvas.pixel-mode {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  /* Sticky Top World Switcher Dock */
+  .world-dock {
+    position: sticky; top: 0; z-index: 5000;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 16px;
+    background: rgba(10, 12, 20, 0.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f4f6ff;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  .dock-tabs {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  }
+  .dock-btn {
+    cursor: pointer; border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06); color: #cbd5e1;
+    padding: 7px 13px; border-radius: 999px;
+    font-family: inherit; font-size: 0.76rem; font-weight: 800;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: transform 0.12s, background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .dock-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+  .dock-btn:active { transform: scale(0.95); }
+  .dock-btn.active[data-w="cyber"] { background: #00f5ff; color: #040812; border-color: #00f5ff; box-shadow: 0 0 16px rgba(0,245,255,0.55); }
+  .dock-btn.active[data-w="manga"] { background: #e61938; color: #fff; border-color: #ffbe0b; box-shadow: 0 0 16px rgba(230,25,56,0.55); }
+  .dock-btn.active[data-w="mochi"] { background: #ff6ea9; color: #fff; border-color: #ffe066; box-shadow: 0 0 16px rgba(255,110,169,0.55); }
+  .dock-btn.active[data-w="prism"] { background: linear-gradient(120deg, #fff, #8be9fd, #ff79c6); color: #07070b; border-color: #fff; box-shadow: 0 0 16px rgba(139,233,253,0.55); }
+  .dock-btn.active[data-w="retro"] { background: #ffd93d; color: #120d24; border-color: #fff; box-shadow: 0 0 16px rgba(255,217,61,0.55); }
+
+  .dock-meta {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .dock-stat {
+    font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+    color: #e2e8f0;
+  }
+  .dock-stat strong { color: #38bdf8; }
+  .dock-sfx {
+    cursor: pointer; border: 1px solid rgba(255,255,255,0.24);
+    background: rgba(56, 189, 248, 0.16); color: #fff;
+    padding: 6px 12px; border-radius: 999px;
+    font-family: inherit; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em;
+  }
+  .dock-sfx.off { background: rgba(255,255,255,0.06); color: #94a3b8; }
+
+  /* Stage Container (receives screen shake & impact flashes) */
+  #stage {
+    position: relative; z-index: 2;
+    max-width: 1100px; margin: 0 auto; padding: 28px 20px 84px;
+    will-change: transform, filter;
+  }
+  .world-view { display: none; }
+  .world-view.active { display: block; animation: worldFade 0.22s ease-out; }
+  @keyframes worldFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Impact Flashes */
+  .glitch-invert { filter: invert(1) hue-rotate(150deg) contrast(1.8) !important; }
+  .impact-invert { filter: invert(1) contrast(3.2) !important; }
+
+  /* ==========================================================================
+     2. WORLD 1: CYBER OVERDRIVE ("NEON BREACH // 2099")
+     ========================================================================== */
+  body[data-world="cyber"] {
+    background: #05070e;
+    color: #e6f6ff;
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .cyber-bg-grid, .cyber-scanlines { display: none; position: fixed; inset: 0; pointer-events: none; }
+  body[data-world="cyber"] .cyber-bg-grid {
+    display: block; z-index: 0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(0,245,255,0.12), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(255,0,110,0.14), transparent 45%),
+      linear-gradient(rgba(0,245,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,255,0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+  }
+  body[data-world="cyber"] .cyber-scanlines {
+    display: block; z-index: 9990;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 1px, transparent 1px, transparent 3px);
+    opacity: 0.55;
+  }
+
+  .cyber-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px; margin-bottom: 28px; padding-bottom: 16px;
+    border-bottom: 1px solid rgba(0,245,255,0.28);
+  }
+  .cyber-header h1 {
+    font-size: clamp(1.5rem, 3.2vw, 2.3rem); letter-spacing: 0.12em; text-transform: uppercase;
+    color: #00f5ff; text-shadow: 0 0 18px rgba(0,245,255,0.55), 2px 0 #ff006e;
+  }
+  .cyber-header p { color: #6c88a8; font-size: 0.8rem; margin-top: 4px; letter-spacing: 0.06em; }
+  .cyber-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cyber-pill {
+    padding: 7px 13px; border: 1px solid rgba(0,245,255,0.28);
+    background: rgba(0,245,255,0.06); font-size: 0.78rem;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  }
+  .cyber-pill strong { color: #b8ff00; }
+
+  .cyber-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+  .cyber-card {
+    background: rgba(10, 16, 30, 0.88);
+    border: 1px solid rgba(0,245,255,0.28);
+    padding: 24px 22px 26px; position: relative;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    box-shadow: inset 0 0 24px rgba(0,245,255,0.04);
+  }
+  .cyber-card::before {
+    content: attr(data-code); position: absolute; top: 8px; right: 20px;
+    font-size: 0.65rem; color: rgba(0,245,255,0.45); letter-spacing: 0.14em;
+  }
+  .cyber-card h2 { font-size: 0.92rem; letter-spacing: 0.12em; text-transform: uppercase; color: #00f5ff; margin-bottom: 6px; }
+  .cyber-card .hint { font-size: 0.76rem; color: #6c88a8; margin-bottom: 20px; line-height: 1.45; }
+  .cyber-zone { min-height: 94px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+
+  .cyber-btn {
+    position: relative; cursor: pointer; padding: 15px 34px; font-family: inherit;
+    font-weight: 800; font-size: 0.95rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #040812; background: #00f5ff; border: none;
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    box-shadow: 0 0 22px rgba(0,245,255,0.45); will-change: transform; overflow: hidden;
+  }
+  .cyber-btn .charge-fill {
+    position: absolute; inset: 0; background: #ff006e;
+    transform: scaleX(0); transform-origin: left center; z-index: 0; opacity: 0.92;
+  }
+  .cyber-btn span { position: relative; z-index: 1; }
+  .cyber-btn.charging { color: #fff; box-shadow: 0 0 36px #ff006e; }
+
+  .relay-wrap { display: flex; align-items: center; gap: 16px; }
+  .relay-toggle {
+    width: 112px; height: 46px; position: relative; cursor: pointer;
+    background: #0b1324; border: 2px solid #00f5ff;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .relay-toggle.active { border-color: #b8ff00; box-shadow: 0 0 24px rgba(184,255,0,0.45), inset 0 0 16px rgba(184,255,0,0.22); }
+  .relay-knob {
+    position: absolute; top: 4px; left: 4px; width: 44px; height: 34px;
+    background: linear-gradient(135deg, #00f5ff, #0077ff);
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    will-change: transform;
+  }
+  .relay-toggle.active .relay-knob { background: linear-gradient(135deg, #b8ff00, #00e676); }
+  .relay-status { font-size: 0.82rem; letter-spacing: 0.12em; font-weight: 700; min-width: 105px; color: #00f5ff; }
+  .relay-status.armed { color: #b8ff00; text-shadow: 0 0 12px #b8ff00; }
+
+  .c-slider-shell { width: 100%; max-width: 260px; padding: 14px 0; }
+  .c-slider-track {
+    height: 12px; background: #0c1528; border: 1px solid rgba(0,245,255,0.35);
+    position: relative; cursor: ew-resize; touch-action: none;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  }
+  .c-slider-fill { height: 100%; width: 35%; background: linear-gradient(90deg, #00f5ff, #ff006e, #ffbe0b); box-shadow: 0 0 16px rgba(0,245,255,0.6); }
+  .c-slider-thumb {
+    position: absolute; top: 50%; left: 35%; width: 22px; height: 32px; margin: -16px 0 0 -11px;
+    background: #fff; border: 2px solid #00f5ff; box-shadow: 0 0 18px #00f5ff;
+    cursor: grab; will-change: transform;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+  .c-slider-readout { display: flex; justify-content: space-between; width: 100%; max-width: 260px; font-size: 0.78rem; color: #6c88a8; }
+  .c-slider-readout strong { color: #00f5ff; font-size: 0.95rem; }
+
+  .cyber-input {
+    width: 100%; max-width: 270px; padding: 13px 16px; font-family: inherit; font-size: 0.92rem;
+    background: #070d1b; color: #b8ff00; border: 1px solid rgba(0,245,255,0.28); outline: none;
+    letter-spacing: 0.08em; user-select: text;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .cyber-input:focus { border-color: #00f5ff; box-shadow: 0 0 20px rgba(0,245,255,0.28), inset 0 0 12px rgba(0,245,255,0.12); }
+
+  .c-tabs-bar { display: flex; position: relative; background: #070d1b; border: 1px solid rgba(0,245,255,0.28); padding: 4px; gap: 4px; width: 100%; }
+  .c-tab-ind {
+    position: absolute; top: 4px; left: 4px; bottom: 4px; width: calc(33.33% - 4px);
+    background: linear-gradient(90deg, rgba(0,245,255,0.28), rgba(255,0,110,0.28));
+    border: 1px solid #00f5ff; box-shadow: 0 0 16px rgba(0,245,255,0.4);
+    pointer-events: none; will-change: transform;
+  }
+  .c-tab-btn {
+    flex: 1; padding: 10px 6px; background: transparent; border: none; color: #6c88a8;
+    font-family: inherit; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em;
+    cursor: pointer; position: relative; z-index: 1;
+  }
+  .c-tab-btn.active { color: #fff; text-shadow: 0 0 10px #00f5ff; }
+
+  .node-row { display: flex; gap: 18px; }
+  .hex-node {
+    width: 58px; height: 58px; cursor: pointer; background: #0a1426; border: none; color: #6c88a8;
+    display: grid; place-items: center; font-family: inherit; font-weight: 800; font-size: 0.8rem;
+    clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    box-shadow: inset 0 0 0 2px rgba(0,245,255,0.4); transition: background 0.15s, color 0.15s;
+  }
+  .hex-node.locked { background: #ff006e; color: #fff; text-shadow: 0 0 10px #fff; }
+  .cyber-tip { margin-top: 26px; text-align: center; font-size: 0.75rem; color: #6c88a8; letter-spacing: 0.08em; }
+
+  /* ==========================================================================
+     3. WORLD 2: TUFF SHONEN MANGA ("IMPACT STUDIO // ドン!!")
+     ========================================================================== */
+  body[data-world="manga"] {
+    background-color: #f8f5ee;
+    color: #111116;
+    font-family: 'Impact', 'Arial Black', system-ui, -apple-system, sans-serif;
+    background-image:
+      radial-gradient(rgba(17,17,22,0.11) 1.2px, transparent 1.2px),
+      radial-gradient(rgba(17,17,22,0.06) 1.2px, transparent 1.2px);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+  }
+  .manga-header {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 16px; padding-bottom: 18px; margin-bottom: 30px; border-bottom: 5px solid #111116;
+  }
+  .manga-header h1 {
+    font-size: clamp(2rem, 4.5vw, 3.2rem); letter-spacing: 0.04em; line-height: 0.95;
+    transform: skewX(-8deg); text-shadow: 4px 4px 0 #e61938;
+  }
+  .manga-header p { font-family: system-ui, sans-serif; font-weight: 800; font-size: 0.84rem; margin-top: 8px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .manga-combo {
+    background: #111116; color: #ffbe0b; padding: 8px 18px; border: 3px solid #111116;
+    transform: skewX(-10deg); box-shadow: 4px 4px 0 #e61938; font-size: 1.1rem; letter-spacing: 0.08em;
+    transition: transform 0.08s;
+  }
+  .manga-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 24px; }
+  .manga-panel {
+    background: #fffdf8; border: 4px solid #111116; box-shadow: 6px 6px 0 #111116;
+    padding: 22px 20px 26px; position: relative;
+  }
+  .manga-tag {
+    position: absolute; top: -14px; left: 16px; background: #111116; color: #fff;
+    padding: 3px 12px; font-size: 0.78rem; letter-spacing: 0.1em; transform: skewX(-10deg);
+  }
+  .manga-panel h2 { font-size: 1.25rem; letter-spacing: 0.04em; margin-top: 4px; }
+  .manga-panel p { font-family: system-ui, sans-serif; font-weight: 600; font-size: 0.8rem; color: #444; margin: 6px 0 22px; line-height: 1.4; }
+  .manga-arena { min-height: 98px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+
+  .smash-btn {
+    cursor: pointer; background: #e61938; color: #fff; border: 4px solid #111116;
+    padding: 15px 38px; font-family: inherit; font-size: 1.2rem; letter-spacing: 0.1em;
+    box-shadow: 6px 6px 0 #111116; transform: skewX(-8deg); will-change: transform;
+  }
+  .smash-btn:hover { background: #ff1e42; }
+
+  .slash-list { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 245px; }
+  .slash-item {
+    display: flex; align-items: center; gap: 12px; cursor: pointer;
+    padding: 9px 12px; border: 3px solid #111116; background: #fff; box-shadow: 3px 3px 0 #111116;
+    font-family: system-ui, sans-serif; font-weight: 900; font-size: 0.88rem; transition: background 0.12s;
+  }
+  .slash-box { width: 24px; height: 24px; border: 3px solid #111116; display: grid; place-items: center; background: #f8f5ee; font-size: 1rem; color: #e61938; font-weight: 900; }
+  .slash-item.checked { background: #fff0f3; }
+  .slash-item.checked .slash-box { background: #e61938; color: #fff; }
+
+  .power-wrap { width: 100%; max-width: 260px; }
+  .power-bar {
+    height: 30px; border: 4px solid #111116; background: #fff; box-shadow: 4px 4px 0 #111116;
+    overflow: hidden; transform: skewX(-12deg); cursor: pointer;
+  }
+  .power-fill {
+    height: 100%; width: 20%;
+    background: repeating-linear-gradient(-45deg, #e61938 0px, #e61938 12px, #ff4d6d 12px, #ff4d6d 24px);
+    transition: width 0.08s ease-out;
+  }
+  .power-label { text-align: center; margin-top: 8px; font-size: 0.84rem; letter-spacing: 0.08em; }
+
+  .slam-toggle { width: 118px; height: 50px; border: 4px solid #111116; background: #fff; box-shadow: 5px 5px 0 #111116; position: relative; cursor: pointer; }
+  .slam-toggle.on { background: #ffbe0b; }
+  .slam-knob { position: absolute; top: 4px; left: 4px; width: 42px; height: 34px; background: #111116; border: 2px solid #111116; will-change: transform; }
+  .slam-toggle.on .slam-knob { background: #e61938; }
+
+  .drift-track { width: 240px; height: 14px; border: 3px solid #111116; background: #fff; position: relative; cursor: ew-resize; touch-action: none; box-shadow: 3px 3px 0 #111116; }
+  .drift-fill { height: 100%; width: 40%; background: #111116; }
+  .drift-knob {
+    position: absolute; top: 50%; left: 40%; width: 26px; height: 34px; margin: -17px 0 0 -13px;
+    background: #ffbe0b; border: 3px solid #111116; box-shadow: 3px 3px 0 #111116; transform: skewX(-10deg);
+  }
+
+  .rank-row { display: flex; gap: 8px; }
+  .rank-btn {
+    width: 44px; height: 48px; border: 3px solid #111116; background: #fff; box-shadow: 3px 3px 0 #111116;
+    font-family: inherit; font-size: 1.25rem; cursor: pointer; transform: skewX(-8deg);
+  }
+  .rank-btn.lit { background: #ffbe0b; color: #111116; }
+  .rank-btn.sss { background: #e61938; color: #fff; }
+
+  /* ==========================================================================
+     4. WORLD 3: CUTE KAWAII JELLY ("MOCHI POP!! ✨")
+     ========================================================================== */
+  body[data-world="mochi"] {
+    background-color: #fff9f2;
+    color: #3d2342;
+    font-family: 'Nunito', 'Quicksand', ui-rounded, system-ui, sans-serif;
+    background-image:
+      radial-gradient(#ffd1e6 2.5px, transparent 2.5px),
+      radial-gradient(#c8f4eb 2.5px, transparent 2.5px);
+    background-size: 36px 36px;
+    background-position: 0 0, 18px 18px;
+  }
+  .mochi-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px; margin-bottom: 28px; background: #fff; border: 3.5px solid #3d2342;
+    border-radius: 28px; padding: 18px 26px; box-shadow: 0 8px 0 #f2d5e8, 0 8px 0 3.5px #3d2342;
+  }
+  .mochi-header h1 {
+    font-size: clamp(1.6rem, 3.6vw, 2.4rem); font-weight: 900; color: #ff6ea9;
+    -webkit-text-stroke: 1.5px #3d2342; text-shadow: 3px 3px 0 #ffe066;
+  }
+  .mochi-header p { font-size: 0.85rem; font-weight: 700; color: #7e5c85; margin-top: 2px; }
+  .happy-pill {
+    background: #ffe066; border: 3px solid #3d2342; border-radius: 999px;
+    padding: 7px 16px; font-weight: 900; font-size: 0.85rem; box-shadow: 0 4px 0 #3d2342;
+  }
+  .mochi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .mochi-card {
+    background: #fff; border: 3.5px solid #3d2342; border-radius: 28px;
+    padding: 24px 22px 28px; box-shadow: 0 8px 0 #3d2342;
+  }
+  .mochi-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 900; border: 2.5px solid #3d2342; margin-bottom: 10px; }
+  .mochi-card h2 { font-size: 1.18rem; font-weight: 900; margin-bottom: 6px; }
+  .mochi-card p { font-size: 0.82rem; color: #7c6382; font-weight: 600; margin-bottom: 22px; line-height: 1.45; }
+  .mochi-zone { min-height: 98px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+
+  .mochi-btn {
+    cursor: pointer; border: 3.5px solid #3d2342;
+    background: linear-gradient(180deg, #ff96c2 0%, #ff6ea9 100%);
+    color: #fff; font-family: inherit; font-weight: 900; font-size: 1.1rem;
+    padding: 16px 36px; border-radius: 999px;
+    box-shadow: 0 7px 0 #3d2342, inset 0 5px 0 rgba(255,255,255,0.45);
+    text-shadow: 0 2px 0 #3d2342; position: relative; will-change: transform;
+  }
+  .mochi-btn::after { content: ''; position: absolute; top: 7px; left: 18px; width: 28px; height: 9px; background: rgba(255,255,255,0.55); border-radius: 99px; }
+
+  .taffy-toggle {
+    width: 112px; height: 54px; border-radius: 999px; border: 3.5px solid #3d2342;
+    background: #ffe4f0; box-shadow: inset 0 5px 0 rgba(61,35,66,0.08), 0 5px 0 #3d2342;
+    position: relative; cursor: pointer; transition: background 0.25s;
+  }
+  .taffy-toggle.on { background: #5ce1c6; }
+  .taffy-knob {
+    position: absolute; top: 4px; left: 4px; width: 42px; height: 39px; border-radius: 999px;
+    background: #fff; border: 3px solid #3d2342; box-shadow: inset 0 -4px 0 #ffd1e6;
+    display: grid; place-items: center; font-size: 1rem; will-change: transform;
+  }
+
+  .stars { display: flex; gap: 8px; }
+  .star-btn {
+    width: 46px; height: 46px; border-radius: 16px; border: 3px solid #3d2342;
+    background: #fff5fa; box-shadow: 0 4px 0 #3d2342; cursor: pointer;
+    font-size: 1.45rem; display: grid; place-items: center; transition: transform 0.14s, background 0.14s;
+  }
+  .star-btn.lit { background: #ffe066; transform: translateY(-2px); }
+
+  .mood-track {
+    width: 240px; height: 18px; border-radius: 999px; border: 3px solid #3d2342;
+    background: #f3e8ff; position: relative; cursor: ew-resize; touch-action: none;
+    box-shadow: inset 0 3px 0 rgba(61,35,66,0.1);
+  }
+  .mood-fill { height: 100%; width: 50%; border-radius: 999px; background: linear-gradient(90deg, #5ce1c6, #ffe066, #ff6ea9); }
+  .mood-face {
+    position: absolute; top: 50%; left: 50%; width: 44px; height: 40px; margin: -20px 0 0 -22px;
+    border-radius: 50% 50% 45% 45%; background: #fff; border: 3px solid #3d2342;
+    box-shadow: 0 4px 0 #3d2342, inset 0 -5px 0 #ffe0ee;
+    display: grid; place-items: center; font-size: 0.92rem; font-weight: 900; will-change: transform;
+  }
+
+  .stamps { display: flex; gap: 14px; }
+  .stamp-card {
+    width: 72px; height: 72px; border-radius: 20px; border: 3px solid #3d2342;
+    background: #fff; box-shadow: 0 5px 0 #3d2342; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; font-weight: 900; font-size: 0.72rem; color: #3d2342;
+  }
+  .stamp-card .ico { font-size: 1.5rem; }
+  .stamp-card.stamped { background: #ffe4f2; box-shadow: 0 2px 0 #3d2342; transform: translateY(3px); }
+
+  .candy-tabs {
+    display: flex; position: relative; width: 100%; background: #f8effa;
+    border: 3px solid #3d2342; border-radius: 999px; padding: 4px;
+    box-shadow: inset 0 3px 0 rgba(61,35,66,0.08);
+  }
+  .candy-pill {
+    position: absolute; top: 4px; left: 4px; bottom: 4px; width: calc(33.33% - 3px);
+    background: #c8a2ff; border: 2.5px solid #3d2342; border-radius: 999px;
+    pointer-events: none; will-change: transform;
+  }
+  .candy-tab { flex: 1; background: none; border: none; padding: 9px 4px; font-family: inherit; font-weight: 900; font-size: 0.8rem; color: #3d2342; cursor: pointer; position: relative; z-index: 1; }
+
+  /* ==========================================================================
+     5. WORLD 4: STYLISH 3D CHROME ("PRISM KINETIC 3D")
+     ========================================================================== */
+  body[data-world="prism"] {
+    background: #07070b;
+    color: #f5f5fa;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(139, 233, 253, 0.14), transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(255, 121, 198, 0.14), transparent 55%);
+  }
+  .prism-header {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 16px; padding-bottom: 22px; margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.14);
+  }
+  .prism-header h1 {
+    font-size: clamp(1.8rem, 4vw, 2.9rem); font-weight: 300; letter-spacing: 0.16em;
+    background: linear-gradient(125deg, #fff 0%, #8be9fd 28%, #ff79c6 55%, #f1fa8c 80%, #fff 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .prism-header p { font-size: 0.78rem; color: #8a8ca2; letter-spacing: 0.18em; margin-top: 6px; text-transform: uppercase; }
+
+  .prism-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
+  .glass-card {
+    background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 24px; padding: 26px 24px 28px;
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+  .glass-num { font-size: 0.7rem; letter-spacing: 0.22em; color: #8a8ca2; }
+  .glass-card h2 { font-size: 1.05rem; font-weight: 500; letter-spacing: 0.08em; margin: 6px 0; text-transform: uppercase; }
+  .glass-card p { font-size: 0.8rem; color: #8a8ca2; line-height: 1.5; margin-bottom: 20px; }
+  .prism-zone { min-height: 165px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; perspective: 900px; }
+
+  #prism-widget { width: 220px; height: 180px; cursor: pointer; border-radius: 18px; }
+
+  .holo-card {
+    width: 246px; height: 146px; border-radius: 18px;
+    background: linear-gradient(135deg, #1b1c2a 0%, #0d0e16 100%);
+    border: 1px solid rgba(255,255,255,0.28); position: relative; cursor: pointer;
+    transform-style: preserve-3d; box-shadow: 0 20px 45px rgba(0,0,0,0.65);
+    padding: 18px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+  }
+  .holo-sheen {
+    position: absolute; inset: -40%; pointer-events: none;
+    background: conic-gradient(from 0deg, transparent, rgba(139,233,253,0.35), rgba(255,121,198,0.4), rgba(241,250,140,0.35), transparent);
+    mix-blend-mode: color-dodge; opacity: 0.55;
+  }
+  .holo-top { display: flex; justify-content: space-between; font-size: 0.7rem; letter-spacing: 0.2em; color: #ddd; }
+  .holo-mid { font-size: 1.15rem; font-weight: 300; letter-spacing: 0.22em; }
+  .holo-bot { display: flex; justify-content: space-between; font-size: 0.68rem; color: #8a8ca2; letter-spacing: 0.14em; }
+
+  .dial-outer {
+    width: 126px; height: 126px; border-radius: 50%;
+    background: conic-gradient(#222, #888, #fff, #444, #aaa, #18181f, #777, #222);
+    padding: 5px; cursor: grab; touch-action: none; position: relative;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.7), 0 0 28px rgba(139,233,253,0.18);
+  }
+  .dial-inner {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #3a3d52, #0d0e15 72%);
+    position: relative; display: grid; place-items: center; will-change: transform;
+  }
+  .dial-dot { position: absolute; top: 12px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #8be9fd; box-shadow: 0 0 12px #8be9fd; }
+  .dial-read { font-size: 0.85rem; letter-spacing: 0.16em; color: #fff; font-weight: 500; }
+
+  .merc-tabs {
+    width: 100%; max-width: 270px; display: flex; position: relative;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 5px;
+  }
+  .merc-pill {
+    position: absolute; top: 5px; left: 5px; bottom: 5px; width: calc(33.33% - 3.3px); border-radius: 999px;
+    background: linear-gradient(135deg, #fff 0%, #a0a8c0 45%, #fff 70%, #8be9fd 100%);
+    box-shadow: 0 0 22px rgba(255,255,255,0.45); pointer-events: none; will-change: transform;
+  }
+  .merc-btn { flex: 1; padding: 11px 4px; background: none; border: none; color: #8a8ca2; font-size: 0.72rem; letter-spacing: 0.16em; font-weight: 600; cursor: pointer; position: relative; z-index: 1; transition: color 0.18s; }
+  .merc-btn.active { color: #05050a; }
+
+  /* ==========================================================================
+     6. WORLD 5: RETRO 16-BIT ARCADE ("HYPER PIXEL // 16-BIT")
+     ========================================================================== */
+  body[data-world="retro"] {
+    background: #120d24;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    background-image:
+      linear-gradient(45deg, #171130 25%, transparent 25%),
+      linear-gradient(-45deg, #171130 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #171130 75%),
+      linear-gradient(-45deg, transparent 75%, #171130 75%);
+    background-size: 32px 32px;
+    background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+  }
+  .px-box { background: #1f173b; border: 4px solid #fff; box-shadow: 6px 6px 0 #070412, inset 0 0 0 4px #372869; }
+  .retro-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px; padding: 18px 22px; margin-bottom: 26px;
+  }
+  .retro-header h1 { font-size: clamp(1.35rem, 3.2vw, 2.1rem); font-weight: 900; color: #ffd93d; text-shadow: 4px 4px 0 #ff2e63; letter-spacing: 0.08em; }
+  .retro-header p { font-size: 0.78rem; color: #08d9d6; font-weight: 700; margin-top: 4px; }
+  .score-box { background: #0b0718; border: 3px solid #08d9d6; padding: 7px 14px; font-weight: 900; font-size: 0.9rem; color: #ffd93d; }
+
+  .arcade-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+  .cabinet { padding: 22px 20px 26px; }
+  .cabinet h2 { font-size: 1rem; color: #ffd93d; letter-spacing: 0.08em; margin-bottom: 6px; text-shadow: 2px 2px 0 #000; }
+  .cabinet p { font-size: 0.78rem; color: #c4b5e8; margin-bottom: 20px; line-height: 1.45; }
+  .retro-zone { min-height: 98px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+
+  .super-btn {
+    cursor: pointer; background: #ff2e63; color: #fff; border: 4px solid #fff;
+    padding: 14px 30px; font-family: inherit; font-weight: 900; font-size: 1.05rem; letter-spacing: 0.1em;
+    box-shadow: 0 6px 0 #8a0c2c, 0 10px 0 #000; text-shadow: 2px 2px 0 #000; transition: transform 0.05s;
+  }
+  .super-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #8a0c2c, 0 4px 0 #000; }
+
+  .hp-wrap { width: 100%; max-width: 260px; }
+  .hp-frame { height: 26px; background: #0b0718; border: 4px solid #fff; position: relative; box-shadow: 4px 4px 0 #000; }
+  .hp-delay { position: absolute; inset: 0; background: #ffd93d; width: 100%; transition: width 0.55s ease-out; }
+  .hp-real { position: absolute; inset: 0; background: #42e695; width: 100%; transition: width 0.08s; }
+  .hp-actions { display: flex; gap: 10px; justify-content: center; margin-top: 12px; }
+  .mini-px { cursor: pointer; border: 3px solid #fff; padding: 7px 14px; font-family: inherit; font-weight: 900; font-size: 0.78rem; color: #fff; box-shadow: 3px 3px 0 #000; }
+
+  .px-track { width: 240px; height: 18px; background: #0b0718; border: 4px solid #fff; position: relative; cursor: ew-resize; touch-action: none; box-shadow: 4px 4px 0 #000; }
+  .px-fill { height: 100%; width: 45%; background: #08d9d6; }
+  .px-thumb { position: absolute; top: 50%; left: 45%; width: 24px; height: 32px; margin: -16px 0 0 -12px; background: #ffd93d; border: 4px solid #fff; box-shadow: 3px 3px 0 #000; }
+
+  .mecha-toggle { width: 112px; height: 48px; background: #0b0718; border: 4px solid #fff; box-shadow: 4px 4px 0 #000; position: relative; cursor: pointer; }
+  .mecha-toggle.on { background: #1c5c43; }
+  .mecha-lever { position: absolute; top: 4px; left: 4px; width: 40px; height: 32px; background: #ff2e63; border: 3px solid #fff; transition: left 0.1s steps(4); }
+  .mecha-toggle.on .mecha-lever { left: 60px; background: #42e695; }
+
+  .select-bar { display: flex; gap: 8px; }
+  .fighter-tab { cursor: pointer; padding: 10px 14px; background: #0b0718; color: #aaa; border: 3px solid #554880; font-family: inherit; font-weight: 900; font-size: 0.8rem; }
+  .fighter-tab.active { background: #9d4edd; color: #ffd93d; border-color: #fff; box-shadow: 4px 4px 0 #000; }

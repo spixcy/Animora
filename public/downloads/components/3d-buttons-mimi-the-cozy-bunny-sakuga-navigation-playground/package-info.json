@@ -1,0 +1,62 @@
+{
+  "id": "3d-buttons-mimi-the-cozy-bunny-sakuga-navigation-playground",
+  "name": "Mimi — The Cozy Bunny Sakuga Navigation Playground",
+  "description": "Interactive 3D character pill navigation bar powered by Three.js with spring hover, click sakuga squash-and-stretch, and VFX bursts.",
+  "category": "3D Buttons",
+  "dependencies": [
+    "Three.js r128",
+    "Tailwind CSS (Play CDN)",
+    "HTML5 Canvas 2D",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [
+    {
+      "url": "https://cdn.tailwindcss.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.gstatic.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://unpkg.com/three@0.128.0/build/three.min.js",
+      "source": "Referenced by original component source"
+    }
+  ],
+  "integrationMode": "iframe",
+  "events": [
+    "click (activates nav pill & triggers 3D sakuga animation)",
+    "pointerenter / pointerleave (hover preview & sparkles)",
+    "resize (syncs Three.js WebGL camera & viewport)"
+  ],
+  "customization": [
+    "--bg-cream",
+    "--ink-navy",
+    "--periwinkle",
+    "--periwinkle-soft",
+    "--bunny-cream",
+    "--bunny-pink",
+    "--bunny-coral",
+    "--star-gold"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

@@ -1,0 +1,238 @@
+<!-- Full-Screen High-DPI Comic VFX Canvas -->
+  <canvas id="vfx-canvas"></canvas>
+
+  <!-- Pop-Art Toast Dock -->
+  <div id="toast-dock" aria-live="polite"></div>
+
+  <!-- Comic Spread Modal -->
+  <div class="modal-backdrop" id="spread-backdrop" role="dialog" aria-modal="true" aria-labelledby="spread-title">
+    <div class="spread-modal">
+      <div style="font-family:var(--font-ui); font-size:0.72rem; font-weight:900; letter-spacing:0.14em; color:var(--magenta);">
+        COLLECTOR VARIANT // ISSUE #007
+      </div>
+      <h2 id="spread-title" style="font-size:1.8rem; letter-spacing:0.06em; margin:6px 0;">THE AMAZING UI-KIT #007</h2>
+      <p style="font-family:var(--font-ui); font-size:0.84rem; font-weight:700; color:var(--muted); line-height:1.5;">
+        Printed in glorious 4-color CMYK offset with Ben-Day halftones, live Spider-Verse "ON 2s" stepped animation, and zero-dependency Web Audio foley.
+      </p>
+      <div class="modal-specs">
+        <div class="spec-box">COLOR PROCESS<br><span style="color:var(--magenta);">CMYK OFFSET</span></div>
+        <div class="spec-box">ANIMATION<br><span style="color:var(--cyan);">60FPS / ON 2s</span></div>
+        <div class="spec-box">FOLEY ENGINE<br><span>WEB AUDIO API</span></div>
+        <div class="spec-box">ISSUE GRADE<br><span>MINT 9.8 ★</span></div>
+      </div>
+      <button class="comic-btn btn-detonate" id="close-spread" type="button" style="width:100%;">CLOSE ISSUE [ESC]</button>
+    </div>
+  </div>
+
+  <div id="stage">
+    <!-- Sticky Comic Header Bar -->
+    <header class="comic-header">
+      <div class="masthead">
+        <div class="price-box">
+          <span class="cents">12¢</span>
+          <span class="sub">UI KIT</span>
+        </div>
+        <div class="masthead-text">
+          <h1>POW! STUDIO // ISSUE #07</h1>
+          <p>CMYK COMIC &amp; SPIDER-VERSE INTERACTIVE UI KIT</p>
+        </div>
+      </div>
+
+      <div class="header-tools">
+        <div class="palette-pills" role="group" aria-label="Comic Palette Switcher">
+          <button class="pal-btn active" type="button" data-pal="silver">SILVER AGE</button>
+          <button class="pal-btn" type="button" data-pal="spider">SPIDER-VERSE</button>
+          <button class="pal-btn" type="button" data-pal="acid">POP-ART ACID</button>
+        </div>
+        <button class="hud-toggle" id="on2s-btn" type="button" aria-pressed="false">ON 2s: OFF</button>
+        <div class="hype-badge" id="hype-badge">HYPE <strong id="hype-val">0</strong></div>
+        <button class="hud-toggle active" id="sfx-btn" type="button" aria-pressed="true">SFX: ON</button>
+      </div>
+    </header>
+
+    <!-- 8-Panel Comic Page Grid -->
+    <main class="comic-grid">
+      <!-- PANEL 01 — ACTION BUTTONS -->
+      <section class="panel span-7">
+        <div class="panel-caption">PANEL 01 // ACTION BUTTONS</div>
+        <h2>COMIC IMPACT TRIGGERS</h2>
+        <p class="panel-desc">Spring squash-and-stretch buttons. Hold <strong>SUPERCHARGE</strong> to build CMYK sparks and unleash a massive screen-shaking <strong>KABOOM!!</strong></p>
+        <div class="arena">
+          <div class="btn-row">
+            <button class="comic-btn btn-smash" id="btn-smash" type="button">SMASH!</button>
+            <button class="comic-btn btn-zap" id="btn-zap" type="button">ZAP!</button>
+            <button class="comic-btn btn-detonate" id="btn-detonate" type="button">DETONATE!</button>
+          </div>
+          <button class="comic-btn btn-charge" id="btn-charge" type="button">
+            <div class="charge-bar" id="charge-bar"></div>
+            <span class="charge-text">HOLD TO SUPERCHARGE</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PANEL 02 — COMIC FLIP SWITCHES -->
+      <section class="panel span-5">
+        <div class="panel-caption">PANEL 02 // FLIP SWITCHES</div>
+        <h2>HERO TOGGLES</h2>
+        <p class="panel-desc">Heavy halftone-track switches with spring-smear knobs, electric lightning arcs, and <strong>THWIP!</strong> / <strong>CLICK!</strong> callouts.</p>
+        <div class="arena">
+          <div class="switch-stack">
+            <div class="switch-card">
+              <div>
+                <div class="switch-label">SPIDER-SENSE</div>
+                <span class="switch-sub">DANGER TINGLE RADAR</span>
+              </div>
+              <div class="comic-switch" id="sw-sense" role="switch" aria-checked="false" tabindex="0">
+                <div class="comic-knob" id="knob-sense">OFF</div>
+              </div>
+            </div>
+            <div class="switch-card">
+              <div>
+                <div class="switch-label">MULTIVERSE RIFT</div>
+                <span class="switch-sub">CMYK PORTAL SYNC</span>
+              </div>
+              <div class="comic-switch rift" id="sw-rift" role="switch" aria-checked="false" tabindex="0">
+                <div class="comic-knob" id="knob-rift">OFF</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 03 — VELOCITY ACTION SLIDER -->
+      <section class="panel span-5">
+        <div class="panel-caption">PANEL 03 // VELOCITY SLIDER</div>
+        <h2>SPEEDSTER THROTTLE</h2>
+        <p class="panel-desc">Whip the star thumb fast to lean into the curve, spray Ben-Day halftone dots, and hit <strong>MACH 5!!</strong></p>
+        <div class="arena">
+          <div class="vel-wrap">
+            <div class="vel-track" id="vel-track">
+              <div class="vel-fill" id="vel-fill"></div>
+              <div class="vel-thumb" id="vel-thumb">★</div>
+            </div>
+            <div class="vel-badge" id="vel-badge">CRUISING</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 04 — SPEECH BALLOON INPUT -->
+      <section class="panel span-7">
+        <div class="panel-caption">PANEL 04 // SPEECH BALLOON</div>
+        <h2>HERO DIALOGUE SHOUT</h2>
+        <p class="panel-desc">Type to pop halftone sparks and animate the masked hero avatar. Press <strong>Enter</strong> or <strong>SHOUT IT!</strong> to blast your words onto the canvas!</p>
+        <div class="arena">
+          <div class="balloon-stage">
+            <div class="speech-balloon" id="speech-balloon">
+              <input class="balloon-input" id="balloon-input" type="text" maxlength="26" value="WITH GREAT UI!!" placeholder="TYPE YOUR BATTLE CRY..." />
+            </div>
+            <div class="balloon-footer">
+              <div class="hero-avatar" id="hero-avatar" aria-hidden="true">
+                <!-- Inline Masked Hero SVG Avatar -->
+                <svg viewBox="0 0 64 64" width="52" height="52">
+                  <circle cx="32" cy="34" r="24" fill="#ff007f" stroke="#111118" stroke-width="3.5"/>
+                  <path d="M12 28 Q32 18 52 28 L50 38 Q32 32 14 38 Z" fill="#111118"/>
+                  <polygon id="eye-l" points="16,28 29,31 24,36" fill="#ffffff"/>
+                  <polygon id="eye-r" points="48,28 35,31 40,36" fill="#ffffff"/>
+                  <path id="hero-mouth" d="M25 46 Q32 50 39 46" fill="none" stroke="#111118" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <button class="comic-btn btn-smash" id="shout-btn" type="button">SHOUT IT!</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 05 — HERO MISSION CHECKLIST & COMIC CODE RADIOS -->
+      <section class="panel span-6">
+        <div class="panel-caption">PANEL 05 // MISSIONS &amp; RADIOS</div>
+        <h2>DAILY HERO CHECKLIST</h2>
+        <p class="panel-desc">Stamp magenta checkmarks with starburst pops, and select your Comic Code issue tier.</p>
+        <div class="arena">
+          <div class="mission-list">
+            <div class="mission-item" role="checkbox" aria-checked="false" tabindex="0">
+              <div class="mission-box"></div><span>STOP DOC OCTO</span>
+            </div>
+            <div class="mission-item" role="checkbox" aria-checked="false" tabindex="0">
+              <div class="mission-box"></div><span>FIX TIMELINE</span>
+            </div>
+            <div class="mission-item" role="checkbox" aria-checked="false" tabindex="0">
+              <div class="mission-box"></div><span>GET PIZZA</span>
+            </div>
+          </div>
+          <div class="cca-radios" role="radiogroup" aria-label="Issue Tier">
+            <button class="cca-pill active" type="button" role="radio" aria-checked="true">ORIGIN</button>
+            <button class="cca-pill" type="button" role="radio" aria-checked="false">CROSSOVER</button>
+            <button class="cca-pill" type="button" role="radio" aria-checked="false">SECRET WARS</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 06 — SLANTED COMIC GUTTER TABS -->
+      <section class="panel span-6">
+        <div class="panel-caption">PANEL 06 // GUTTER TABS</div>
+        <h2>CMYK AFTERIMAGE TABS</h2>
+        <p class="panel-desc">Spring-driven highlight leaves Cyan &amp; Magenta ghost trails as it zips between slanted comic tabs.</p>
+        <div class="arena">
+          <div class="gutter-tabs-wrap">
+            <div class="gutter-bar" role="tablist">
+              <div class="tab-ghost c" id="tab-ghost-c"></div>
+              <div class="tab-ghost m" id="tab-ghost-m"></div>
+              <div class="tab-highlight" id="tab-hl"></div>
+              <button class="gutter-btn active" type="button" role="tab" data-i="0">HERO</button>
+              <button class="gutter-btn" type="button" role="tab" data-i="1">GADGETS</button>
+              <button class="gutter-btn" type="button" role="tab" data-i="2">VILLAINS</button>
+              <button class="gutter-btn" type="button" role="tab" data-i="3">LORE</button>
+            </div>
+            <div class="gutter-content" id="gutter-content">
+              <strong>AMAZING PROTAGONIST:</strong> Powered by 12fps stepped springs, Ben-Day halftone agility, and unstoppable comic typography.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 07 — POP-ART NOTIFICATION TOASTS -->
+      <section class="panel span-7">
+        <div class="panel-caption">PANEL 07 // POP-ART TOASTS</div>
+        <h2>COMIC STRIP ALERTS</h2>
+        <p class="panel-desc">Spawn tilted comic-strip banners in the bottom-right corner. Click any toast to punch it away with a <strong>WHAM!</strong></p>
+        <div class="arena">
+          <div class="toast-btn-row">
+            <button class="comic-btn btn-smash" type="button" data-toast="breaking">BREAKING!</button>
+            <button class="comic-btn btn-zap" type="button" data-toast="issue">NEW ISSUE!</button>
+            <button class="comic-btn btn-detonate" type="button" data-toast="villain">VILLAIN ALERT!</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 08 — 3D VARIANT COVER COLLECTOR CARD -->
+      <section class="panel span-5">
+        <div class="panel-caption">PANEL 08 // VARIANT COVER</div>
+        <h2>3D COLLECTOR ISSUE</h2>
+        <p class="panel-desc">Hover for 3D perspective tilt &amp; CMYK foil glare. Click to open the full-screen comic spread modal.</p>
+        <div class="arena">
+          <div class="cover-wrap">
+            <div class="variant-cover" id="variant-cover" role="button" tabindex="0" aria-label="Open Issue Spread">
+              <div class="cover-foil" id="cover-foil"></div>
+              <div class="cover-top">
+                <div class="cover-corner">12¢<br>#007</div>
+                <div class="cover-title">THE AMAZING<br>UI-KIT</div>
+              </div>
+              <div class="cover-emblem">
+                <svg viewBox="0 0 100 100" width="96" height="96">
+                  <polygon points="50,4 63,34 96,34 70,54 80,88 50,68 20,88 30,54 4,34 37,34" fill="#ffe600" stroke="#111118" stroke-width="5"/>
+                  <polygon points="50,22 59,44 82,44 63,56 70,76 50,64 30,76 37,56 18,44 41,44" fill="#00e5ff" stroke="#111118" stroke-width="3"/>
+                </svg>
+              </div>
+              <div class="cover-bottom">
+                <div class="barcode"></div>
+                <div class="cover-issue">VARIANT</div>
+              </div>
+            </div>
+            <button class="comic-btn btn-zap" id="open-spread-btn" type="button" style="font-size:0.92rem; padding:8px 18px;">OPEN ISSUE SPREAD</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <p class="bg-tip">TIP: CLICK ANYWHERE ON THE OPEN BACKGROUND FOR INSTANT CMYK STARBURSTS!</p>
+  </div>

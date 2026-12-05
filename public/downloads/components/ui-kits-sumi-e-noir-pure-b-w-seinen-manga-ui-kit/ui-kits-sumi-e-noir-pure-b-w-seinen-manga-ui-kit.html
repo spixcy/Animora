@@ -1,0 +1,231 @@
+<!-- Full-Screen High-DPI Sumi-e & Speedline VFX Canvas -->
+  <canvas id="vfx-canvas"></canvas>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Manga Spread Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="manga-modal">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close modal">✕</button>
+      <div class="mono" style="font-size:0.7rem; letter-spacing:0.16em; margin-bottom:6px;">SPREAD ARCHIVE // 第一章</div>
+      <h2 id="modal-title" style="font-size:1.5rem; letter-spacing:0.06em;">ARTIFACT: SUMI-E BLADE</h2>
+      <p style="font-family:system-ui,sans-serif; font-size:0.84rem; margin-top:8px; line-height:1.5; color:var(--ink-muted);">
+        Pure black-and-white seinen UI architecture. Every component reacts with organic ink splatters, dry-brush velocity slashes, and zero-color screentone contrast.
+      </p>
+      <div class="modal-grid mono">
+        <div class="modal-stat">INK DENSITY<br><strong>100% SUMI</strong></div>
+        <div class="modal-stat">SCREENTONE<br><strong>60 LPI DOT</strong></div>
+        <div class="modal-stat">IMPACT FRAME<br><strong>2-FRAME INV</strong></div>
+        <div class="modal-stat">AUDIO FOLEY<br><strong>WEB AUDIO</strong></div>
+      </div>
+      <button class="inspect-btn" id="modal-confirm" type="button">CLOSE SPREAD [ESC]</button>
+    </div>
+  </div>
+
+  <div id="stage">
+    <!-- Sticky Top Header -->
+    <header class="top-bar">
+      <div class="brand-block">
+        <span class="brand-jp">第一章</span>
+        <h1 class="brand-title">SUMI-E NOIR</h1>
+        <p class="brand-sub mono">PURE B&amp;W SEINEN MANGA UI KIT · DRY-BRUSH SAKUGA VFX</p>
+      </div>
+      <div class="hud-group">
+        <div class="hud-meter mono" id="combo-hud">INK PRESSURE <strong id="combo-val">0</strong></div>
+        <button class="hud-btn" id="polarity-btn" type="button">MODE: PAPER</button>
+        <button class="hud-btn" id="sfx-btn" type="button">SFX: ON</button>
+      </div>
+    </header>
+
+    <!-- 8-Panel Asymmetric Manga Spread -->
+    <main class="manga-spread">
+      <!-- CH.01 ACTION BUTTONS -->
+      <section class="panel span-7">
+        <div class="chapter-tag mono">CH.01 // ACTION</div>
+        <div class="panel-header">
+          <h2>ACTION BUTTONS</h2>
+          <span class="jp-stamp">ドォン!!</span>
+        </div>
+        <p class="panel-desc">Hold the primary button to charge ink bleed and screen tremor—release for a full sumi-e splatter &amp; impact flash. Try the screentone &amp; ghost slash buttons too.</p>
+        <div class="arena">
+          <div class="btn-stack">
+            <button class="unleash-btn" id="unleash-btn" type="button">
+              <div class="unleash-fill" id="unleash-fill"></div>
+              <span class="unleash-label">HOLD TO UNLEASH</span>
+            </button>
+            <button class="tone-btn" id="tone-btn" type="button">SCREENTONE</button>
+            <button class="ghost-btn" id="ghost-btn" type="button">GHOST SLASH</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CH.02 BLADE-CUT TOGGLE SWITCHES -->
+      <section class="panel span-5">
+        <div class="chapter-tag mono">CH.02 // SWITCH</div>
+        <div class="panel-header">
+          <h2>BLADE-CUT TOGGLES</h2>
+          <span class="jp-stamp">開 / 閉</span>
+        </div>
+        <p class="panel-desc">Spring-smear switches that control the live page screentone overlay and 2-frame negative impact flashes.</p>
+        <div class="arena">
+          <div class="switch-list">
+            <div class="switch-row">
+              <div class="switch-info">
+                <span class="switch-title">SCREENTONE OVERLAY</span>
+                <span class="switch-sub mono">60 LPI PAGE TEXTURE</span>
+              </div>
+              <div class="blade-switch" id="sw-tone" role="switch" aria-checked="false" tabindex="0">
+                <div class="blade-knob" id="knob-tone">閉</div>
+              </div>
+            </div>
+            <div class="switch-row">
+              <div class="switch-info">
+                <span class="switch-title">IMPACT FRAMES</span>
+                <span class="switch-sub mono">2-FRAME B&amp;W INVERT</span>
+              </div>
+              <div class="blade-switch on" id="sw-impact" role="switch" aria-checked="true" tabindex="0">
+                <div class="blade-knob" id="knob-impact">開</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CH.03 CALLIGRAPHY BRUSH SLIDER -->
+      <section class="panel span-5">
+        <div class="chapter-tag mono">CH.03 // PRESSURE</div>
+        <div class="panel-header">
+          <h2>CALLIGRAPHY SLIDER</h2>
+          <span class="jp-stamp">ザッ!!</span>
+        </div>
+        <p class="panel-desc">Drag fast to skew the brush tip, spray directional ink droplets, and modulate the halftone density bar.</p>
+        <div class="arena">
+          <div class="brush-wrap">
+            <div class="brush-track" id="brush-track">
+              <div class="brush-fill" id="brush-fill"></div>
+              <div class="brush-thumb" id="brush-thumb"></div>
+            </div>
+            <div class="brush-meta mono">
+              <span>NIB PRESSURE</span>
+              <strong id="brush-pct">55%</strong>
+            </div>
+            <div class="density-bar" id="density-bar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CH.04 MANGA SPEECH-BUBBLE INPUT -->
+      <section class="panel span-7">
+        <div class="chapter-tag mono">CH.04 // DIALOGUE</div>
+        <div class="panel-header">
+          <h2>SPEECH-BUBBLE INPUT</h2>
+          <span class="jp-stamp">ゴゴゴ...</span>
+        </div>
+        <p class="panel-desc">Every keystroke flicks crisp ink flecks and ticks the nib. Hit <strong>SHOUT!</strong> to launch your text as a dramatic manga callout.</p>
+        <div class="arena">
+          <div class="bubble-wrap">
+            <div class="speech-bubble" id="speech-bubble">
+              <input class="bubble-input" id="bubble-input" type="text" maxlength="28" value="BANKAI...!!" placeholder="TYPE MANGA DIALOGUE..." />
+            </div>
+            <div class="bubble-actions">
+              <button class="shout-btn" id="shout-btn" type="button">SHOUT! 叫</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CH.05 KATANA-SLICE CHECKBOXES & RADIO PILLS -->
+      <section class="panel span-6">
+        <div class="chapter-tag mono">CH.05 // CHECKLIST</div>
+        <div class="panel-header">
+          <h2>KATANA CHECKBOXES</h2>
+          <span class="jp-stamp">斬</span>
+        </div>
+        <p class="panel-desc">Toggling slices a diagonal dry-brush stroke across each task. Select paper weight below.</p>
+        <div class="arena">
+          <div class="task-list">
+            <div class="slice-task" role="checkbox" aria-checked="false" tabindex="0">
+              <div class="slice-box"></div><span>INK LINEWORK</span>
+            </div>
+            <div class="slice-task" role="checkbox" aria-checked="false" tabindex="0">
+              <div class="slice-box"></div><span>APPLY HALFTONE</span>
+            </div>
+            <div class="slice-task" role="checkbox" aria-checked="false" tabindex="0">
+              <div class="slice-box"></div><span>FINAL IMPACT</span>
+            </div>
+          </div>
+          <div class="radio-row" id="radio-row">
+            <button class="radio-pill" type="button">60G PAPER</button>
+            <button class="radio-pill active" type="button">120G PAPER</button>
+            <button class="radio-pill" type="button">200G PAPER</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CH.06 INK-BLOT SEGMENTED TABS -->
+      <section class="panel span-6">
+        <div class="chapter-tag mono">CH.06 // TABS</div>
+        <div class="panel-header">
+          <h2>INK-BLOT TABS</h2>
+          <span class="jp-stamp">バチッ</span>
+        </div>
+        <p class="panel-desc">Elastic monochrome pill stretches in flight and updates the live B&amp;W surface preview.</p>
+        <div class="arena">
+          <div class="seg-wrap">
+            <div class="seg-control">
+              <div class="seg-pill" id="seg-pill"></div>
+              <button class="seg-btn active" type="button" data-i="0">INK</button>
+              <button class="seg-btn" type="button" data-i="1">HALFTONE</button>
+              <button class="seg-btn" type="button" data-i="2">VOID</button>
+            </div>
+            <div class="seg-preview mode-ink" id="seg-preview">
+              <span>SOLID SUMI-E INK // HIGH CONTRAST</span>
+              <strong>#070709</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CH.07 MANGA PANEL TOAST / ALERT SYSTEM -->
+      <section class="panel span-7">
+        <div class="chapter-tag mono">CH.07 // ALERTS</div>
+        <div class="panel-header">
+          <h2>MANGA PANEL TOASTS</h2>
+          <span class="jp-stamp">完了</span>
+        </div>
+        <p class="panel-desc">Trigger skewed manga-panel notifications with auto-dismiss bars. Click any toast to slash it away.</p>
+        <div class="arena">
+          <div class="toast-triggers">
+            <button class="toast-btn" type="button" data-t="note">SYSTEM NOTE</button>
+            <button class="toast-btn" type="button" data-t="warn">WARNING 警告</button>
+            <button class="toast-btn" type="button" data-t="clear">MISSION CLEAR 完了</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CH.08 INTERACTIVE HALFTONE FOCUS CARD -->
+      <section class="panel span-5">
+        <div class="chapter-tag mono">CH.08 // FOCUS CARD</div>
+        <div class="panel-header">
+          <h2>HALFTONE FOCUS CARD</h2>
+          <span class="jp-stamp">第一巻</span>
+        </div>
+        <p class="panel-desc">Hover for 3D tilt and an inverted monochrome lens. Inspect to open the spread modal.</p>
+        <div class="arena">
+          <div class="focus-card-wrap">
+            <div class="focus-card" id="focus-card">
+              <div class="focus-lens" id="focus-lens"></div>
+              <div class="focus-art">
+                <div class="focus-kanji">墨</div>
+                <div class="focus-meta mono">VOL. 06<br>SEINEN EDITION<br>PURE B&amp;W</div>
+              </div>
+              <button class="inspect-btn" id="inspect-btn" type="button">INSPECT SPREAD</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <p class="bg-tip mono">SWIPE OR DRAG ANYWHERE ON OPEN PAPER TO PAINT LIVE SUMI-E CALLIGRAPHY SLASHES</p>
+  </div>

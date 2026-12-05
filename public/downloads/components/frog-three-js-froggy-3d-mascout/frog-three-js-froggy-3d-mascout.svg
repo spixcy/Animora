@@ -1,0 +1,10 @@
+<svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="4.5" fill="#8ec47a" stroke="#422c1d" stroke-width="2"/>
+            <circle cx="22" cy="10" r="4.5" fill="#8ec47a" stroke="#422c1d" stroke-width="2"/>
+            <ellipse cx="16" cy="18" rx="11" ry="8.5" fill="#8ec47a" stroke="#422c1d" stroke-width="2"/>
+            <circle cx="10.2" cy="10.4" r="1.7" fill="#422c1d"/>
+            <circle cx="21.8" cy="10.4" r="1.7" fill="#422c1d"/>
+            <ellipse cx="9.2" cy="18.2" rx="2.1" ry="1.2" fill="#f4978e"/>
+            <ellipse cx="22.8" cy="18.2" rx="2.1" ry="1.2" fill="#f4978e"/>
+            <path d="M12.8 18.2 Q14.4 20.2 16 18.5 Q17.6 20.2 19.2 18.2" stroke="#422c1d" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>

@@ -1,0 +1,36 @@
+{
+  "id": "toggle-buttons-2d-animated-bee-day-night-ui-toggle-switch",
+  "name": "Bee Meadow Toggle — 2D Animated Day/Night UI Switch",
+  "description": "A chubby storybook bumblebee energetically hopping from flower to flower across a wildflower meadow with spring-physics blossoms, fluttering iridescent wings, and a dotted pol…",
+  "category": "Toggle Buttons",
+  "dependencies": [
+    "Standalone (zero external packages)",
+    "HTML5 Canvas 2D",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "iframe",
+  "events": [
+    "click (toggles day/night state)",
+    "keydown (Space / Enter keyboard toggle)",
+    "pointermove (cursor eye-tracking / 3D parallax)"
+  ],
+  "customization": [
+    "--dur-mult",
+    "--toggle-scale",
+    "--bg-top",
+    "--bg-bottom",
+    "--grid-line",
+    "--text-primary",
+    "--text-secondary",
+    "--surface-bg"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

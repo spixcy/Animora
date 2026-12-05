@@ -1,0 +1,118 @@
+/* Puppy Studio Color Palette */
+        :root {
+            --bg-cream: #F4EFE6;
+            --slate-blue: #7A99B5;
+            --slate-soft: #B5CCE0;
+            --charcoal-navy: #2C323D;
+            --coral-orange: #E86B44;
+            --gold-tag: #F4C44E;
+            --tongue-pink: #EC7B70;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-cream);
+            color: var(--charcoal-navy);
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .font-display {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+        }
+
+        /* Subtle Warm Paper-Dot Texture */
+        .paper-texture {
+            background-image: radial-gradient(rgba(44, 50, 61, 0.08) 1.25px, transparent 0);
+            background-size: 22px 22px;
+        }
+
+        /* Chunky 3D Tactile Button */
+        .puppy-3d-btn {
+            background: linear-gradient(180deg, #373F4D 0%, #2C323D 100%);
+            color: var(--bg-cream);
+            border: 4px solid var(--bg-cream);
+            box-shadow:
+                0 12px 0 #1B1F27,
+                0 18px 28px rgba(44, 50, 61, 0.28),
+                inset 0 2px 0 rgba(255, 255, 255, 0.14);
+            cursor: pointer;
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: background 0.18s ease;
+        }
+
+        .puppy-3d-btn:hover {
+            background: linear-gradient(180deg, #414B5C 0%, #313845 100%);
+        }
+
+        /* Floating Zzz Sleep Particle */
+        @keyframes floatZzz {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) scale(0.5) rotate(-12deg);
+            }
+            20% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 0.9;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(26px, -58px) scale(1.22) rotate(14deg);
+            }
+        }
+
+        .zzz-particle {
+            animation: floatZzz 2.3s ease-out forwards;
+            pointer-events: none;
+        }
+
+        /* Impact Sparkle / Heart Burst Particle */
+        @keyframes popBurst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.3);
+            }
+            65% {
+                opacity: 1;
+                transform: translate(var(--tx), var(--ty)) scale(1.18);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(var(--tx) * 1.35), calc(var(--ty) * 1.35)) scale(0.45);
+            }
+        }
+
+        .sparkle-particle {
+            animation: popBurst 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar for Docs Code Box */
+        .docs-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .docs-scroll::-webkit-scrollbar-track {
+            background: rgba(44, 50, 61, 0.08);
+            border-radius: 999px;
+        }
+        .docs-scroll::-webkit-scrollbar-thumb {
+            background: rgba(122, 153, 181, 0.55);
+            border-radius: 999px;
+        }
+
+        code, pre {
+            font-family: 'JetBrains Mono', monospace;
+            user-select: text;
+        }

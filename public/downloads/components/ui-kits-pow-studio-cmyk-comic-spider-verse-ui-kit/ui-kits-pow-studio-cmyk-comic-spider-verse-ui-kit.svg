@@ -1,0 +1,14 @@
+<!-- Vector 1 -->
+<svg viewBox="0 0 64 64" width="52" height="52">
+                  <circle cx="32" cy="34" r="24" fill="#ff007f" stroke="#111118" stroke-width="3.5"/>
+                  <path d="M12 28 Q32 18 52 28 L50 38 Q32 32 14 38 Z" fill="#111118"/>
+                  <polygon id="eye-l" points="16,28 29,31 24,36" fill="#ffffff"/>
+                  <polygon id="eye-r" points="48,28 35,31 40,36" fill="#ffffff"/>
+                  <path id="hero-mouth" d="M25 46 Q32 50 39 46" fill="none" stroke="#111118" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+
+<!-- Vector 2 -->
+<svg viewBox="0 0 100 100" width="96" height="96">
+                  <polygon points="50,4 63,34 96,34 70,54 80,88 50,68 20,88 30,54 4,34 37,34" fill="#ffe600" stroke="#111118" stroke-width="5"/>
+                  <polygon points="50,22 59,44 82,44 63,56 70,76 50,64 30,76 37,56 18,44 41,44" fill="#00e5ff" stroke="#111118" stroke-width="3"/>
+                </svg>

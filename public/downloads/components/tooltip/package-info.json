@@ -1,0 +1,23 @@
+{
+  "id": "tooltip",
+  "name": "Tiny Tooltip",
+  "description": "A hint bubble that smoothly reveals on hover and keyboard focus.",
+  "category": "Feedback",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "inline",
+  "events": [
+    "CSS :hover / :active / :focus-visible pseudo-classes (zero JS required)"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

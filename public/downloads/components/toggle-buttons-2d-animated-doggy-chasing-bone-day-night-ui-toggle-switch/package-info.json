@@ -1,0 +1,36 @@
+{
+  "id": "toggle-buttons-2d-animated-doggy-chasing-bone-day-night-ui-toggle-switch",
+  "name": "Doggy Day/Night UI Toggle — 2D Animated Bone-Chase Switch",
+  "description": "A cohesive, hand-illustrated golden puppy with one-piece curved legs, spring-physics floppy ears, and a joyful rotary gallop chasing its flying bone.",
+  "category": "Toggle Buttons",
+  "dependencies": [
+    "Standalone (zero external packages)",
+    "HTML5 Canvas 2D",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "iframe",
+  "events": [
+    "click (toggles day/night state)",
+    "keydown (Space / Enter keyboard toggle)",
+    "pointermove (cursor eye-tracking / 3D parallax)"
+  ],
+  "customization": [
+    "--dur-mult",
+    "--toggle-scale",
+    "--bg-top",
+    "--bg-bottom",
+    "--grid-line",
+    "--text-primary",
+    "--text-secondary",
+    "--surface-bg"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

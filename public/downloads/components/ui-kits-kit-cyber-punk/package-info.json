@@ -1,0 +1,27 @@
+{
+  "id": "ui-kits-kit-cyber-punk",
+  "name": "SAKUGA VFX MULTIVERSE // 5-World Interactive Playground",
+  "description": "CYBERNETIC SAKUGA UI · HOLD, FLICK, SLASH & OVERCLOCK",
+  "category": "UI Kits",
+  "dependencies": [
+    "Standalone (zero external packages)",
+    "HTML5 Canvas 2D",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "iframe",
+  "events": [
+    "click / hover across kit components",
+    "theme & state toggles",
+    "copy-ready snippet inspection"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

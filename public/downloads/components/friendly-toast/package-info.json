@@ -1,0 +1,24 @@
+{
+  "id": "friendly-toast",
+  "name": "Friendly Toast",
+  "description": "A warm accessible status toast with gentle entrance and auto-dismiss helper.",
+  "category": "Feedback",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "inline",
+  "events": [
+    "click (triggers toast notification)",
+    "aria-live=\"polite\" status announcement"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

@@ -1,0 +1,13 @@
+.animora-weather {
+  width: 220px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 2.5px solid #1a1a12;
+  background: #eef7fa;
+  box-shadow: 4px 4px 0 #1a1a12;
+  color: #422c1d;
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+.animora-weather small { font-size: 9px; font-weight: 800; letter-spacing: 0.08em; color: #4e8550; }
+.animora-weather-temp { font: 700 32px/1.1 'Fredoka', sans-serif; margin: 6px 0; }
+.animora-weather p { margin: 4px 0 0; font-size: 12px; color: #6e5c4a; }

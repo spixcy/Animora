@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cozy Contact Form — Animora Component</title>
+  <link rel="stylesheet" href="./cozy-contact-form.css" />
+</head>
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf6e3;">
+<form class="animora-form" data-animora-form><label class="animora-form__field">Name<input class="animora-form__inp" name="name" type="text" placeholder="Your name" required></label><label class="animora-form__field">Email<input class="animora-form__inp" name="email" type="email" placeholder="you@example.com" required></label><label class="animora-form__field">Message<textarea class="animora-form__inp" name="message" rows="3" placeholder="Say something kind..." required></textarea></label><button type="submit" class="animora-form__btn">Send a little note</button><p class="animora-form__ok" role="status" data-animora-ok hidden>Thank you! Your message was received.</p></form>
+<script src="./cozy-contact-form.js" defer></script>
+</body>
+</html>

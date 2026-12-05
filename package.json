@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/sync-modules.mjs && vite build",
+    "build": "npm run sync:modules && vite build",
     "preview": "vite preview",
-    "sync:modules": "node scripts/sync-modules.mjs"
+    "sync:modules": "node scripts/sync-modules.mjs && node scripts/build-component-downloads.mjs",
+    "validate:downloads": "node scripts/validate-component-downloads.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",

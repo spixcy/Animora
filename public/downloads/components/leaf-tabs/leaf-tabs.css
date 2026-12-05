@@ -1,0 +1,28 @@
+.animora-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  background: #f7eedc;
+  border: 2px solid #1a1a12;
+  border-radius: 18px;
+  box-shadow: 3px 3px 0 #1a1a12;
+}
+.animora-tab {
+  border: 0;
+  background: transparent;
+  color: #422c1d;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font: 700 13px/1 'Fredoka', ui-rounded, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+.animora-tab.is-active {
+  background: #9ee37d;
+  color: #1a1a12;
+  box-shadow: 0 2px 0 #4e8550;
+}
+.animora-tab:focus-visible {
+  outline: 3px solid #4e8550;
+  outline-offset: 2px;
+}

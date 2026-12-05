@@ -1,0 +1,57 @@
+{
+  "id": "loaders-panda-3d-loading",
+  "name": "Panda Loading — 3D Interactive Sticker & VFX Docs",
+  "description": "Docs / Copy CSS, 3D Rig & Agent Prompt",
+  "category": "Loaders",
+  "dependencies": [
+    "Three.js r128",
+    "Tailwind CSS (Play CDN)",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [
+    {
+      "url": "https://cdn.tailwindcss.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.gstatic.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Nunito:wght@600;700;800;900&display=swap",
+      "source": "Referenced by original component source"
+    }
+  ],
+  "integrationMode": "iframe",
+  "events": [
+    "click (triggers 3D panda bounce & loading pulse)",
+    "pointerenter / pointerleave (spring tilt & wake)",
+    "resize (syncs Three.js WebGL renderer)"
+  ],
+  "customization": [
+    "--bg-cream",
+    "--fur-cream",
+    "--espresso-brown",
+    "--sage-disc",
+    "--bamboo-green",
+    "--bamboo-node",
+    "--leaf-deep",
+    "--blush-pink"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

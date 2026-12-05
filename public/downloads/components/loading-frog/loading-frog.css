@@ -1,0 +1,50 @@
+.animora-loader {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4.8px;
+}
+
+.animora-loader__dot {
+  width: 6.7px;
+  height: 6.7px;
+  border-radius: 50%;
+  background: #8eb875;
+  animation: animora-loader-bounce 1.2s ease-in-out infinite;
+}
+
+.animora-loader__dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.animora-loader__dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.animora-loader__dot:nth-child(4) {
+  animation-delay: 0.5s;
+}
+
+.animora-loader__frog {
+  font-size: 48px;
+  line-height: 1;
+  animation: animora-loader-bob 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animora-loader__dot {
+    animation: none;
+  }
+  .animora-loader__frog {
+    animation: none;
+  }
+}
+
+@keyframes animora-loader-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-28%); }
+}
+
+@keyframes animora-loader-bounce {
+  0%, 80%, 100% { transform: scale(.4); opacity: .5; }
+  40% { transform: scale(1); opacity: 1; }
+}

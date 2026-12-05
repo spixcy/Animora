@@ -1,0 +1,36 @@
+{
+  "id": "toggle-buttons-2d-animated-turtle-day-night-ui-toggle-switch",
+  "name": "2D Animated Turtle Day/Night Toggle",
+  "description": "Move cursor to catch its eye · Hover while tucked to make it peek · Try 0.4x Slow-Mo or Shell Boop!",
+  "category": "Toggle Buttons",
+  "dependencies": [
+    "Standalone (zero external packages)",
+    "HTML5 Canvas 2D",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "iframe",
+  "events": [
+    "click (toggles day/night state)",
+    "keydown (Space / Enter keyboard toggle)",
+    "pointermove (cursor eye-tracking / 3D parallax)"
+  ],
+  "customization": [
+    "--dur-mult",
+    "--toggle-scale",
+    "--bg-top",
+    "--bg-bottom",
+    "--grid-line",
+    "--text-primary",
+    "--text-secondary",
+    "--surface-bg"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

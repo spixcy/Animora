@@ -1,0 +1,297 @@
+/* ==========================================================================
+       COZY SKETCHBOOK PAPER AESTHETIC & HIGH-DPI VECTOR STAGE
+       ========================================================================== */
+    :root {
+      --ink: #2A2321;
+    }
+
+    body {
+      background-color: #FAF8F3;
+      color: #2A2321;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Warm sketchbook paper grain & soft shadow for each animal area card */
+    .sketch-sheet {
+      background-color: #FFFDF9;
+      background-image:
+        radial-gradient(rgba(42, 35, 33, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(184, 155, 130, 0.05) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      box-shadow:
+        0 10px 30px -10px rgba(42, 35, 33, 0.09),
+        0 1px 4px rgba(42, 35, 33, 0.06);
+    }
+
+    /* ==========================================================================
+       CRITTER VECTOR MORPH & SPRING MICRO-ANIMATIONS (ALL 48 CRITTERS)
+       Each <g class="lineup-critter"> has origin at bottom-center (0, 0) on baseline.
+       ========================================================================== */
+    .lineup-critter {
+      cursor: pointer;
+    }
+
+    .lineup-critter .critter-motion-wrap {
+      transform-origin: 0px 0px;
+      will-change: transform;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Smooth watercolor fill transition from crisp white (#FFFDF9) to mood color */
+    .lineup-critter .critter-body-fill {
+      fill: #FFFDF9;
+      transition: fill 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Species-specific secondary detail fills (inner ears, muzzle, tail tip, belly) */
+    .lineup-critter .critter-detail-shade {
+      fill: transparent;
+      opacity: 0;
+      transition: fill 0.32s ease, opacity 0.28s ease;
+    }
+
+    .lineup-critter .critter-cream-patch {
+      fill: #FFFDF9;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    /* Facial expression & Sakuga particle pop-in with spring overshoot */
+    .lineup-critter .critter-face-layer {
+      transform-origin: 0px var(--face-origin-y, -30px);
+      opacity: 0;
+      transform: scale(0.68) translateY(3px);
+      transition:
+        opacity 0.22s ease,
+        transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .lineup-critter .critter-fx-layer {
+      transform-origin: 0px -68px;
+      opacity: 0;
+      transform: scale(0.45) translateY(6px);
+      transition:
+        opacity 0.25s ease,
+        transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    /* ---------------- ACTIVE / HOVERED / PRESET COLORED STATE ---------------- */
+    .lineup-critter.is-colored .critter-body-fill {
+      fill: var(--mood-fill);
+    }
+
+    .lineup-critter.is-colored .critter-detail-shade {
+      fill: var(--mood-shade);
+      opacity: 0.52;
+    }
+
+    .lineup-critter.is-colored .critter-cream-patch {
+      opacity: 0.92;
+    }
+
+    .lineup-critter.is-colored .critter-face-layer {
+      opacity: 1;
+      transform: scale(1) translateY(0px);
+    }
+
+    .lineup-critter.is-colored .critter-fx-layer {
+      opacity: 1;
+      transform: scale(1) translateY(0px);
+    }
+
+    /* Tactile hover lift */
+    .lineup-critter:hover .critter-motion-wrap {
+      transform: translateY(-2.5px) scale(1.025, 0.985);
+    }
+
+    /* Mood-specific charming micro-animations when active */
+    .lineup-critter.is-colored.mood-happy .critter-motion-wrap {
+      animation: anim-happy-bob 1.7s ease-in-out infinite;
+    }
+    .lineup-critter.is-colored.mood-happy .critter-fx-layer {
+      animation: anim-fx-float 2.1s ease-in-out infinite;
+    }
+
+    .lineup-critter.is-colored.mood-excited .critter-motion-wrap {
+      animation: anim-excited-hop 1.25s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    }
+    .lineup-critter.is-colored.mood-excited .critter-fx-layer {
+      animation: anim-bubbles-rise 1.6s ease-in-out infinite;
+    }
+
+    .lineup-critter.is-colored.mood-depressed .critter-motion-wrap {
+      animation: anim-depressed-sway 2.6s ease-in-out infinite;
+    }
+
+    .lineup-critter.is-colored.mood-soso .critter-motion-wrap {
+      animation: anim-soso-breathe 2.4s ease-in-out infinite;
+    }
+    .lineup-critter.is-colored.mood-soso .critter-fx-layer {
+      animation: anim-petal-drift 2.4s ease-in-out infinite;
+    }
+
+    .lineup-critter.is-colored.mood-sad .critter-motion-wrap {
+      animation: anim-sad-droop 2.4s ease-in-out infinite;
+    }
+    .lineup-critter.is-colored.mood-sad .critter-fx-layer {
+      animation: anim-tear-drop 1.8s ease-in infinite;
+    }
+
+    .lineup-critter.is-colored.mood-angry .critter-motion-wrap {
+      animation: anim-angry-rumble 0.34s ease-in-out infinite;
+    }
+    .lineup-critter.is-colored.mood-angry .critter-fx-layer {
+      animation: anim-anger-pulse 0.7s ease-in-out infinite;
+    }
+
+    @keyframes anim-happy-bob {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+      35%      { transform: translateY(-3px) rotate(-1.5deg) scale(0.99, 1.02); }
+      70%      { transform: translateY(-2px) rotate(1.5deg) scale(0.99, 1.02); }
+    }
+
+    @keyframes anim-excited-hop {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      18%      { transform: translateY(1.5px) scale(1.05, 0.93); }
+      45%      { transform: translateY(-7px) scale(0.96, 1.05); }
+      72%      { transform: translateY(0.5px) scale(1.02, 0.98); }
+    }
+
+    @keyframes anim-depressed-sway {
+      0%, 100% { transform: rotate(0deg) scale(1, 1); }
+      30%      { transform: rotate(-2.2deg) scale(1.01, 0.985); }
+      70%      { transform: rotate(2.2deg) scale(1.01, 0.985); }
+    }
+
+    @keyframes anim-soso-breathe {
+      0%, 100% { transform: scale(1, 1); }
+      50%      { transform: scale(0.988, 1.018); }
+    }
+
+    @keyframes anim-sad-droop {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%      { transform: translateY(1.2px) rotate(-1.5deg); }
+    }
+
+    @keyframes anim-angry-rumble {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      25%      { transform: translate(-1.3px, -0.5px) rotate(-0.8deg); }
+      75%      { transform: translate(1.3px, 0px) rotate(0.8deg); }
+    }
+
+    @keyframes anim-fx-float {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      50%      { transform: translateY(-4px) rotate(10deg) scale(1.08); }
+    }
+
+    @keyframes anim-bubbles-rise {
+      0%, 100% { transform: translateY(0px) scale(0.95); opacity: 0.9; }
+      50%      { transform: translateY(-5px) scale(1.08); opacity: 1; }
+    }
+
+    @keyframes anim-petal-drift {
+      0%, 100% { transform: translate(0px, 0px) rotate(-6deg); }
+      50%      { transform: translate(-3px, -4px) rotate(12deg); }
+    }
+
+    @keyframes anim-tear-drop {
+      0%   { transform: translateY(0px) scale(0.8); opacity: 0.9; }
+      70%  { transform: translateY(8px) scale(1.05); opacity: 1; }
+      100% { transform: translateY(12px) scale(0.85); opacity: 0; }
+    }
+
+    @keyframes anim-anger-pulse {
+      0%, 100% { transform: scale(0.95); }
+      50%      { transform: scale(1.16); }
+    }
+
+    /* Interactive Botanical Accents along each baseline */
+    .baseline-flower {
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .baseline-flower:hover {
+      transform: rotate(7deg) scale(1.08);
+    }
+    .baseline-flower .flower-sparkle {
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .baseline-flower:hover .flower-sparkle,
+    .baseline-flower.is-blooming .flower-sparkle {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Legend Interactive Mood Cards */
+    .legend-mood-item {
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .legend-mood-item:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(42, 35, 33, 0.05); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(42, 35, 33, 0.22); border-radius: 9999px; }
+
+body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #FAF8F3;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .sketch-card {
+      width: min(92vw, 880px);
+      background: #FFFDF9;
+      border: 1.5px solid rgba(42, 35, 33, 0.15);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 10px 30px -10px rgba(42, 35, 33, 0.1);
+    }
+    .lineup-critter { cursor: pointer; }
+    .lineup-critter .critter-motion-wrap {
+      transform-origin: 0px 0px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .lineup-critter .critter-body-fill {
+      fill: #FFFDF9;
+      transition: fill 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lineup-critter .critter-detail-shade {
+      fill: transparent;
+      opacity: 0;
+      transition: fill 0.32s ease, opacity 0.28s ease;
+    }
+    .lineup-critter .critter-cream-patch {
+      fill: #FFFDF9;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .lineup-critter .critter-face-layer,
+    .lineup-critter .critter-fx-layer {
+      opacity: 0;
+      transform: scale(0.68) translateY(3px);
+      transition: opacity 0.22s ease, transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+    .lineup-critter.is-colored .critter-body-fill { fill: var(--mood-fill); }
+    .lineup-critter.is-colored .critter-detail-shade { fill: var(--mood-shade); opacity: 0.52; }
+    .lineup-critter.is-colored .critter-cream-patch { opacity: 0.92; }
+    .lineup-critter.is-colored .critter-face-layer,
+    .lineup-critter.is-colored .critter-fx-layer {
+      opacity: 1;
+      transform: scale(1) translateY(0px);
+    }
+    .lineup-critter:hover .critter-motion-wrap {
+      transform: translateY(-2.5px) scale(1.025, 0.985);
+    }

@@ -1,0 +1,49 @@
+{
+  "id": "toggle-buttons-2d-animated-fox-day-night-ui-toggle-switch",
+  "name": "2D Animated Fox Day/Night UI Toggle Switch",
+  "description": "Smooth 60fps high-DPI Canvas storybook fox with a unified flexing spine, rotary gallop, cursor-tracking eyes, and stride-synced Web Audio.",
+  "category": "Toggle Buttons",
+  "dependencies": [
+    "Standalone (zero external packages)",
+    "HTML5 Canvas 2D",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [
+    {
+      "url": "https://fonts.googleapis.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.gstatic.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap",
+      "source": "Referenced by original component source"
+    }
+  ],
+  "integrationMode": "iframe",
+  "events": [
+    "click (toggles day/night state)",
+    "keydown (Space / Enter keyboard toggle)",
+    "pointermove (cursor eye-tracking / 3D parallax)"
+  ],
+  "customization": [
+    "--dur-mult",
+    "--toggle-scale",
+    "--bg-top",
+    "--bg-bottom",
+    "--grid-line",
+    "--text-primary",
+    "--text-secondary",
+    "--surface-bg"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

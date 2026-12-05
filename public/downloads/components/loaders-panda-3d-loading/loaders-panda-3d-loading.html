@@ -1,0 +1,185 @@
+<!-- Top Header Bar -->
+    <header class="fixed top-0 left-0 right-0 p-3 sm:p-5 flex justify-between items-center z-40 pointer-events-none">
+        <!-- Brand Badge -->
+        <div class="pointer-events-auto flex items-center gap-2.5 bg-[#FAF9E6]/95 backdrop-blur-md px-4 py-2 rounded-full border-2 border-[#3F2D24] shadow-sm">
+            <span class="w-3 h-3 rounded-full bg-[#7BB661] border border-[#3F2D24]"></span>
+            <span class="text-xs sm:text-sm font-black tracking-wider text-[#3F2D24]">PANDA LOADING • 3D STICKER</span>
+        </div>
+
+        <!-- Right Controls: Hint Pill & Mute Toggle -->
+        <div class="pointer-events-auto flex items-center gap-2">
+            <span class="hidden md:inline-flex items-center gap-1.5 text-xs font-bold bg-[#C8E0C8]/75 text-[#3F2D24] px-3.5 py-2 rounded-full border border-[#3F2D24]/20">
+                Move cursor to look • Click panda or Drop Bamboo
+            </span>
+            <button id="muteBtn" aria-label="Toggle Sound" class="bg-[#FAF9E6] hover:bg-[#C8E0C8]/50 text-[#3F2D24] border-2 border-[#3F2D24] rounded-full p-2.5 shadow-sm transition-transform active:scale-90">
+                <svg id="soundOnIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                <svg id="soundOffIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Fullscreen 3D WebGL Canvas Layer (3D Panda, Falling Bamboo & Drifting Leaves) -->
+    <canvas id="webglCanvas" class="fixed inset-0 w-full h-full z-20 pointer-events-none"></canvas>
+
+    <!-- DOM Particle Overlay (Crumbs, Leaves, Sparkles, Hearts & Munch! Pops) -->
+    <div id="particleLayer" class="fixed inset-0 pointer-events-none z-30 overflow-hidden"></div>
+
+    <!-- Center Loading Screen Stage -->
+    <main id="stage" class="relative w-full max-w-2xl h-full flex flex-col items-center justify-center px-4 sm:px-6 z-10 pb-14 sm:pb-8">
+
+        <!-- Panda Visual Backdrop & Floor Anchor -->
+        <div class="relative w-full flex flex-col items-center justify-end h-56 sm:h-64 mb-2 pointer-events-none">
+            <!-- Soft Sage Sticker Disc behind 3D Panda -->
+            <div id="sageDisc" class="w-52 h-52 sm:w-64 sm:h-64 rounded-full bg-[#C8E0C8]/75 border-4 border-[#FAF9E6] shadow-inner flex items-end justify-center pb-4">
+                <!-- Exact 3D Floor Sync Anchor -->
+                <div id="pandaAnchor" class="w-28 h-4 rounded-full bg-[#3F2D24]/10"></div>
+            </div>
+        </div>
+
+        <!-- Loading Screen UI Block -->
+        <section class="w-full max-w-md sm:max-w-lg flex flex-col items-center z-30">
+            <!-- Heading + Live Percentage Counter -->
+            <div class="w-full flex items-baseline justify-between px-1 mb-2">
+                <h1 id="loadingHeading" class="text-xl sm:text-2xl font-black tracking-wider text-[#3F2D24]">
+                    LOADING...
+                </h1>
+                <div class="bg-[#FAF9E6] border-2 border-[#3F2D24] rounded-xl px-3 py-0.5 shadow-[0_3px_0_#3F2D24]">
+                    <span id="percentText" class="text-base sm:text-lg font-black text-[#5B9446] tabular-nums">0%</span>
+                </div>
+            </div>
+
+            <!-- Tactile 3D Bamboo Progress Bar -->
+            <div class="bamboo-track w-full h-9 sm:h-11 rounded-full p-1.5 relative overflow-visible">
+                <div class="w-full h-full rounded-full overflow-hidden bg-[#D9D0B5]/60 relative">
+                    <div id="bambooFill" class="bamboo-fill h-full rounded-full relative" style="width: 0%;"></div>
+                </div>
+
+                <!-- Cute Bobbing Bamboo Leaf Sprout at Leading Edge -->
+                <div id="sproutAnchor" class="absolute top-1/2 pointer-events-none transition-all duration-200" style="left: 4%;">
+                    <div class="bamboo-sprout -ml-2 -mt-3">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                            <!-- Left Leaf -->
+                            <path d="M16 24 C10 21 5 15 6 9 C12 9 16 14 16 22 Z" fill="#7BB661" stroke="#3F2D24" stroke-width="2.4" stroke-linejoin="round"/>
+                            <!-- Right Leaf -->
+                            <path d="M16 24 C22 20 27 14 25 8 C19 9 16 14 16 22 Z" fill="#5B9446" stroke="#3F2D24" stroke-width="2.4" stroke-linejoin="round"/>
+                            <!-- Little Stem -->
+                            <path d="M16 22 L16 28" stroke="#3F2D24" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Status Text -->
+            <p id="statusCaption" class="mt-3 text-xs sm:text-sm font-extrabold text-[#3F2D24]/85 text-center min-h-[20px]">
+                Gathering fresh bamboo...
+            </p>
+
+            <!-- Compact Interactive Control Pills -->
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                <button id="dropBambooBtn" type="button" class="panda-pill-btn panda-pill-primary rounded-full px-4 py-2 text-xs sm:text-sm font-black flex items-center gap-1.5">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v14"></path>
+                        <polyline points="7 12 12 17 17 12"></polyline>
+                        <line x1="5" y1="21" x2="19" y2="21"></line>
+                    </svg>
+                    <span>Drop Bamboo</span>
+                </button>
+
+                <button id="replayBtn" type="button" class="panda-pill-btn rounded-full px-4 py-2 text-xs sm:text-sm font-black flex items-center gap-1.5">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="1 4 1 10 7 10"></polyline>
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                    </svg>
+                    <span>Replay Loading</span>
+                </button>
+
+                <button id="autoLoopBtn" type="button" class="panda-pill-btn rounded-full px-4 py-2 text-xs sm:text-sm font-black flex items-center gap-1.5">
+                    <span id="autoLoopDot" class="w-2.5 h-2.5 rounded-full bg-[#7BB661] border border-[#3F2D24]"></span>
+                    <span id="autoLoopText">Auto Loop: ON</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- PANDA VFX DOCS DRAWER (Expandable Snippet & Agent Prompt Panel)       -->
+    <!-- ===================================================================== -->
+    <section id="docsDrawer" class="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 sm:w-[448px] z-50 transition-all duration-300">
+        <div class="bg-[#FAF9E6]/95 backdrop-blur-md border-[3px] border-[#3F2D24] rounded-2xl shadow-[0_10px_30px_rgba(63,45,36,0.22)] overflow-hidden">
+
+            <!-- Collapsible Header Bar -->
+            <button id="docsToggleBtn" type="button" class="w-full px-4 py-3 flex items-center justify-between text-left bg-[#FAF9E6] hover:bg-[#C8E0C8]/30 transition-colors focus:outline-none">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-[#3F2D24] text-[#FAF9E6] flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-5 h-5 text-[#7BB661]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs sm:text-sm font-black tracking-wider text-[#3F2D24]">PANDA VFX DOCS</span>
+                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#C8E0C8] text-[#3F2D24]">3D LOADER</span>
+                        </div>
+                        <p class="text-[11px] font-bold text-[#3F2D24]/80 leading-tight">Docs / Copy CSS, 3D Rig &amp; Agent Prompt</p>
+                        <p id="docsExpandHint" class="text-[10px] font-bold text-[#5B9446] mt-0.5">Click to expand snippet &amp; agent prompt</p>
+                    </div>
+                </div>
+
+                <!-- Chevron Icon -->
+                <div class="w-7 h-7 rounded-lg bg-[#C8E0C8]/70 flex items-center justify-center text-[#3F2D24] shrink-0">
+                    <svg id="docsChevron" class="w-4 h-4 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                </div>
+            </button>
+
+            <!-- Expandable Content Body -->
+            <div id="docsBody" class="hidden border-t-2 border-[#3F2D24]/15 bg-[#F3EFE0]/70 p-3.5">
+
+                <!-- 3 Tabs: CSS Keyframes | 3D Rig Structure | Agent Prompt -->
+                <div class="grid grid-cols-3 gap-1.5 bg-[#3F2D24]/10 p-1 rounded-xl mb-3">
+                    <button type="button" data-tab="css" class="docs-tab text-[11px] font-extrabold py-1.5 px-2 rounded-lg text-[#3F2D24] hover:bg-[#FAF9E6]/60 transition-all">
+                        CSS Keyframes
+                    </button>
+                    <button type="button" data-tab="rig" class="docs-tab text-[11px] font-extrabold py-1.5 px-2 rounded-lg text-[#3F2D24] hover:bg-[#FAF9E6]/60 transition-all">
+                        3D Rig Structure
+                    </button>
+                    <button type="button" data-tab="prompt" class="docs-tab active-tab text-[11px] font-extrabold py-1.5 px-2 rounded-lg bg-[#3F2D24] text-[#FAF9E6] transition-all">
+                        Agent Prompt
+                    </button>
+                </div>
+
+                <!-- Active Snippet Header + One-Click Copy Button -->
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span id="snippetLabel" class="text-[11px] font-extrabold text-[#3F2D24] truncate">Agent Prompt (Recreate 3D Panda Loader)</span>
+                    <button id="copySnippetBtn" type="button" class="shrink-0 flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1 rounded-lg bg-[#C8E0C8] hover:bg-[#B4D4B4] text-[#3F2D24] border border-[#3F2D24] shadow-sm active:scale-95 transition-all">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span id="copyBtnText">Copy Prompt</span>
+                    </button>
+                </div>
+
+                <!-- Code / Prompt Preview Box -->
+                <pre id="snippetCode" class="docs-scroll bg-[#261B15] text-[#FAF9E6] text-[11px] leading-relaxed p-3 rounded-xl border-2 border-[#3F2D24] max-h-48 overflow-auto whitespace-pre-wrap"></pre>
+
+                <!-- Quick Direct Copy Bar for Agent Prompt -->
+                <div class="mt-2.5 flex items-center justify-between gap-2 pt-2 border-t border-[#3F2D24]/15">
+                    <span class="text-[10px] font-bold text-[#3F2D24]/75">Palette: #FAF9E6 • #3F2D24 • #7BB661 • #C8E0C8</span>
+                    <button id="directPromptCopyBtn" type="button" class="text-[11px] font-extrabold text-[#3F2D24] underline decoration-[#7BB661] decoration-2 hover:text-[#5B9446] transition-colors">
+                        Copy Prompt for Agent
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>

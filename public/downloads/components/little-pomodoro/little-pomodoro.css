@@ -1,0 +1,21 @@
+.animora-pomo {
+  width: 240px;
+  padding: 18px;
+  border-radius: 20px;
+  border: 2.5px solid #1a1a12;
+  background: #fffdf8;
+  box-shadow: 4px 4px 0 #1a1a12;
+  text-align: center;
+  font-family: 'Fredoka', ui-rounded, sans-serif;
+}
+.animora-pomo-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; color: #4e8550; }
+.animora-pomo-time { font-size: 40px; font-weight: 700; margin: 8px 0 12px; color: #422c1d; }
+.animora-pomo-actions { display: flex; gap: 8px; justify-content: center; }
+.animora-pomo-actions button {
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid #1a1a12;
+  background: #9ee37d;
+  font-weight: 700;
+  cursor: pointer;
+}

@@ -1,0 +1,98 @@
+<canvas id="vfx-canvas"></canvas>
+
+<div id="stage">
+  <header>
+    <div class="logo">
+      <h1>MOCHI POP!! ✨</h1>
+      <p>KAWAII JELLY PHYSICS · SQUISHY SPRINGS · MAGICAL GIRL SPARKLES</p>
+    </div>
+    <div class="pill-row">
+      <div class="happy-pill" id="sparkle-pill">SPARKLES: <span id="sparkle-count">0</span> ★</div>
+      <button class="sfx-pill" id="sfx-btn" type="button">CHIMES: ON ♪</button>
+    </div>
+  </header>
+
+  <main class="cards">
+    <!-- 01 -->
+    <section class="card">
+      <span class="badge" style="background:#ffe066">01 · JELLY SQUISH</span>
+      <h2>Squishy Mochi Button</h2>
+      <p>Press &amp; release for ultra-bouncy jelly wobble, glossy hearts, pastel confetti, and bubbly pop SFX!</p>
+      <div class="play-zone">
+        <button class="mochi-btn" id="mochi-btn" type="button">SQUISH ME ♡</button>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="card">
+      <span class="badge" style="background:#5ce1c6">02 · TAFFY SNAP</span>
+      <h2>Bubblegum Toggle</h2>
+      <p>Stretches like sticky pink mochi across the track and pops with smiling droplets and star eyes!</p>
+      <div class="play-zone">
+        <div class="taffy-toggle" id="taffy-toggle" role="switch" aria-checked="false" tabindex="0">
+          <div class="taffy-knob" id="taffy-knob">😴</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="card">
+      <span class="badge" style="background:#ffd1e6">03 · RAINBOW HALO</span>
+      <h2>Magical Girl Rating</h2>
+      <p>Plays an ascending pentatonic xylophone scale! Click the <strong>5th Star</strong> for a full Magical Girl Rainbow Burst!</p>
+      <div class="play-zone">
+        <div class="stars" id="stars">
+          <button class="star-btn" type="button" data-s="1" aria-label="1 star">☆</button>
+          <button class="star-btn" type="button" data-s="2" aria-label="2 stars">☆</button>
+          <button class="star-btn" type="button" data-s="3" aria-label="3 stars">☆</button>
+          <button class="star-btn" type="button" data-s="4" aria-label="4 stars">☆</button>
+          <button class="star-btn" type="button" data-s="5" aria-label="5 stars">☆</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="card">
+      <span class="badge" style="background:#c8a2ff">04 · LIVING BLOB</span>
+      <h2>Mochi Mood Slider</h2>
+      <p>Drag fast to stretch the little mochi face into goofy expressions while painting a pastel rainbow ribbon!</p>
+      <div class="play-zone">
+        <div class="mood-track" id="mood-track">
+          <div class="mood-fill" id="mood-fill"></div>
+          <div class="mood-face" id="mood-face">•ᴗ•</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="card">
+      <span class="badge" style="background:#ff9e7d">05 · RUBBER STAMP</span>
+      <h2>Sticker Stamps</h2>
+      <p>Tap any sticker to stamp it down with soft squish overshoot, candy flowers, and a cute callout.</p>
+      <div class="play-zone">
+        <div class="stamps">
+          <button class="stamp-card" type="button" data-ico="🍓"><span class="ico">🍓</span><span>BERRY</span></button>
+          <button class="stamp-card" type="button" data-ico="🍡"><span class="ico">🍡</span><span>MOCHI</span></button>
+          <button class="stamp-card" type="button" data-ico="🎀"><span class="ico">🎀</span><span>RIBBON</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="card">
+      <span class="badge" style="background:#ffe066">06 · BOUNCE PILL</span>
+      <h2>Candy Pop Tabs</h2>
+      <p>Elastic lilac indicator stretches mid-flight and wobbles into place, popping pastel boba pearls on arrival.</p>
+      <div class="play-zone">
+        <div class="candy-tabs">
+          <div class="candy-pill" id="candy-pill"></div>
+          <button class="candy-tab" type="button" data-i="0">PEACH</button>
+          <button class="candy-tab" type="button" data-i="1">MATCHA</button>
+          <button class="candy-tab" type="button" data-i="2">TARO</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="bg-tip">✨ TIP: CLICK ANYWHERE ON THE POLKA-DOT BACKGROUND FOR MINI PASTEL BUBBLE POPS ✨</p>
+</div>

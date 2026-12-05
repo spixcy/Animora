@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D Animated Owl Day/Night Toggle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      /* Animation speed multiplier: 1 = normal, 2.5 = 0.4x slow-mo */
+      --dur-mult: 1;
+      --toggle-scale: 1;
+
+      /* Day Theme Palette (Warm Sunlit Parchment) */
+      --bg-top: #f6f0e6;
+      --bg-bottom: #e9decb;
+      --grid-line: rgba(139, 115, 85, 0.09);
+      --text-primary: #46352c;
+      --text-secondary: #7a6456;
+      --surface-bg: rgba(255, 252, 246, 0.78);
+      --surface-border: rgba(114, 88, 69, 0.16);
+      --surface-shadow: 0 12px 32px -8px rgba(92, 68, 48, 0.12), 0 2px 6px rgba(92, 68, 48, 0.05);
+      --pill-bg: rgba(255, 250, 242, 0.9);
+      --pill-border: #5a4438;
+      --accent-glow: rgba(255, 198, 108, 0.45);
+      --btn-hover: rgba(90, 68, 56, 0.08);
+      --btn-active-bg: #5a4438;
+      --btn-active-text: #fdf9f3;
+      --badge-dot: #f59e0b;
+    }
+
+    body.night {
+      /* Night Theme Palette (Cozy Midnight Indigo) */
+      --bg-top: #0d1324;
+      --bg-bottom: #18223d;
+      --grid-line: rgba(148, 179, 255, 0.06);
+      --text-primary: #eef3ff;
+      --text-secondary: #98a8cc;
+      --surface-bg: rgba(22, 32, 58, 0.72);
+      --surface-border: rgba(154, 180, 245, 0.16);
+      --surface-shadow: 0 18px 42px -10px rgba(3, 6, 16, 0.65), 0 2px 8px rgba(0, 0, 0, 0.35);
+      --pill-bg: rgba(24, 35, 64, 0.92);
+      --pill-border: rgba(173, 198, 255, 0.35);
+      --accent-glow: rgba(102, 146, 255, 0.32);
+      --btn-hover: rgba(173, 198, 255, 0.12);
+      --btn-active-bg: #6b8cff;
+      --btn-active-text: #0b1120;
+      --badge-dot: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 40px;
+      position: relative;
+      overflow-x: hidden;
+      background-color: var(--bg-top);
+      transition: color calc(0.65s * var(--dur-mult)) ease;
+    }
+
+    /* Smooth cross-fading layered backgrounds for Day & Night */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      transition: opacity calc(0.75s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .bg-day {
+      background:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(160deg, #f6f0e6 0%, #e9decb 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      opacity: 1;
+    }
+
+    .bg-night {
+      background:
+        linear-gradient(to right, rgba(148, 179, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 179, 255, 0.055) 1px, transparent 1px),
+        radial-gradient(circle at 50% 25%, #1e2d54 0%, #121b33 55%, #0b1020 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      opacity: 0;
+    }
+
+    body.night .bg-day { opacity: 0; }
+    body.night .bg-night { opacity: 1; }
+
+    /* ==========================================================================
+       2. LAYOUT & HEADER
+       ========================================================================== */
+    .showcase-shell {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      z-index: 1;
+    }
+
+    .status-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 2px solid var(--pill-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      font-family: 'Nunito', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease,
+                  color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--badge-dot);
+      box-shadow: 0 0 10px var(--badge-dot);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 440px;
+      line-height: 1.5;
+      transition: color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    /* ==========================================================================
+       3. HERO STAGE & AMBIENT GLOW
+       ========================================================================== */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 185px;
+      width: 100%;
+      padding: 16px 0;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      width: 320px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      filter: blur(48px);
+      pointer-events: none;
+      z-index: 0;
+      transition: background calc(0.7s * var(--dur-mult)) ease,
+                  transform calc(0.6s * var(--dur-mult)) ease;
+    }
+
+    .hero-scale-wrapper {
+      position: relative;
+      z-index: 2;
+      transform: scale(var(--toggle-scale));
+      transition: transform calc(0.45s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1);
+      will-change: transform;
+    }
+
+    /* ==========================================================================
+       4. 2D ANIMATED OWL TOGGLE COMPONENT
+       ========================================================================== */
+    .owl-toggle {
+      --w: 256px;
+      --h: 116px;
+      --pad: 9px;
+      --thumb: 98px;
+      --travel: calc(var(--w) - var(--thumb) - (var(--pad) * 2));
+
+      position: relative;
+      width: var(--w);
+      height: var(--h);
+      border-radius: 999px;
+      border: 3.5px solid #4d3b32;
+      padding: 0;
+      background: #89c9e8;
+      cursor: pointer;
+      outline: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow:
+        0 14px 32px -6px rgba(68, 49, 36, 0.28),
+        0 4px 10px rgba(68, 49, 36, 0.14),
+        inset 0 4px 10px rgba(0, 0, 0, 0.14);
+      transition:
+        border-color calc(0.6s * var(--dur-mult)) ease,
+        box-shadow calc(0.6s * var(--dur-mult)) ease,
+        transform 0.14s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+
+    .owl-toggle:focus-visible {
+      box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.85),
+        0 0 0 7px #f59e0b,
+        0 14px 32px -6px rgba(68, 49, 36, 0.28);
+    }
+
+    .owl-toggle.is-night:focus-visible {
+      box-shadow:
+        0 0 0 4px rgba(15, 23, 42, 0.9),
+        0 0 0 7px #7aa2ff,
+        0 16px 36px -4px rgba(6, 12, 32, 0.72);
+    }
+
+    /* Tactile press compression */
+    .owl-toggle:active {
+      transform: scale(0.965);
+    }
+
+    .owl-toggle.is-night {
+      border-color: #2b3a63;
+      box-shadow:
+        0 16px 38px -6px rgba(4, 8, 22, 0.72),
+        0 4px 14px rgba(102, 146, 255, 0.16),
+        inset 0 4px 14px rgba(0, 0, 0, 0.48),
+        0 0 0 1px rgba(164, 192, 255, 0.18);
+    }
+
+    /* Compact variant for the Live UI Preview */
+    .owl-toggle--compact {
+      --w: 88px;
+      --h: 42px;
+      --pad: 4px;
+      --thumb: 34px;
+      border-width: 2.2px;
+      box-shadow:
+        0 6px 14px -3px rgba(68, 49, 36, 0.22),
+        inset 0 2px 5px rgba(0, 0, 0, 0.14);
+    }
+
+    .owl-toggle--compact.is-night {
+      box-shadow:
+        0 6px 16px -3px rgba(3, 6, 18, 0.6),
+        inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Track Scenic Viewport */
+    .owl-track-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .owl-track-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Inner rim highlight for tactile depth */
+    .owl-track-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.35),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.14);
+      transition: box-shadow calc(0.6s * var(--dur-mult)) ease;
+    }
+
+    .owl-toggle.is-night .owl-track-rim {
+      box-shadow:
+        inset 0 2px 5px rgba(180, 208, 255, 0.2),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.42);
+    }
+
+    /* ==========================================================================
+       5. SCENIC TRACK ANIMATIONS (SKY, SUN, CLOUDS, MOON, STARS, BRANCH)
+       ========================================================================== */
+    .sky-night-layer {
+      opacity: 0;
+      transition: opacity calc(0.65s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .sky-night-layer {
+      opacity: 1;
+    }
+
+    /* Sun group */
+    .sun-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(0px) scale(1);
+      opacity: 1;
+      transition:
+        transform calc(0.68s * var(--dur-mult)) cubic-bezier(0.34, 1.3, 0.64, 1),
+        opacity calc(0.45s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .sun-group {
+      transform: translateY(58px) scale(0.55);
+      opacity: 0;
+    }
+
+    .sun-rays {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow calc(24s * var(--dur-mult)) linear infinite;
+    }
+
+    /* Clouds */
+    .clouds-day {
+      transform: translateX(0px);
+      opacity: 1;
+      transition:
+        transform calc(0.65s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1),
+        opacity calc(0.45s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .clouds-day {
+      transform: translateX(46px);
+      opacity: 0;
+    }
+
+    .cloud-drift-1 {
+      animation: cloudDriftA calc(7.5s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .cloud-drift-2 {
+      animation: cloudDriftB calc(9.5s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+
+    /* Moon group */
+    .moon-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(54px) rotate(-35deg) scale(0.55);
+      opacity: 0;
+      transition:
+        transform calc(0.72s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1),
+        opacity calc(0.5s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .moon-group {
+      transform: translateY(0px) rotate(0deg) scale(1);
+      opacity: 1;
+    }
+
+    /* Stars */
+    .stars-night {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition:
+        opacity calc(0.6s * var(--dur-mult)) ease calc(0.12s * var(--dur-mult)),
+        transform calc(0.6s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .stars-night {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+
+    .star-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle calc(2.8s * var(--dur-mult)) ease-in-out infinite;
+    }
+    .star-twinkle.s2 { animation-delay: calc(0.7s * var(--dur-mult)); animation-duration: calc(3.4s * var(--dur-mult)); }
+    .star-twinkle.s3 { animation-delay: calc(1.3s * var(--dur-mult)); animation-duration: calc(2.4s * var(--dur-mult)); }
+    .star-twinkle.s4 { animation-delay: calc(1.9s * var(--dur-mult)); animation-duration: calc(3.8s * var(--dur-mult)); }
+
+    /* Fireflies */
+    .fireflies-night {
+      opacity: 0;
+      transition: opacity calc(0.65s * var(--dur-mult)) ease calc(0.15s * var(--dur-mult));
+    }
+    .owl-toggle.is-night .fireflies-night {
+      opacity: 1;
+    }
+    .firefly {
+      animation: fireflyFloat calc(4.2s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .firefly.f2 {
+      animation-duration: calc(5.4s * var(--dur-mult));
+      animation-delay: calc(0.8s * var(--dur-mult));
+    }
+
+    /* Illustrated Branch & Leaves Color Shift */
+    .branch-wood {
+      fill: #8c6244;
+      stroke: #4d3b32;
+      transition: fill calc(0.65s * var(--dur-mult)) ease, stroke calc(0.65s * var(--dur-mult)) ease;
+    }
+    .branch-leaf {
+      fill: #84b587;
+      stroke: #4d3b32;
+      transition: fill calc(0.65s * var(--dur-mult)) ease, stroke calc(0.65s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .branch-wood {
+      fill: #32415e;
+      stroke: #1b243b;
+    }
+    .owl-toggle.is-night .branch-leaf {
+      fill: #3e6b7a;
+      stroke: #1b243b;
+    }
+
+    /* ==========================================================================
+       6. SLIDING OWL THUMB & CHARACTER ANIMATIONS
+       ========================================================================== */
+    .owl-thumb-track {
+      position: absolute;
+      top: var(--pad);
+      left: var(--pad);
+      width: var(--thumb);
+      height: var(--thumb);
+      pointer-events: none;
+      transform: translateX(0);
+      transition: transform calc(0.62s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1);
+      will-change: transform;
+      z-index: 3;
+    }
+
+    .owl-toggle.is-night .owl-thumb-track {
+      transform: translateX(var(--travel));
+    }
+
+    /* Inner wrapper for hop/tilt during travel */
+    .owl-thumb-body {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      background: radial-gradient(circle at 35% 28%, #fffdf8 0%, #f3eadc 70%, #e4d6c0 100%);
+      border: 2.5px solid #4d3b32;
+      box-shadow:
+        0 6px 14px rgba(58, 41, 30, 0.28),
+        inset 0 3px 5px rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        background calc(0.6s * var(--dur-mult)) ease,
+        border-color calc(0.6s * var(--dur-mult)) ease,
+        box-shadow calc(0.6s * var(--dur-mult)) ease;
+    }
+
+    .owl-toggle--compact .owl-thumb-body {
+      border-width: 1.6px;
+    }
+
+    .owl-toggle.is-night .owl-thumb-body {
+      background: radial-gradient(circle at 30% 25%, #2d3e69 0%, #1d2948 72%, #131c33 100%);
+      border-color: #6f8ed6;
+      box-shadow:
+        0 6px 18px rgba(4, 9, 24, 0.65),
+        inset 0 2px 6px rgba(176, 206, 255, 0.38),
+        0 0 14px rgba(122, 162, 255, 0.32);
+    }
+
+    /* Playful hop & tilt triggered on toggle */
+    .owl-toggle.is-hopping-right .owl-thumb-body {
+      animation: owlHopRight calc(0.58s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .owl-toggle.is-hopping-left .owl-thumb-body {
+      animation: owlHopLeft calc(0.58s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .owl-char-svg {
+      width: 92%;
+      height: 92%;
+      overflow: visible;
+    }
+
+    /* Owl Character Parts */
+    .owl-whole {
+      transform-box: fill-box;
+      transform-origin: 50% 82%;
+      animation: owlBreathe calc(3.4s * var(--dur-mult)) ease-in-out infinite;
+      transition: transform calc(0.35s * var(--dur-mult)) cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Awake hover: gentle head tilt */
+    .owl-toggle.is-night:hover .owl-whole {
+      animation: none;
+      transform: rotate(-5deg) scale(1.03);
+    }
+
+    /* Moonlit rim highlight on owl in Night Mode */
+    .owl-rim-glow {
+      opacity: 0;
+      transition: opacity calc(0.55s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .owl-rim-glow {
+      opacity: 0.85;
+    }
+
+    /* Ear Tufts (Plumicorns): relaxed in Day, perked in Night */
+    .ear-left {
+      transform-box: fill-box;
+      transform-origin: 85% 85%;
+      transform: rotate(-16deg) translateY(3px);
+      transition: transform calc(0.45s * var(--dur-mult)) cubic-bezier(0.34, 1.6, 0.64, 1);
+    }
+    .ear-right {
+      transform-box: fill-box;
+      transform-origin: 15% 85%;
+      transform: rotate(16deg) translateY(3px);
+      transition: transform calc(0.45s * var(--dur-mult)) cubic-bezier(0.34, 1.6, 0.64, 1);
+    }
+    .owl-toggle.is-night .ear-left {
+      transform: rotate(4deg) translateY(-1px);
+    }
+    .owl-toggle.is-night .ear-right {
+      transform: rotate(-4deg) translateY(-1px);
+    }
+    /* Hover ear twitch in Night Mode */
+    .owl-toggle.is-night:hover .ear-left {
+      animation: earTwitchL calc(0.45s * var(--dur-mult)) ease-in-out;
+    }
+    .owl-toggle.is-night:hover .ear-right {
+      animation: earTwitchR calc(0.45s * var(--dur-mult)) ease-in-out;
+    }
+
+    /* Wings: tucked at rest, crisp flap during travel */
+    .wing-left {
+      transform-box: fill-box;
+      transform-origin: 85% 22%;
+    }
+    .wing-right {
+      transform-box: fill-box;
+      transform-origin: 15% 22%;
+    }
+    .owl-toggle.is-flapping .wing-left {
+      animation: wingFlapL calc(0.52s * var(--dur-mult)) ease-in-out;
+    }
+    .owl-toggle.is-flapping .wing-right {
+      animation: wingFlapR calc(0.52s * var(--dur-mult)) ease-in-out;
+    }
+
+    /* Eyes: Sleeping vs Awake */
+    .eyes-awake {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scaleY(0.05);
+      opacity: 0;
+      transition:
+        transform calc(0.32s * var(--dur-mult)) cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity calc(0.22s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .eyes-awake {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+
+    /* Periodic natural blink in Night Mode */
+    .owl-toggle.is-night.is-blinking .eyes-awake {
+      transform: scaleY(0.06);
+      transition: transform 0.09s ease-in-out;
+    }
+
+    .eyes-sleep {
+      opacity: 1;
+      transition: opacity calc(0.22s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .eyes-sleep {
+      opacity: 0;
+    }
+
+    /* Sleeping Hover Micro-interaction: Right eye peeks half-open! */
+    .eye-peek {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scaleY(0.1);
+      transition:
+        opacity calc(0.22s * var(--dur-mult)) ease,
+        transform calc(0.26s * var(--dur-mult)) cubic-bezier(0.34, 1.5, 0.64, 1);
+    }
+    .owl-toggle:not(.is-night):hover .eye-sleep-right {
+      opacity: 0;
+    }
+    .owl-toggle:not(.is-night):hover .eye-peek {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    /* Floating 'z Z' sleep letters */
+    .sleep-zzz {
+      position: absolute;
+      top: -6px;
+      right: -2px;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity calc(0.3s * var(--dur-mult)) ease;
+    }
+    .owl-toggle.is-night .sleep-zzz,
+    .owl-toggle--compact .sleep-zzz {
+      opacity: 0;
+    }
+    .z-char {
+      position: absolute;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      color: #5a4438;
+      opacity: 0;
+      animation: floatZ calc(2.8s * var(--dur-mult)) ease-out infinite;
+    }
+    .z-char.z1 { font-size: 13px; right: 2px; top: 8px; animation-delay: 0s; }
+    .z-char.z2 { font-size: 17px; right: -8px; top: -2px; animation-delay: calc(0.95s * var(--dur-mult)); }
+    .z-char.z3 { font-size: 11px; right: 10px; top: 14px; animation-delay: calc(1.9s * var(--dur-mult)); }
+
+    /* Burst Particles Container */
+    .particle-layer {
+      position: absolute;
+      inset: -24px;
+      pointer-events: none;
+      z-index: 5;
+      overflow: visible;
+    }
+
+    .burst-particle {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: particleFly calc(0.68s * var(--dur-mult)) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* ==========================================================================
+       7. KEYFRAME ANIMATIONS
+       ========================================================================== */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes cloudDriftA {
+      from { transform: translateX(-4px); }
+      to { transform: translateX(6px); }
+    }
+
+    @keyframes cloudDriftB {
+      from { transform: translateX(5px); }
+      to { transform: translateX(-5px); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    @keyframes fireflyFloat {
+      0% { transform: translate(0px, 0px); opacity: 0.35; }
+      50% { opacity: 0.95; }
+      100% { transform: translate(8px, -7px); opacity: 0.45; }
+    }
+
+    @keyframes owlBreathe {
+      0%, 100% { transform: scale(1, 1); }
+      50% { transform: scale(1.03, 0.975); }
+    }
+
+    @keyframes owlHopRight {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      35% { transform: translateY(-9px) rotate(8deg) scale(1.04, 0.97); }
+      72% { transform: translateY(2px) rotate(-3deg) scale(0.98, 1.02); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+
+    @keyframes owlHopLeft {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      35% { transform: translateY(-9px) rotate(-8deg) scale(1.04, 0.97); }
+      72% { transform: translateY(2px) rotate(3deg) scale(0.98, 1.02); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+
+    @keyframes wingFlapL {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(36deg); }
+      55% { transform: rotate(-6deg); }
+      80% { transform: rotate(22deg); }
+    }
+
+    @keyframes wingFlapR {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-36deg); }
+      55% { transform: rotate(6deg); }
+      80% { transform: rotate(-22deg); }
+    }
+
+    @keyframes earTwitchL {
+      0%, 100% { transform: rotate(4deg) translateY(-1px); }
+      40% { transform: rotate(-10deg) translateY(-3px); }
+    }
+
+    @keyframes earTwitchR {
+      0%, 100% { transform: rotate(-4deg) translateY(-1px); }
+      40% { transform: rotate(10deg) translateY(-3px); }
+    }
+
+    @keyframes floatZ {
+      0% { transform: translate(0, 4px) scale(0.65) rotate(-8deg); opacity: 0; }
+      25% { opacity: 0.85; }
+      80% { opacity: 0.65; }
+      100% { transform: translate(12px, -22px) scale(1.1) rotate(10deg); opacity: 0; }
+    }
+
+    @keyframes particleFly {
+      0% {
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      70% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(1.05) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================================================
+       8. CONTROL BAR & LIVE UI PREVIEW CARD
+       ========================================================================== */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 12px;
+      background: rgba(128, 128, 128, 0.08);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--btn-hover);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.96);
+    }
+
+    .ctrl-btn.is-active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--surface-border);
+      margin: 0 2px;
+    }
+
+    /* Live UI Usage Preview Card */
+    .preview-card {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 22px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 18px 20px;
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .preview-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(128, 128, 128, 0.06);
+      border: 1px solid var(--surface-border);
+    }
+
+    .preview-row-text h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .preview-row-text p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    @media (max-width: 520px) {
+      .ctrl-divider { display: none; }
+      .hero-stage { min-height: 160px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Smooth cross-fading full-page backgrounds -->
+  <div class="bg-layer bg-day" aria-hidden="true"></div>
+  <div class="bg-layer bg-night" aria-hidden="true"></div>
+
+  <main class="showcase-shell">
+    <!-- Status Header -->
+    <header class="status-header">
+      <div class="status-pill" id="statusPill" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText">Day Mode • Sleeping</span>
+      </div>
+      <p class="subtitle">
+        Hover the sleepy owl to see it peek, or toggle to wake it up with live cursor-tracking eyes.
+      </p>
+    </header>
+
+    <!-- Hero Centerpiece Toggle -->
+    <section class="hero-stage" aria-label="Hero Owl Day/Night Toggle">
+      <div class="ambient-glow" aria-hidden="true"></div>
+      <div class="hero-scale-wrapper" id="heroScaleWrapper">
+        <!-- Hero Owl Toggle injected via JS template for clean unique SVG IDs -->
+        <div id="heroToggleMount"></div>
+      </div>
+    </section>
+
+    <!-- Minimalist Control Bar -->
+    <section class="control-bar" aria-label="Showcase Controls">
+      <!-- Sound Toggle -->
+      <button type="button" class="ctrl-btn is-active" id="btnSound" aria-pressed="true" title="Toggle synthesized UI audio">
+        <svg id="iconSound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span id="labelSound">Sound ON</span>
+      </button>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Animation Speed Toggle -->
+      <div class="ctrl-group" role="group" aria-label="Animation Speed">
+        <button type="button" class="ctrl-btn is-active" data-speed="1">1x</button>
+        <button type="button" class="ctrl-btn" data-speed="2.5">0.4x Slow-Mo</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Size Selector -->
+      <div class="ctrl-group" role="group" aria-label="Toggle Size">
+        <button type="button" class="ctrl-btn" data-size="0.52">Standard UI</button>
+        <button type="button" class="ctrl-btn" data-size="0.78">Medium</button>
+        <button type="button" class="ctrl-btn is-active" data-size="1">Showcase Hero</button>
+      </div>
+    </section>
+
+    <!-- Live UI Usage Preview Card -->
+    <section class="preview-card" aria-label="Live UI Usage Preview">
+      <div class="preview-label">
+        <span>Live UI Usage Preview</span>
+        <span>Synced Component</span>
+      </div>
+      <div class="preview-row">
+        <div class="preview-row-text">
+          <h3>Appearance • Night Owl Mode</h3>
+          <p>Switch interface between warm daylight &amp; cozy midnight.</p>
+        </div>
+        <div id="compactToggleMount"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       1. REUSABLE 2D OWL TOGGLE SVG TEMPLATE BUILDER
+       Generates crisp inline SVG with unique gradient/clip IDs per instance
+       ========================================================================== */
+    function createOwlToggleMarkup(uid, isCompact = false) {
+      const compactClass = isCompact ? 'owl-toggle--compact' : '';
+      return `
+        <button
+          type="button"
+          class="owl-toggle ${compactClass}"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle Day and Night Mode"
+          data-uid="${uid}"
+        >
+          <!-- Clipped Scenic 2D Track -->
+          <span class="owl-track-clip" aria-hidden="true">
+            <svg class="owl-track-svg" viewBox="0 0 256 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="${uid}-sky-day" x1="0" y1="0" x2="0" y2="116" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#87c8ea"/>
+                  <stop offset="58%" stop-color="#bfe3f5"/>
+                  <stop offset="100%" stop-color="#fce9cf"/>
+                </linearGradient>
+                <linearGradient id="${uid}-sky-night" x1="0" y1="0" x2="0" y2="116" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0d152d"/>
+                  <stop offset="55%" stop-color="#1a294f"/>
+                  <stop offset="100%" stop-color="#293d6e"/>
+                </linearGradient>
+                <radialGradient id="${uid}-sun-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffe794" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#ffd262" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="${uid}-moon-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#dbeaff" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#8bb4ff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Day Sky Base -->
+              <rect width="256" height="116" fill="url(#${uid}-sky-day)"/>
+
+              <!-- Night Sky Overlay (Cross-fades in) -->
+              <rect class="sky-night-layer" width="256" height="116" fill="url(#${uid}-sky-night)"/>
+
+              <!-- DAY ELEMENTS: Sun & Fluffy Clouds -->
+              <g class="sun-group">
+                <circle cx="198" cy="46" r="32" fill="url(#${uid}-sun-glow)"/>
+                <g class="sun-rays" stroke="#f5b841" stroke-width="3" stroke-linecap="round">
+                  <line x1="198" y1="20" x2="198" y2="26"/>
+                  <line x1="198" y1="66" x2="198" y2="72"/>
+                  <line x1="172" y1="46" x2="178" y2="46"/>
+                  <line x1="218" y1="46" x2="224" y2="46"/>
+                  <line x1="179.6" y1="27.6" x2="183.8" y2="31.8"/>
+                  <line x1="212.2" y1="60.2" x2="216.4" y2="64.4"/>
+                  <line x1="216.4" y1="27.6" x2="212.2" y2="31.8"/>
+                  <line x1="183.8" y1="60.2" x2="179.6" y2="64.4"/>
+                </g>
+                <circle cx="198" cy="46" r="14.5" fill="#ffd66b" stroke="#5a4438" stroke-width="2.4"/>
+                <circle cx="194" cy="42" r="3.2" fill="#fff5cc" opacity="0.8"/>
+              </g>
+
+              <g class="clouds-day">
+                <g class="cloud-drift-1">
+                  <path d="M126 38 C126 32.5 131 28.5 136.5 29.5 C138.5 24 146 22.5 151 26 C155.5 24.5 161 28 161.5 33 C165.5 34 167 38.5 164 41.5 C162.5 43 160 43.5 157.5 43.5 L131 43.5 C127.5 43.5 126 41 126 38 Z" fill="#fffdf8" opacity="0.92"/>
+                </g>
+                <g class="cloud-drift-2">
+                  <path d="M150 76 C150 71.5 154 68.5 158.5 69.2 C160.5 64.5 167 63.5 171 66.8 C175 66 179 69 179.5 73 C182.5 74 183.5 78 181 80.5 L154 80.5 C151 80.5 150 78.5 150 76 Z" fill="#fff9ef" opacity="0.85"/>
+                </g>
+              </g>
+
+              <!-- NIGHT ELEMENTS: Crescent Moon, Twinkling Stars & Fireflies -->
+              <g class="moon-group">
+                <circle cx="58" cy="45" r="28" fill="url(#${uid}-moon-glow)"/>
+                <path d="M64 29 C53.5 29.5 46 38.5 47 49 C48 59.5 57.5 66.5 67.5 64.5 C61 61.5 57 54.5 57.8 46.8 C58.6 39.2 63.5 33.2 70 30.8 C68 29.5 66 28.9 64 29 Z" fill="#fff3c4" stroke="#364873" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+
+              <g class="stars-night" fill="#fff7d6">
+                <path class="star-twinkle s1" d="M104 26 L106 31 L111 33 L106 35 L104 40 L102 35 L97 33 L102 31 Z"/>
+                <path class="star-twinkle s2" d="M132 46 L133.5 49.5 L137 51 L133.5 52.5 L132 56 L130.5 52.5 L127 51 L130.5 49.5 Z"/>
+                <circle class="star-twinkle s3" cx="89" cy="64" r="2.2"/>
+                <circle class="star-twinkle s4" cx="122" cy="24" r="1.8"/>
+                <circle class="star-twinkle s2" cx="42" cy="74" r="1.6"/>
+              </g>
+
+              <g class="fireflies-night">
+                <circle class="firefly f1" cx="76" cy="84" r="2.5" fill="#fde047"/>
+                <circle class="firefly f2" cx="116" cy="78" r="2" fill="#fef08a"/>
+              </g>
+
+              <!-- CHARMING 2D BRANCH ALONG LOWER EDGE -->
+              <g class="scenic-branch">
+                <path class="branch-wood" d="M-4 103 Q64 94 128 100 T260 95 L260 118 L-4 118 Z" stroke-width="2.4"/>
+                <!-- Small leaves along the branch -->
+                <path class="branch-leaf" d="M98 98 C93 88 103 82 110 89 C108 95 103 98 98 98 Z" stroke-width="2"/>
+                <path class="branch-leaf" d="M142 99 C145 89 156 89 156 97 C151 101 146 101 142 99 Z" stroke-width="2"/>
+                <path class="branch-leaf" d="M214 96 C210 86 221 82 226 90 C223 95 218 97 214 96 Z" stroke-width="2"/>
+              </g>
+            </svg>
+          </span>
+
+          <!-- Inner Tactile Rim Highlight -->
+          <span class="owl-track-rim" aria-hidden="true"></span>
+
+          <!-- Burst Particle Layer -->
+          <span class="particle-layer" aria-hidden="true"></span>
+
+          <!-- Sliding 2D Owl Thumb -->
+          <span class="owl-thumb-track" aria-hidden="true">
+            <span class="owl-thumb-body">
+              <!-- Floating Sleep 'z Z' -->
+              <span class="sleep-zzz">
+                <span class="z-char z1">z</span>
+                <span class="z-char z2">Z</span>
+                <span class="z-char z3">z</span>
+              </span>
+
+              <!-- Custom Hand-Crafted 2D Owl SVG -->
+              <svg class="owl-char-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g class="owl-whole">
+                  <!-- Moonlit Rim Highlight (Night Mode) -->
+                  <ellipse class="owl-rim-glow" cx="50" cy="54" rx="34" ry="34" stroke="#9ec5ff" stroke-width="3.5" opacity="0"/>
+
+                  <!-- Tiny Perched Feet -->
+                  <g fill="#f0a854" stroke="#4d3b32" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M36 82 C34 88 38 90 41 87 C42 90 46 89 46 84"/>
+                    <path d="M54 84 C54 89 58 90 59 87 C62 90 66 88 64 82"/>
+                  </g>
+
+                  <!-- Tucked Side Wings (Flap on toggle) -->
+                  <g class="wing-left">
+                    <path d="M23 44 C13 52 14 70 24 77 C28 73 30 62 28 49 Z" fill="#638782" stroke="#4d3b32" stroke-width="2.8" stroke-linejoin="round"/>
+                    <path d="M19 57 L22 60 M18 64 L22 67" stroke="#9ec2bc" stroke-width="2" stroke-linecap="round"/>
+                  </g>
+                  <g class="wing-right">
+                    <path d="M77 44 C87 52 86 70 76 77 C72 73 70 62 72 49 Z" fill="#638782" stroke="#4d3b32" stroke-width="2.8" stroke-linejoin="round"/>
+                    <path d="M81 57 L78 60 M82 64 L78 67" stroke="#9ec2bc" stroke-width="2" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Expressive Ear Tufts (Plumicorns) -->
+                  <path class="ear-left" d="M26 30 L21 14 L38 23 Z" fill="#779c97" stroke="#4d3b32" stroke-width="2.8" stroke-linejoin="round"/>
+                  <path class="ear-right" d="M74 30 L79 14 L62 23 Z" fill="#779c97" stroke="#4d3b32" stroke-width="2.8" stroke-linejoin="round"/>
+
+                  <!-- Main Plump Feathered Body -->
+                  <path d="M23 49 C23 28 34 21 50 21 C66 21 77 28 77 49 C77 73 66 85 50 85 C34 85 23 73 23 49 Z" fill="#7da39e" stroke="#4d3b32" stroke-width="2.8"/>
+
+                  <!-- Soft Cream Belly -->
+                  <path d="M31 54 C31 44 39 40 50 40 C61 40 69 44 69 54 C69 72 61 83 50 83 C39 83 31 72 31 54 Z" fill="#f7eedf"/>
+
+                  <!-- Scalloped Belly Feathers -->
+                  <g stroke="#8e7666" stroke-width="2.2" stroke-linecap="round" fill="none">
+                    <path d="M38 62 Q41 66 44 62"/>
+                    <path d="M47 65 Q50 69 53 65"/>
+                    <path d="M56 62 Q59 66 62 62"/>
+                    <path d="M42 73 Q45 77 48 73"/>
+                    <path d="M52 73 Q55 77 58 73"/>
+                  </g>
+
+                  <!-- Heart-Shaped Facial Disc -->
+                  <path d="M50 34 C44 26 28 28 28 42 C28 53 38 58 50 56 C62 58 72 53 72 42 C72 28 56 26 50 34 Z" fill="#fcf7ee" stroke="#4d3b32" stroke-width="2.4" stroke-linejoin="round"/>
+
+                  <!-- DAY STATE: Sleeping Curved Eyelids -->
+                  <g class="eyes-sleep" stroke="#4d3b32" stroke-width="2.8" stroke-linecap="round" fill="none">
+                    <path d="M33 43 Q38.5 48.5 44 43"/>
+                    <path class="eye-sleep-right" d="M56 43 Q61.5 48.5 67 43"/>
+                  </g>
+
+                  <!-- DAY HOVER: Half-Open Peeking Right Eye -->
+                  <g class="eye-peek">
+                    <ellipse cx="61.5" cy="43.5" rx="6.2" ry="4.5" fill="#fbbf24" stroke="#4d3b32" stroke-width="2.2"/>
+                    <circle cx="60.5" cy="43.5" r="2.6" fill="#2c211c"/>
+                    <circle cx="59.4" cy="42.4" r="1" fill="#ffffff"/>
+                    <path d="M55 41.5 Q61.5 43 68 41.5" stroke="#4d3b32" stroke-width="2.4" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- NIGHT STATE: Wide Luminous Amber-Gold Eyes with Live Pupil Tracking -->
+                  <g class="eyes-awake">
+                    <!-- Left Eye -->
+                    <circle cx="38.5" cy="43" r="8.2" fill="#fbbf24" stroke="#4d3b32" stroke-width="2.4"/>
+                    <circle cx="38.5" cy="43" r="6.2" fill="#fcd34d"/>
+                    <g class="owl-pupil-left">
+                      <circle cx="38.5" cy="43" r="4.1" fill="#1e1b2e"/>
+                      <circle cx="36.8" cy="41.2" r="1.6" fill="#ffffff"/>
+                      <circle cx="40.3" cy="44.8" r="0.8" fill="#ffffff" opacity="0.85"/>
+                    </g>
+
+                    <!-- Right Eye -->
+                    <circle cx="61.5" cy="43" r="8.2" fill="#fbbf24" stroke="#4d3b32" stroke-width="2.4"/>
+                    <circle cx="61.5" cy="43" r="6.2" fill="#fcd34d"/>
+                    <g class="owl-pupil-right">
+                      <circle cx="61.5" cy="43" r="4.1" fill="#1e1b2e"/>
+                      <circle cx="59.8" cy="41.2" r="1.6" fill="#ffffff"/>
+                      <circle cx="63.3" cy="44.8" r="0.8" fill="#ffffff" opacity="0.85"/>
+                    </g>
+                  </g>
+
+                  <!-- Cute Golden Beak -->
+                  <path d="M46.5 48.5 Q50 46 53.5 48.5 L50 56 Z" fill="#f5a638" stroke="#4d3b32" stroke-width="2.3" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </span>
+          </span>
+        </button>
+      `;
+    }
+
+    /* ==========================================================================
+       2. SYNTHESIZED UI AUDIO ENGINE (WEB AUDIO API - NO EXTERNAL FILES)
+       ========================================================================== */
+    class OwlAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playClick() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
+
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.055);
+      }
+
+      /* Gentle two-note owl "hoo-hoo" chime when waking into Night Mode */
+      playWakeHoo() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + 0.06;
+        const notes = [
+          { start: 0, dur: 0.14, f1: 392, f2: 349 },
+          { start: 0.17, dur: 0.28, f1: 349, f2: 293.6 }
+        ];
+
+        notes.forEach(({ start, dur, f1, f2 }) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f1, now + start);
+          osc.frequency.exponentialRampToValueAtTime(f2, now + start + dur);
+
+          gain.gain.setValueAtTime(0.001, now + start);
+          gain.gain.linearRampToValueAtTime(0.11, now + start + 0.035);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + start);
+          osc.stop(now + start + dur + 0.02);
+        });
+      }
+
+      /* Warm airy soft chime when settling into Day Mode */
+      playSleepChime() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + 0.05;
+        const freqs = [523.25, 659.25]; // C5 -> E5 soft warm interval
+
+        freqs.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+          gain.gain.linearRampToValueAtTime(0.075, now + idx * 0.08 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.36);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.38);
+        });
+      }
+    }
+
+    /* ==========================================================================
+       3. APP STATE, INTERACTIONS & ANIMATION CHOREOGRAPHY
+       ========================================================================== */
+    const state = {
+      isNight: false,
+      speedMult: 1,
+      soundOn: true
+    };
+
+    const audio = new OwlAudioEngine();
+
+    // Mount Hero and Compact toggles
+    document.getElementById('heroToggleMount').innerHTML = createOwlToggleMarkup('hero', false);
+    document.getElementById('compactToggleMount').innerHTML = createOwlToggleMarkup('mini', true);
+
+    const allToggles = Array.from(document.querySelectorAll('.owl-toggle'));
+    const statusText = document.getElementById('statusText');
+    const rootStyle = document.documentElement.style;
+
+    /* Emit delicate 2D sparkle & feather particles from the toggle thumb */
+    function emitParticles(toggleEl, toNight) {
+      const layer = toggleEl.querySelector('.particle-layer');
+      if (!layer) return;
+
+      const isCompact = toggleEl.classList.contains('owl-toggle--compact');
+      const count = isCompact ? 5 : 9;
+      const originX = toNight ? '74%' : '26%';
+      const originY = '50%';
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-particle';
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const dist = (isCompact ? 18 : 42) + Math.random() * (isCompact ? 14 : 28);
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+        const rot = (Math.random() - 0.5) * 140;
+
+        el.style.left = originX;
+        el.style.top = originY;
+        el.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+        el.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+        el.style.setProperty('--rot', `${rot.toFixed(0)}deg`);
+
+        // Alternate tiny 4-point sparkles and soft feather ovals
+        if (i % 2 === 0) {
+          const color = toNight ? '#fde047' : '#f59e0b';
+          const size = isCompact ? 8 : 13;
+          el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 16 16"><path d="M8 0 L10 6 L16 8 L10 10 L8 16 L6 10 L0 8 L6 6 Z" fill="${color}"/></svg>`;
+        } else {
+          const color = toNight ? '#9ec5ff' : '#7da39e';
+          const size = isCompact ? 7 : 11;
+          el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 14 14"><ellipse cx="7" cy="7" rx="5.5" ry="2.6" fill="${color}" stroke="#4d3b32" stroke-width="1"/></svg>`;
+        }
+
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 750 * state.speedMult);
+      }
+    }
+
+    /* Master Toggle Function (syncs page theme, status, audio & all toggle instances) */
+    function setNightMode(nextNight) {
+      if (state.isNight === nextNight) return;
+      state.isNight = nextNight;
+
+      document.body.classList.toggle('night', nextNight);
+      statusText.textContent = nextNight ? 'Night Mode • Wide Awake' : 'Day Mode • Sleeping';
+
+      audio.playClick();
+      if (nextNight) {
+        audio.playWakeHoo();
+      } else {
+        audio.playSleepChime();
+      }
+
+      const hopClass = nextNight ? 'is-hopping-right' : 'is-hopping-left';
+      const animDuration = 600 * state.speedMult;
+
+      allToggles.forEach((btn) => {
+        btn.classList.toggle('is-night', nextNight);
+        btn.setAttribute('aria-checked', String(nextNight));
+
+        // Trigger hop & wing flap choreography
+        btn.classList.remove('is-hopping-right', 'is-hopping-left', 'is-flapping');
+        void btn.offsetWidth; // Force reflow for crisp re-trigger
+        btn.classList.add(hopClass, 'is-flapping');
+
+        emitParticles(btn, nextNight);
+
+        setTimeout(() => {
+          btn.classList.remove('is-hopping-right', 'is-hopping-left', 'is-flapping');
+        }, animDuration);
+      });
+    }
+
+    // Bind click & keyboard events to all owl toggles
+    allToggles.forEach((btn) => {
+      btn.addEventListener('click', () => setNightMode(!state.isNight));
+    });
+
+    /* ==========================================================================
+       4. LIVE MOUSE-CURSOR PUPIL TRACKING (CLAMPED CLEANLY INSIDE EYES)
+       ========================================================================== */
+    let pointerX = window.innerWidth / 2;
+    let pointerY = window.innerHeight / 2;
+    let rafPending = false;
+
+    function updatePupils() {
+      rafPending = false;
+      if (!state.isNight) return;
+
+      allToggles.forEach((btn) => {
+        const thumb = btn.querySelector('.owl-thumb-body');
+        const pLeft = btn.querySelector('.owl-pupil-left');
+        const pRight = btn.querySelector('.owl-pupil-right');
+        if (!thumb || !pLeft || !pRight) return;
+
+        const rect = thumb.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        const dx = pointerX - cx;
+        const dy = pointerY - cy;
+        const angle = Math.atan2(dy, dx);
+        const dist = Math.min(Math.hypot(dx, dy) / 55, 1);
+
+        // Clamp max offset to 2.2 SVG units so pupils stay cleanly inside amber iris
+        const maxOffset = 2.2;
+        const ox = Math.cos(angle) * dist * maxOffset;
+        const oy = Math.sin(angle) * dist * maxOffset;
+
+        const transformStr = `translate(${ox.toFixed(2)}px, ${oy.toFixed(2)}px)`;
+        pLeft.style.transform = transformStr;
+        pRight.style.transform = transformStr;
+      });
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(updatePupils);
+      }
+    }, { passive: true });
+
+    /* ==========================================================================
+       5. PERIODIC NATURAL BLINKING IN NIGHT MODE
+       ========================================================================== */
+    function scheduleBlink() {
+      const delay = 2600 + Math.random() * 3400;
+      setTimeout(() => {
+        if (state.isNight) {
+          allToggles.forEach((btn) => btn.classList.add('is-blinking'));
+          setTimeout(() => {
+            allToggles.forEach((btn) => btn.classList.remove('is-blinking'));
+          }, 145);
+        }
+        scheduleBlink();
+      }, delay);
+    }
+    scheduleBlink();
+
+    /* ==========================================================================
+       6. CONTROL BAR INTERACTIONS (SOUND, SPEED, SIZE)
+       ========================================================================== */
+    const btnSound = document.getElementById('btnSound');
+    const labelSound = document.getElementById('labelSound');
+    const iconSound = document.getElementById('iconSound');
+
+    btnSound.addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      audio.enabled = state.soundOn;
+      btnSound.classList.toggle('is-active', state.soundOn);
+      btnSound.setAttribute('aria-pressed', String(state.soundOn));
+      labelSound.textContent = state.soundOn ? 'Sound ON' : 'Sound OFF';
+      iconSound.innerHTML = state.soundOn
+        ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`
+        : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`;
+    });
+
+    // Animation Speed Selector
+    const speedBtns = document.querySelectorAll('[data-speed]');
+    speedBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mult = parseFloat(btn.dataset.speed);
+        state.speedMult = mult;
+        rootStyle.setProperty('--dur-mult', mult);
+        speedBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+
+    // Toggle Size Selector
+    const sizeBtns = document.querySelectorAll('[data-size]');
+    sizeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const scale = parseFloat(btn.dataset.size);
+        rootStyle.setProperty('--toggle-scale', scale);
+        sizeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+  </script>
+</body>
+</html>

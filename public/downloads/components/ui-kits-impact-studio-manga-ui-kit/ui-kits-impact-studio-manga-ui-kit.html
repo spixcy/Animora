@@ -1,0 +1,104 @@
+<canvas id="vfx-canvas"></canvas>
+
+<div id="stage">
+  <header>
+    <div class="title-box">
+      <h1>IMPACT STUDIO // ドン!!</h1>
+      <p>TUFF SHONEN MANGA UI · IMPACT FRAMES · SPEEDLINES · VOLUMETRIC INK CLOUDS</p>
+    </div>
+    <div class="combo-hud">
+      <div class="combo-badge" id="combo-badge">0 HITS</div>
+      <button class="sfx-btn" id="sfx-btn" type="button">SFX: ON</button>
+    </div>
+  </header>
+
+  <main class="manga-grid">
+    <!-- CH. 01 -->
+    <section class="panel">
+      <div class="panel-tag">CH. 01 · HEAVY HIT</div>
+      <h2>SMASH CONFIRM</h2>
+      <p>Triggers a 70ms B&amp;W negative impact flash, 42 radial speedlines, dual spiky bursts, ink debris, and massive manga lettering.</p>
+      <div class="arena">
+        <button class="smash-btn" id="smash-btn" type="button">DETROIT SMASH!</button>
+      </div>
+    </section>
+
+    <!-- CH. 02 -->
+    <section class="panel">
+      <div class="panel-tag">CH. 02 · BLADE</div>
+      <h2>KATANA CHECKLIST</h2>
+      <p>Slices diagonally across each task with a razor crescent arc, ink slivers, and a crimson 斬 stamp.</p>
+      <div class="arena">
+        <div class="slash-list">
+          <div class="slash-item" role="checkbox" aria-checked="false" tabindex="0">
+            <div class="slash-box"></div><span>BREAK LIMITER</span>
+          </div>
+          <div class="slash-item" role="checkbox" aria-checked="false" tabindex="0">
+            <div class="slash-box"></div><span>UNLEASH BANKAI</span>
+          </div>
+          <div class="slash-item" role="checkbox" aria-checked="false" tabindex="0">
+            <div class="slash-box"></div><span>DEFY GRAVITY</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH. 03 -->
+    <section class="panel">
+      <div class="panel-tag">CH. 03 · SURGE</div>
+      <h2>LIMIT-BREAK METER</h2>
+      <p>Mash the bar rapidly to charge ki puffs and gold debris. Hit 100% for a screen-cracking ULTIMATE burst!</p>
+      <div class="arena">
+        <div class="power-wrap">
+          <div class="power-bar" id="power-bar" role="button" tabindex="0" aria-label="Charge Limit-Break Meter">
+            <div class="power-fill" id="power-fill"></div>
+          </div>
+          <div class="power-label" id="power-label">CLICK RAPIDLY TO CHARGE (20%)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH. 04 -->
+    <section class="panel">
+      <div class="panel-tag">CH. 04 · SMEAR</div>
+      <h2>WALL-SLAM TOGGLE</h2>
+      <p>Knob stretches into an anime motion smear, slams the frame with dust clouds and "BAM!!" / "CLACK!" lettering.</p>
+      <div class="arena">
+        <div class="slam-toggle" id="slam-toggle" role="switch" aria-checked="false" tabindex="0">
+          <div class="slam-knob" id="slam-knob"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH. 05 -->
+    <section class="panel">
+      <div class="panel-tag">CH. 05 · DRIFT</div>
+      <h2>SKID-SMOKE SLIDER</h2>
+      <p>Whip the knob back and forth to kick up billowing two-tone anime smoke clouds and "ZUZAA!!" tire skids.</p>
+      <div class="arena">
+        <div class="drift-track" id="drift-track">
+          <div class="drift-fill" id="drift-fill"></div>
+          <div class="drift-knob" id="drift-knob"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH. 06 -->
+    <section class="panel">
+      <div class="panel-tag">CH. 06 · RANK</div>
+      <h2>BATTLE GRADE</h2>
+      <p>Rate your power level. Selecting <strong>S</strong> unleashes a golden shonen aura impact burst!</p>
+      <div class="arena">
+        <div class="rank-row" id="rank-row">
+          <button class="rank-btn" type="button" data-r="1">D</button>
+          <button class="rank-btn" type="button" data-r="2">C</button>
+          <button class="rank-btn" type="button" data-r="3">B</button>
+          <button class="rank-btn" type="button" data-r="4">A</button>
+          <button class="rank-btn" type="button" data-r="5">S</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="bg-tip">TIP: CLICK ANYWHERE ON THE OPEN MANGA PAPER FOR INSTANT INK SLASHES</p>
+</div>

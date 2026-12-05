@@ -1,0 +1,90 @@
+:root {
+      --bg-page: #f8f9fc;
+      --text-primary: #0f172a;
+      --dot-color: rgba(99, 102, 241, 0.16);
+      --glow-a: rgba(139, 92, 246, 0.18);
+      --glow-b: rgba(34, 211, 238, 0.16);
+    }
+
+    html.dark {
+      --bg-page: #070913;
+      --text-primary: #f1f5f9;
+      --dot-color: rgba(148, 163, 184, 0.14);
+      --glow-a: rgba(139, 92, 246, 0.22);
+      --glow-b: rgba(34, 211, 238, 0.18);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Coordinate / Star Dot-Grid Stage */
+    .celestial-dot-grid {
+      background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+    }
+
+    /* Glassmorphic Celestial Input Shell */
+    .solstice-input-shell {
+      position: relative;
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(99, 102, 241, 0.24);
+      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    html.dark .solstice-input-shell {
+      background: rgba(13, 17, 33, 0.78);
+      border: 1.5px solid rgba(139, 92, 246, 0.28);
+      box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .solstice-input-shell:focus-within {
+      border-color: #818cf8;
+      box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.18), 0 20px 44px -10px rgba(99, 102, 241, 0.28);
+    }
+
+    /* Subtle Ambient Glow Transitions */
+    .ambient-orb {
+      transition: background-color 0.7s ease, opacity 0.7s ease;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].solstice-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.28);
+      outline: none;
+    }
+    input[type="range"].solstice-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #a78bfa, #38bdf8);
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Syntax Highlighting Tokens */
+    .tok-kw { color: #c084fc; }
+    .tok-fn { color: #60a5fa; }
+    .tok-str { color: #34d399; }
+    .tok-num { color: #fbbf24; }
+    .tok-tag { color: #38bdf8; }
+    .tok-attr { color: #c4b5fd; }
+    .tok-com { color: #64748b; font-style: italic; }

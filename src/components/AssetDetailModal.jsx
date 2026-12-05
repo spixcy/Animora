@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { copyToClipboard } from '../lib/clipboard';
 import { loadAssetSource } from '../lib/moduleSourceLoader';
 import { buildZipBlob, triggerBlobDownload } from '../lib/zip';
+import { COMPONENT_DOWNLOADS } from '../data/componentDownloads.generated.js';
 import { HeartIcon } from './Icons';
 
 function highlightCode(code, lang) {
@@ -64,6 +65,8 @@ function AssetDetailModalInner({
   const [reloadNonce, setReloadNonce] = useState(0);
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const [copiedKey, setCopiedKey] = useState('');
+  const downloads = COMPONENT_DOWNLOADS[asset.id];
+  const installPrompt = downloads?.installationPrompt || payload?.installationPrompt || asset.installationPrompt;
 
   const codeSectionRef = useRef(null);
   const previewCardRef = useRef(null);
@@ -194,7 +197,7 @@ function AssetDetailModalInner({
             ? payload?.svg || ''
             : activeTab === 'react'
               ? payload?.react || ''
-              : payload?.readme || asset.installationPrompt || '';
+              : downloads?.readme || payload?.readme || asset.installationPrompt || '';
 
   const activeFileName =
     availableTabs.find((t) => t.id === activeTab)?.file || `${asset.id}.txt`;
@@ -230,6 +233,15 @@ function AssetDetailModalInner({
   };
 
   const handleDownloadZip = () => {
+    if (downloads?.archiveUrl) {
+      const link = document.createElement('a');
+      link.href = downloads.archiveUrl;
+      link.download = `${asset.id}.zip`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      return;
+    }
     if (!payload) {
       onToast?.('Component files are still loading.');
       return;
@@ -239,7 +251,7 @@ function AssetDetailModalInner({
         ['index.html', payload.packagedIndexHtml || payload.standaloneHtml || payload.html || ''],
         [payload.fileNames?.html || `${asset.id}.html`, payload.html || ''],
         [payload.fileNames?.css || `${asset.id}.css`, payload.css || ''],
-        ['README.md', payload.readme || asset.installationPrompt || ''],
+        ['README.md', downloads?.readme || payload.readme || installPrompt || ''],
       ];
       if (payload.js && payload.js.trim()) {
         files.push([payload.fileNames?.js || `${asset.id}.js`, payload.js]);
@@ -380,7 +392,7 @@ function AssetDetailModalInner({
                     type="button"
                     className="studio-ctrl-btn studio-ctrl-btn--matcha"
                     onClick={handleDownloadZip}
-                    disabled={!payload}
+                    disabled={!downloads && !payload}
                   >
                     ⬇ Download ZIP
                   </button>
@@ -480,25 +492,39 @@ function AssetDetailModalInner({
             type="button"
             className="btn btn--matcha"
             onClick={handleDownloadZip}
-            disabled={!payload}
+            disabled={!downloads && !payload}
           >
             ⬇ Download ZIP
           </button>
+
+          {downloads?.files?.length > 0 && (
+            <details className="modal-source-downloads">
+              <summary className="btn">↧ Download Source Files</summary>
+              <div className="modal-source-downloads-list">
+                {downloads.files.map((file) => (
+                  <a key={file.name} href={file.url} download={file.name}>
+                    <span>{file.name}</span>
+                    <small>{file.required ? 'Required' : 'Optional'}</small>
+                  </a>
+                ))}
+              </div>
+            </details>
+          )}
 
           <button
             type="button"
             className="btn btn--butter"
             onClick={() =>
               handleCopy(
-                payload?.installationPrompt || asset.installationPrompt,
-                'Installation guide copied!',
+                installPrompt,
+                'Codex installation prompt copied!',
                 'install-prompt',
               )
             }
           >
             {copiedKey === 'install-prompt'
-              ? '✓ Installation Guide Copied!'
-              : '📋 Copy Installation Instructions'}
+              ? '✓ Prompt Copied!'
+              : '📋 Copy Codex Installation Prompt'}
           </button>
 
           <button
@@ -549,11 +575,16 @@ function AssetDetailModalInner({
                 <dt>Compatibility</dt>
                 <dd>{asset.frameworks.join(', ')}</dd>
               </div>
-              {asset.originalPath && (
+              {downloads?.files?.some((file) => file.name === 'original-source.html') && (
                 <div>
-                  <dt>Source Module</dt>
+                  <dt>Original Source</dt>
                   <dd>
-                    <code>modules/{asset.originalPath}</code>
+                    <a
+                      href={downloads.files.find((file) => file.name === 'original-source.html').url}
+                      download="original-source.html"
+                    >
+                      Download the original page
+                    </a>
                   </dd>
                 </div>
               )}
@@ -648,7 +679,7 @@ function AssetDetailModalInner({
                   className="tiny-action-btn"
                   onClick={() =>
                     handleCopy(
-                      payload?.installationPrompt || asset.installationPrompt,
+                      installPrompt,
                       'Installation guide copied!',
                       'install-tab-copy',
                     )
@@ -658,10 +689,24 @@ function AssetDetailModalInner({
                 </button>
               </div>
               <ol>
-                {asset.installSteps.map((step, idx) => (
+                {(downloads?.integrationInstructions || asset.installSteps).map((step, idx) => (
                   <li key={idx}>{step}</li>
                 ))}
               </ol>
+
+              {downloads?.files?.some((file) => file.required) && (
+                <div className="modal-install-block">
+                  <strong>Direct Animora source downloads:</strong>
+                  <ul className="modal-source-url-list">
+                    {downloads.files.filter((file) => file.required).map((file) => (
+                      <li key={file.name}>
+                        <a href={file.url} download={file.name}>{file.name}</a>
+                        <code>{file.installPath}</code>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {asset.headScripts?.length > 0 && (
                 <div className="modal-install-block">

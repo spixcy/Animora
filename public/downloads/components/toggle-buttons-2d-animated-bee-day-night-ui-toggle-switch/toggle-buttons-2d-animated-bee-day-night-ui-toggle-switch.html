@@ -1,0 +1,104 @@
+<!-- Smooth cross-fading full-page backgrounds -->
+  <div class="bg-layer bg-day" aria-hidden="true"></div>
+  <div class="bg-layer bg-night" aria-hidden="true"></div>
+
+  <main class="showcase-shell">
+    <!-- Header with Live Telemetry Pill -->
+    <header class="page-header">
+      <div class="header-badges">
+        <span class="craft-badge">60fps Canvas + SVG</span>
+        <div class="status-pill" id="statusPill" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="statusText">Hovering · Day</span>
+        </div>
+      </div>
+      <h1 class="page-title">Bee Meadow Toggle</h1>
+      <p class="page-subtitle">
+        A chubby storybook bumblebee energetically hopping from flower to flower across a wildflower meadow with spring-physics blossoms, fluttering iridescent wings, and a dotted pollen trail.
+      </p>
+    </header>
+
+    <!-- Hero Showcase Stage -->
+    <section class="hero-card" aria-label="Hero Bee Day/Night Toggle">
+      <div class="hero-stage">
+        <div class="ambient-glow" aria-hidden="true"></div>
+        <div class="hero-scale-wrapper" id="heroScaleWrapper">
+          <div id="heroToggleMount"></div>
+        </div>
+      </div>
+
+      <p class="interaction-hint">
+        Hover in Day Mode for an excited bounce &amp; eye tracking · Hover at Night for a sleepy one-eye peek · Try <strong>0.4x Slow-Mo</strong> or <strong>Buzz &amp; Hop!</strong>
+      </p>
+    </section>
+
+    <!-- Studio Control Bar -->
+    <section class="control-bar" aria-label="Showcase Controls">
+      <!-- Speed Toggle -->
+      <div class="ctrl-group" role="group" aria-label="Animation Speed">
+        <button type="button" class="ctrl-btn is-active" data-speed="1">1x Normal</button>
+        <button type="button" class="ctrl-btn" data-speed="2.5">0.4x Slow-Mo</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Size Presets -->
+      <div class="ctrl-group" role="group" aria-label="Toggle Size">
+        <button type="button" class="ctrl-btn" data-size="0.62">Standard</button>
+        <button type="button" class="ctrl-btn" data-size="0.82">Medium</button>
+        <button type="button" class="ctrl-btn is-active" data-size="1">Hero</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Buzz & Hop! Action Button -->
+      <button type="button" class="ctrl-btn ctrl-btn--accent" id="btnBuzzHop">
+        Buzz &amp; Hop!
+      </button>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Sound Toggle -->
+      <button type="button" class="ctrl-btn is-active" id="btnSound" aria-pressed="true" title="Toggle synthesized Web Audio">
+        <svg id="iconSound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span id="labelSound">Sound ON</span>
+      </button>
+    </section>
+
+    <!-- Bidirectionally Synced Live UI Usage Preview Card -->
+    <section class="preview-card" aria-label="Meadow Studio Workspace Appearance">
+      <div class="preview-header">
+        <span>Meadow Studio · Workspace Appearance</span>
+        <span class="preview-pill" id="previewBadge">Sunlit Meadow</span>
+      </div>
+
+      <!-- Synced Compact 120 x 46 Bee Toggle -->
+      <div class="setting-row">
+        <div class="setting-text">
+          <h3>Diurnal Meadow Theme</h3>
+          <p>Compact 120×46 switch powered by the exact same reusable 60fps Canvas BeeEngine.</p>
+        </div>
+        <div id="compactToggleMount"></div>
+      </div>
+
+      <!-- Live Adapting Theme Metrics -->
+      <div class="metrics-strip">
+        <div class="metric-chip">
+          <span>Palette</span>
+          <strong id="metricPalette">Honey Cream</strong>
+        </div>
+        <div class="metric-chip">
+          <span>Bee Activity</span>
+          <strong id="metricActivity">Pollinating</strong>
+        </div>
+        <div class="metric-chip">
+          <span>Blossoms</span>
+          <strong id="metricBlossoms">Open &amp; Sunlit</strong>
+        </div>
+      </div>
+    </section>
+  </main>

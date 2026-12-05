@@ -1,0 +1,70 @@
+<!-- Smooth cross-fading full-page backgrounds -->
+  <div class="bg-layer bg-day" aria-hidden="true"></div>
+  <div class="bg-layer bg-night" aria-hidden="true"></div>
+
+  <main class="showcase-shell">
+    <!-- Status Header -->
+    <header class="status-header">
+      <div class="status-pill" id="statusPill" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText">Day Mode • Sleeping</span>
+      </div>
+      <p class="subtitle">
+        Hover the sleepy owl to see it peek, or toggle to wake it up with live cursor-tracking eyes.
+      </p>
+    </header>
+
+    <!-- Hero Centerpiece Toggle -->
+    <section class="hero-stage" aria-label="Hero Owl Day/Night Toggle">
+      <div class="ambient-glow" aria-hidden="true"></div>
+      <div class="hero-scale-wrapper" id="heroScaleWrapper">
+        <!-- Hero Owl Toggle injected via JS template for clean unique SVG IDs -->
+        <div id="heroToggleMount"></div>
+      </div>
+    </section>
+
+    <!-- Minimalist Control Bar -->
+    <section class="control-bar" aria-label="Showcase Controls">
+      <!-- Sound Toggle -->
+      <button type="button" class="ctrl-btn is-active" id="btnSound" aria-pressed="true" title="Toggle synthesized UI audio">
+        <svg id="iconSound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span id="labelSound">Sound ON</span>
+      </button>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Animation Speed Toggle -->
+      <div class="ctrl-group" role="group" aria-label="Animation Speed">
+        <button type="button" class="ctrl-btn is-active" data-speed="1">1x</button>
+        <button type="button" class="ctrl-btn" data-speed="2.5">0.4x Slow-Mo</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Size Selector -->
+      <div class="ctrl-group" role="group" aria-label="Toggle Size">
+        <button type="button" class="ctrl-btn" data-size="0.52">Standard UI</button>
+        <button type="button" class="ctrl-btn" data-size="0.78">Medium</button>
+        <button type="button" class="ctrl-btn is-active" data-size="1">Showcase Hero</button>
+      </div>
+    </section>
+
+    <!-- Live UI Usage Preview Card -->
+    <section class="preview-card" aria-label="Live UI Usage Preview">
+      <div class="preview-label">
+        <span>Live UI Usage Preview</span>
+        <span>Synced Component</span>
+      </div>
+      <div class="preview-row">
+        <div class="preview-row-text">
+          <h3>Appearance • Night Owl Mode</h3>
+          <p>Switch interface between warm daylight &amp; cozy midnight.</p>
+        </div>
+        <div id="compactToggleMount"></div>
+      </div>
+    </section>
+  </main>

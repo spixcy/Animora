@@ -1,0 +1,2 @@
+.animora-divider { display: flex; align-items: center; gap: 12px; width: 240px; }
+.animora-divider span { flex: 1; height: 2px; background: #422c1d; border-radius: 2px; opacity: 0.35; }

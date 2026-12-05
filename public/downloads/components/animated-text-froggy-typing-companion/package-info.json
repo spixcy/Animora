@@ -1,0 +1,43 @@
+{
+  "id": "animated-text-froggy-typing-companion",
+  "name": "Froggy Typing Companion",
+  "description": "A lively 2D animated frog perched on a lily pad above your text input—hops joyfully while you type, naps peacefully when idle.",
+  "category": "Animated Text",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS",
+    "React (JSX / TSX)"
+  ],
+  "externalAssets": [
+    {
+      "url": "https://cdn.tailwindcss.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.gstatic.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap",
+      "source": "Referenced by original component source"
+    }
+  ],
+  "integrationMode": "inline",
+  "events": [
+    "input / keyup (triggers active typing companion animation)",
+    "focus / blur (wakes companion or transitions to sleep)",
+    "prefers-reduced-motion media query"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cozy Critter Mood Strands — Multi-Animal Interactive Vector Lineup — Animora Component</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup.css" />
+</head>
+<body>
+<!-- ========================================================================
+       STICKY STUDIO HEADER & GLOBAL CONTROLS
+       ======================================================================== -->
+  <header class="sticky top-0 z-30 bg-[#FAF8F3]/95 backdrop-blur-md border-b border-[#2A2321]/12 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+      <!-- Top Row: Title + Preset & Global Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- App Title & Subtitle -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#2A2321] text-[#FFFDF9] flex items-center justify-center shrink-0 shadow-xs">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 19 L5 10 L7.5 6 L10 9.5 L14 9.5 L16.5 6 L19 10 L19 19 Z" />
+              <circle cx="9.5" cy="13.5" r="1" fill="currentColor" />
+              <circle cx="14.5" cy="13.5" r="1" fill="currentColor" />
+              <path d="M10.5 16 Q12 17.5 13.5 16" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-hand text-lg sm:text-xl font-bold tracking-tight text-[#2A2321]">
+                Cozy Critter Mood Strands
+              </h1>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-[#2A2321]/8 text-[#2A2321]/80">
+                6 SPECIES • 1 STRAND EACH
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-[#2A2321]/70">
+              One interactive strand per animal • Hover or drag across any critter to morph color &amp; expression • Click to pin
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Preset Toggle + Trail Mode + Global Actions -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Concept Art Default vs All White Canvas -->
+          <div class="inline-flex p-1 rounded-xl bg-[#2A2321]/6 border border-[#2A2321]/12" role="group" aria-label="Initial Canvas Preset">
+            <button
+              id="btn-preset-concept"
+              type="button"
+              onclick="setInitialPreset('concept')"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#2A2321] text-[#FFFDF9] shadow-2xs transition-all cursor-pointer"
+            >
+              Concept Art Default
+            </button>
+            <button
+              id="btn-preset-blank"
+              type="button"
+              onclick="setInitialPreset('blank')"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#2A2321]/70 hover:text-[#2A2321] transition-all cursor-pointer"
+            >
+              All White Canvas
+            </button>
+          </div>
+
+          <!-- Hover Trail Mode Selector -->
+          <div class="inline-flex p-1 rounded-xl bg-[#FFFDF9] border border-[#2A2321]/14" role="group" aria-label="Hover Trail Mode">
+            <button type="button" data-trail="linger" onclick="setTrailMode('linger')" class="trail-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#2A2321] text-[#FFFDF9] transition-all cursor-pointer">
+              Linger Fade (1.2s)
+            </button>
+            <button type="button" data-trail="instant" onclick="setTrailMode('instant')" class="trail-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#2A2321]/70 hover:text-[#2A2321] transition-all cursor-pointer">
+              Instant Hover
+            </button>
+            <button type="button" data-trail="pin" onclick="setTrailMode('pin')" class="trail-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#2A2321]/70 hover:text-[#2A2321] transition-all cursor-pointer">
+              Pin / Stay Colored
+            </button>
+          </div>
+
+          <!-- Global Wave & Reset Buttons -->
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="triggerWaveAllStrands()"
+              class="px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-[#E27D78] hover:bg-[#d66c67] text-white shadow-2xs transition-all cursor-pointer"
+            >
+              Wave All Strands
+            </button>
+            <button
+              type="button"
+              onclick="resetAllStrands()"
+              class="px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-[#FFFDF9] hover:bg-[#2A2321]/8 text-[#2A2321] border border-[#2A2321]/15 transition-all cursor-pointer"
+            >
+              Reset All
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Row: Interactive 6-Mood Brush Legend Bar -->
+      <div class="pt-2 border-t border-[#2A2321]/8 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#2A2321]/60">Mood Brush:</span>
+          <button
+            id="btn-brush-varied"
+            type="button"
+            onclick="setBrushMood('varied')"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-[#2A2321] text-[#FFFDF9] cursor-pointer transition-all"
+          >
+            <span class="w-2.5 h-2.5 rounded-xs border border-white/40" style="background: conic-gradient(#E27D78, #F5B951, #B4C98C, #A29EC9, #B89B82, #D95C5C);"></span>
+            <span>Varied Moods (Default)</span>
+          </button>
+        </div>
+
+        <!-- 6 Clickable Mood Swatches with Hand-Drawn Face Icons & Fredoka Labels -->
+        <div id="mood-brush-bar" class="flex flex-wrap items-center gap-1.5">
+          <!-- Populated by renderMoodBrushBar() -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT: 6 SEPARATE ANIMAL AREAS (1 SINGLE STRAND PER ANIMAL)
+       ======================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+    <!-- Quick Species Jump Bar -->
+    <nav aria-label="Jump to Animal Strand" class="flex flex-wrap items-center justify-between gap-2 bg-[#FFFDF9] rounded-2xl border border-[#2A2321]/12 px-4 py-2.5 shadow-2xs">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#2A2321]/55 mr-1">Jump to Area:</span>
+        <a href="#area-cats" class="px-2.5 py-1 rounded-lg text-xs font-hand font-semibold bg-[#FAF8F3] hover:bg-[#2A2321] hover:text-[#FFFDF9] border border-[#2A2321]/12 transition-colors">1. Cozy Cats</a>
+        <a href="#area-puppies" class="px-2.5 py-1 rounded-lg text-xs font-hand font-semibold bg-[#FAF8F3] hover:bg-[#2A2321] hover:text-[#FFFDF9] border border-[#2A2321]/12 transition-colors">2. Floppy-Ear Puppies</a>
+        <a href="#area-bunnies" class="px-2.5 py-1 rounded-lg text-xs font-hand font-semibold bg-[#FAF8F3] hover:bg-[#2A2321] hover:text-[#FFFDF9] border border-[#2A2321]/12 transition-colors">3. Cozy Bunnies</a>
+        <a href="#area-bears" class="px-2.5 py-1 rounded-lg text-xs font-hand font-semibold bg-[#FAF8F3] hover:bg-[#2A2321] hover:text-[#FFFDF9] border border-[#2A2321]/12 transition-colors">4. Round Bear Cubs</a>
+        <a href="#area-foxes" class="px-2.5 py-1 rounded-lg text-xs font-hand font-semibold bg-[#FAF8F3] hover:bg-[#2A2321] hover:text-[#FFFDF9] border border-[#2A2321]/12 transition-colors">5. Sleepy Foxes</a>
+        <a href="#area-frogs" class="px-2.5 py-1 rounded-lg text-xs font-hand font-semibold bg-[#FAF8F3] hover:bg-[#2A2321] hover:text-[#FFFDF9] border border-[#2A2321]/12 transition-colors">6. Chubby Frogs</a>
+      </div>
+      <span id="global-status-pill" class="text-[11px] font-mono text-[#2A2321]/60">
+        6 animals • 8 critters per strand
+      </span>
+    </nav>
+
+    <!-- Container where all 6 separate Animal Sketchbook Areas are rendered -->
+    <div id="animal-areas-container" class="space-y-6"></div>
+  </main>
+
+  <!-- Non-blocking Toast Notification -->
+  <div id="toast-box" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="bg-[#2A2321] text-[#FFFDF9] text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-white/10 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#B4C98C]"></span>
+      <span id="toast-msg">Copied!</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SHARED SVG DEFS (SOFT WATERCOLOR PAPER TEXTURE)
+       ======================================================================== -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <filter id="watercolor-soft" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise" />
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise" />
+        <feComposite in="SourceGraphic" in2="softNoise" operator="over" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC: 6 SPECIES GENERATORS, 6 MOOD EXPRESSIONS & CODE EXPORT
+       ======================================================================== -->
+<script src="./hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup.js" defer></script>
+</body>
+</html>

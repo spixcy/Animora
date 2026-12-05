@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Froggy Typing Companion — Animora Component</title>
+  
+  <link rel="stylesheet" href="./animated-text-froggy-typing-companion.css" />
+</head>
+<body>
+<div class="froggy-widget">
+    <div class="froggy-stage">
+      <svg class="froggy-svg state-sleeping" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="160" cy="204" rx="76" ry="7" fill="#241D48" fill-opacity="0.10" />
+      <g id="lily-pad-group">
+        <path d="M238 186 C230 175 198 168 160 168 C114 168 78 177 78 190 C78 203 114 212 160 212 C198 212 231 205 239 194 L206 190 Z" fill="#6CB85B" stroke="#364D31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M90 185 C106 175 148 172 192 175" stroke="#84CC72" stroke-width="3.6" stroke-linecap="round" opacity="0.85" />
+        <g stroke="#4F9442" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+          <path d="M160 190 Q125 186 96 191" /><path d="M160 190 Q138 179 118 177" /><path d="M160 190 Q180 180 202 178" />
+        </g>
+      </g>
+      <ellipse id="frog-shadow" cx="160" cy="184" rx="46" ry="9" fill="#241D48" fill-opacity="0.14" />
+      <g id="hop-motion-lines" opacity="0">
+        <g stroke="#364D31" stroke-width="3" stroke-linecap="round">
+          <path d="M74 150 Q66 134 73 118" /><path d="M246 150 Q254 134 247 118" />
+        </g>
+        <path d="M84 174 C80 168 74 169 75 174 C76 178 82 178 84 174 Z" fill="#CFEFFF" stroke="#364D31" stroke-width="2.2" />
+        <path d="M236 173 C240 167 246 168 245 173 C244 177 238 177 236 173 Z" fill="#CFEFFF" stroke="#364D31" stroke-width="2.2" />
+      </g>
+      <g id="zzz-group" stroke="#364D31" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <path id="zzz-1" d="M222 86 L234 86 L222 98 L234 98" opacity="0" />
+        <path id="zzz-2" d="M238 64 L252 64 L238 78 L252 78" opacity="0" />
+        <path id="zzz-3" d="M256 42 L272 42 L256 58 L272 58" opacity="0" />
+      </g>
+      <g id="wake-marks" opacity="0">
+        <path d="M74 62 L80 90" stroke="#364D31" stroke-width="6" stroke-linecap="round" />
+        <circle cx="82" cy="103" r="3.8" fill="#364D31" />
+        <path d="M236 68 L248 58" stroke="#364D31" stroke-width="3.8" stroke-linecap="round" />
+        <path d="M244 82 L258 78" stroke="#364D31" stroke-width="3.8" stroke-linecap="round" />
+      </g>
+      <g id="frog-rig">
+        <g id="frog-leg-left">
+          <path d="M124 152 C102 146 92 162 100 175 C106 184 122 184 132 177" fill="#82C272" stroke="#364D31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M116 177 C106 176 96 178 96 183 C96 187 104 187 109 185 C108 189 114 190 118 186 C121 189 128 187 126 181 Z" fill="#9AD489" stroke="#364D31" stroke-width="3.8" stroke-linejoin="round" />
+        </g>
+        <g id="frog-leg-right">
+          <path d="M196 152 C218 146 228 162 220 175 C214 184 198 184 188 177" fill="#82C272" stroke="#364D31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M204 177 C214 176 224 178 224 183 C224 187 216 187 211 185 C212 189 206 190 202 186 C199 189 192 187 194 181 Z" fill="#9AD489" stroke="#364D31" stroke-width="3.8" stroke-linejoin="round" />
+        </g>
+        <g id="frog-torso">
+          <path d="M108 118 C103 102 110 82 128 82 C140 82 147 90 150 96 C156 94 164 94 170 96 C173 90 180 82 192 82 C210 82 217 102 212 118 C219 130 218 156 206 170 C195 182 178 184 160 184 C142 184 125 182 114 170 C102 156 101 130 108 118 Z" fill="#9AD489" stroke="#364D31" stroke-width="4.2" stroke-linejoin="round" />
+          <ellipse cx="160" cy="158" rx="33" ry="19" fill="#ECF8DA" />
+        </g>
+        <g id="frog-arm-left">
+          <path d="M122 146 C114 156 116 170 126 174 C130 176 134 174 134 170 C136 173 140 172 139 167 C141 167 142 163 138 160 C134 157 132 152 132 146" fill="#9AD489" stroke="#364D31" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="frog-arm-right">
+          <path d="M198 146 C206 156 204 170 194 174 C190 176 186 174 186 170 C184 173 180 172 181 167 C179 167 178 163 182 160 C186 157 188 152 188 146" fill="#9AD489" stroke="#364D31" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="frog-face-sleeping">
+          <g stroke="#364D31" stroke-width="4" stroke-linecap="round">
+            <path d="M118 104 Q128 112 138 104" /><path d="M182 104 Q192 112 202 104" />
+          </g>
+          <ellipse cx="120" cy="122" rx="9" ry="5.2" fill="#F7A7B4" opacity="0.82" />
+          <ellipse cx="200" cy="122" rx="9" ry="5.2" fill="#F7A7B4" opacity="0.82" />
+          <path d="M153 123 Q156.5 120.5 160 123 Q163.5 120.5 167 123" stroke="#364D31" stroke-width="3.2" stroke-linecap="round" />
+          <g id="sleep-bubble-group">
+            <path d="M165 123 C169 113 166 95 180 88 C194 82 207 95 200 110 C194 121 175 125 165 123 Z" fill="#CFEFFF" fill-opacity="0.80" stroke="#364D31" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M177 98 C179 94 185 93 188 95" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.92" />
+          </g>
+        </g>
+        <g id="frog-face-awake" opacity="0">
+          <circle cx="128" cy="102" r="13.5" fill="#FFFFFF" stroke="#364D31" stroke-width="3.4" />
+          <circle cx="129" cy="102" r="9.6" fill="#263622" />
+          <circle cx="125.5" cy="98.2" r="3.4" fill="#FFFFFF" />
+          <circle cx="192" cy="102" r="13.5" fill="#FFFFFF" stroke="#364D31" stroke-width="3.4" />
+          <circle cx="191" cy="102" r="9.6" fill="#263622" />
+          <circle cx="187.5" cy="98.2" r="3.4" fill="#FFFFFF" />
+          <ellipse cx="120" cy="122" rx="9.5" ry="5.4" fill="#F7A7B4" opacity="0.88" />
+          <ellipse cx="200" cy="122" rx="9.5" ry="5.4" fill="#F7A7B4" opacity="0.88" />
+          <path d="M147 121 Q160 137 173 121 Q160 124 147 121 Z" fill="#364D31" stroke="#364D31" stroke-width="3.2" stroke-linejoin="round" />
+          <path d="M153 127 Q160 124 167 127 Q160 134 153 127 Z" fill="#F48C9C" />
+        </g>
+      </g>
+    </svg>
+    </div>
+    <div class="froggy-box">
+      <textarea id="froggyInput" class="froggy-textarea" rows="2" placeholder="Type something to make Froggy hop..."></textarea>
+    </div>
+  </div>
+<script src="./animated-text-froggy-typing-companion.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "id": "text-buttons-solsticeui-celestial-seasons-input",
+  "name": "Celestial Seasons Input",
+  "description": "A high-DPI, caret-tracking interactive text input that erupts with vector-drawn ringed planets, moons, cherry blossoms, solar flares, autumn maple leaves, and geometric snowfl…",
+  "category": "Text Buttons",
+  "dependencies": [
+    "Tailwind CSS (Play CDN)",
+    "HTML5 Canvas 2D",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [
+    {
+      "url": "https://cdn.tailwindcss.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.gstatic.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap",
+      "source": "Referenced by original component source"
+    }
+  ],
+  "integrationMode": "iframe",
+  "events": [
+    "input (spawns caret-tracked canvas particles)",
+    "keydown (mode & burst physics)",
+    "resize / devicePixelRatio canvas scaling"
+  ],
+  "customization": [
+    "--bg-page",
+    "--text-primary",
+    "--dot-color",
+    "--glow-a",
+    "--glow-b"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

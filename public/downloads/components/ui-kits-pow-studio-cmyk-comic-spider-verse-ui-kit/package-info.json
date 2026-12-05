@@ -1,0 +1,36 @@
+{
+  "id": "ui-kits-pow-studio-cmyk-comic-spider-verse-ui-kit",
+  "name": "POW! STUDIO // CMYK Comic & Spider-Verse UI Kit",
+  "description": "Spring squash-and-stretch buttons. Hold SUPERCHARGE to build CMYK sparks and unleash a massive screen-shaking KABOOM!!",
+  "category": "UI Kits",
+  "dependencies": [
+    "Standalone (zero external packages)",
+    "HTML5 Canvas 2D",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "iframe",
+  "events": [
+    "click / hover across kit components",
+    "theme & state toggles",
+    "copy-ready snippet inspection"
+  ],
+  "customization": [
+    "--ink",
+    "--cyan",
+    "--magenta",
+    "--yellow",
+    "--paper",
+    "--panel-bg",
+    "--panel-alt",
+    "--text"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

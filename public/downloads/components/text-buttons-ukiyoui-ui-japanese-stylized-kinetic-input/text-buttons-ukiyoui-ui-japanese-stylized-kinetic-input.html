@@ -1,0 +1,383 @@
+<!-- =======================================================================
+       STICKY TOP NAVBAR
+  ======================================================================= -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#playground" class="brand">
+        <span class="hanko-seal" aria-hidden="true">浮</span>
+        <span>UkiyoUI</span>
+        <span class="brand-jp">浮世UI</span>
+        <span class="version-pill">v2.1.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Documentation Navigation">
+        <a href="#playground">Playground</a>
+        <a href="#installation">Installation</a>
+        <a href="#usage">Usage</a>
+        <a href="#props-api">Props API</a>
+        <a href="#variants">Variants</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="open-cmd" class="nav-btn" title="Quick Search (Cmd+K)">
+          <span>Search</span>
+          <span class="kbd">⌘K</span>
+        </button>
+        <button id="sfx-toggle" class="nav-btn active" title="Toggle Koto & Taiko Web Audio">SFX</button>
+        <button id="theme-toggle" class="nav-btn" title="Toggle Kyoto Night / Washi Paper">☀ Washi</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN DOCUMENTATION CONTENT
+  ======================================================================= -->
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">JAPANESE KINETIC INPUT COMPONENT • 浮世入力</div>
+      <h1>Expressive typing with <span>Japanese craft</span> &amp; 60fps canvas pops.</h1>
+      <p>
+        Drop-in stylized text input that tracks your exact blinking caret and bursts Hanabi fireworks, Sakura petals, Sumi ink, Origami cranes, Matsuri lanterns, or Ukiyo-e waves — complete with Hirajoshi Koto Web Audio and zero dependencies.
+      </p>
+    </section>
+
+    <!-- =====================================================================
+         PLAYGROUND SECTION
+    ===================================================================== -->
+    <section id="playground" class="doc-section">
+      <div class="preview-card">
+        <div class="preview-toolbar">
+          <div class="tab-group" role="tablist">
+            <button class="tab-btn active" data-stage-tab="preview">Preview</button>
+            <button class="tab-btn" data-stage-tab="react">React / TSX</button>
+            <button class="tab-btn" data-stage-tab="vanilla">Vanilla JS</button>
+          </div>
+          <button id="copy-dynamic-code" class="copy-primary-btn">Copy Code</button>
+        </div>
+
+        <!-- TAB 1: LIVE PREVIEW STAGE -->
+        <div id="panel-preview" class="stage-panel active">
+          <div id="main-stage" class="preview-stage">
+            <div id="stage-pattern" class="stage-pattern"></div>
+            <div class="stage-glow"></div>
+            <div class="jp-vertical left">浮世 • 入力 • 粒子</div>
+            <div class="jp-vertical right">花火 • 桜風 • 墨印</div>
+
+            <!-- Top Telemetry & Quick Actions -->
+            <div class="stage-hud">
+              <div class="hud-group">
+                <span class="telem-pill"><span class="telem-dot"></span><strong id="hud-mode">花火 Hanabi</strong></span>
+                <span class="telem-pill">Particles: <strong id="hud-particles">0</strong></span>
+                <span class="telem-pill">WPM: <strong id="hud-wpm">0</strong></span>
+              </div>
+              <div class="hud-group">
+                <button id="auto-type-btn" class="stage-act-btn">Auto-Type Demo</button>
+                <button id="clear-input-btn" class="stage-act-btn">Clear</button>
+              </div>
+            </div>
+
+            <!-- High-DPI Isolated Canvas -->
+            <canvas id="main-canvas" class="particle-canvas"></canvas>
+
+            <!-- Stylized Centered Input -->
+            <div class="input-shell">
+              <div class="ukiyo-input-wrap">
+                <span class="input-seal-prefix">浮</span>
+                <input id="main-input" class="ukiyo-input" type="text" placeholder="Type here... (Space = Hero • Enter = Hanko Stamp)" autocomplete="off" />
+                <div id="main-hanko" class="enter-hanko">済</div>
+              </div>
+              <div class="input-hint-row">
+                <span>Keystroke = Burst</span>
+                <span>•</span>
+                <span>Space = Hero + Kaze</span>
+                <span>•</span>
+                <span>Backspace = Ink Pull</span>
+                <span>•</span>
+                <span>Enter = Hanko Seal</span>
+                <span>•</span>
+                <span>Click Stage = Pop</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PLAYGROUND CONTROLS BAR -->
+          <div class="controls-bar">
+            <div class="ctrl-row">
+              <div>
+                <span class="ctrl-label">Particle Mode (6 Engines)</span>
+                <div id="mode-pills" class="mode-pills">
+                  <button class="mode-pill active" data-mode="hanabi"><span class="m-kanji">花火</span>Hanabi Pops</button>
+                  <button class="mode-pill" data-mode="sakura"><span class="m-kanji">桜</span>Sakura &amp; Kaze</button>
+                  <button class="mode-pill" data-mode="sumi"><span class="m-kanji">墨</span>Sumi &amp; Hanko</button>
+                  <button class="mode-pill" data-mode="origami"><span class="m-kanji">鶴</span>Origami Cranes</button>
+                  <button class="mode-pill" data-mode="matsuri"><span class="m-kanji">祭</span>Matsuri &amp; Koi</button>
+                  <button class="mode-pill" data-mode="ukiyo"><span class="m-kanji">波</span>Ukiyo Kanji</button>
+                </div>
+              </div>
+
+              <div>
+                <span class="ctrl-label">Color Palette</span>
+                <div id="palette-pills" class="palette-pills">
+                  <button class="palette-btn active" data-palette="kyoto">
+                    <span class="dots"><span style="background:#E63946"></span><span style="background:#FFB7C5"></span><span style="background:#F5C26B"></span></span>
+                    Kyoto Sakura
+                  </button>
+                  <button class="palette-btn" data-palette="kintsugi">
+                    <span class="dots"><span style="background:#F4C44E"></span><span style="background:#E09F3E"></span><span style="background:#E63946"></span></span>
+                    Kintsugi Gold
+                  </button>
+                  <button class="palette-btn" data-palette="indigo">
+                    <span class="dots"><span style="background:#3A6EA5"></span><span style="background:#4CC9F0"></span><span style="background:#FF595E"></span></span>
+                    Ukiyo Indigo
+                  </button>
+                  <button class="palette-btn" data-palette="matsuri">
+                    <span class="dots"><span style="background:#FF2A85"></span><span style="background:#00F5D4"></span><span style="background:#FFB703"></span></span>
+                    Tokyo Matsuri
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sliders-grid">
+              <div class="slider-item">
+                <div class="slider-top"><span>Burst Count</span><strong id="val-burst">6</strong></div>
+                <input id="sl-burst" class="ukiyo-range" type="range" min="1" max="12" step="1" value="6" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-top"><span>Kaze Drift</span><strong id="val-drift">1.0x</strong></div>
+                <input id="sl-drift" class="ukiyo-range" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-top"><span>Particle Scale</span><strong id="val-scale">1.0x</strong></div>
+                <input id="sl-scale" class="ukiyo-range" type="range" min="0.6" max="2.0" step="0.1" value="1.0" />
+              </div>
+              <div class="toggles-group">
+                <button id="toggle-rings" class="toggle-chip active"><span class="t-ind"></span>Pop Rings</button>
+                <button id="toggle-pattern" class="toggle-chip active"><span class="t-ind"></span>Seigaiha</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: DYNAMIC REACT / TSX -->
+        <div id="panel-react" class="stage-panel">
+          <pre id="dynamic-react-code" class="code-pre" style="background:var(--code-bg); color:#E8E3D9;"></pre>
+        </div>
+
+        <!-- TAB 3: DYNAMIC VANILLA JS -->
+        <div id="panel-vanilla" class="stage-panel">
+          <pre id="dynamic-vanilla-code" class="code-pre" style="background:var(--code-bg); color:#E8E3D9;"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         INSTALLATION SECTION
+    ===================================================================== -->
+    <section id="installation" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Installation <span class="section-jp">導入</span></h2>
+      </div>
+      <div class="code-box">
+        <div class="code-box-head">
+          <div class="code-tabs" id="install-tabs">
+            <button class="code-tab active" data-install="npm">npm</button>
+            <button class="code-tab" data-install="pnpm">pnpm</button>
+            <button class="code-tab" data-install="yarn">yarn</button>
+            <button class="code-tab" data-install="bun">bun</button>
+            <button class="code-tab" data-install="cdn">CDN</button>
+          </div>
+          <button id="copy-install-btn" class="code-copy-btn">Copy</button>
+        </div>
+        <pre id="install-pre" class="code-pre">npm install @ukiyo-ui/kinetic-input</pre>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         USAGE & DROP-IN SNIPPETS
+    ===================================================================== -->
+    <section id="usage" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Usage &amp; Drop-In Snippets <span class="section-jp">使用法</span></h2>
+      </div>
+      <div class="code-box">
+        <div class="code-box-head">
+          <div class="code-tabs" id="usage-tabs">
+            <button class="code-tab active" data-usage="react">React Component</button>
+            <button class="code-tab" data-usage="tailwind">Tailwind + Props</button>
+            <button class="code-tab" data-usage="vanilla">Vanilla HTML Drop-In</button>
+          </div>
+          <button id="copy-usage-btn" class="code-copy-btn">Copy</button>
+        </div>
+        <pre id="usage-pre" class="code-pre"></pre>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PROPS API REFERENCE TABLE
+    ===================================================================== -->
+    <section id="props-api" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Props API <span class="section-jp">仕様</span></h2>
+      </div>
+      <div class="table-wrap">
+        <table class="props-table">
+          <thead>
+            <tr>
+              <th>Prop</th>
+              <th>Type</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="prop-name">mode</td>
+              <td class="prop-type">'hanabi' | 'sakura' | 'sumi' | 'origami' | 'matsuri' | 'ukiyo'</td>
+              <td class="prop-def">'hanabi'</td>
+              <td>Selects one of the 6 procedural 60fps Japanese vector particle engines.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">palette</td>
+              <td class="prop-type">'kyoto' | 'kintsugi' | 'indigo' | 'matsuri'</td>
+              <td class="prop-def">'kyoto'</td>
+              <td>Applies a curated Japanese color harmony across particles and pop rings.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">burstCount</td>
+              <td class="prop-type">number (1–12)</td>
+              <td class="prop-def">6</td>
+              <td>Number of particles spawned at the exact blinking caret per keystroke.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">kazeDrift</td>
+              <td class="prop-type">number (0.2–2.5)</td>
+              <td class="prop-def">1.0</td>
+              <td>Controls wind drift speed, gravity arc, and particle float velocity.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">particleScale</td>
+              <td class="prop-type">number (0.6–2.0)</td>
+              <td class="prop-def">1.0</td>
+              <td>Global visual scale multiplier for all rendered vector shapes.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">enablePopRings</td>
+              <td class="prop-type">boolean</td>
+              <td class="prop-def">true</td>
+              <td>Renders crisp expanding concentric pop rings on bursts and clicks.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">enableSound</td>
+              <td class="prop-type">boolean</td>
+              <td class="prop-def">true</td>
+              <td>Enables procedural Web Audio Hirajoshi Koto, Taiko, and temple bell SFX.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">theme</td>
+              <td class="prop-type">'dark' | 'light'</td>
+              <td class="prop-def">'dark'</td>
+              <td>Switches between Kyoto Night (sumi obsidian) and Washi Paper (light).</td>
+            </tr>
+            <tr>
+              <td class="prop-name">placeholder</td>
+              <td class="prop-type">string</td>
+              <td class="prop-def">'Type here...'</td>
+              <td>Placeholder text displayed inside the stylized Japanese input field.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">onSealSubmit</td>
+              <td class="prop-type">(value: string) =&gt; void</td>
+              <td class="prop-def">undefined</td>
+              <td>Callback fired when the user presses Enter and stamps the vermilion Hanko seal.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TWO INDEPENDENT LIVE MINI VARIANT BOXES
+    ===================================================================== -->
+    <section id="variants" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Live Mini Variants <span class="section-jp">応用例</span></h2>
+      </div>
+
+      <div class="variants-grid">
+        <!-- Variant A: Haiku & Ink Journal -->
+        <div class="variant-card">
+          <div class="variant-head">
+            <span class="variant-title">Haiku &amp; Ink Journal <span class="section-jp">俳句帖</span></span>
+            <button class="code-copy-btn" style="color:var(--text-dim); border-color:var(--border-strong);" data-variant-code="haiku">&lt;&gt; Copy Code</button>
+          </div>
+          <div id="haiku-stage" class="variant-stage">
+            <canvas id="haiku-canvas" class="particle-canvas"></canvas>
+            <div style="position:relative; z-index:6;">
+              <textarea id="haiku-input" class="haiku-textarea" placeholder="An old silent pond&#10;A frog jumps into the pond—&#10;Splash! Silence again."></textarea>
+              <div id="haiku-hanko" class="enter-hanko" style="right:10px; top:10px;">印</div>
+            </div>
+            <div class="haiku-footer">
+              <span id="haiku-count">0 chars • Sumi &amp; Sakura</span>
+              <button id="haiku-stamp-btn" class="stamp-submit-btn">Stamp 印</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variant B: Matsuri Command Search -->
+        <div class="variant-card">
+          <div class="variant-head">
+            <span class="variant-title">Matsuri Command Search <span class="section-jp">祭検索</span></span>
+            <button class="code-copy-btn" style="color:var(--text-dim); border-color:var(--border-strong);" data-variant-code="matsuri">&lt;&gt; Copy Code</button>
+          </div>
+          <div id="search-stage" class="variant-stage">
+            <canvas id="search-canvas" class="particle-canvas"></canvas>
+            <div class="ukiyo-input-wrap" style="z-index:6;">
+              <span class="input-seal-prefix">祭</span>
+              <input id="search-input" class="ukiyo-input" type="text" placeholder="Search Kyoto archives..." autocomplete="off" />
+            </div>
+            <div class="chips-row">
+              <button class="prompt-chip" data-chip="桜 Sakura">桜 Sakura</button>
+              <button class="prompt-chip" data-chip="花火 Hanabi">花火 Hanabi</button>
+              <button class="prompt-chip" data-chip="折り紙 Origami">折り紙 Origami</button>
+              <button class="prompt-chip" data-chip="浮世絵 Ukiyo-e">浮世絵 Ukiyo-e</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden Caret Mirror Element -->
+  <span id="caret-mirror" class="caret-mirror"></span>
+
+  <!-- ⌘K Command Palette Modal -->
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Quick Search">
+    <div class="modal-panel">
+      <input id="cmd-search" class="cmd-input" type="text" placeholder="Jump to section, switch mode, or copy snippet..." autocomplete="off" />
+      <div id="cmd-list" class="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Variant Code Modal -->
+  <div id="variant-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Variant Code">
+    <div class="modal-panel" style="max-width:620px;">
+      <div class="code-box-head" style="background:var(--bg-elev); border-bottom:1px solid var(--border);">
+        <span id="variant-modal-title" style="font-family:var(--font-serif); font-weight:700;">Variant Code</span>
+        <div style="display:flex; gap:8px;">
+          <button id="copy-variant-modal-btn" class="copy-primary-btn" style="padding:5px 12px; font-size:12px;">Copy Code</button>
+          <button id="close-variant-modal" class="stage-act-btn">✕</button>
+        </div>
+      </div>
+      <pre id="variant-modal-pre" class="code-pre" style="background:var(--code-bg); color:#E8E3D9;"></pre>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box">Copied! 済</div>
+
+  <!-- =======================================================================
+       PURE VANILLA JAVASCRIPT: AUDIO, 6 PARTICLE ENGINES, CARET TRACKER, DOCS
+  ======================================================================= -->

@@ -1,0 +1,5 @@
+<svg class="dial-arc-svg" viewBox="0 0 146 146">
+              <circle cx="73" cy="73" r="68" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2.5" />
+              <circle id="dial-arc" cx="73" cy="73" r="68" fill="none" stroke="var(--accent)" stroke-width="2.5"
+                stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="427.25" />
+            </svg>

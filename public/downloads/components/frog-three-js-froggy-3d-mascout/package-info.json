@@ -1,0 +1,53 @@
+{
+  "id": "frog-three-js-froggy-3d-mascout",
+  "name": "Froggy Puddle Store — 3D Interactive Diorama",
+  "description": "Step into a floating rainy-day nook filled with warm lantern glow, hand-bound storybooks, honey jars, and two busy little frogs.",
+  "category": "Animations",
+  "dependencies": [
+    "Three.js r160 (ES Module)",
+    "Tailwind CSS (Play CDN)",
+    "HTML5 Canvas 2D"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [
+    {
+      "url": "https://fonts.googleapis.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.gstatic.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://cdn.tailwindcss.com",
+      "source": "Referenced by original component source"
+    }
+  ],
+  "integrationMode": "iframe",
+  "events": [
+    "pointermove (damped diorama parallax)",
+    "OrbitControls drag & scroll",
+    "camera preset transitions"
+  ],
+  "customization": [
+    "--sage-dark",
+    "--sage-mid",
+    "--sage-light",
+    "--cream-bg",
+    "--cream-warm",
+    "--butter",
+    "--wood-dark",
+    "--wood-mid"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

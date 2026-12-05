@@ -1,0 +1,993 @@
+/* ==========================================================================
+     1. CMYK & 3-MODE COMIC PALETTE TOKENS
+     ========================================================================== */
+  :root {
+    --ink: #111118;
+    --cyan: #00e5ff;
+    --magenta: #ff007f;
+    --yellow: #ffe600;
+    --paper: #fbf6e9;
+    --panel-bg: #ffffff;
+    --panel-alt: #f4eedc;
+    --text: #111118;
+    --muted: #4b4a58;
+    --dot-color: rgba(17, 17, 24, 0.13);
+    --dot-accent: rgba(255, 0, 127, 0.14);
+    --border-w: 4px;
+    --shadow-hard: 6px 6px 0 var(--ink);
+    --shadow-sm: 4px 4px 0 var(--ink);
+    --font-display: 'Bangers', 'Impact', 'Arial Black', 'Trebuchet MS', sans-serif;
+    --font-ui: 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  /* SPIDER-VERSE NOCTURNAL NEON PALETTE */
+  body[data-palette="spider"] {
+    --ink: #07050f;
+    --paper: #0d0b1a;
+    --panel-bg: #17132c;
+    --panel-alt: #221c42;
+    --text: #f7f8ff;
+    --muted: #a8a4cc;
+    --dot-color: rgba(0, 229, 255, 0.14);
+    --dot-accent: rgba(255, 0, 127, 0.18);
+    --shadow-hard: 6px 6px 0 var(--magenta);
+    --shadow-sm: 4px 4px 0 var(--cyan);
+  }
+
+  /* POP-ART ACID PALETTE */
+  body[data-palette="acid"] {
+    --ink: #111118;
+    --paper: #ffe600;
+    --panel-bg: #ffffff;
+    --panel-alt: #e8fcff;
+    --text: #111118;
+    --muted: #39384a;
+    --dot-color: rgba(255, 0, 127, 0.22);
+    --dot-accent: rgba(0, 229, 255, 0.22);
+    --shadow-hard: 6px 6px 0 #111118;
+    --shadow-sm: 4px 4px 0 #111118;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--text);
+    font-family: var(--font-display);
+    min-height: 100vh;
+    overflow-x: hidden;
+    user-select: none;
+    transition: background-color 0.24s ease, color 0.24s ease;
+    /* Dual-offset Ben-Day halftone comic newsprint background */
+    background-image:
+      radial-gradient(var(--dot-color) 1.7px, transparent 1.7px),
+      radial-gradient(var(--dot-accent) 1.4px, transparent 1.4px);
+    background-size: 16px 16px, 24px 24px;
+    background-position: 0 0, 8px 8px;
+  }
+
+  /* Full-Screen High-DPI Comic VFX Canvas */
+  #vfx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+  }
+
+  /* Main Stage Wrapper for Screen Shake & CMYK Impact Chromatic Aberration */
+  #stage {
+    position: relative;
+    z-index: 2;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 18px 96px;
+    will-change: transform, filter;
+  }
+
+  .cmyk-flash {
+    filter: drop-shadow(-6px 0 0 var(--cyan)) drop-shadow(6px 0 0 var(--magenta)) contrast(1.35) saturate(1.5) !important;
+  }
+
+  /* ==========================================================================
+     2. STICKY COMIC HEADER BAR
+     ========================================================================== */
+  .comic-header {
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    background: var(--paper);
+    border-bottom: 4px solid var(--ink);
+    padding: 12px 0;
+    margin-bottom: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  body[data-palette="spider"] .comic-header {
+    border-bottom-color: var(--cyan);
+  }
+
+  .masthead {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Classic Comic Corner Price Box */
+  .price-box {
+    width: 54px;
+    height: 60px;
+    border: 3.5px solid var(--ink);
+    background: var(--yellow);
+    color: #111118;
+    box-shadow: 3px 3px 0 var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+    transform: rotate(-3deg);
+  }
+
+  .price-box .cents {
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+  }
+
+  .price-box .sub {
+    font-family: var(--font-ui);
+    font-size: 0.56rem;
+    font-weight: 900;
+    border-top: 2px solid #111118;
+    margin-top: 3px;
+    padding-top: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  .masthead-text h1 {
+    font-size: clamp(1.45rem, 3.3vw, 2.3rem);
+    letter-spacing: 0.06em;
+    line-height: 0.96;
+    transform: skewX(-8deg);
+    text-shadow: -2.5px 0 0 var(--cyan), 2.5px 2px 0 var(--magenta);
+  }
+
+  .masthead-text p {
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+
+  .header-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .palette-pills {
+    display: flex;
+    border: 3px solid var(--ink);
+    background: var(--panel-bg);
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: skewX(-8deg);
+    overflow: hidden;
+  }
+
+  .pal-btn {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    padding: 6px 10px;
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    border-right: 2px solid var(--ink);
+    transition: background 0.12s, color 0.12s;
+  }
+
+  .pal-btn:last-child { border-right: none; }
+  .pal-btn.active {
+    background: var(--magenta);
+    color: #ffffff;
+  }
+
+  .hud-toggle {
+    cursor: pointer;
+    border: 3px solid var(--ink);
+    background: var(--panel-bg);
+    color: var(--text);
+    box-shadow: 3px 3px 0 var(--ink);
+    padding: 6px 11px;
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    transform: skewX(-8deg);
+    transition: transform 0.08s, background 0.12s, color 0.12s;
+  }
+
+  .hud-toggle.active {
+    background: var(--cyan);
+    color: #111118;
+  }
+
+  .hud-toggle:active {
+    transform: skewX(-8deg) translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .hype-badge {
+    border: 3px solid var(--ink);
+    background: var(--yellow);
+    color: #111118;
+    box-shadow: 3px 3px 0 var(--ink);
+    padding: 5px 12px;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    transform: skewX(-8deg);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.08s ease;
+  }
+
+  .hype-badge strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--magenta);
+  }
+
+  /* ==========================================================================
+     3. COMIC-PAGE PANEL GRID
+     ========================================================================== */
+  .comic-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px 20px;
+  }
+
+  .panel {
+    grid-column: span 6;
+    position: relative;
+    background: var(--panel-bg);
+    border: var(--border-w) solid var(--ink);
+    box-shadow: var(--shadow-hard);
+    padding: 26px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  body[data-palette="spider"] .panel {
+    border-color: var(--cyan);
+  }
+
+  .panel:hover {
+    box-shadow: 6px 6px 0 var(--ink), -3px -3px 0 var(--cyan), 9px 9px 0 var(--magenta);
+  }
+
+  .span-7 { grid-column: span 7; }
+  .span-5 { grid-column: span 5; }
+  .span-6 { grid-column: span 6; }
+
+  @media (max-width: 900px) {
+    .panel, .span-7, .span-5, .span-6 { grid-column: span 12; }
+  }
+
+  .panel-caption {
+    position: absolute;
+    top: -15px;
+    left: 14px;
+    background: var(--yellow);
+    color: #111118;
+    border: 3px solid var(--ink);
+    padding: 2px 10px;
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    transform: skewX(-10deg);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .panel h2 {
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+
+  .panel-desc {
+    font-family: var(--font-ui);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--muted);
+    line-height: 1.44;
+    margin-bottom: 18px;
+  }
+
+  .arena {
+    flex: 1;
+    min-height: 126px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  /* ==========================================================================
+     4. PANEL 01 — ACTION BUTTONS & HOLD TO SUPERCHARGE
+     ========================================================================== */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .comic-btn {
+    cursor: pointer;
+    border: 3.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    padding: 12px 22px;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    transform: skewX(-8deg);
+    will-change: transform;
+    position: relative;
+    transition: box-shadow 0.1s;
+  }
+
+  .comic-btn:hover {
+    box-shadow: 4px 4px 0 var(--ink), -2px -2px 0 var(--cyan), 6px 6px 0 var(--magenta);
+  }
+
+  .btn-smash { background: var(--yellow); color: #111118; }
+  .btn-zap { background: var(--cyan); color: #111118; }
+  .btn-detonate { background: var(--magenta); color: #ffffff; }
+
+  .btn-charge {
+    overflow: hidden;
+    background: var(--panel-alt);
+    color: var(--text);
+    padding: 14px 28px;
+    font-size: 1.2rem;
+    border-width: 4px;
+  }
+
+  .charge-bar {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background-color: var(--magenta);
+    background-image: radial-gradient(var(--yellow) 2px, transparent 2px);
+    background-size: 8px 8px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .charge-text {
+    position: relative;
+    z-index: 1;
+    text-shadow: 1.5px 1.5px 0 rgba(17, 17, 24, 0.35);
+  }
+
+  /* ==========================================================================
+     5. PANEL 02 — COMIC FLIP SWITCHES
+     ========================================================================== */
+  .switch-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 310px;
+  }
+
+  .switch-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 3.5px solid var(--ink);
+    background: var(--panel-alt);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .switch-label {
+    font-size: 1.02rem;
+    letter-spacing: 0.06em;
+  }
+
+  .switch-sub {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.66rem;
+    font-weight: 900;
+    color: var(--muted);
+  }
+
+  .comic-switch {
+    width: 88px;
+    height: 40px;
+    border: 3.5px solid var(--ink);
+    background-color: var(--panel-bg);
+    background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+    background-size: 6px 6px;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.14s;
+  }
+
+  .comic-switch.on { background-color: var(--cyan); }
+  .comic-switch.on.rift { background-color: var(--magenta); }
+
+  .comic-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 34px;
+    height: 27px;
+    border: 3px solid var(--ink);
+    background: var(--yellow);
+    color: #111118;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    font-weight: 900;
+    will-change: transform;
+  }
+
+  /* ==========================================================================
+     6. PANEL 03 — VELOCITY ACTION SLIDER
+     ========================================================================== */
+  .vel-wrap {
+    width: 100%;
+    max-width: 330px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .vel-track {
+    width: 100%;
+    height: 18px;
+    border: 3.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    cursor: ew-resize;
+    touch-action: none;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--yellow) 0px,
+      var(--yellow) 10px,
+      #111118 10px,
+      #111118 18px
+    );
+  }
+
+  .vel-fill {
+    height: 100%;
+    width: 32%;
+    background: var(--cyan);
+    border-right: 3px solid var(--ink);
+  }
+
+  .vel-thumb {
+    position: absolute;
+    top: 50%;
+    left: 32%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    background: var(--magenta);
+    border: 3px solid var(--ink);
+    color: var(--yellow);
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    box-shadow: 3px 3px 0 var(--ink);
+    clip-path: polygon(50% 0%, 64% 30%, 98% 35%, 73% 58%, 79% 92%, 50% 75%, 21% 92%, 27% 58%, 2% 35%, 36% 30%);
+    pointer-events: none;
+    will-change: transform, left;
+  }
+
+  .vel-badge {
+    border: 3px solid var(--ink);
+    background: var(--yellow);
+    color: #111118;
+    box-shadow: 3px 3px 0 var(--ink);
+    padding: 4px 16px;
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+    transform: skewX(-10deg);
+  }
+
+  /* ==========================================================================
+     7. PANEL 04 — SPEECH BALLOON INPUT + MASKED HERO AVATAR
+     ========================================================================== */
+  .balloon-stage {
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .speech-balloon {
+    position: relative;
+    background: #ffffff;
+    color: #111118;
+    border: 3.5px solid var(--ink);
+    border-radius: 18px;
+    padding: 10px 14px;
+    box-shadow: var(--shadow-sm);
+    will-change: transform;
+  }
+
+  .speech-balloon::before,
+  .speech-balloon::after {
+    content: '';
+    position: absolute;
+    left: 28px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+  }
+
+  .speech-balloon::before {
+    bottom: -18px;
+    border-width: 18px 16px 0 0;
+    border-color: var(--ink) transparent transparent transparent;
+  }
+
+  .speech-balloon::after {
+    bottom: -11px;
+    left: 31px;
+    border-width: 12px 10px 0 0;
+    border-color: #ffffff transparent transparent transparent;
+  }
+
+  .balloon-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #111118;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+    user-select: text;
+  }
+
+  .balloon-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding-left: 8px;
+  }
+
+  .hero-avatar {
+    width: 54px;
+    height: 54px;
+    border: 3.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 3px 3px 0 var(--ink);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    transition: transform 0.1s;
+  }
+
+  /* ==========================================================================
+     8. PANEL 05 — HERO MISSION CHECKLIST & COMIC CODE RADIOS
+     ========================================================================== */
+  .mission-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    max-width: 290px;
+  }
+
+  .mission-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 3px solid var(--ink);
+    background: var(--panel-alt);
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    transition: background 0.12s;
+  }
+
+  .mission-box {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--ink);
+    background: #ffffff;
+    color: var(--magenta);
+    display: grid;
+    place-items: center;
+    font-size: 1.05rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .mission-item.checked .mission-box {
+    background: var(--magenta);
+    color: var(--yellow);
+  }
+
+  .mission-item.checked span {
+    text-decoration: line-through;
+    text-decoration-color: var(--magenta);
+    text-decoration-thickness: 3px;
+    opacity: 0.72;
+  }
+
+  .cca-radios {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .cca-pill {
+    cursor: pointer;
+    border: 3px solid var(--ink);
+    background: var(--panel-bg);
+    color: var(--text);
+    padding: 6px 12px;
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: skewX(-8deg);
+    transition: transform 0.1s, background 0.12s;
+  }
+
+  .cca-pill.active {
+    background: var(--yellow);
+    color: #111118;
+    transform: skewX(-8deg) scale(1.06);
+  }
+
+  /* ==========================================================================
+     9. PANEL 06 — SLANTED COMIC GUTTER TABS
+     ========================================================================== */
+  .gutter-tabs-wrap {
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .gutter-bar {
+    position: relative;
+    display: flex;
+    border: 3.5px solid var(--ink);
+    background: var(--panel-alt);
+    box-shadow: var(--shadow-sm);
+    transform: skewX(-10deg);
+    padding: 4px;
+    overflow: hidden;
+  }
+
+  .tab-highlight,
+  .tab-ghost {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    bottom: 4px;
+    width: calc(25% - 2px);
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .tab-ghost.c { background: var(--cyan); opacity: 0.65; }
+  .tab-ghost.m { background: var(--magenta); opacity: 0.65; }
+  .tab-highlight {
+    background: var(--yellow);
+    border: 2.5px solid var(--ink);
+    z-index: 1;
+  }
+
+  .gutter-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    padding: 9px 4px;
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+  }
+
+  .gutter-btn.active { color: #111118; }
+
+  .gutter-content {
+    border: 3px solid var(--ink);
+    background: var(--panel-alt);
+    padding: 12px 14px;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1.45;
+    box-shadow: 3px 3px 0 var(--ink);
+    animation: popIn 0.2s cubic-bezier(0.2, 1.3, 0.4, 1);
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: skewX(-6deg) scale(0.94); }
+    to { opacity: 1; transform: skewX(0) scale(1); }
+  }
+
+  /* ==========================================================================
+     10. PANEL 07 — POP-ART NOTIFICATION TOASTS
+     ========================================================================== */
+  .toast-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  #toast-dock {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 9500;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 320px;
+    width: calc(100vw - 36px);
+    pointer-events: none;
+  }
+
+  .comic-toast {
+    pointer-events: auto;
+    cursor: pointer;
+    border: 3.5px solid #111118;
+    box-shadow: 6px 6px 0 #111118;
+    padding: 12px 14px;
+    color: #111118;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transform: rotate(-2deg) translateX(125%);
+    opacity: 0;
+    transition: transform 0.24s cubic-bezier(0.18, 0.95, 0.32, 1.2), opacity 0.2s;
+  }
+
+  .comic-toast.show {
+    transform: rotate(-1.5deg) translateX(0);
+    opacity: 1;
+  }
+
+  .toast-star {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: #111118;
+    color: var(--yellow);
+    display: grid;
+    place-items: center;
+    font-size: 1.15rem;
+    clip-path: polygon(50% 0%, 64% 30%, 98% 35%, 73% 58%, 79% 92%, 50% 75%, 21% 92%, 27% 58%, 2% 35%, 36% 30%);
+  }
+
+  .toast-title {
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+  }
+
+  .toast-body {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  /* ==========================================================================
+     11. PANEL 08 — 3D VARIANT COVER COLLECTOR CARD & SPREAD MODAL
+     ========================================================================== */
+  .cover-wrap {
+    perspective: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .variant-cover {
+    width: 210px;
+    height: 276px;
+    border: 4px solid #111118;
+    box-shadow: 8px 8px 0 #111118;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    will-change: transform;
+    background:
+      radial-gradient(circle at 50% 56%, var(--yellow) 0%, var(--magenta) 58%, #111118 100%);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .cover-foil {
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(0, 229, 255, 0.45) 70deg,
+      rgba(255, 0, 127, 0.45) 160deg,
+      rgba(255, 230, 0, 0.45) 250deg,
+      transparent 360deg
+    );
+    mix-blend-mode: color-dodge;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .cover-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-corner {
+    background: var(--yellow);
+    color: #111118;
+    border: 2.5px solid #111118;
+    padding: 2px 5px;
+    font-family: var(--font-ui);
+    font-size: 0.56rem;
+    font-weight: 900;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .cover-title {
+    color: #ffffff;
+    font-size: 1.05rem;
+    line-height: 0.95;
+    text-align: right;
+    text-shadow: 2px 2px 0 #111118, -1.5px 0 0 var(--cyan);
+  }
+
+  .cover-emblem {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+  }
+
+  .cover-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+
+  .barcode {
+    width: 48px;
+    height: 28px;
+    background: repeating-linear-gradient(
+      90deg,
+      #111118 0px, #111118 2px,
+      #ffffff 2px, #ffffff 4px,
+      #111118 4px, #111118 7px,
+      #ffffff 7px, #ffffff 8px
+    );
+    border: 2px solid #111118;
+  }
+
+  .cover-issue {
+    background: var(--cyan);
+    color: #111118;
+    border: 2.5px solid #111118;
+    padding: 2px 7px;
+    font-size: 0.78rem;
+  }
+
+  /* Full-Screen Comic Book Spread Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9600;
+    display: none;
+    place-items: center;
+    padding: 20px;
+    background:
+      repeating-conic-gradient(from 0deg, rgba(255, 230, 0, 0.16) 0deg 10deg, rgba(17, 17, 24, 0.88) 10deg 20deg);
+  }
+
+  .modal-backdrop.open { display: grid; }
+
+  .spread-modal {
+    width: 100%;
+    max-width: 520px;
+    background: var(--panel-bg);
+    color: var(--text);
+    border: 4px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--magenta), -6px -6px 0 var(--cyan);
+    padding: 26px 24px;
+    position: relative;
+    animation: popIn 0.22s cubic-bezier(0.2, 1.3, 0.4, 1);
+  }
+
+  .modal-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 16px 0 20px;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 900;
+  }
+
+  .spec-box {
+    border: 3px solid var(--ink);
+    background: var(--panel-alt);
+    padding: 10px;
+  }
+
+  .bg-tip {
+    margin-top: 32px;
+    text-align: center;
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }

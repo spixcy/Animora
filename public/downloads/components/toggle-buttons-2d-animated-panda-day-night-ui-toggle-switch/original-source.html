@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panda Bamboo Roll Toggle — 2D Animated Day/Night Switch</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & GHIBLI-INSPIRED BAMBOO GROVE THEME
+       ========================================================================== */
+    :root {
+      --dur-mult: 1;
+      --toggle-scale: 1;
+
+      /* Day Theme: Sunlit Misty Bamboo Parchment */
+      --bg-top: #eff5ea;
+      --bg-bottom: #e2ecd9;
+      --grid-line: rgba(68, 112, 74, 0.075);
+      --text-primary: #1e3325;
+      --text-secondary: #4e6b56;
+      --surface-bg: rgba(252, 254, 249, 0.86);
+      --surface-border: rgba(66, 114, 72, 0.16);
+      --surface-shadow: 0 18px 42px -12px rgba(34, 68, 42, 0.14), 0 2px 6px rgba(34, 68, 42, 0.05);
+      --pill-bg: rgba(252, 255, 249, 0.96);
+      --pill-border: #3a6b44;
+      --accent-glow: rgba(123, 201, 80, 0.34);
+      --accent-primary: #3b8c47;
+      --accent-soft: rgba(59, 140, 71, 0.13);
+      --btn-hover: rgba(46, 102, 56, 0.09);
+      --btn-active-bg: #2e6638;
+      --btn-active-text: #f7fcf8;
+      --badge-dot: #f5a623;
+      --widget-bg: rgba(66, 114, 72, 0.055);
+      --switch-off: rgba(66, 114, 72, 0.22);
+    }
+
+    body.night {
+      /* Night Theme: Serene Lantern-Lit Bamboo Midnight */
+      --bg-top: #0d181f;
+      --bg-bottom: #13242e;
+      --grid-line: rgba(138, 214, 174, 0.05);
+      --text-primary: #eef7f0;
+      --text-secondary: #92b3a4;
+      --surface-bg: rgba(16, 30, 39, 0.82);
+      --surface-border: rgba(132, 206, 168, 0.18);
+      --surface-shadow: 0 20px 50px -10px rgba(3, 9, 14, 0.84), 0 2px 8px rgba(0, 0, 0, 0.42);
+      --pill-bg: rgba(19, 36, 46, 0.94);
+      --pill-border: rgba(136, 212, 168, 0.4);
+      --accent-glow: rgba(245, 194, 91, 0.24);
+      --accent-primary: #7bc950;
+      --accent-soft: rgba(123, 201, 80, 0.16);
+      --btn-hover: rgba(136, 212, 168, 0.12);
+      --btn-active-bg: #7bc950;
+      --btn-active-text: #0b1912;
+      --badge-dot: #fde047;
+      --widget-bg: rgba(132, 206, 168, 0.07);
+      --switch-off: rgba(132, 206, 168, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'SF Pro Rounded', 'Nunito', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 48px;
+      position: relative;
+      overflow-x: hidden;
+      background-color: var(--bg-top);
+      transition: color calc(0.7s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Smooth cross-fading full-page backgrounds */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      transition: opacity calc(0.7s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .bg-day {
+      background:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(circle at 50% 16%, #f9fcf5 0%, #eff5ea 48%, #e2ecd9 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      opacity: 1;
+    }
+
+    .bg-night {
+      background:
+        linear-gradient(to right, rgba(138, 214, 174, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(138, 214, 174, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 50% 18%, #1a3340 0%, #13242e 52%, #0d181f 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      opacity: 0;
+    }
+
+    body.night .bg-day { opacity: 0; }
+    body.night .bg-night { opacity: 1; }
+
+    /* ==========================================================================
+       2. SHOWCASE LAYOUT & HERO CARD
+       ========================================================================== */
+    .showcase-shell {
+      width: 100%;
+      max-width: 740px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      z-index: 1;
+    }
+
+    .page-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 2px solid var(--pill-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.01em;
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease,
+                  color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--badge-dot);
+      box-shadow: 0 0 10px var(--badge-dot);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .status-pill.is-rolling .status-dot {
+      background: #7bc950;
+      box-shadow: 0 0 12px #7bc950;
+    }
+
+    .page-title {
+      font-size: clamp(1.5rem, 3.3vw, 1.92rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-top: 2px;
+    }
+
+    .page-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.5;
+      transition: color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .hero-card {
+      width: 100%;
+      border-radius: 28px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 26px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transition: background calc(0.6s * var(--dur-mult)) ease,
+                  border-color calc(0.6s * var(--dur-mult)) ease,
+                  box-shadow calc(0.6s * var(--dur-mult)) ease;
+    }
+
+    .hero-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 184px;
+      width: 100%;
+      padding: 12px 0;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      width: 350px;
+      height: 155px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      filter: blur(48px);
+      pointer-events: none;
+      z-index: 0;
+      transition: background calc(0.7s * var(--dur-mult)) ease;
+    }
+
+    .hero-scale-wrapper {
+      position: relative;
+      z-index: 2;
+      transform: scale(var(--toggle-scale));
+      transition: transform calc(0.45s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1);
+      will-change: transform;
+    }
+
+    .interaction-hint {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.5;
+      transition: color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    /* ==========================================================================
+       3. 2D ANIMATED PANDA TOGGLE COMPONENT (320 x 124 LOGICAL SPACE)
+       ========================================================================== */
+    .panda-toggle {
+      --w: 320px;
+      --h: 124px;
+
+      position: relative;
+      width: var(--w);
+      height: var(--h);
+      border-radius: 999px;
+      border: 3.5px solid #355e3c;
+      padding: 0;
+      background: #89cfe0;
+      cursor: pointer;
+      outline: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow:
+        0 18px 38px -6px rgba(32, 66, 40, 0.28),
+        0 4px 12px rgba(32, 66, 40, 0.14),
+        inset 0 4px 10px rgba(0, 0, 0, 0.14);
+      transition:
+        border-color calc(0.7s * var(--dur-mult)) ease,
+        box-shadow calc(0.7s * var(--dur-mult)) ease,
+        transform 0.14s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+
+    .panda-toggle:hover {
+      transform: translateY(-1px);
+    }
+
+    .panda-toggle:active {
+      transform: scale(0.974);
+    }
+
+    .panda-toggle:focus-visible {
+      box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.92),
+        0 0 0 7px #3b8c47,
+        0 18px 38px -6px rgba(32, 66, 40, 0.28);
+    }
+
+    .panda-toggle.is-night {
+      border-color: #294c48;
+      box-shadow:
+        0 18px 42px -6px rgba(4, 12, 16, 0.84),
+        0 4px 18px rgba(123, 201, 80, 0.2),
+        inset 0 4px 14px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(146, 218, 172, 0.22);
+    }
+
+    .panda-toggle.is-night:focus-visible {
+      box-shadow:
+        0 0 0 4px rgba(13, 24, 31, 0.94),
+        0 0 0 7px #7bc950,
+        0 18px 42px -6px rgba(4, 12, 16, 0.84);
+    }
+
+    /* Compact 120 x 46 Replica for Live UI Usage Preview */
+    .panda-toggle--compact {
+      --w: 120px;
+      --h: 46px;
+      border-width: 2.2px;
+      box-shadow:
+        0 6px 14px -3px rgba(32, 66, 40, 0.22),
+        inset 0 2px 5px rgba(0, 0, 0, 0.14);
+    }
+
+    .panda-toggle--compact.is-night {
+      box-shadow:
+        0 6px 16px -3px rgba(4, 12, 16, 0.68),
+        inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .panda-track-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .panda-track-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* High-DPI 2D Canvas Layer aligned 1:1 with SVG track */
+    .panda-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Crisp Inner Shadow & Top Specular Rim Highlight */
+    .panda-track-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.42),
+        inset 0 -4px 9px rgba(0, 0, 0, 0.18);
+      transition: box-shadow calc(0.7s * var(--dur-mult)) ease;
+    }
+
+    .panda-toggle.is-night .panda-track-rim {
+      box-shadow:
+        inset 0 2px 5px rgba(178, 232, 206, 0.22),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.52);
+    }
+
+    /* ==========================================================================
+       4. ILLUSTRATED BAMBOO GROVE SVG ATMOSPHERIC TRANSITIONS
+       ========================================================================== */
+    .sky-night-layer,
+    .lantern-glow-layer {
+      opacity: 0;
+      transition: opacity calc(0.75s * var(--dur-mult)) ease;
+    }
+    .panda-toggle.is-night .sky-night-layer,
+    .panda-toggle.is-night .lantern-glow-layer {
+      opacity: 1;
+    }
+
+    /* Rotating Golden Sun (Day) */
+    .sun-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(0px) scale(1);
+      opacity: 1;
+      transition:
+        transform calc(0.72s * var(--dur-mult)) cubic-bezier(0.34, 1.3, 0.64, 1),
+        opacity calc(0.5s * var(--dur-mult)) ease;
+    }
+    .panda-toggle.is-night .sun-group {
+      transform: translateY(60px) scale(0.5);
+      opacity: 0;
+    }
+    .sun-rays {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow calc(26s * var(--dur-mult)) linear infinite;
+    }
+
+    /* Drifting Fluffy Clouds (Day) */
+    .clouds-day {
+      transform: translateX(0px);
+      opacity: 1;
+      transition:
+        transform calc(0.7s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1),
+        opacity calc(0.48s * var(--dur-mult)) ease;
+    }
+    .panda-toggle.is-night .clouds-day {
+      transform: translateX(48px);
+      opacity: 0;
+    }
+    .cloud-drift-1 { animation: cloudDriftA calc(8.5s * var(--dur-mult)) ease-in-out infinite alternate; }
+    .cloud-drift-2 { animation: cloudDriftB calc(10.5s * var(--dur-mult)) ease-in-out infinite alternate; }
+
+    /* Luminous Crescent Moon (Night) */
+    .moon-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(56px) rotate(-32deg) scale(0.55);
+      opacity: 0;
+      transition:
+        transform calc(0.75s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1),
+        opacity calc(0.55s * var(--dur-mult)) ease;
+    }
+    .panda-toggle.is-night .moon-group {
+      transform: translateY(0px) rotate(0deg) scale(1);
+      opacity: 1;
+    }
+
+    /* Twinkling Stars (Night) */
+    .stars-night {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition:
+        opacity calc(0.65s * var(--dur-mult)) ease calc(0.14s * var(--dur-mult)),
+        transform calc(0.65s * var(--dur-mult)) ease;
+    }
+    .panda-toggle.is-night .stars-night {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+    .star-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle calc(2.8s * var(--dur-mult)) ease-in-out infinite;
+    }
+    .star-twinkle.s2 { animation-delay: calc(0.7s * var(--dur-mult)); animation-duration: calc(3.4s * var(--dur-mult)); }
+    .star-twinkle.s3 { animation-delay: calc(1.3s * var(--dur-mult)); animation-duration: calc(2.4s * var(--dur-mult)); }
+    .star-twinkle.s4 { animation-delay: calc(1.9s * var(--dur-mult)); animation-duration: calc(3.8s * var(--dur-mult)); }
+
+    /* Drifting Golden Fireflies (Night) */
+    .fireflies-night {
+      opacity: 0;
+      transition: opacity calc(0.7s * var(--dur-mult)) ease calc(0.15s * var(--dur-mult));
+    }
+    .panda-toggle.is-night .fireflies-night {
+      opacity: 1;
+    }
+    .firefly {
+      animation: fireflyFloat calc(4.2s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .firefly.f2 { animation-duration: calc(5.2s * var(--dur-mult)); animation-delay: calc(0.6s * var(--dur-mult)); }
+    .firefly.f3 { animation-duration: calc(4.5s * var(--dur-mult)); animation-delay: calc(1.3s * var(--dur-mult)); }
+
+    /* Misty Guilin Karst Mountains, Bamboo Stalks & Mossy Path */
+    .karst-far { fill: #a7d1b6; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .karst-near { fill: #84b898; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .bamboo-bg-stalk { stroke: #5a9c64; transition: stroke calc(0.75s * var(--dur-mult)) ease; }
+    .bamboo-fg-stalk { stroke: #3d8c45; transition: stroke calc(0.75s * var(--dur-mult)) ease; }
+    .bamboo-fg-node { stroke: #c8e6a0; transition: stroke calc(0.75s * var(--dur-mult)) ease; }
+    .bamboo-fg-leaf { fill: #62b850; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .ground-moss { fill: #69ab58; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .ground-hollow { fill: #529144; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+    .ground-path { fill: #c6b08a; transition: fill calc(0.75s * var(--dur-mult)) ease; }
+
+    .panda-toggle.is-night .karst-far { fill: #18303b; }
+    .panda-toggle.is-night .karst-near { fill: #132833; }
+    .panda-toggle.is-night .bamboo-bg-stalk { stroke: #1a403a; }
+    .panda-toggle.is-night .bamboo-fg-stalk { stroke: #245c44; }
+    .panda-toggle.is-night .bamboo-fg-node { stroke: #76b87c; }
+    .panda-toggle.is-night .bamboo-fg-leaf { fill: #357d52; }
+    .panda-toggle.is-night .ground-moss { fill: #1c4239; }
+    .panda-toggle.is-night .ground-hollow { fill: #15332d; }
+    .panda-toggle.is-night .ground-path { fill: #263842; }
+
+    /* Gentle Sway for Background & Foreground Bamboo */
+    .bamboo-sway-1 {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: bambooSway calc(5.5s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .bamboo-sway-2 {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: bambooSway calc(6.5s * var(--dur-mult)) ease-in-out infinite alternate-reverse;
+    }
+
+    /* Rustle Impulse on Right Bamboo Clump when Panda Arrives */
+    .bamboo-cluster-right {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+    }
+    .bamboo-cluster-right.is-rustling {
+      animation: bambooRustle calc(0.55s * var(--dur-mult)) cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes cloudDriftA {
+      from { transform: translateX(-5px); }
+      to { transform: translateX(7px); }
+    }
+    @keyframes cloudDriftB {
+      from { transform: translateX(6px); }
+      to { transform: translateX(-6px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    @keyframes fireflyFloat {
+      0% { transform: translate(0px, 0px); opacity: 0.35; }
+      50% { opacity: 0.98; }
+      100% { transform: translate(9px, -7px); opacity: 0.45; }
+    }
+    @keyframes bambooSway {
+      from { transform: rotate(-2.2deg); }
+      to { transform: rotate(2.2deg); }
+    }
+    @keyframes bambooRustle {
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(6deg); }
+      45% { transform: rotate(-4.5deg); }
+      70% { transform: rotate(2.5deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* ==========================================================================
+       5. CONTROL BAR & BAMBOO GROVE STUDIO PREFERENCES CARD
+       ========================================================================== */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 12px;
+      background: rgba(128, 128, 128, 0.08);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+    }
+
+    .ctrl-btn:hover { background: var(--btn-hover); }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn.is-active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .ctrl-btn--accent {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+    body.night .ctrl-btn--accent {
+      color: #0b1912;
+    }
+    .ctrl-btn--accent:hover {
+      background: var(--accent-primary);
+      opacity: 0.9;
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--surface-border);
+      margin: 0 2px;
+    }
+
+    /* Live UI Usage Preview Card */
+    .preview-card {
+      width: 100%;
+      border-radius: 24px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .preview-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: var(--widget-bg);
+      border: 1px solid var(--surface-border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .setting-text h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .setting-text p {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    .mini-switch {
+      position: relative;
+      width: 44px;
+      height: 26px;
+      border-radius: 999px;
+      border: none;
+      background: var(--switch-off);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.25s ease;
+    }
+    .mini-switch[aria-checked="true"] {
+      background: var(--accent-primary);
+    }
+    .mini-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .mini-switch[aria-checked="true"]::after {
+      transform: translateX(18px);
+    }
+
+    @media (max-width: 580px) {
+      .ctrl-divider { display: none; }
+      .hero-stage { min-height: 156px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Smooth cross-fading full-page backgrounds -->
+  <div class="bg-layer bg-day" aria-hidden="true"></div>
+  <div class="bg-layer bg-night" aria-hidden="true"></div>
+
+  <main class="showcase-shell">
+    <!-- Header with Live Status Pill -->
+    <header class="page-header">
+      <div class="status-pill" id="statusPill" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText">Cozy Nap · Day</span>
+      </div>
+      <h1 class="page-title">Panda Bamboo Roll Toggle</h1>
+      <p class="page-subtitle">
+        A chubby storybook 2D panda that smoothly curls into a plush ball and rolls across a misty bamboo grove to grab and munch fresh bamboo.
+      </p>
+    </header>
+
+    <!-- Hero Showcase Stage -->
+    <section class="hero-card" aria-label="Hero Panda Day/Night Toggle">
+      <div class="hero-stage">
+        <div class="ambient-glow" aria-hidden="true"></div>
+        <div class="hero-scale-wrapper" id="heroScaleWrapper">
+          <div id="heroToggleMount"></div>
+        </div>
+      </div>
+
+      <p class="interaction-hint">
+        Hover while napping for a curious peek · Move cursor during Feast for eye tracking · Try <strong>0.4x Slow-Mo</strong> or <strong>🎋 Munch!</strong>
+      </p>
+    </section>
+
+    <!-- Interactive Control Bar -->
+    <section class="control-bar" aria-label="Showcase Controls">
+      <!-- Sound Toggle -->
+      <button type="button" class="ctrl-btn is-active" id="btnSound" aria-pressed="true" title="Toggle synthesized Web Audio">
+        <span id="labelSound">🔊 Sound ON</span>
+      </button>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Speed Selector -->
+      <div class="ctrl-group" role="group" aria-label="Animation Speed">
+        <button type="button" class="ctrl-btn is-active" data-speed="1">1x Normal</button>
+        <button type="button" class="ctrl-btn" data-speed="2.5">0.4x Slow-Mo</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Size Presets -->
+      <div class="ctrl-group" role="group" aria-label="Toggle Size">
+        <button type="button" class="ctrl-btn" data-size="0.65">Standard UI</button>
+        <button type="button" class="ctrl-btn" data-size="0.85">Medium</button>
+        <button type="button" class="ctrl-btn is-active" data-size="1">Showcase Hero</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Munch! Action Button -->
+      <button type="button" class="ctrl-btn ctrl-btn--accent" id="btnMunch">
+        🎋 Munch!
+      </button>
+    </section>
+
+    <!-- Bidirectionally Synced Live UI Preview Card -->
+    <section class="preview-card" aria-label="Bamboo Grove Studio Preferences">
+      <div class="preview-header">
+        <span>Bamboo Grove Studio · Preferences</span>
+        <span class="preview-pill" id="previewBadge">Sunlit Valley</span>
+      </div>
+
+      <!-- Row 1: Synced Compact 120 x 46 Panda Toggle -->
+      <div class="setting-row">
+        <div class="setting-text">
+          <h3>Lantern Sanctuary Theme</h3>
+          <p>Compact 120×46 toggle powered by the exact same 60fps Canvas rolling panda engine.</p>
+        </div>
+        <div id="compactToggleMount"></div>
+      </div>
+
+      <!-- Row 2: Ambient Audio Sync -->
+      <div class="setting-row">
+        <div class="setting-text">
+          <h3>Bamboo Grove Soundscape</h3>
+          <p>Procedural woodblock clicks, plush roll thumps, crisp bamboo crunches, and pentatonic chimes.</p>
+        </div>
+        <button type="button" class="mini-switch" id="switchAudio" role="switch" aria-checked="true" aria-label="Toggle Bamboo Grove Soundscape"></button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       1. CONSTANTS & GHIBLI-INSPIRED STORYBOOK PANDA PALETTE
+       ========================================================================== */
+    const LOGICAL_W = 320;
+    const LOGICAL_H = 124;
+    const GROUND_Y = 102;
+    const LEFT_X = 70;
+    const RIGHT_X = 248;
+    const ROLL_RADIUS = 23;
+
+    const PANDA = {
+      fur: '#faf7f0',
+      furShade: '#e4dfd3',
+      ink: '#252930',
+      inkHi: '#3b414c',
+      blush: '#f4968c',
+      pawPad: '#f5b2b2',
+      bambooDark: '#2e7d32',
+      bambooMid: '#4caf50',
+      bambooBright: '#7bc950',
+      bambooNode: '#c8e6a0'
+    };
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const smoothstep = (t) => t * t * (3 - 2 * t);
+
+    /* ==========================================================================
+       2. ILLUSTRATED 2D VECTOR SVG BAMBOO GROVE TRACK + CANVAS MARKUP
+       ========================================================================== */
+    function createPandaToggleMarkup(uid, isCompact = false) {
+      const compactClass = isCompact ? 'panda-toggle--compact' : '';
+      return `
+        <button
+          type="button"
+          class="panda-toggle ${compactClass}"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle Sunlit Bamboo Valley and Lantern Bamboo Sanctuary"
+          data-uid="${uid}"
+        >
+          <span class="panda-track-clip" aria-hidden="true">
+            <svg class="panda-track-svg" viewBox="0 0 320 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="${uid}-sky-day" x1="0" y1="0" x2="0" y2="96" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#89cfe0"/>
+                  <stop offset="56%" stop-color="#d2efe3"/>
+                  <stop offset="100%" stop-color="#f7f2d2"/>
+                </linearGradient>
+                <linearGradient id="${uid}-sky-night" x1="0" y1="0" x2="0" y2="96" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0a1621"/>
+                  <stop offset="58%" stop-color="#142938"/>
+                  <stop offset="100%" stop-color="#1d3c47"/>
+                </linearGradient>
+                <radialGradient id="${uid}-sun-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffe896" stop-opacity="0.92"/>
+                  <stop offset="100%" stop-color="#f7c459" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="${uid}-moon-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#e3f6ff" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#76c4d4" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="${uid}-lantern-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffd06b" stop-opacity="0.42"/>
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Day & Night Skies -->
+              <rect width="320" height="124" fill="url(#${uid}-sky-day)"/>
+              <rect class="sky-night-layer" width="320" height="124" fill="url(#${uid}-sky-night)"/>
+
+              <!-- Subtle Warm Paper-Lantern Halo in Night Mode -->
+              <circle class="lantern-glow-layer" cx="268" cy="74" r="56" fill="url(#${uid}-lantern-glow)"/>
+
+              <!-- DAY: Rotating Golden Sun & Drifting Fluffy Clouds -->
+              <g class="sun-group">
+                <circle cx="68" cy="36" r="28" fill="url(#${uid}-sun-glow)"/>
+                <g class="sun-rays" stroke="#f2b841" stroke-width="2.3" stroke-linecap="round">
+                  <line x1="68" y1="13" x2="68" y2="18"/>
+                  <line x1="68" y1="54" x2="68" y2="59"/>
+                  <line x1="45" y1="36" x2="50" y2="36"/>
+                  <line x1="86" y1="36" x2="91" y2="36"/>
+                  <line x1="52" y1="20" x2="56" y2="24"/>
+                  <line x1="80" y1="48" x2="84" y2="52"/>
+                  <line x1="84" y1="20" x2="80" y2="24"/>
+                  <line x1="56" y1="48" x2="52" y2="52"/>
+                </g>
+                <circle cx="68" cy="36" r="12.5" fill="#ffdc6e"/>
+                <circle cx="64" cy="32" r="3" fill="#fff8d6" opacity="0.85"/>
+              </g>
+
+              <g class="clouds-day">
+                <g class="cloud-drift-1">
+                  <path d="M132 30 C132 25 136.5 21.5 141.5 22.2 C143.5 17 150.5 15.5 155 19 C159.5 17.8 164.5 21 165 25.5 C168.5 26.5 170 30.5 167.5 33.2 C166 34.5 163.5 35 161 35 L136.5 35 C133.5 35 132 32.8 132 30 Z" fill="#fffef9" opacity="0.92"/>
+                </g>
+                <g class="cloud-drift-2">
+                  <path d="M196 48 C196 44.5 199.5 42 203.5 42.5 C205 38.8 210.5 37.8 214 40.5 C217.5 39.8 221 42.2 221.5 45.5 C224 46.5 224.8 49.5 223 51.5 L199.5 51.5 C197 51.5 196 50 196 48 Z" fill="#fffaf0" opacity="0.82"/>
+                </g>
+              </g>
+
+              <!-- NIGHT: Crescent Moon, Twinkling Stars & Drifting Golden Fireflies -->
+              <g class="moon-group">
+                <circle cx="246" cy="34" r="27" fill="url(#${uid}-moon-glow)"/>
+                <path d="M252 19 C242 19.5 235 28 236 38 C237 48 246 54.5 255.5 52.5 C249.2 49.6 245.4 43 246.2 35.8 C247 28.6 251.6 23 257.8 20.8 C256 19.5 254 18.9 252 19 Z" fill="#fff4c7"/>
+              </g>
+
+              <g class="stars-night" fill="#fff8d6">
+                <path class="star-twinkle s1" d="M126 18 L128 23 L133 25 L128 27 L126 32 L124 27 L119 25 L124 23 Z"/>
+                <path class="star-twinkle s2" d="M182 32 L183.5 35.5 L187 37 L183.5 38.5 L182 42 L180.5 38.5 L177 37 L180.5 35.5 Z"/>
+                <circle class="star-twinkle s3" cx="88" cy="40" r="2"/>
+                <circle class="star-twinkle s4" cx="156" cy="18" r="1.7"/>
+                <circle class="star-twinkle s2" cx="44" cy="46" r="1.6"/>
+                <circle class="star-twinkle s3" cx="206" cy="22" r="1.8"/>
+              </g>
+
+              <g class="fireflies-night">
+                <circle class="firefly f1" cx="62" cy="74" r="2.3" fill="#fde047"/>
+                <circle class="firefly f2" cx="152" cy="68" r="2.1" fill="#fef08a"/>
+                <circle class="firefly f3" cx="212" cy="76" r="2.3" fill="#fde047"/>
+              </g>
+
+              <!-- Soft Misty Guilin-Style Karst Mountains -->
+              <path class="karst-far" d="M-10 96 C15 62, 42 56, 62 76 C84 52, 114 48, 134 78 C158 58, 186 58, 212 80 C238 50, 272 54, 294 78 C308 66, 322 68, 330 82 L330 124 L-10 124 Z"/>
+              <path class="karst-near" d="M-10 98 C24 72, 58 76, 86 88 C118 68, 152 72, 182 90 C216 70, 256 72, 288 88 C306 78, 322 82, 330 92 L330 124 L-10 124 Z"/>
+
+              <!-- Layered Swaying Background Bamboo Stalks -->
+              <g class="bamboo-sway-1" opacity="0.58">
+                <line class="bamboo-bg-stalk" x1="28" y1="100" x2="24" y2="12" stroke-width="4.5" stroke-linecap="round"/>
+                <line class="bamboo-bg-stalk" x1="40" y1="100" x2="43" y2="24" stroke-width="3.2" stroke-linecap="round"/>
+                <line class="bamboo-bg-stalk" x1="112" y1="98" x2="109" y2="30" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <g class="bamboo-sway-2" opacity="0.55">
+                <line class="bamboo-bg-stalk" x1="214" y1="98" x2="218" y2="26" stroke-width="3.2" stroke-linecap="round"/>
+                <line class="bamboo-bg-stalk" x1="296" y1="100" x2="300" y2="10" stroke-width="5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Rich Fresh Bamboo Cluster Anchored on the Right Side (rustles on arrival!) -->
+              <g class="bamboo-cluster-right">
+                <!-- Stalk 1 -->
+                <line class="bamboo-fg-stalk" x1="274" y1="104" x2="278" y2="14" stroke-width="5.5" stroke-linecap="round"/>
+                <line class="bamboo-fg-node" x1="272" y1="80" x2="279" y2="80" stroke-width="1.6"/>
+                <line class="bamboo-fg-node" x1="273" y1="54" x2="280" y2="54" stroke-width="1.6"/>
+                <line class="bamboo-fg-node" x1="274" y1="30" x2="281" y2="30" stroke-width="1.6"/>
+                <!-- Stalk 2 -->
+                <line class="bamboo-fg-stalk" x1="287" y1="104" x2="293" y2="24" stroke-width="4.5" stroke-linecap="round"/>
+                <line class="bamboo-fg-node" x1="285" y1="74" x2="292" y2="74" stroke-width="1.5"/>
+                <line class="bamboo-fg-node" x1="287" y1="48" x2="294" y2="48" stroke-width="1.5"/>
+                <!-- Tender Shoot -->
+                <path class="bamboo-fg-leaf" d="M264 102 Q266 86 270 80 Q272 90 271 102 Z"/>
+                <!-- Fluttering Bamboo Leaves -->
+                <path class="bamboo-fg-leaf" d="M276 54 Q260 48 254 56 Q264 60 276 54 Z"/>
+                <path class="bamboo-fg-leaf" d="M277 44 Q264 34 256 38 Q265 46 277 44 Z"/>
+                <path class="bamboo-fg-leaf" d="M289 48 Q304 42 310 49 Q300 54 289 48 Z"/>
+                <path class="bamboo-fg-leaf" d="M278 30 Q264 22 256 26 Q266 34 278 30 Z"/>
+              </g>
+
+              <!-- Rolling Lush Mossy Ground Path & Cozy Left Sleeping Hollow -->
+              <path class="ground-moss" d="M-10 96 Q80 91 160 95 T330 93 L330 124 L-10 124 Z"/>
+              <ellipse class="ground-hollow" cx="70" cy="103" rx="38" ry="8.5"/>
+              <path class="ground-path" d="M-10 106 Q90 102 168 105 T330 104 L330 124 L-10 124 Z"/>
+
+              <!-- Tiny Clover & Pebbles -->
+              <circle cx="126" cy="96" r="2.2" fill="#c8e6a0" opacity="0.85"/>
+              <circle cx="130" cy="97" r="1.8" fill="#7bc950" opacity="0.85"/>
+              <ellipse cx="182" cy="109" rx="5" ry="2" fill="#9c8a6b" opacity="0.55"/>
+            </svg>
+
+            <!-- High-DPI 60fps 2D Canvas for the Storybook Panda & Particles -->
+            <canvas class="panda-canvas"></canvas>
+          </span>
+
+          <!-- Crisp Inner Bevel Rim -->
+          <span class="panda-track-rim" aria-hidden="true"></span>
+        </button>
+      `;
+    }
+
+    /* ==========================================================================
+       3. PROCEDURAL WEB AUDIO API SOUND ENGINE (ZERO EXTERNAL FILES)
+       ========================================================================== */
+    class PandaAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      /* Crisp hollow bamboo woodblock click on toggle press */
+      playWoodblockClick() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(760, now);
+        osc.frequency.exponentialRampToValueAtTime(520, now + 0.035);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      }
+
+      /* Plush rolling thump + soft bamboo leaf swish */
+      playRollThump(pitchOffset = 0) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(135 + pitchOffset, now);
+        osc.frequency.exponentialRampToValueAtTime(52, now + 0.06);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.068);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.072);
+
+        // Soft leaf swish
+        const bufSize = Math.floor(this.ctx.sampleRate * 0.055);
+        const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.35));
+        }
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buf;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1650;
+        filter.Q.value = 1.3;
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(0.04, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(this.ctx.destination);
+        noise.start(now);
+      }
+
+      /* Crisp double bamboo crunch ("crunch-crunch!") */
+      playBambooCrunch(double = true) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const offsets = double ? [0, 0.13] : [0];
+        offsets.forEach((off, idx) => {
+          const now = this.ctx.currentTime + off;
+          // Woody snap
+          const osc = this.ctx.createOscillator();
+          const oGain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(idx === 0 ? 480 : 540, now);
+          osc.frequency.exponentialRampToValueAtTime(160, now + 0.035);
+          oGain.gain.setValueAtTime(0.09, now);
+          oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+          osc.connect(oGain);
+          oGain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.045);
+
+          // Crisp filtered crunch noise burst
+          const bufSize = Math.floor(this.ctx.sampleRate * 0.065);
+          const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.28));
+          }
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buf;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = idx === 0 ? 2400 : 2850;
+          filter.Q.value = 1.6;
+          const nGain = this.ctx.createGain();
+          nGain.gain.setValueAtTime(0.11, now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+          noise.connect(filter);
+          filter.connect(nGain);
+          nGain.connect(this.ctx.destination);
+          noise.start(now);
+        });
+      }
+
+      /* Bright uplifting 3-note pentatonic arpeggio on arriving at Bamboo Feast */
+      playFeastChime() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + 0.02;
+        const notes = [523.25, 659.25, 783.99]; // C5 -> E5 -> G5 pentatonic
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const t = now + i * 0.075;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.075, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.36);
+        });
+      }
+
+      /* Warm soothing low pentatonic chord + soft sleepy sigh on Day Nap */
+      playNapChime() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + 0.02;
+        const notes = [392.0, 329.63, 261.63]; // G4 -> E4 -> C4
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const t = now + i * 0.09;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.06, t + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.45);
+        });
+      }
+    }
+
+    /* ==========================================================================
+       4. HIGH-DPI 2D CANVAS STORYBOOK PANDA & PARTICLE ENGINE
+       ========================================================================== */
+    class PandaCanvasRenderer {
+      constructor(buttonEl, isCompact = false) {
+        this.btn = buttonEl;
+        this.canvas = buttonEl.querySelector('.panda-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.bambooCluster = buttonEl.querySelector('.bamboo-cluster-right');
+        this.isCompact = isCompact;
+
+        this.isHovered = false;
+        this.hoverPeek = 0;
+        this.particles = [];
+        this.sleepZs = [];
+        this.nextZTimer = 0.5;
+
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+      }
+
+      resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        const w = this.isCompact ? 120 : LOGICAL_W;
+        const h = this.isCompact ? 46 : LOGICAL_H;
+        this.canvas.width = Math.round(w * dpr);
+        this.canvas.height = Math.round(h * dpr);
+        this.scaleX = (w * dpr) / LOGICAL_W;
+        this.scaleY = (h * dpr) / LOGICAL_H;
+      }
+
+      triggerBambooRustle() {
+        if (!this.bambooCluster) return;
+        this.bambooCluster.classList.remove('is-rustling');
+        void this.bambooCluster.offsetWidth;
+        this.bambooCluster.classList.add('is-rustling');
+      }
+
+      spawnRollParticles(x, y, dir, isNight) {
+        // Soft moss/dirt puffs
+        for (let i = 0; i < 2; i++) {
+          this.particles.push({
+            type: 'dust',
+            x: x - dir * 8 + (Math.random() - 0.5) * 8,
+            y: y - 2,
+            vx: -dir * (16 + Math.random() * 20),
+            vy: -(12 + Math.random() * 14),
+            r: 3 + Math.random() * 3,
+            life: 0,
+            maxLife: 0.45 + Math.random() * 0.2,
+            color: isNight ? 'rgba(130, 196, 174, 0.45)' : 'rgba(222, 212, 186, 0.85)'
+          });
+        }
+        // Spinning bamboo leaf or golden firefly
+        if (Math.random() > 0.35) {
+          this.particles.push({
+            type: isNight && Math.random() > 0.5 ? 'sparkle' : 'leaf',
+            x: x - dir * 6,
+            y: y - 5,
+            vx: -dir * (20 + Math.random() * 24),
+            vy: -(24 + Math.random() * 20),
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 11,
+            r: 4.5,
+            life: 0,
+            maxLife: 0.65 + Math.random() * 0.25,
+            color: isNight ? '#fde047' : PANDA.bambooBright
+          });
+        }
+      }
+
+      spawnCrunchBurst(x, y, big = false) {
+        const count = big ? 7 : 3;
+        for (let i = 0; i < count; i++) {
+          const isLeaf = i % 2 === 0;
+          this.particles.push({
+            type: isLeaf ? 'leaf' : 'sparkle',
+            x: x + (Math.random() - 0.5) * 14,
+            y: y + (Math.random() - 0.5) * 10,
+            vx: (Math.random() - 0.5) * (big ? 58 : 34),
+            vy: -(18 + Math.random() * (big ? 36 : 22)),
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 12,
+            r: isLeaf ? 4.2 : 3.0,
+            life: 0,
+            maxLife: 0.55 + Math.random() * 0.25,
+            color: isLeaf ? PANDA.bambooBright : PANDA.bambooNode
+          });
+        }
+      }
+
+      spawnTossedBamboo(x, y) {
+        this.particles.push({
+          type: 'stalk',
+          x,
+          y,
+          vx: 26,
+          vy: -42,
+          rot: -0.3,
+          vrot: 7.5,
+          life: 0,
+          maxLife: 0.72,
+          color: PANDA.bambooMid
+        });
+      }
+
+      updateParticles(dt, sim) {
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.life += dt;
+          if (p.life >= p.maxLife) {
+            this.particles.splice(i, 1);
+            continue;
+          }
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          if (p.type === 'leaf' || p.type === 'stalk') {
+            p.vy += 65 * dt;
+            p.rot += p.vrot * dt;
+          } else {
+            p.vx *= 0.94;
+            p.vy *= 0.94;
+          }
+        }
+
+        // Smooth hover peek
+        const targetPeek = this.isHovered ? 1 : 0;
+        this.hoverPeek += (targetPeek - this.hoverPeek) * Math.min(1, dt * 9);
+
+        // Floating 'z Z' sleep letters in Day Mode
+        if (sim.state === 'SLEEPING_DAY' && !this.isCompact && this.hoverPeek < 0.35) {
+          this.nextZTimer -= dt;
+          if (this.nextZTimer <= 0) {
+            this.nextZTimer = 1.0;
+            this.sleepZs.push({
+              x: LEFT_X + 18 + (Math.random() - 0.5) * 6,
+              y: GROUND_Y - 30,
+              char: Math.random() > 0.45 ? 'Z' : 'z',
+              size: Math.random() > 0.45 ? 13 : 10,
+              life: 0,
+              maxLife: 2.2
+            });
+          }
+        }
+        for (let i = this.sleepZs.length - 1; i >= 0; i--) {
+          const z = this.sleepZs[i];
+          z.life += dt;
+          if (z.life >= z.maxLife || sim.state !== 'SLEEPING_DAY') {
+            this.sleepZs.splice(i, 1);
+            continue;
+          }
+          z.x += 6.5 * dt;
+          z.y -= 13 * dt;
+        }
+      }
+
+      drawParticles(ctx) {
+        for (const p of this.particles) {
+          const t = p.life / p.maxLife;
+          const alpha = Math.sin(Math.min(1, t) * Math.PI);
+          ctx.save();
+          ctx.globalAlpha = clamp(alpha, 0, 1);
+          if (p.type === 'dust') {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * (0.65 + t * 0.75), 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.type === 'leaf') {
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r * 1.15, p.r * 0.45, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.type === 'sparkle') {
+            const s = p.r * (0.7 + Math.sin(t * Math.PI) * 0.5);
+            ctx.translate(p.x, p.y);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.moveTo(0, -s);
+            ctx.quadraticCurveTo(0, 0, s, 0);
+            ctx.quadraticCurveTo(0, 0, 0, s);
+            ctx.quadraticCurveTo(0, 0, -s, 0);
+            ctx.quadraticCurveTo(0, 0, 0, -s);
+            ctx.fill();
+          } else if (p.type === 'stalk') {
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.strokeStyle = PANDA.bambooMid;
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-8, 0);
+            ctx.lineTo(8, 0);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        for (const z of this.sleepZs) {
+          const t = z.life / z.maxLife;
+          ctx.save();
+          ctx.globalAlpha = clamp(Math.sin(t * Math.PI) * 0.85, 0, 1);
+          ctx.fillStyle = '#2d5236';
+          ctx.font = `800 ${z.size}px 'SF Pro Rounded', sans-serif`;
+          ctx.fillText(z.char, z.x, z.y);
+          ctx.restore();
+        }
+      }
+
+      /* Ground Contact Shadow */
+      drawShadow(ctx, x, rx, liftY, isNight) {
+        const s = clamp(1 - liftY / 35, 0.55, 1);
+        ctx.save();
+        ctx.fillStyle = isNight ? 'rgba(4, 12, 16, 0.44)' : 'rgba(34, 62, 38, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(x, GROUND_Y + 1.5, rx * s, 5 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      /* ======================================================================
+         POSE A: COZY SLEEPING PANDA (DAY MODE, x = 70)
+         ====================================================================== */
+      drawSleepingPanda(ctx, x, t, tuckAmt) {
+        const breathe = Math.sin(t * 2.0) * 0.032;
+        const peek = this.hoverPeek;
+        const sniff = peek > 0.2 ? Math.sin(t * 16) * 0.9 * peek : 0;
+        const earWiggle = peek > 0.1 ? Math.sin(t * 12) * 0.14 * peek : 0;
+
+        this.drawShadow(ctx, x, lerp(30, 22, tuckAmt), 0, false);
+
+        ctx.save();
+        ctx.translate(x, GROUND_Y);
+        // Smooth morph-tuck compression into dumpling ball
+        const sx = lerp(1 + breathe * 0.7, 0.86, tuckAmt);
+        const sy = lerp(1 - breathe, 1.06, tuckAmt);
+        ctx.scale(sx, sy);
+
+        // 1. Plump Curled Cream Body
+        ctx.fillStyle = PANDA.fur;
+        ctx.beginPath();
+        ctx.ellipse(-2, -16, 26, 17, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Soft warm underside shadow
+        ctx.fillStyle = PANDA.furShade;
+        ctx.beginPath();
+        ctx.ellipse(-2, -5, 22, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Velvety Charcoal Shoulder/Back Band & Curled Rump
+        ctx.fillStyle = PANDA.ink;
+        ctx.beginPath();
+        ctx.ellipse(-18, -14, 11, 13, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Curled Rear Paw with Soft Pink Pad peeking out
+        ctx.fillStyle = PANDA.ink;
+        ctx.beginPath();
+        ctx.ellipse(-21, -5, 7.5, 5.5, -0.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = PANDA.pawPad;
+        ctx.beginPath();
+        ctx.ellipse(-21.5, -4.5, 3.2, 2.2, -0.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Resting Charcoal Front Arm wrapped snugly
+        ctx.fillStyle = PANDA.ink;
+        ctx.beginPath();
+        ctx.ellipse(2, -10, 12, 6.2, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3. Round Panda Head resting comfortably forward
+        ctx.save();
+        ctx.translate(12, -16 - peek * 2.5);
+        ctx.rotate(0.1 - peek * 0.14);
+
+        // Round Charcoal Ears
+        ctx.fillStyle = PANDA.ink;
+        ctx.beginPath();
+        ctx.arc(-9, -12, 6, 0, Math.PI * 2);
+        ctx.arc(8, -12, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = PANDA.inkHi;
+        ctx.beginPath();
+        ctx.arc(-9.5, -13, 2.2, 0, Math.PI * 2);
+        ctx.arc(7.5, -13, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Head Sphere
+        ctx.fillStyle = PANDA.fur;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 15.5, 13.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tiny Bright Green Bamboo Leaf resting on top of head!
+        ctx.save();
+        ctx.translate(-1, -13.5);
+        ctx.rotate(-0.2 + Math.sin(t * 2.0) * 0.08 + earWiggle * 1.4);
+        ctx.fillStyle = PANDA.bambooBright;
+        ctx.beginPath();
+        ctx.ellipse(4, -1, 6.5, 2.6, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = PANDA.bambooDark;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(-1, 0);
+        ctx.lineTo(8, -2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Iconic Dark Eye Patches
+        ctx.fillStyle = PANDA.ink;
+        ctx.beginPath();
+        ctx.ellipse(-4.5, 0.5, 4.4, 3.4, -0.25, 0, Math.PI * 2);
+        ctx.ellipse(6.5, 0.5, 4.4, 3.4, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rosy Cheek Blush
+        ctx.fillStyle = PANDA.blush;
+        ctx.globalAlpha = 0.52;
+        ctx.beginPath();
+        ctx.ellipse(-9, 4.5, 3, 1.8, 0, 0, Math.PI * 2);
+        ctx.ellipse(10.5, 4.5, 3, 1.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Closed Happy Sleeping Eyes (Right eye peeks half-open toward bamboo on hover!)
+        ctx.strokeStyle = PANDA.fur;
+        ctx.lineWidth = 1.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(-4.5, 0.2, 2.2, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
+        if (peek > 0.25) {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(7.2, 0.5, 2.0 * peek, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = PANDA.ink;
+          ctx.beginPath();
+          ctx.arc(7.8, 0.5, 1.0 * peek, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(6.5, 0.2, 2.2, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        }
+
+        // Cute Little Sniffing Nose
+        ctx.fillStyle = PANDA.ink;
+        ctx.beginPath();
+        ctx.ellipse(1.5, 3.2 + sniff * 0.5, 2.5, 1.7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+        ctx.restore();
+      }
+
+      /* ======================================================================
+         POSE B: PLUMP COHESIVE ROLLING PANDA DUMPLING BALL
+         ====================================================================== */
+      drawRollingPandaBall(ctx, x, angle, speedRatio, isNight) {
+        const bounce = Math.abs(Math.sin(angle * 2)) * 3.8;
+        const stretch = clamp(speedRatio * 0.08, 0, 0.08);
+
+        this.drawShadow(ctx, x, ROLL_RADIUS + 3, bounce, isNight);
+
+        ctx.save();
+        ctx.translate(x, GROUND_Y - ROLL_RADIUS - bounce);
+        // Subtle speed-linked plush squash-and-stretch
+        ctx.scale(1 + stretch, 1 - stretch * 0.8);
+        ctx.rotate(angle);
+
+        // 1. Peeking Round Ears rotating seamlessly with the dumpling ball
+        ctx.fillStyle = PANDA.ink;
+        ctx.beginPath();
+        ctx.arc(-11, -20, 6.2, 0, Math.PI * 2);
+        ctx.arc(11, -20, 6.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Main Cohesive Panda Dumpling Ball
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, ROLL_RADIUS, 0, Math.PI * 2);
+        ctx.fillStyle = PANDA.fur;
+        ctx.fill();
+        ctx.clip();
+
+        // Wrapping Charcoal Shoulder Band across ball
+        ctx.fillStyle = PANDA.ink;
+        ctx.beginPath();
+        ctx.ellipse(0, -1, ROLL_RADIUS + 4, 8.5, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Charcoal Rump / Tucked Legs Arc at bottom
+        ctx.beginPath();
+        ctx.arc(0, 22, 16, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cute Curled Paws with Pink Pads tucked against belly
+        ctx.fillStyle = PANDA.ink;
+        ctx.beginPath();
+        ctx.ellipse(-10, 10, 6.5, 5, -0.4, 0, Math.PI * 2);
+        ctx.ellipse(10, 10, 6.5, 5, 0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = PANDA.pawPad;
+        ctx.beginPath();
+        ctx.arc(-10, 10.5, 2.2, 0, Math.PI * 2);
+        ctx.arc(10, 10.5, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle Painterly Soft Shading on Ball
+        const ballGrad = ctx.createRadialGradient(-7, -8, 3, 0, 0, ROLL_RADIUS);
+        ballGrad.addColorStop(0, 'rgba(255,255,255,0.22)');
+        ballGrad.addColorStop(0.75, 'rgba(0,0,0,0)');
+        ballGrad.addColorStop(1, 'rgba(28,36,42,0.22)');
+        ctx.fillStyle = ballGrad;
+        ctx.fillRect(-ROLL_RADIUS, -ROLL_RADIUS, ROLL_RADIUS * 2, ROLL_RADIUS * 2);
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      /* ======================================================================
+         POSE C: SEATED BAMBOO FEAST PANDA (NIGHT MODE, x = 248)
+         ====================================================================== */
+      drawMunchingPanda(ctx, x, t, sim, tuckAmt) {
+        const chompWave = Math.sin(t * 7.5);
+        const bigMunch = sim.munchBurstProgress > 0 ? Math.sin(sim.munchBurstProgress * Math.PI) : 0;
+        const happyBounce = bigMunch * 5.5;
+        const chewScale = 1 + Math.max(0, chompWave) * 0.045 + bigMunch * 0.06;
+
+        this.drawShadow(ctx, x, lerp(27, 22, tuckAmt), happyBounce, true);
+
+        ctx.save();
+        ctx.translate(x, GROUND_Y - happyBounce);
+        const sx = lerp(1, 0.88, tuckAmt);
+        const sy = lerp(1, 0.86, tuckAmt);
+        ctx.scale(sx, sy);
+
+        // 1. Chubby Seated Cream Body
+        ctx.fillStyle = PANDA.fur;
+        ctx.beginPath();
+        ctx.ellipse(0, -18, 21, 18.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Soft warm belly shade
+        ctx.fillStyle = PANDA.furShade;
+        ctx.beginPath();
+        ctx.ellipse(0, -6, 17, 6.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Velvety Charcoal Shoulder Saddle
+        ctx.fillStyle = PANDA.ink;
+        ctx.beginPath();
+        ctx.ellipse(0, -28, 19.5, 8.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3. Cute Tucked Hind Legs Showing Soft Pink Paw Pads
+        [-13, 13].forEach((lx) => {
+          const sign = lx < 0 ? -1 : 1;
+          ctx.fillStyle = PANDA.ink;
+          ctx.beginPath();
+          ctx.ellipse(lx, -6, 8, 6.5, sign * 0.25, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = PANDA.pawPad;
+          ctx.beginPath();
+          ctx.ellipse(lx + sign * 0.5, -5.5, 3.6, 2.6, sign * 0.25, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(lx - 2, -8.2, 1.1, 0, Math.PI * 2);
+          ctx.arc(lx + 0.5, -8.8, 1.1, 0, Math.PI * 2);
+          ctx.arc(lx + 2.8, -8.0, 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 4. Round Panda Head (3/4 view, cheeks puff with chomping!)
+        ctx.save();
+        ctx.translate(0, -40 + Math.abs(chompWave) * 1.1);
+
+        // Perky Round Charcoal Ears
+        const earPerk = bigMunch * 0.16 + Math.max(0, chompWave) * 0.05;
+        ctx.fillStyle = PANDA.ink;
+        ctx.beginPath();
+        ctx.arc(-13, -12 - earPerk * 8, 6.4, 0, Math.PI * 2);
+        ctx.arc(13, -12 - earPerk * 8, 6.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = PANDA.inkHi;
+        ctx.beginPath();
+        ctx.arc(-13.5, -13 - earPerk * 8, 2.2, 0, Math.PI * 2);
+        ctx.arc(12.5, -13 - earPerk * 8, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Head Sphere with chubby chewing cheeks
+        ctx.fillStyle = PANDA.fur;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 16.5 * chewScale, 14.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Iconic Charcoal Eye Patches
+        ctx.fillStyle = PANDA.ink;
+        ctx.beginPath();
+        ctx.ellipse(-6.5, -0.5, 4.8, 3.8, -0.22, 0, Math.PI * 2);
+        ctx.ellipse(6.5, -0.5, 4.8, 3.8, 0.22, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cozy Rosy Cheeks
+        ctx.fillStyle = PANDA.blush;
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath();
+        ctx.ellipse(-11.5, 4.2, 3.4, 2.0, 0, 0, Math.PI * 2);
+        ctx.ellipse(11.5, 4.2, 3.4, 2.0, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Expressive Eyes: Joyful ^ ^ on Hover/Munch!, Blinking, or Cursor-Tracking Glossy Pupils
+        if (bigMunch > 0.15 || this.isHovered) {
+          ctx.strokeStyle = PANDA.fur;
+          ctx.lineWidth = 1.9;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(-6.5, 0.2, 2.5, 1.15 * Math.PI, 1.85 * Math.PI);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(6.5, 0.2, 2.5, 1.15 * Math.PI, 1.85 * Math.PI);
+          ctx.stroke();
+        } else if (sim.isBlinking) {
+          ctx.strokeStyle = PANDA.fur;
+          ctx.lineWidth = 1.7;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-9, -0.5); ctx.lineTo(-4, -0.5);
+          ctx.moveTo(4, -0.5); ctx.lineTo(9, -0.5);
+          ctx.stroke();
+        } else {
+          // Live mouse-cursor eye tracking
+          const rect = this.btn.getBoundingClientRect();
+          const eyeScreenX = rect.left + rect.width * (RIGHT_X / LOGICAL_W);
+          const eyeScreenY = rect.top + rect.height * 0.45;
+          const dx = sim.pointerX - eyeScreenX;
+          const dy = sim.pointerY - eyeScreenY;
+          const angle = Math.atan2(dy, dx);
+          const dist = Math.min(Math.hypot(dx, dy) / 75, 1);
+          const px = Math.cos(angle) * dist * 1.1;
+          const py = Math.sin(angle) * dist * 0.9;
+
+          [-6.5, 6.5].forEach((ex) => {
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(ex + px, -0.8 + py, 2.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = PANDA.ink;
+            ctx.beginPath();
+            ctx.arc(ex + px * 1.25, -0.8 + py * 1.25, 1.05, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(ex + px * 0.6 - 0.7, -1.6 + py * 0.6, 0.65, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // Cute Little Nose & Chomping Mouth
+        ctx.fillStyle = PANDA.ink;
+        ctx.beginPath();
+        ctx.ellipse(0, 2.8, 2.6, 1.7, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = PANDA.ink;
+        ctx.lineWidth = 1.4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(-1.8, 4.6, 2, 0.1 * Math.PI, 0.85 * Math.PI);
+        ctx.arc(1.8, 4.6, 2, 0.15 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+
+        ctx.restore();
+
+        // 5. Crisp Segmented Green Bamboo Stalk Cradled in Both Paws
+        if (tuckAmt < 0.35) {
+          const lift = Math.max(0, chompWave) * 2.2 + bigMunch * 3;
+          ctx.save();
+          ctx.translate(-3, -24 - lift);
+          ctx.rotate(-0.32 + chompWave * 0.05);
+
+          // Segmented Bamboo Stalk
+          ctx.strokeStyle = PANDA.bambooMid;
+          ctx.lineWidth = 5.2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-18, 6);
+          ctx.lineTo(14, -8);
+          ctx.stroke();
+
+          // Crisp Bamboo Nodes
+          ctx.strokeStyle = PANDA.bambooNode;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(-8, 0); ctx.lineTo(-6, 4);
+          ctx.moveTo(3, -5); ctx.lineTo(5, -1);
+          ctx.stroke();
+
+          // Fresh Green Bamboo Leaves
+          ctx.fillStyle = PANDA.bambooBright;
+          ctx.beginPath();
+          ctx.ellipse(-18, 2, 6.5, 2.6, -0.5, 0, Math.PI * 2);
+          ctx.ellipse(-14, 9, 5.5, 2.2, 0.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // 6. Both Velvety Charcoal Arms Cradling the Bamboo Stalk
+          ctx.fillStyle = PANDA.ink;
+          ctx.beginPath();
+          ctx.ellipse(-12, -23 - lift * 0.7, 7.2, 5.2, 0.45, 0, Math.PI * 2);
+          ctx.ellipse(9, -22 - lift * 0.7, 7.2, 5.2, -0.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      render(sim) {
+        const ctx = this.ctx;
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        ctx.scale(this.scaleX, this.scaleY);
+
+        this.drawParticles(ctx);
+
+        if (sim.state === 'SLEEPING_DAY') {
+          this.drawSleepingPanda(ctx, LEFT_X, sim.time, 0);
+        } else if (sim.state === 'MUNCHING_NIGHT') {
+          this.drawMunchingPanda(ctx, RIGHT_X, sim.time, sim, 0);
+        } else if (sim.state === 'TUCKING' || sim.state === 'UNCURLING') {
+          const t = smoothstep(sim.tuckFactor);
+          if (t < 0.55) {
+            if (sim.tuckOrigin === 'day') {
+              this.drawSleepingPanda(ctx, sim.x, sim.time, t / 0.55);
+            } else {
+              this.drawMunchingPanda(ctx, sim.x, sim.time, sim, t / 0.55);
+            }
+          } else {
+            this.drawRollingPandaBall(ctx, sim.x, sim.rollAngle, 0.2, sim.targetNight);
+          }
+        } else if (sim.state === 'ROLLING') {
+          this.drawRollingPandaBall(ctx, sim.x, sim.rollAngle, sim.rollSpeedRatio, sim.targetNight);
+        }
+
+        ctx.restore();
+      }
+    }
+
+    /* ==========================================================================
+       5. INTERRUPTION-SAFE STATE MACHINE & 60FPS ANIMATION LOOP
+       ========================================================================== */
+    const audio = new PandaAudioEngine();
+
+    document.getElementById('heroToggleMount').innerHTML = createPandaToggleMarkup('panda-hero', false);
+    document.getElementById('compactToggleMount').innerHTML = createPandaToggleMarkup('panda-mini', true);
+
+    const allToggleEls = Array.from(document.querySelectorAll('.panda-toggle'));
+    const renderers = allToggleEls.map((el) => new PandaCanvasRenderer(el, el.classList.contains('panda-toggle--compact')));
+
+    const statusPill = document.getElementById('statusPill');
+    const statusText = document.getElementById('statusText');
+    const previewBadge = document.getElementById('previewBadge');
+    const rootStyle = document.documentElement.style;
+
+    const sim = {
+      targetNight: false,
+      state: 'SLEEPING_DAY', // 'SLEEPING_DAY' | 'TUCKING' | 'ROLLING' | 'UNCURLING' | 'MUNCHING_NIGHT'
+      tuckOrigin: 'day',     // 'day' | 'night'
+      tuckFactor: 0,         // 0 = uncurled, 1 = full dumpling ball
+      x: LEFT_X,
+      rollAngle: 0,
+      rollDir: 1,
+      rollSpeedRatio: 0,
+      distSinceThump: 0,
+      speedMult: 1,
+      soundOn: true,
+      time: 0,
+      pointerX: window.innerWidth / 2,
+      pointerY: window.innerHeight / 2,
+      isBlinking: false,
+      munchBurstProgress: 0,
+      idleCrunchTimer: 1.6
+    };
+
+    function updateUIState() {
+      document.body.classList.toggle('night', sim.targetNight);
+      allToggleEls.forEach((btn) => {
+        btn.classList.toggle('is-night', sim.targetNight);
+        btn.setAttribute('aria-checked', String(sim.targetNight));
+      });
+
+      const isMoving = sim.state === 'TUCKING' || sim.state === 'ROLLING' || sim.state === 'UNCURLING';
+      statusPill.classList.toggle('is-rolling', isMoving);
+
+      if (isMoving) {
+        statusText.textContent = sim.targetNight ? 'Rolling for Bamboo →' : 'Rolling Home ←';
+      } else {
+        statusText.textContent = sim.targetNight ? 'Bamboo Feast · Night' : 'Cozy Nap · Day';
+      }
+      previewBadge.textContent = sim.targetNight ? 'Lantern Sanctuary' : 'Sunlit Valley';
+    }
+
+    function setNightMode(nextNight) {
+      if (sim.targetNight === nextNight && (sim.state === 'SLEEPING_DAY' || sim.state === 'MUNCHING_NIGHT')) return;
+
+      sim.targetNight = nextNight;
+      sim.rollDir = nextNight ? 1 : -1;
+      audio.playWoodblockClick();
+
+      if (prefersReducedMotion) {
+        sim.x = nextNight ? RIGHT_X : LEFT_X;
+        sim.tuckFactor = 0;
+        sim.state = nextNight ? 'MUNCHING_NIGHT' : 'SLEEPING_DAY';
+        updateUIState();
+        if (nextNight) audio.playFeastChime();
+        else audio.playNapChime();
+        return;
+      }
+
+      // Interruption-safe transitions!
+      if (sim.state === 'SLEEPING_DAY') {
+        sim.tuckOrigin = 'day';
+        sim.tuckFactor = 0;
+        sim.state = 'TUCKING';
+      } else if (sim.state === 'MUNCHING_NIGHT') {
+        sim.tuckOrigin = 'night';
+        sim.tuckFactor = 0;
+        sim.state = 'TUCKING';
+        renderers.forEach((r) => r.spawnTossedBamboo(RIGHT_X - 8, GROUND_Y - 26));
+      } else if (sim.state === 'UNCURLING') {
+        sim.state = 'TUCKING';
+      } else if (sim.state === 'ROLLING') {
+        // Seamlessly reverses direction from exact current x & rollAngle!
+      }
+
+      updateUIState();
+    }
+
+    /* Action Button: 🎋 Munch! */
+    function triggerMunchAction() {
+      if (sim.state === 'MUNCHING_NIGHT') {
+        sim.munchBurstProgress = 0.001;
+        audio.playBambooCrunch(true);
+        renderers.forEach((r) => {
+          r.spawnCrunchBurst(RIGHT_X - 8, GROUND_Y - 34, true);
+          r.triggerBambooRustle();
+        });
+      } else if (sim.state === 'SLEEPING_DAY') {
+        // Wake the panda and roll it right over to grab bamboo!
+        setNightMode(true);
+      }
+    }
+
+    // Bind Toggle & Hover Listeners
+    allToggleEls.forEach((btn, idx) => {
+      btn.addEventListener('click', () => setNightMode(!sim.targetNight));
+
+      btn.addEventListener('pointerenter', () => {
+        renderers[idx].isHovered = true;
+        if (sim.state === 'MUNCHING_NIGHT' && sim.munchBurstProgress === 0) {
+          sim.munchBurstProgress = 0.001;
+          audio.playBambooCrunch(true);
+          renderers.forEach((r) => r.spawnCrunchBurst(RIGHT_X - 8, GROUND_Y - 34, true));
+        }
+      });
+
+      btn.addEventListener('pointerleave', () => {
+        renderers[idx].isHovered = false;
+      });
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      sim.pointerX = e.clientX;
+      sim.pointerY = e.clientY;
+    }, { passive: true });
+
+    // Natural randomized blinking during Bamboo Feast
+    function scheduleBlink() {
+      setTimeout(() => {
+        if (sim.state === 'MUNCHING_NIGHT') {
+          sim.isBlinking = true;
+          setTimeout(() => { sim.isBlinking = false; }, 135);
+        }
+        scheduleBlink();
+      }, 2400 + Math.random() * 3400);
+    }
+    scheduleBlink();
+
+    // Main 60fps Animation Loop
+    let lastTs = performance.now();
+    function tick(now) {
+      const rawDt = Math.min((now - lastTs) / 1000, 0.05);
+      lastTs = now;
+      const dt = rawDt / sim.speedMult;
+      sim.time += dt;
+
+      const tuckSpeed = 5.2;  // ~0.19s smooth morph-tuck
+      const maxRollSpeed = 245; // logical px/sec
+
+      if (sim.state === 'TUCKING') {
+        sim.tuckFactor += dt * tuckSpeed;
+        if (sim.tuckFactor >= 1) {
+          sim.tuckFactor = 1;
+          sim.state = 'ROLLING';
+          sim.distSinceThump = 0;
+        }
+      } else if (sim.state === 'ROLLING') {
+        const targetX = sim.targetNight ? RIGHT_X : LEFT_X;
+        const dist = targetX - sim.x;
+        const dir = dist >= 0 ? 1 : -1;
+        sim.rollDir = dir;
+
+        // Smooth ease-in/out roll speed
+        const absDist = Math.abs(dist);
+        const speedFactor = clamp(absDist / 38, 0.32, 1);
+        const stepX = dir * maxRollSpeed * speedFactor * dt;
+
+        if (Math.abs(stepX) >= absDist) {
+          sim.x = targetX;
+          sim.rollAngle += dist / ROLL_RADIUS;
+          sim.tuckOrigin = sim.targetNight ? 'night' : 'day';
+          sim.state = 'UNCURLING';
+          sim.rollSpeedRatio = 0;
+          if (sim.targetNight) {
+            renderers.forEach((r) => r.triggerBambooRustle());
+          }
+        } else {
+          sim.x += stepX;
+          // True rolling kinematics: rotation += dx / radius
+          sim.rollAngle += stepX / ROLL_RADIUS;
+          sim.rollSpeedRatio = speedFactor;
+
+          // Distance-paced rolling thumps & dust/leaf particles (scales cleanly with Slow-Mo!)
+          sim.distSinceThump += Math.abs(stepX);
+          if (sim.distSinceThump >= 44) {
+            sim.distSinceThump = 0;
+            audio.playRollThump((Math.random() - 0.5) * 20);
+            renderers.forEach((r) => r.spawnRollParticles(sim.x, GROUND_Y, dir, sim.targetNight));
+          }
+        }
+      } else if (sim.state === 'UNCURLING') {
+        sim.tuckFactor -= dt * tuckSpeed;
+        if (sim.tuckFactor <= 0) {
+          sim.tuckFactor = 0;
+          sim.state = sim.targetNight ? 'MUNCHING_NIGHT' : 'SLEEPING_DAY';
+          updateUIState();
+          if (sim.targetNight) {
+            sim.munchBurstProgress = 0.001;
+            audio.playFeastChime();
+            audio.playBambooCrunch(true);
+            renderers.forEach((r) => r.spawnCrunchBurst(RIGHT_X - 8, GROUND_Y - 34, true));
+          } else {
+            audio.playNapChime();
+          }
+        }
+      } else if (sim.state === 'MUNCHING_NIGHT') {
+        // Periodic tiny crumb sparkles during idle rhythmic chomping
+        sim.idleCrunchTimer -= dt;
+        if (sim.idleCrunchTimer <= 0) {
+          sim.idleCrunchTimer = 1.8 + Math.random() * 1.2;
+          renderers.forEach((r) => r.spawnCrunchBurst(RIGHT_X - 8, GROUND_Y - 32, false));
+        }
+      }
+
+      if (sim.munchBurstProgress > 0) {
+        sim.munchBurstProgress += dt / 0.52;
+        if (sim.munchBurstProgress >= 1) sim.munchBurstProgress = 0;
+      }
+
+      renderers.forEach((r) => {
+        r.updateParticles(dt, sim);
+        r.render(sim);
+      });
+
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    /* ==========================================================================
+       6. CONTROL BAR & PREFERENCES INTERACTIONS
+       ========================================================================== */
+    const btnSound = document.getElementById('btnSound');
+    const labelSound = document.getElementById('labelSound');
+    const switchAudio = document.getElementById('switchAudio');
+
+    function syncAudio(nextOn) {
+      sim.soundOn = nextOn;
+      audio.enabled = nextOn;
+      btnSound.classList.toggle('is-active', nextOn);
+      btnSound.setAttribute('aria-pressed', String(nextOn));
+      switchAudio.setAttribute('aria-checked', String(nextOn));
+      labelSound.textContent = nextOn ? '🔊 Sound ON' : '🔇 Sound OFF';
+    }
+
+    btnSound.addEventListener('click', () => syncAudio(!sim.soundOn));
+    switchAudio.addEventListener('click', () => syncAudio(!sim.soundOn));
+    document.getElementById('btnMunch').addEventListener('click', triggerMunchAction);
+
+    const speedBtns = document.querySelectorAll('[data-speed]');
+    speedBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mult = parseFloat(btn.dataset.speed);
+        sim.speedMult = mult;
+        rootStyle.setProperty('--dur-mult', mult);
+        speedBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+
+    const sizeBtns = document.querySelectorAll('[data-size]');
+    sizeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const scale = parseFloat(btn.dataset.size);
+        rootStyle.setProperty('--toggle-scale', scale);
+        sizeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+  </script>
+</body>
+</html>

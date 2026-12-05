@@ -1,0 +1,71 @@
+.cat-widget {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 165px auto 24px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .cat-stage {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% - 24px);
+      transform: translateX(-50%);
+      width: 260px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+    }
+    .cat-svg { width: 100%; height: auto; overflow: visible; }
+    .cat-box {
+      background: #FFFFFF;
+      border: 2.5px solid #241D48;
+      border-radius: 22px;
+      box-shadow: 0 7px 0 0 #C6C2FF, 0 12px 26px -10px rgba(36, 29, 72, 0.14);
+      padding: 10px 14px;
+    }
+    .cat-textarea {
+      width: 100%;
+      border: 0;
+      outline: none;
+      resize: none;
+      background: transparent;
+      font: 500 15px/1.5 inherit;
+      color: #1E183B;
+    }
+    .cat-textarea::placeholder { color: #8E87A8; }
+
+    #cat-body-group { transform-origin: 160px 162px; transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+    #cat-tail { transform-origin: 215px 152px; }
+    #cat-ear-left { transform-origin: 118px 68px; transition: transform 0.28s ease; }
+    #cat-ear-right { transform-origin: 202px 68px; transition: transform 0.28s ease; }
+    #cat-paw-left { transform-origin: 120px 155px; transition: transform 0.24s ease; }
+    #cat-paw-right { transform-origin: 200px 155px; transition: transform 0.24s ease; }
+    #cat-snort-bubble { transform-origin: 166px 116px; transition: opacity 0.2s ease; }
+
+    .state-sleeping #cat-body-group { animation: catSleep 3.2s ease-in-out infinite; }
+    .state-sleeping #cat-snort-bubble { opacity: 1; animation: bubbleInflate 3.2s ease-in-out infinite; }
+    .state-sleeping #zzz-1 { animation: zzzFloat 2.8s ease-out infinite 0s; }
+    .state-sleeping #zzz-2 { animation: zzzFloat 2.8s ease-out infinite 0.9s; }
+    .state-sleeping #zzz-3 { animation: zzzFloat 2.8s ease-out infinite 1.8s; }
+    .state-sleeping #cat-eyes-awake, .state-sleeping #cat-mouth-typing, .state-sleeping #wake-marks, .state-sleeping #screen-glow { opacity: 0; }
+    .state-sleeping #cat-eyes-sleeping, .state-sleeping #cat-mouth-sleeping { opacity: 1; }
+
+    .state-waking #cat-body-group { animation: catWakePop 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+    .state-waking #wake-marks, .state-waking #cat-eyes-awake, .state-waking #screen-glow { opacity: 1; }
+    .state-waking #cat-eyes-sleeping, .state-waking #cat-mouth-sleeping, .state-waking #cat-snort-bubble, .state-waking #zzz-group { opacity: 0; }
+
+    .state-typing #cat-body-group { animation: catTypeBob 0.46s ease-in-out infinite; }
+    .state-typing #cat-tail { animation: tailWag 1.15s ease-in-out infinite; }
+    .state-typing #cat-paw-left { animation: pawTapL var(--type-speed, 0.24s) ease-in-out infinite; }
+    .state-typing #cat-paw-right { animation: pawTapR var(--type-speed, 0.24s) ease-in-out infinite; }
+    .state-typing #cat-eyes-awake, .state-typing #cat-mouth-typing, .state-typing #screen-glow { opacity: 1; }
+    .state-typing #cat-eyes-sleeping, .state-typing #cat-mouth-sleeping, .state-typing #cat-snort-bubble, .state-typing #zzz-group, .state-typing #wake-marks { opacity: 0; }
+
+    @keyframes catSleep { 0%,100% { transform: translateY(3px); } 50% { transform: scale(1.02,0.97) translateY(6px); } }
+    @keyframes bubbleInflate { 0%,100% { transform: scale(0.42); opacity: 0.7; } 50% { transform: scale(1.08); opacity: 0.96; } }
+    @keyframes zzzFloat { 0% { opacity: 0; transform: translate(0,8px) scale(0.6); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: translate(16px,-28px) scale(1.15); } }
+    @keyframes catWakePop { 0% { transform: translateY(5px); } 45% { transform: translateY(-7px) scale(0.96,1.05); } 100% { transform: translateY(0); } }
+    @keyframes catTypeBob { 0%,100% { transform: translateY(0) rotate(-0.7deg); } 50% { transform: translateY(2px) rotate(0.9deg); } }
+    @keyframes tailWag { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(13deg); } }
+    @keyframes pawTapL { 0%,100% { transform: translate(0,-6px) rotate(-8deg); } 50% { transform: translate(3px,2px) rotate(6deg); } }
+    @keyframes pawTapR { 0%,100% { transform: translate(-3px,2px) rotate(-6deg); } 50% { transform: translate(0,-6px) rotate(8deg); } }

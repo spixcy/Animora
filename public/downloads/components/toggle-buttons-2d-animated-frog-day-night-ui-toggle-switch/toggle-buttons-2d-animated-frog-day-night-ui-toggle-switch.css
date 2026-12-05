@@ -1,0 +1,1064 @@
+/* ==========================================================================
+       1. DESIGN TOKENS & AMBIENT THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --dur-mult: 1;
+      --toggle-scale: 1;
+
+      /* Day Theme Palette (Warm Sunlit Sage & Cream Parchment) */
+      --bg-top: #f4f6ec;
+      --bg-bottom: #e2ecd9;
+      --grid-line: rgba(74, 112, 76, 0.085);
+      --text-primary: #2d382c;
+      --text-secondary: #5d6e5b;
+      --surface-bg: rgba(252, 254, 248, 0.84);
+      --surface-border: rgba(72, 102, 70, 0.16);
+      --surface-shadow: 0 14px 34px -8px rgba(48, 72, 46, 0.12), 0 2px 6px rgba(48, 72, 46, 0.05);
+      --pill-bg: rgba(252, 255, 248, 0.94);
+      --pill-border: #3a5238;
+      --accent-glow: rgba(132, 214, 148, 0.45);
+      --accent-primary: #2f9e5a;
+      --accent-soft: rgba(47, 158, 90, 0.14);
+      --btn-hover: rgba(58, 82, 56, 0.08);
+      --btn-active-bg: #3a5238;
+      --btn-active-text: #f7faf4;
+      --badge-dot: #f59e0b;
+      --widget-bg: rgba(74, 112, 76, 0.06);
+    }
+
+    body.night {
+      /* Night Theme Palette (Deep Midnight Pond Navy & Emerald Slate) */
+      --bg-top: #09131f;
+      --bg-bottom: #102433;
+      --grid-line: rgba(110, 214, 184, 0.055);
+      --text-primary: #ecf8f5;
+      --text-secondary: #8fb3ad;
+      --surface-bg: rgba(14, 29, 44, 0.78);
+      --surface-border: rgba(114, 214, 184, 0.18);
+      --surface-shadow: 0 18px 44px -10px rgba(2, 8, 16, 0.76), 0 2px 8px rgba(0, 0, 0, 0.35);
+      --pill-bg: rgba(16, 35, 52, 0.92);
+      --pill-border: rgba(124, 224, 190, 0.38);
+      --accent-glow: rgba(76, 214, 168, 0.28);
+      --accent-primary: #4cd9a6;
+      --accent-soft: rgba(76, 217, 166, 0.16);
+      --btn-hover: rgba(124, 224, 190, 0.12);
+      --btn-active-bg: #4cd9a6;
+      --btn-active-text: #07171a;
+      --badge-dot: #fde047;
+      --widget-bg: rgba(114, 214, 184, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 44px;
+      position: relative;
+      overflow-x: hidden;
+      background-color: var(--bg-top);
+      transition: color calc(0.65s * var(--dur-mult)) ease;
+    }
+
+    /* Smooth cross-fading full-page backgrounds */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      transition: opacity calc(0.75s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .bg-day {
+      background:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(circle at 50% 18%, #fbfff2 0%, #f1f5e8 48%, #dfebd5 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      opacity: 1;
+    }
+
+    .bg-night {
+      background:
+        linear-gradient(to right, rgba(110, 214, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(110, 214, 184, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 50% 22%, #163646 0%, #0d2030 52%, #07111c 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      opacity: 0;
+    }
+
+    body.night .bg-day { opacity: 0; }
+    body.night .bg-night { opacity: 1; }
+
+    /* ==========================================================================
+       2. LAYOUT & HERO SHOWCASE CARD
+       ========================================================================== */
+    .showcase-shell {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      z-index: 1;
+    }
+
+    .page-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-title {
+      font-family: 'Nunito', 'Inter', sans-serif;
+      font-size: clamp(1.35rem, 3vw, 1.7rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .page-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      max-width: 480px;
+      line-height: 1.45;
+      transition: color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .hero-card {
+      width: 100%;
+      border-radius: 28px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transition: background calc(0.55s * var(--dur-mult)) ease,
+                  border-color calc(0.55s * var(--dur-mult)) ease,
+                  box-shadow calc(0.55s * var(--dur-mult)) ease;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 2px solid var(--pill-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      font-family: 'Nunito', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.94rem;
+      letter-spacing: 0.01em;
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease,
+                  color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--badge-dot);
+      box-shadow: 0 0 10px var(--badge-dot);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .hero-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 174px;
+      width: 100%;
+      padding: 14px 0;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      width: 315px;
+      height: 150px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      filter: blur(46px);
+      pointer-events: none;
+      z-index: 0;
+      transition: background calc(0.7s * var(--dur-mult)) ease;
+    }
+
+    .hero-scale-wrapper {
+      position: relative;
+      z-index: 2;
+      transform: scale(var(--toggle-scale));
+      transition: transform calc(0.45s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1);
+      will-change: transform;
+    }
+
+    .interaction-hint {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.5;
+      transition: color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    /* ==========================================================================
+       3. 2D ANIMATED FROG TOGGLE COMPONENT
+       ========================================================================== */
+    .frog-toggle {
+      --w: 266px;
+      --h: 118px;
+      --pad: 9px;
+      --thumb: 100px;
+      --travel: calc(var(--w) - var(--thumb) - (var(--pad) * 2));
+
+      position: relative;
+      width: var(--w);
+      height: var(--h);
+      border-radius: 999px;
+      border: 3.5px solid #2e4532;
+      padding: 0;
+      background: #84d2ee;
+      cursor: pointer;
+      outline: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow:
+        0 14px 32px -6px rgba(34, 58, 38, 0.26),
+        0 4px 10px rgba(34, 58, 38, 0.14),
+        inset 0 4px 10px rgba(0, 0, 0, 0.14);
+      transition:
+        border-color calc(0.6s * var(--dur-mult)) ease,
+        box-shadow calc(0.6s * var(--dur-mult)) ease,
+        transform 0.14s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+
+    .frog-toggle:focus-visible {
+      box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.9),
+        0 0 0 7px #2f9e5a,
+        0 14px 32px -6px rgba(34, 58, 38, 0.26);
+    }
+
+    .frog-toggle.is-night:focus-visible {
+      box-shadow:
+        0 0 0 4px rgba(10, 22, 34, 0.92),
+        0 0 0 7px #4cd9a6,
+        0 16px 36px -4px rgba(3, 12, 22, 0.72);
+    }
+
+    .frog-toggle:active {
+      transform: scale(0.965);
+    }
+
+    .frog-toggle.is-night {
+      border-color: #244a58;
+      box-shadow:
+        0 16px 38px -6px rgba(2, 10, 20, 0.78),
+        0 4px 16px rgba(76, 217, 166, 0.18),
+        inset 0 4px 14px rgba(0, 0, 0, 0.48),
+        0 0 0 1px rgba(124, 224, 190, 0.22);
+    }
+
+    /* Compact replica for Live UI Usage Preview */
+    .frog-toggle--compact {
+      --w: 88px;
+      --h: 42px;
+      --pad: 4px;
+      --thumb: 34px;
+      border-width: 2.2px;
+      box-shadow:
+        0 6px 14px -3px rgba(34, 58, 38, 0.22),
+        inset 0 2px 5px rgba(0, 0, 0, 0.14);
+    }
+
+    .frog-toggle--compact.is-night {
+      box-shadow:
+        0 6px 16px -3px rgba(2, 10, 20, 0.65),
+        inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .frog-track-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .frog-track-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .frog-track-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.36),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.15);
+      transition: box-shadow calc(0.6s * var(--dur-mult)) ease;
+    }
+
+    .frog-toggle.is-night .frog-track-rim {
+      box-shadow:
+        inset 0 2px 5px rgba(148, 232, 214, 0.2),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.46);
+    }
+
+    /* ==========================================================================
+       4. SCENIC POND TRACK ANIMATIONS
+       ========================================================================== */
+    .sky-night-layer,
+    .water-night-layer,
+    .moon-reflection {
+      opacity: 0;
+      transition: opacity calc(0.65s * var(--dur-mult)) ease;
+    }
+    .frog-toggle.is-night .sky-night-layer,
+    .frog-toggle.is-night .water-night-layer,
+    .frog-toggle.is-night .moon-reflection {
+      opacity: 1;
+    }
+
+    /* Sun */
+    .sun-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(0px) scale(1);
+      opacity: 1;
+      transition:
+        transform calc(0.68s * var(--dur-mult)) cubic-bezier(0.34, 1.3, 0.64, 1),
+        opacity calc(0.45s * var(--dur-mult)) ease;
+    }
+    .frog-toggle.is-night .sun-group {
+      transform: translateY(58px) scale(0.5);
+      opacity: 0;
+    }
+    .sun-rays {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow calc(24s * var(--dur-mult)) linear infinite;
+    }
+
+    /* Clouds */
+    .clouds-day {
+      transform: translateX(0px);
+      opacity: 1;
+      transition:
+        transform calc(0.65s * var(--dur-mult)) cubic-bezier(0.4, 0, 0.2, 1),
+        opacity calc(0.45s * var(--dur-mult)) ease;
+    }
+    .frog-toggle.is-night .clouds-day {
+      transform: translateX(48px);
+      opacity: 0;
+    }
+    .cloud-drift-1 { animation: cloudDriftA calc(7.5s * var(--dur-mult)) ease-in-out infinite alternate; }
+    .cloud-drift-2 { animation: cloudDriftB calc(9.5s * var(--dur-mult)) ease-in-out infinite alternate; }
+
+    /* Fluttering Turquoise Dragonfly (Day Only) */
+    .dragonfly-day {
+      opacity: 1;
+      transform: translate(0, 0);
+      transition: opacity calc(0.45s * var(--dur-mult)) ease, transform calc(0.55s * var(--dur-mult)) ease;
+    }
+    .frog-toggle.is-night .dragonfly-day {
+      opacity: 0;
+      transform: translate(24px, -18px);
+    }
+    .dragonfly-flight {
+      animation: dragonflyHover calc(3.6s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .dragonfly-wings {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wingFlutter calc(0.18s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+
+    /* Moon */
+    .moon-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(54px) rotate(-35deg) scale(0.55);
+      opacity: 0;
+      transition:
+        transform calc(0.72s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1),
+        opacity calc(0.5s * var(--dur-mult)) ease;
+    }
+    .frog-toggle.is-night .moon-group {
+      transform: translateY(0px) rotate(0deg) scale(1);
+      opacity: 1;
+    }
+
+    /* Stars */
+    .stars-night {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition:
+        opacity calc(0.6s * var(--dur-mult)) ease calc(0.12s * var(--dur-mult)),
+        transform calc(0.6s * var(--dur-mult)) ease;
+    }
+    .frog-toggle.is-night .stars-night {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+    .star-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle calc(2.8s * var(--dur-mult)) ease-in-out infinite;
+    }
+    .star-twinkle.s2 { animation-delay: calc(0.7s * var(--dur-mult)); animation-duration: calc(3.4s * var(--dur-mult)); }
+    .star-twinkle.s3 { animation-delay: calc(1.3s * var(--dur-mult)); animation-duration: calc(2.4s * var(--dur-mult)); }
+    .star-twinkle.s4 { animation-delay: calc(1.9s * var(--dur-mult)); animation-duration: calc(3.8s * var(--dur-mult)); }
+
+    /* Fireflies (Night Only) */
+    .fireflies-night {
+      opacity: 0;
+      transition: opacity calc(0.65s * var(--dur-mult)) ease calc(0.15s * var(--dur-mult));
+    }
+    .frog-toggle.is-night .fireflies-night {
+      opacity: 1;
+    }
+    .firefly {
+      animation: fireflyFloat calc(3.8s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .firefly.f2 { animation-duration: calc(5s * var(--dur-mult)); animation-delay: calc(0.7s * var(--dur-mult)); }
+    .firefly.f3 { animation-duration: calc(4.4s * var(--dur-mult)); animation-delay: calc(1.4s * var(--dur-mult)); }
+
+    /* Target firefly near frog in Night Mode that dodges when tongue flicks! */
+    .target-firefly {
+      transition: transform calc(0.28s * var(--dur-mult)) cubic-bezier(0.34, 1.5, 0.64, 1);
+    }
+    .frog-toggle.is-night:hover .target-firefly,
+    .frog-toggle.is-night.is-ribbiting .target-firefly {
+      transform: translate(-10px, -12px) scale(1.15);
+    }
+
+    /* Swaying Reeds & Cattails */
+    .reed-sway-l {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: reedSway calc(4.4s * var(--dur-mult)) ease-in-out infinite alternate;
+    }
+    .reed-sway-r {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: reedSway calc(5.1s * var(--dur-mult)) ease-in-out infinite alternate-reverse;
+    }
+    .reed-stem {
+      stroke: #4c8c58;
+      transition: stroke calc(0.65s * var(--dur-mult)) ease;
+    }
+    .reed-head {
+      fill: #8d5c3e;
+      stroke: #2e4532;
+      transition: fill calc(0.65s * var(--dur-mult)) ease, stroke calc(0.65s * var(--dur-mult)) ease;
+    }
+    .frog-toggle.is-night .reed-stem { stroke: #1e4b4d; }
+    .frog-toggle.is-night .reed-head { fill: #2b384a; stroke: #122230; }
+
+    /* Background Lotus Flower */
+    .bg-lily-pad {
+      fill: #55a862;
+      stroke: #2e4532;
+      transition: fill calc(0.65s * var(--dur-mult)) ease, stroke calc(0.65s * var(--dur-mult)) ease;
+    }
+    .frog-toggle.is-night .bg-lily-pad {
+      fill: #20524f;
+      stroke: #112e30;
+    }
+    .lotus-flower {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      transform: scale(1);
+      transition: transform calc(0.65s * var(--dur-mult)) cubic-bezier(0.34, 1.4, 0.64, 1),
+                  filter calc(0.65s * var(--dur-mult)) ease;
+    }
+    .frog-toggle.is-night .lotus-flower {
+      transform: scale(0.75, 0.64) translateY(2px);
+      filter: brightness(0.7) saturate(0.8);
+    }
+
+    /* Dual-layered undulating water waves */
+    .wave-back { animation: waveSlideA calc(5.8s * var(--dur-mult)) ease-in-out infinite alternate; }
+    .wave-front { animation: waveSlideB calc(4.2s * var(--dur-mult)) ease-in-out infinite alternate; }
+
+    /* ==========================================================================
+       5. SLIDING LILY PAD & 2D FROG THUMB + LEAP CHOREOGRAPHY
+       ========================================================================== */
+    .frog-thumb-track {
+      position: absolute;
+      top: var(--pad);
+      left: var(--pad);
+      width: var(--thumb);
+      height: var(--thumb);
+      pointer-events: none;
+      transform: translateX(0);
+      transition: transform calc(0.66s * var(--dur-mult)) cubic-bezier(0.34, 1.38, 0.64, 1);
+      will-change: transform;
+      z-index: 3;
+    }
+
+    .frog-toggle.is-night .frog-thumb-track {
+      transform: translateX(var(--travel));
+    }
+
+    .frog-thumb-body {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 36% 28%, rgba(255, 255, 248, 0.65) 0%, rgba(226, 250, 240, 0.28) 68%, rgba(84, 196, 178, 0.22) 100%);
+      border: 2.2px solid rgba(46, 69, 50, 0.24);
+      box-shadow:
+        0 6px 14px rgba(24, 58, 44, 0.22),
+        inset 0 2px 5px rgba(255, 255, 255, 0.65);
+      transition:
+        background calc(0.6s * var(--dur-mult)) ease,
+        border-color calc(0.6s * var(--dur-mult)) ease,
+        box-shadow calc(0.6s * var(--dur-mult)) ease;
+    }
+
+    .frog-toggle--compact .frog-thumb-body {
+      border-width: 1.5px;
+    }
+
+    .frog-toggle.is-night .frog-thumb-body {
+      background: radial-gradient(circle at 32% 24%, rgba(44, 108, 118, 0.52) 0%, rgba(16, 44, 62, 0.52) 72%, rgba(9, 24, 38, 0.65) 100%);
+      border-color: rgba(114, 218, 190, 0.44);
+      box-shadow:
+        0 6px 18px rgba(2, 10, 18, 0.66),
+        inset 0 2px 6px rgba(154, 236, 216, 0.3),
+        0 0 14px rgba(76, 217, 166, 0.26);
+    }
+
+    .frog-char-svg {
+      width: 98%;
+      height: 98%;
+      overflow: visible;
+    }
+
+    /* Lily Pad Knob Color Shift */
+    .knob-lily-pad {
+      fill: #4eb862;
+      stroke: #24452b;
+      transition: fill calc(0.6s * var(--dur-mult)) ease, stroke calc(0.6s * var(--dur-mult)) ease;
+    }
+    .frog-toggle.is-night .knob-lily-pad {
+      fill: #27735d;
+      stroke: #112e2a;
+    }
+
+    /* Frog Whole Body: Slow breathing in Day, rhythmic lively posture in Night */
+    .frog-whole {
+      transform-box: fill-box;
+      transform-origin: 50% 84%;
+      animation: frogBreatheDay calc(3.2s * var(--dur-mult)) ease-in-out infinite;
+    }
+    .frog-toggle.is-night .frog-whole {
+      animation: frogBreatheNight calc(2.4s * var(--dur-mult)) ease-in-out infinite;
+    }
+
+    /* True 2D Squash-and-Stretch Leap Choreography on Toggle! */
+    .frog-toggle.is-leaping-right .frog-whole {
+      animation: frogLeapRight calc(0.64s * var(--dur-mult)) cubic-bezier(0.32, 1.35, 0.62, 1) !important;
+    }
+    .frog-toggle.is-leaping-left .frog-whole {
+      animation: frogLeapLeft calc(0.64s * var(--dur-mult)) cubic-bezier(0.32, 1.35, 0.62, 1) !important;
+    }
+
+    /* Hind legs stretch out mid-leap */
+    .hind-leg-l {
+      transform-box: fill-box;
+      transform-origin: 85% 45%;
+    }
+    .hind-leg-r {
+      transform-box: fill-box;
+      transform-origin: 15% 45%;
+    }
+    .frog-toggle.is-leaping-right .hind-leg-l,
+    .frog-toggle.is-leaping-left .hind-leg-l {
+      animation: legKickL calc(0.64s * var(--dur-mult)) ease-in-out;
+    }
+    .frog-toggle.is-leaping-right .hind-leg-r,
+    .frog-toggle.is-leaping-left .hind-leg-r {
+      animation: legKickR calc(0.64s * var(--dur-mult)) ease-in-out;
+    }
+
+    /* Inflatable Vocal Throat Sac */
+    .vocal-sac {
+      transform-box: fill-box;
+      transform-origin: 50% 20%;
+      transform: scale(0.92, 0.82);
+      transition: transform calc(0.3s * var(--dur-mult)) cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .frog-toggle.is-night .vocal-sac {
+      animation: vocalSacIdle calc(2.4s * var(--dur-mult)) ease-in-out infinite;
+    }
+    .frog-toggle.is-night:hover .vocal-sac,
+    .frog-toggle.is-night.is-ribbiting .vocal-sac {
+      animation: vocalSacPuff calc(0.55s * var(--dur-mult)) cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Playful Pink Tongue Flick (Night Hover or Ribbit Action) */
+    .frog-tongue {
+      transform-box: fill-box;
+      transform-origin: 100% 50%;
+      transform: scaleX(0) rotate(-14deg);
+      opacity: 0;
+    }
+    .frog-toggle.is-night:hover .frog-tongue,
+    .frog-toggle.is-night.is-ribbiting .frog-tongue {
+      animation: tongueFlick calc(0.46s * var(--dur-mult)) cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    /* Eyes: Sleeping in Day Mode (Left), Wide Awake in Night Mode (Right) */
+    .eyes-awake {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scaleY(0.05);
+      opacity: 0;
+      transition:
+        transform calc(0.3s * var(--dur-mult)) cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity calc(0.2s * var(--dur-mult)) ease;
+    }
+    .frog-toggle.is-night .eyes-awake {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+
+    /* Natural randomized blink in Night Mode */
+    .frog-toggle.is-night.is-blinking .eyes-awake {
+      transform: scaleY(0.06);
+      transition: transform 0.085s ease-in-out;
+    }
+
+    .eyes-sleep {
+      opacity: 1;
+      transition: opacity calc(0.22s * var(--dur-mult)) ease;
+    }
+    .frog-toggle.is-night .eyes-sleep {
+      opacity: 0;
+    }
+
+    /* Day Hover Micro-interaction: Right eyelid curiously peeks open! */
+    .eye-peek {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scaleY(0.1);
+      transition:
+        opacity calc(0.22s * var(--dur-mult)) ease,
+        transform calc(0.26s * var(--dur-mult)) cubic-bezier(0.34, 1.5, 0.64, 1);
+    }
+    .frog-toggle:not(.is-night):hover .eye-sleep-right {
+      opacity: 0;
+    }
+    .frog-toggle:not(.is-night):hover .eye-peek {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    /* Floating 'z Z' sleep letters (Visible in Day Mode) */
+    .sleep-zzz {
+      position: absolute;
+      top: -6px;
+      right: -2px;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity calc(0.35s * var(--dur-mult)) ease;
+    }
+    .frog-toggle.is-night .sleep-zzz,
+    .frog-toggle--compact .sleep-zzz {
+      opacity: 0 !important;
+    }
+    .z-char {
+      position: absolute;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      color: #2e4532;
+      opacity: 0;
+      animation: floatZ calc(2.8s * var(--dur-mult)) ease-out infinite;
+    }
+    .z-char.z1 { font-size: 13px; right: 2px; top: 8px; animation-delay: 0s; }
+    .z-char.z2 { font-size: 17px; right: -8px; top: -2px; animation-delay: calc(0.95s * var(--dur-mult)); }
+    .z-char.z3 { font-size: 11px; right: 10px; top: 14px; animation-delay: calc(1.9s * var(--dur-mult)); }
+
+    /* Splash Droplets & Concentric Ripple Rings */
+    .particle-layer {
+      position: absolute;
+      inset: -22px;
+      pointer-events: none;
+      z-index: 5;
+      overflow: visible;
+    }
+
+    .splash-drop {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: splashArc calc(0.62s * var(--dur-mult)) cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+    }
+
+    .wake-ripple {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.25);
+      animation: rippleExpand calc(0.75s * var(--dur-mult)) ease-out forwards;
+    }
+
+    /* ==========================================================================
+       6. KEYFRAMES
+       ========================================================================== */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes cloudDriftA {
+      from { transform: translateX(-4px); }
+      to { transform: translateX(6px); }
+    }
+
+    @keyframes cloudDriftB {
+      from { transform: translateX(5px); }
+      to { transform: translateX(-5px); }
+    }
+
+    @keyframes dragonflyHover {
+      0% { transform: translate(0px, 0px) rotate(-3deg); }
+      50% { transform: translate(-8px, -6px) rotate(4deg); }
+      100% { transform: translate(6px, -3px) rotate(-2deg); }
+    }
+
+    @keyframes wingFlutter {
+      from { transform: scaleY(1); }
+      to { transform: scaleY(0.35); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    @keyframes fireflyFloat {
+      0% { transform: translate(0px, 0px); opacity: 0.35; }
+      50% { opacity: 0.98; }
+      100% { transform: translate(8px, -7px); opacity: 0.45; }
+    }
+
+    @keyframes reedSway {
+      from { transform: rotate(-4deg); }
+      to { transform: rotate(4deg); }
+    }
+
+    @keyframes waveSlideA {
+      from { transform: translateX(-10px); }
+      to { transform: translateX(10px); }
+    }
+
+    @keyframes waveSlideB {
+      from { transform: translateX(12px); }
+      to { transform: translateX(-12px); }
+    }
+
+    @keyframes frogBreatheDay {
+      0%, 100% { transform: scale(1, 1); }
+      50% { transform: scale(1.04, 0.95); }
+    }
+
+    @keyframes frogBreatheNight {
+      0%, 100% { transform: scale(1, 1) translateY(0px); }
+      50% { transform: scale(1.025, 0.98) translateY(-1px); }
+    }
+
+    /* Parabolic 2D Squash-and-Stretch Leap */
+    @keyframes frogLeapRight {
+      0% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+      16% { transform: translateY(4px) scale(1.16, 0.82) rotate(-4deg); }
+      48% { transform: translateY(-20px) scale(0.88, 1.15) rotate(10deg); }
+      78% { transform: translateY(4px) scale(1.14, 0.85) rotate(-3deg); }
+      92% { transform: translateY(-2px) scale(0.97, 1.03) rotate(1deg); }
+      100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+    }
+
+    @keyframes frogLeapLeft {
+      0% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+      16% { transform: translateY(4px) scale(1.16, 0.82) rotate(4deg); }
+      48% { transform: translateY(-20px) scale(0.88, 1.15) rotate(-10deg); }
+      78% { transform: translateY(4px) scale(1.14, 0.85) rotate(3deg); }
+      92% { transform: translateY(-2px) scale(0.97, 1.03) rotate(-1deg); }
+      100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+    }
+
+    @keyframes legKickL {
+      0%, 16%, 80%, 100% { transform: rotate(0deg) translateY(0px); }
+      48% { transform: rotate(-28deg) translateY(7px); }
+    }
+
+    @keyframes legKickR {
+      0%, 16%, 80%, 100% { transform: rotate(0deg) translateY(0px); }
+      48% { transform: rotate(28deg) translateY(7px); }
+    }
+
+    @keyframes vocalSacIdle {
+      0%, 100% { transform: scale(0.94, 0.86); }
+      50% { transform: scale(1.08, 1.06); }
+    }
+
+    @keyframes vocalSacPuff {
+      0%, 100% { transform: scale(0.94, 0.86); }
+      35% { transform: scale(1.28, 1.24); }
+      68% { transform: scale(1.12, 1.08); }
+    }
+
+    @keyframes tongueFlick {
+      0% { transform: scaleX(0) rotate(-14deg); opacity: 0; }
+      15% { opacity: 1; }
+      45% { transform: scaleX(1.12) rotate(-18deg); opacity: 1; }
+      75% { transform: scaleX(0.35) rotate(-14deg); opacity: 1; }
+      100% { transform: scaleX(0) rotate(-14deg); opacity: 0; }
+    }
+
+    @keyframes floatZ {
+      0% { transform: translate(0, 4px) scale(0.65) rotate(-8deg); opacity: 0; }
+      25% { opacity: 0.9; }
+      80% { opacity: 0.65; }
+      100% { transform: translate(12px, -22px) scale(1.1) rotate(10deg); opacity: 0; }
+    }
+
+    @keyframes splashArc {
+      0% { transform: translate(0, 0) scale(0.45); opacity: 1; }
+      45% { transform: translate(calc(var(--dx) * 0.55), var(--dy-peak)) scale(1.05); opacity: 0.95; }
+      100% { transform: translate(var(--dx), var(--dy-end)) scale(0.5); opacity: 0; }
+    }
+
+    @keyframes rippleExpand {
+      0% { transform: translate(-50%, -50%) scale(0.25, 0.14); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(2.1, 0.85); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       7. CONTROL BAR & LIVE UI USAGE PREVIEW CARD
+       ========================================================================== */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 12px;
+      background: rgba(128, 128, 128, 0.08);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+    }
+
+    .ctrl-btn:hover { background: var(--btn-hover); }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn.is-active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--surface-border);
+      margin: 0 2px;
+    }
+
+    /* Synced Live UI Preview Card */
+    .preview-card {
+      width: 100%;
+      border-radius: 24px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: background calc(0.5s * var(--dur-mult)) ease,
+                  border-color calc(0.5s * var(--dur-mult)) ease;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .preview-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--widget-bg);
+      border: 1px solid var(--surface-border);
+    }
+
+    .preview-row-text h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .preview-row-text p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    .mock-widgets {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+    }
+
+    .mock-notif-card {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--widget-bg);
+      border: 1px solid var(--surface-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mock-notif-card h4 {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .mock-notif-card p {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .mock-actions {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--widget-bg);
+      border: 1px solid var(--surface-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mock-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--surface-bg);
+      border: 1px solid var(--surface-border);
+      color: var(--text-secondary);
+    }
+
+    .mock-cta {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.12s ease;
+    }
+
+    body.night .mock-cta {
+      color: #07171a;
+    }
+
+    .mock-cta:hover { opacity: 0.9; }
+    .mock-cta:active { transform: scale(0.97); }
+
+    @media (max-width: 560px) {
+      .ctrl-divider { display: none; }
+      .mock-widgets { grid-template-columns: 1fr; }
+      .hero-stage { min-height: 150px; }
+    }

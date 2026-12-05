@@ -1,0 +1,46 @@
+.animora-card {
+  box-sizing: border-box;
+  width: 260px;
+  max-width: 100%;
+  margin: 0;
+  padding: 16px;
+  background: #fff9eb;
+  color: #493021;
+  border: 1px solid #eadbbd;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(73,48,33,.18);
+  font-family: ui-rounded,system-ui,sans-serif;
+  text-align: left;
+  transition: transform .25s ease,box-shadow .25s ease;
+}
+
+.animora-card__emo {
+  font-size: 34px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.animora-card__ttl {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.animora-card__txt {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: .8;
+}
+
+.animora-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 26px rgba(73,48,33,.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animora-card {
+    transition: none;
+  }
+}

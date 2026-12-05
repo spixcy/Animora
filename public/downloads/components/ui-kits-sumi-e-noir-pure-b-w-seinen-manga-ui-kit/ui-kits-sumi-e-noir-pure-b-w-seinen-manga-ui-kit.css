@@ -1,0 +1,1014 @@
+/* ==========================================================================
+     1. STRICT MONOCHROME DESIGN TOKENS (PAPER MODE & VOID MODE)
+     ========================================================================== */
+  :root {
+    --paper: #f6f5f0;
+    --surface: #ffffff;
+    --surface-alt: #ecebe4;
+    --ink: #070709;
+    --ink-soft: #2c2c32;
+    --ink-muted: #5c5c64;
+    --tone-dot: rgba(7, 7, 9, 0.16);
+    --tone-dot-heavy: rgba(7, 7, 9, 0.28);
+    --tone-line: rgba(7, 7, 9, 0.12);
+    --shadow-solid: 5px 5px 0 var(--ink);
+    --shadow-sm: 3px 3px 0 var(--ink);
+    --border-w: 3px;
+  }
+
+  body[data-polarity="void"] {
+    --paper: #070709;
+    --surface: #101014;
+    --surface-alt: #18181f;
+    --ink: #f6f5f0;
+    --ink-soft: #d4d3ce;
+    --ink-muted: #989792;
+    --tone-dot: rgba(246, 245, 240, 0.16);
+    --tone-dot-heavy: rgba(246, 245, 240, 0.28);
+    --tone-line: rgba(246, 245, 240, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Black', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    user-select: none;
+    transition: background-color 0.22s ease, color 0.22s ease;
+    /* Subtle archival Ben-Day manga screentone paper */
+    background-image:
+      radial-gradient(var(--tone-dot) 1.15px, transparent 1.15px),
+      radial-gradient(var(--tone-dot) 0.9px, transparent 0.9px);
+    background-size: 14px 14px;
+    background-position: 0 0, 7px 7px;
+  }
+
+  /* Optional Page-Wide Screentone Overlay (controlled by CH.02 switch) */
+  body.screentone-active::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9000;
+    background-image:
+      radial-gradient(var(--tone-dot-heavy) 1.4px, transparent 1.4px),
+      repeating-linear-gradient(
+        -45deg,
+        transparent 0px,
+        transparent 6px,
+        var(--tone-line) 6px,
+        var(--tone-line) 7px
+      );
+    background-size: 8px 8px, 16px 16px;
+    opacity: 0.45;
+  }
+
+  /* Full-Screen High-DPI Sumi-e VFX Canvas */
+  #vfx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+  }
+
+  /* Stage wrapper for camera shake & 2-frame negative impact flash */
+  #stage {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 18px 92px;
+    will-change: transform, filter;
+  }
+
+  .impact-flash {
+    filter: invert(1) contrast(2.5) !important;
+  }
+
+  .mono {
+    font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace;
+  }
+
+  /* ==========================================================================
+     2. STICKY MANGA HEADER HUD
+     ========================================================================== */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 4px solid var(--ink);
+    padding: 16px 0 14px;
+    margin-bottom: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand-block {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand-jp {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3px 9px;
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    transform: skewX(-8deg);
+  }
+
+  .brand-title {
+    font-size: clamp(1.55rem, 3.6vw, 2.45rem);
+    letter-spacing: 0.06em;
+    line-height: 0.95;
+    transform: skewX(-6deg);
+  }
+
+  .brand-sub {
+    width: 100%;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  .hud-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .hud-meter {
+    background: var(--surface);
+    border: var(--border-w) solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    padding: 6px 12px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    transform: skewX(-8deg);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.08s ease;
+  }
+
+  .hud-meter strong {
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hud-btn {
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--ink);
+    border: var(--border-w) solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    padding: 7px 13px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    transform: skewX(-8deg);
+    transition: background 0.12s, color 0.12s, transform 0.08s, box-shadow 0.08s;
+  }
+
+  .hud-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .hud-btn:active {
+    transform: skewX(-8deg) translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  /* ==========================================================================
+     3. ASYMMETRIC MANGA PAGE SPREAD GRID
+     ========================================================================== */
+  .manga-spread {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 22px 20px;
+  }
+
+  .panel {
+    grid-column: span 6;
+    position: relative;
+    background: var(--surface);
+    border: var(--border-w) solid var(--ink);
+    box-shadow: var(--shadow-solid);
+    padding: 26px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.22s ease, border-color 0.22s ease;
+  }
+
+  .span-7 { grid-column: span 7; }
+  .span-5 { grid-column: span 5; }
+  .span-4 { grid-column: span 4; }
+  .span-8 { grid-column: span 8; }
+  .span-6 { grid-column: span 6; }
+
+  @media (max-width: 900px) {
+    .panel, .span-7, .span-5, .span-4, .span-8, .span-6 {
+      grid-column: span 12;
+    }
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .chapter-tag {
+    position: absolute;
+    top: -14px;
+    left: 14px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2px 10px;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    transform: skewX(-8deg);
+  }
+
+  .jp-stamp {
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+  }
+
+  .panel h2 {
+    font-size: 1.24rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .panel-desc {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    line-height: 1.45;
+    margin-bottom: 18px;
+  }
+
+  .arena {
+    flex: 1;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  /* ==========================================================================
+     4. CH.01 — ACTION BUTTONS (HOLD TO UNLEASH / SCREENTONE / GHOST SLASH)
+     ========================================================================== */
+  .btn-stack {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .unleash-btn {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--ink);
+    border: 4px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: 16px 32px;
+    font-family: inherit;
+    font-size: 1.18rem;
+    letter-spacing: 0.1em;
+    transform: skewX(-8deg);
+    will-change: transform;
+  }
+
+  .unleash-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform-origin: left center;
+    transform: scaleX(0);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .unleash-label {
+    position: relative;
+    z-index: 1;
+    mix-blend-mode: difference;
+    color: #ffffff;
+  }
+
+  .tone-btn {
+    cursor: pointer;
+    color: var(--ink);
+    border: var(--border-w) solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    letter-spacing: 0.08em;
+    transform: skewX(-8deg);
+    background-color: var(--surface);
+    background-image: radial-gradient(var(--tone-dot-heavy) 1.5px, transparent 1.5px);
+    background-size: 6px 6px;
+    will-change: transform;
+  }
+
+  .ghost-btn {
+    cursor: pointer;
+    background: transparent;
+    color: var(--ink);
+    border: var(--border-w) dashed var(--ink);
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    letter-spacing: 0.08em;
+    transform: skewX(-8deg);
+    will-change: transform;
+  }
+
+  .ghost-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-style: solid;
+  }
+
+  /* ==========================================================================
+     5. CH.02 — BLADE-CUT TOGGLE SWITCHES
+     ========================================================================== */
+  .switch-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 310px;
+  }
+
+  .switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 14px;
+    border: var(--border-w) solid var(--ink);
+    background: var(--surface-alt);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .switch-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .switch-title {
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+  }
+
+  .switch-sub {
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    font-weight: 700;
+  }
+
+  .blade-switch {
+    width: 84px;
+    height: 38px;
+    border: var(--border-w) solid var(--ink);
+    background: var(--surface);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.14s;
+  }
+
+  .blade-switch.on {
+    background: var(--ink);
+  }
+
+  .blade-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 32px;
+    height: 26px;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    font-size: 0.78rem;
+    font-weight: 900;
+    will-change: transform;
+  }
+
+  .blade-switch.on .blade-knob {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  /* ==========================================================================
+     6. CH.03 — CALLIGRAPHY BRUSH SLIDER
+     ========================================================================== */
+  .brush-wrap {
+    width: 100%;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .brush-track {
+    position: relative;
+    height: 16px;
+    border: var(--border-w) solid var(--ink);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    cursor: ew-resize;
+    touch-action: none;
+  }
+
+  .brush-fill {
+    height: 100%;
+    width: 55%;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--ink) 0px,
+      var(--ink) 6px,
+      transparent 6px,
+      transparent 9px
+    );
+  }
+
+  .brush-thumb {
+    position: absolute;
+    top: 50%;
+    left: 55%;
+    width: 24px;
+    height: 38px;
+    margin: -19px 0 0 -12px;
+    background: var(--ink);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--ink);
+    clip-path: polygon(50% 0%, 100% 24%, 84% 100%, 16% 100%, 0% 24%);
+    pointer-events: none;
+    will-change: transform, left;
+  }
+
+  .brush-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+  }
+
+  .density-bar {
+    height: 14px;
+    border: 2px solid var(--ink);
+    background-color: var(--surface);
+    background-image: radial-gradient(var(--ink) 1.6px, transparent 1.6px);
+    background-size: 6px 6px;
+    transition: background-size 0.08s linear;
+  }
+
+  /* ==========================================================================
+     7. CH.04 — MANGA SPEECH-BUBBLE INPUT
+     ========================================================================== */
+  .bubble-wrap {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .speech-bubble {
+    position: relative;
+    background: var(--surface);
+    border: var(--border-w) solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    padding: 10px 12px;
+    will-change: transform;
+  }
+
+  /* Angular speech-bubble pointer tail */
+  .speech-bubble::before,
+  .speech-bubble::after {
+    content: '';
+    position: absolute;
+    left: 24px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+  }
+
+  .speech-bubble::before {
+    bottom: -16px;
+    border-width: 16px 14px 0 0;
+    border-color: var(--ink) transparent transparent transparent;
+  }
+
+  .speech-bubble::after {
+    bottom: -10px;
+    left: 27px;
+    border-width: 11px 9px 0 0;
+    border-color: var(--surface) transparent transparent transparent;
+  }
+
+  .bubble-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    user-select: text;
+  }
+
+  .bubble-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .bubble-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6px;
+  }
+
+  .shout-btn {
+    cursor: pointer;
+    background: var(--ink);
+    color: var(--paper);
+    border: var(--border-w) solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    padding: 8px 20px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    letter-spacing: 0.12em;
+    transform: skewX(-10deg);
+  }
+
+  .shout-btn:active {
+    transform: skewX(-10deg) translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  /* ==========================================================================
+     8. CH.05 — KATANA-SLICE CHECKBOXES & RADIO PILLS
+     ========================================================================== */
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .slice-task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: var(--border-w) solid var(--ink);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.8rem;
+    font-weight: 800;
+    position: relative;
+    transition: background 0.12s;
+  }
+
+  .slice-box {
+    width: 22px;
+    height: 22px;
+    border: 2.5px solid var(--ink);
+    display: grid;
+    place-items: center;
+    font-size: 0.86rem;
+    flex-shrink: 0;
+  }
+
+  .slice-task.checked {
+    background: var(--surface-alt);
+  }
+
+  .slice-task.checked .slice-box {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .slice-task.checked span {
+    text-decoration: line-through;
+    text-decoration-thickness: 2.5px;
+    opacity: 0.7;
+  }
+
+  .radio-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 4px;
+  }
+
+  .radio-pill {
+    cursor: pointer;
+    border: var(--border-w) solid var(--ink);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 5px 11px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 800;
+    transform: skewX(-8deg);
+    transition: background 0.12s, color 0.12s;
+  }
+
+  .radio-pill.active {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 2px 2px 0 var(--ink-muted);
+  }
+
+  /* ==========================================================================
+     9. CH.06 — INK-BLOT SEGMENTED TABS
+     ========================================================================== */
+  .seg-wrap {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .seg-control {
+    position: relative;
+    display: flex;
+    border: var(--border-w) solid var(--ink);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    padding: 3px;
+  }
+
+  .seg-pill {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    bottom: 3px;
+    width: calc(33.333% - 2px);
+    background: var(--ink);
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .seg-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 9px 4px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.76rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    transition: color 0.15s;
+  }
+
+  .seg-btn.active {
+    color: var(--paper);
+  }
+
+  .seg-preview {
+    border: 2px solid var(--ink);
+    padding: 12px 14px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.45;
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .seg-preview.mode-ink {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .seg-preview.mode-halftone {
+    background-color: var(--surface);
+    background-image: radial-gradient(var(--tone-dot-heavy) 1.5px, transparent 1.5px);
+    background-size: 6px 6px;
+    color: var(--ink);
+  }
+
+  .seg-preview.mode-void {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ==========================================================================
+     10. CH.07 — MANGA PANEL TOAST / ALERT SYSTEM
+     ========================================================================== */
+  .toast-triggers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .toast-btn {
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--ink);
+    border: var(--border-w) solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    padding: 9px 14px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    transform: skewX(-8deg);
+  }
+
+  .toast-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  #toast-container {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9500;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 310px;
+    width: calc(100vw - 40px);
+    pointer-events: none;
+  }
+
+  .manga-toast {
+    pointer-events: auto;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    padding: 12px 14px 14px;
+    transform: skewX(-6deg) translateX(120%);
+    opacity: 0;
+    transition: transform 0.24s cubic-bezier(0.18, 0.89, 0.32, 1.2), opacity 0.2s;
+  }
+
+  .manga-toast.show {
+    transform: skewX(-6deg) translateX(0);
+    opacity: 1;
+  }
+
+  .manga-toast.inverted {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .toast-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    margin-bottom: 4px;
+  }
+
+  .toast-msg {
+    font-family: system-ui, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .toast-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    width: 100%;
+    background: currentColor;
+    transform-origin: left center;
+    animation: toastDrain 3.4s linear forwards;
+  }
+
+  @keyframes toastDrain {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+
+  /* ==========================================================================
+     11. CH.08 — INTERACTIVE HALFTONE FOCUS CARD & MODAL
+     ========================================================================== */
+  .focus-card-wrap {
+    perspective: 800px;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .focus-card {
+    position: relative;
+    overflow: hidden;
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow-solid);
+    padding: 18px;
+    background-color: var(--surface);
+    background-image:
+      radial-gradient(var(--tone-dot-heavy) 1.6px, transparent 1.6px),
+      repeating-linear-gradient(
+        -35deg,
+        transparent 0px,
+        transparent 10px,
+        var(--tone-line) 10px,
+        var(--tone-line) 11px
+      );
+    background-size: 7px 7px, 22px 22px;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  /* Inverted circular lens hover highlight */
+  .focus-lens {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    pointer-events: none;
+    border: 2px solid var(--ink);
+    backdrop-filter: invert(1);
+    -webkit-backdrop-filter: invert(1);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.16s ease;
+    z-index: 3;
+  }
+
+  .focus-card:hover .focus-lens {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .focus-art {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .focus-kanji {
+    font-size: 2.8rem;
+    line-height: 1;
+    border: 3px solid var(--ink);
+    background: var(--surface);
+    padding: 4px 10px;
+  }
+
+  .focus-meta {
+    text-align: right;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+
+  .inspect-btn {
+    width: 100%;
+    cursor: pointer;
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    position: relative;
+    z-index: 4;
+  }
+
+  /* Manga Modal Dialog */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9600;
+    background: rgba(7, 7, 9, 0.78);
+    display: none;
+    place-items: center;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open {
+    display: grid;
+  }
+
+  .manga-modal {
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 4px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--ink);
+    padding: 26px 24px;
+    position: relative;
+    animation: modalSlashIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes modalSlashIn {
+    from {
+      opacity: 0;
+      transform: skewX(-12deg) scale(0.86) translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: skewX(0deg) scale(1) translateY(0);
+    }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    cursor: pointer;
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+    width: 32px;
+    height: 32px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-weight: 900;
+  }
+
+  .modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .modal-stat {
+    border: 2px solid var(--ink);
+    padding: 10px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    background: var(--surface-alt);
+  }
+
+  .bg-tip {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }

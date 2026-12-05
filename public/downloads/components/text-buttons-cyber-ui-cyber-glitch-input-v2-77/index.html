@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CYBER//UI — Cyber Glitch Input — Animora Component</title>
+  
+  <link rel="stylesheet" href="./text-buttons-cyber-ui-cyber-glitch-input-v2-77.css" />
+</head>
+<body>
+<!-- =====================================================================
+       STICKY TOP NAVIGATION BAR
+  ===================================================================== -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div style="display:flex; align-items:center; gap:22px;">
+        <a href="#preview" class="brand">
+          <span class="brand-glitch">CYBER<span class="brand-slash">//</span>UI</span>
+          <span class="version-badge chamfer-sm">v2.77</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#preview">Preview</a>
+          <a href="#install">Installation</a>
+          <a href="#usage">Usage</a>
+          <a href="#props">Props API</a>
+          <a href="#variants">Variants</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <button id="open-cmd-btn" class="cmd-trigger chamfer-sm" title="Quick Jump (Cmd/Ctrl+K)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <span>Deck</span>
+          <span class="kbd">⌘K</span>
+        </button>
+
+        <button id="header-sfx-btn" class="sfx-btn active chamfer-sm" title="Toggle Synth Audio SFX">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <span class="sfx-label" id="header-sfx-text">SFX: ON</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="icon-btn chamfer-sm" title="Toggle Night City / Corpo Lab Theme" aria-label="Toggle Theme">
+          <svg id="svg-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <svg id="svg-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN DOCUMENTATION & PLAYGROUND
+  ===================================================================== -->
+  <main class="container">
+
+    <!-- HERO HEADER -->
+    <section class="hero-header">
+      <div class="eyebrow chamfer-sm">
+        <span class="eyebrow-dot"></span>
+        NETRUNNER // KINETIC INPUT ENGINE
+      </div>
+      <h1 class="hero-title">Cyber <span>Glitch</span> Input</h1>
+      <p class="hero-desc">
+        Tactical 60fps High-DPI canvas particle input engineered for cyberpunk interfaces and cyberdeck terminals. Tracks exact text caret coordinates to fire chromatic RGB glitch slices, mutating katakana matrix glyphs, orthogonal PCB circuit traces, 3D holographic wireframes, and EMP lightning surges.
+      </p>
+    </section>
+
+    <!-- =====================================================================
+         MAIN CONTAINED PREVIEW & PLAYGROUND
+    ===================================================================== -->
+    <section id="preview" class="doc-section" style="gap:0;">
+      <div class="showcase-card">
+        <!-- Card Header -->
+        <div class="tab-bar">
+          <div class="tabs" role="tablist">
+            <button id="tab-preview" class="tab-btn active" role="tab" aria-selected="true">[ PREVIEW ]</button>
+            <button id="tab-code" class="tab-btn" role="tab" aria-selected="false">[ CODE ]</button>
+          </div>
+
+          <div class="tab-actions">
+            <button id="btn-test-burst" class="action-btn chamfer-sm">TEST BURST</button>
+            <button id="btn-breach" class="action-btn danger chamfer-sm">BREACH</button>
+            <button id="btn-clear" class="action-btn chamfer-sm">CLEAR</button>
+          </div>
+        </div>
+
+        <!-- PREVIEW PANEL -->
+        <div id="panel-preview" class="stage-panel">
+          <div id="hero-stage" class="stage-box">
+            <div id="hero-glow" class="stage-glow"></div>
+            <canvas id="hero-canvas" class="stage-canvas"></canvas>
+            <div id="crt-overlay" class="crt-overlay"></div>
+
+            <!-- Corner Brackets -->
+            <span class="corner-mark cm-tl"></span>
+            <span class="corner-mark cm-tr"></span>
+            <span class="corner-mark cm-bl"></span>
+            <span class="corner-mark cm-br"></span>
+
+            <!-- Top-Left HUD -->
+            <div class="hud-top-left">
+              <div class="hud-pill">
+                <span class="hud-live-dot"></span>
+                <strong>[01 // LIVE_FEED]</strong>
+                <span style="opacity:0.35">|</span>
+                <span id="hud-coords">X:000 Y:000</span>
+              </div>
+            </div>
+
+            <!-- Top-Right HUD -->
+            <div class="hud-top-right">
+              <div class="hud-pill">
+                <span>WPM: <strong id="hud-wpm">0</strong></span>
+                <span style="opacity:0.35">|</span>
+                <div class="corr-wrap">
+                  <span id="hud-corr-text">0%</span>
+                  <div class="corr-track">
+                    <div id="hud-corr-fill" class="corr-fill"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Centered Cyberdeck Input Box -->
+            <div class="cyberdeck-wrap">
+              <div id="hero-shell" class="cyberdeck-shell chamfer-md">
+                <span class="deck-prompt">NET://&gt;</span>
+                <input
+                  id="hero-input"
+                  class="cyber-input"
+                  type="text"
+                  placeholder="jack_in --override ice_protocol..."
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+
+              <div class="deck-telemetry">
+                <div class="deck-telemetry-left">
+                  <span class="stream-tag">● STREAM_ACTIVE</span>
+                  <span>CHARS: <strong id="hud-chars">0</strong></span>
+                </div>
+                <span id="hud-mode-chip" class="mode-chip">RGB Glitch</span>
+              </div>
+
+              <div id="breach-output" class="breach-log-line"></div>
+            </div>
+
+            <!-- Bottom Controls Hint -->
+            <div class="hud-bottom">
+              <div class="hud-hint">
+                SPACE: RGB Scanline Tear • BACKSPACE: Pixel Shred Implosion • ENTER: SYSTEM BREACH • CLICK/DRAG: Fire Glitch Burst
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CODE PANEL -->
+        <div id="panel-code" class="code-panel">
+          <button data-copy="dynamic-code" class="copy-pill copy-abs"><span>COPY</span></button>
+          <pre id="dynamic-code" class="code-pre"></pre>
+        </div>
+
+        <!-- PLAYGROUND CONTROL DECK -->
+        <div class="controls-deck">
+          <!-- Mode Pills -->
+          <div class="control-row">
+            <div class="pill-group" role="group" aria-label="Particle Modes">
+              <span class="group-label">Mode</span>
+              <button data-mode="glitch" class="pill-btn mode-btn active">RGB Glitch</button>
+              <button data-mode="matrix" class="pill-btn mode-btn">Netrunner Matrix</button>
+              <button data-mode="circuit" class="pill-btn mode-btn">Neon Circuit</button>
+              <button data-mode="holo" class="pill-btn mode-btn">Holo Wireframe</button>
+              <button data-mode="emp" class="pill-btn mode-btn">EMP Surge</button>
+              <button data-mode="breach" class="pill-btn mode-btn">Full Breach</button>
+            </div>
+          </div>
+
+          <!-- Palette Pills -->
+          <div class="control-row">
+            <div class="pill-group" role="group" aria-label="Color Palettes">
+              <span class="group-label">Palette</span>
+              <button data-palette="nightcity" class="pill-btn pal-btn active">
+                <span class="swatch" style="background:linear-gradient(135deg,#fcee0a,#00f0ff,#ff003c);"></span>Night City
+              </button>
+              <button data-palette="netrunner" class="pill-btn pal-btn">
+                <span class="swatch" style="background:linear-gradient(135deg,#39ff14,#00ff9f);"></span>Netrunner
+              </button>
+              <button data-palette="arasaka" class="pill-btn pal-btn">
+                <span class="swatch" style="background:linear-gradient(135deg,#ff003c,#ff5500);"></span>Arasaka
+              </button>
+              <button data-palette="synthwave" class="pill-btn pal-btn">
+                <span class="swatch" style="background:linear-gradient(135deg,#ff2a85,#9d4edd,#00f5d4);"></span>Synthwave
+              </button>
+            </div>
+          </div>
+
+          <!-- Sliders -->
+          <div class="sliders-grid">
+            <label class="slider-item">
+              <div class="slider-head">
+                <span>Glitch Density</span>
+                <span id="val-density" class="slider-val">12 / key</span>
+              </div>
+              <input id="sl-density" class="cyber-range" type="range" min="4" max="24" value="12" />
+            </label>
+
+            <label class="slider-item">
+              <div class="slider-head">
+                <span>Chromatic Split</span>
+                <span id="val-split" class="slider-val">70%</span>
+              </div>
+              <input id="sl-split" class="cyber-range" type="range" min="0" max="100" value="70" />
+            </label>
+
+            <label class="slider-item">
+              <div class="slider-head">
+                <span>Particle Scale</span>
+                <span id="val-scale" class="slider-val">1.0x</span>
+              </div>
+              <input id="sl-scale" class="cyber-range" type="range" min="0.6" max="1.8" step="0.1" value="1.0" />
+            </label>
+          </div>
+
+          <!-- Toggles -->
+          <div class="toggles-row">
+            <label class="toggle-label"><input id="tg-scanlines" type="checkbox" checked /> CRT Scanlines</label>
+            <label class="toggle-label"><input id="tg-shake" type="checkbox" checked /> HUD Shake</label>
+            <label class="toggle-label"><input id="tg-sound" type="checkbox" checked /> Synth Audio</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         INSTALLATION SECTION
+    ===================================================================== -->
+    <section id="install" class="doc-section">
+      <h2 class="section-title"><span class="section-num">01 //</span> Installation</h2>
+      <div class="code-card">
+        <div class="code-card-head">
+          <div class="pm-tabs">
+            <button data-pm="npm" class="pm-btn active">npm</button>
+            <button data-pm="pnpm" class="pm-btn">pnpm</button>
+            <button data-pm="yarn" class="pm-btn">yarn</button>
+            <button data-pm="bun" class="pm-btn">bun</button>
+          </div>
+          <button data-copy="install-cmd" class="copy-pill"><span>COPY</span></button>
+        </div>
+        <pre id="install-cmd" class="code-pre" style="padding:16px 20px;">npm install @cyber-ui/glitch-input</pre>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         USAGE SECTION
+    ===================================================================== -->
+    <section id="usage" class="doc-section">
+      <h2 class="section-title"><span class="section-num">02 //</span> Usage</h2>
+      <div class="code-card">
+        <button data-copy="usage-code" class="copy-pill copy-abs"><span>COPY</span></button>
+        <pre id="usage-code" class="code-pre"><code><span class="tok-kw">import</span> { CyberGlitchInput } <span class="tok-kw">from</span> <span class="tok-str">"@cyber-ui/glitch-input"</span>
+
+<span class="tok-kw">export default function</span> <span class="tok-fn">NetrunnerDeck</span>() {
+  <span class="tok-kw">return</span> (
+    &lt;<span class="tok-tag">CyberGlitchInput</span>
+      <span class="tok-attr">mode</span>=<span class="tok-str">"glitch"</span>
+      <span class="tok-attr">palette</span>=<span class="tok-str">"nightcity"</span>
+      <span class="tok-attr">density</span>={<span class="tok-num">12</span>}
+      <span class="tok-attr">chromaticSplit</span>={<span class="tok-num">70</span>}
+      <span class="tok-attr">scale</span>={<span class="tok-num">1.0</span>}
+      <span class="tok-attr">scanlines</span>
+      <span class="tok-attr">hudShake</span>
+      <span class="tok-attr">sound</span>
+      <span class="tok-attr">onBreach</span>={(payload) =&gt; console.<span class="tok-fn">log</span>(<span class="tok-str">"BREACH:"</span>, payload)}
+      <span class="tok-attr">placeholder</span>=<span class="tok-str">"jack_in --override ice_protocol..."</span>
+    /&gt;
+  )
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PROPS API TABLE
+    ===================================================================== -->
+    <section id="props" class="doc-section">
+      <h2 class="section-title"><span class="section-num">03 //</span> Props API</h2>
+      <div class="table-wrap">
+        <table class="props-table">
+          <thead>
+            <tr>
+              <th>Prop</th>
+              <th>Type</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="prop-name">mode</td>
+              <td><span class="prop-type">'glitch' | 'matrix' | 'circuit' | 'holo' | 'emp' | 'breach'</span></td>
+              <td class="prop-def">'glitch'</td>
+              <td>Selects the 60fps vector canvas particle physics &amp; renderer.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">palette</td>
+              <td><span class="prop-type">'nightcity' | 'netrunner' | 'arasaka' | 'synthwave'</span></td>
+              <td class="prop-def">'nightcity'</td>
+              <td>Cyberpunk neon color scheme for particles, borders, and telemetry.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">density</td>
+              <td><span class="prop-type">number</span></td>
+              <td class="prop-def">12</td>
+              <td>Particle count spawned at the live caret per keystroke (4–24).</td>
+            </tr>
+            <tr>
+              <td class="prop-name">chromaticSplit</td>
+              <td><span class="prop-type">number</span></td>
+              <td class="prop-def">70</td>
+              <td>RGB channel separation and digital jitter intensity (0–100%).</td>
+            </tr>
+            <tr>
+              <td class="prop-name">scale</td>
+              <td><span class="prop-type">number</span></td>
+              <td class="prop-def">1.0</td>
+              <td>Global visual scale multiplier for glyphs, traces, and wireframes (0.6–1.8).</td>
+            </tr>
+            <tr>
+              <td class="prop-name">scanlines</td>
+              <td><span class="prop-type">boolean</span></td>
+              <td class="prop-def">true</td>
+              <td>Toggles the subtle CRT horizontal scanline overlay inside the stage.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">hudShake</td>
+              <td><span class="prop-type">boolean</span></td>
+              <td class="prop-def">true</td>
+              <td>Enables chromatic HUD impact shake on Enter / System Breach.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">sound</td>
+              <td><span class="prop-type">boolean</span></td>
+              <td class="prop-def">true</td>
+              <td>Enables procedural Web Audio API cyberpunk synth sound effects.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">onBreach</td>
+              <td><span class="prop-type">(value: string) =&gt; void</span></td>
+              <td class="prop-def">undefined</td>
+              <td>Callback fired on Enter keystroke with the current input payload.</td>
+            </tr>
+            <tr>
+              <td class="prop-name">placeholder</td>
+              <td><span class="prop-type">string</span></td>
+              <td class="prop-def">'jack_in...'</span></td>
+              <td>Placeholder text rendered inside the cyberdeck input box.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LIVE MINI VARIANTS
+    ===================================================================== -->
+    <section id="variants" class="doc-section">
+      <h2 class="section-title"><span class="section-num">04 //</span> Live Mini Variants</h2>
+      <p class="section-sub">Independent contained instances with isolated High-DPI canvases and exact caret tracking.</p>
+
+      <div class="variants-grid">
+        <!-- Variant 1: Netrunner Command Bar -->
+        <div class="variant-card">
+          <div class="variant-head">
+            <span>Netrunner Command Bar</span>
+            <span class="variant-tag">Neon Circuit + RGB Glitch</span>
+          </div>
+          <div id="mini-cmd-stage" class="mini-stage">
+            <canvas id="mini-cmd-canvas" class="stage-canvas"></canvas>
+            <div class="mini-input-box chamfer-sm">
+              <span style="color:var(--accent); font-family:var(--font-mono); font-weight:700;">&gt;_</span>
+              <input
+                id="mini-cmd-input"
+                class="mini-input"
+                type="text"
+                placeholder="Click a chip or type command..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="quick-chips">
+              <button class="chip-btn" data-type="sudo bypass --ice">sudo bypass --ice</button>
+              <button class="chip-btn" data-type="decrypt_shard.exe">decrypt_shard.exe</button>
+              <button class="chip-btn" data-type="scan --ports 2077">scan --ports 2077</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variant 2: Encrypted Comms Terminal -->
+        <div class="variant-card">
+          <div class="variant-head">
+            <span>Encrypted Comms Terminal</span>
+            <span class="variant-tag">Matrix + Holo Wireframe</span>
+          </div>
+          <div id="mini-comms-stage" class="mini-stage">
+            <canvas id="mini-comms-canvas" class="stage-canvas"></canvas>
+            <div id="comms-log" class="comms-log">
+              <div class="comms-line"><span class="ts">[20:77]</span><span class="enc">LINK_ESTABLISHED :: AES-2077</span></div>
+              <div class="comms-line"><span class="ts">[20:77]</span>Type message &amp; press Enter to transmit...</div>
+            </div>
+            <div class="mini-input-box chamfer-sm">
+              <span style="color:var(--accent-2); font-family:var(--font-mono); font-weight:700;">TX//</span>
+              <input
+                id="mini-comms-input"
+                class="mini-input"
+                type="text"
+                placeholder="Transmit encrypted payload..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       CMD+K QUICK-JUMP CYBERPUNK COMMAND PALETTE
+  ===================================================================== -->
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Cyberdeck Quick Jump">
+    <div class="modal-box chamfer-md">
+      <div class="modal-search">
+        <span style="color:var(--accent); font-family:var(--font-mono); font-weight:700;">&gt;//</span>
+        <input id="cmd-search-input" type="text" placeholder="Jump to docs, switch mode, palette, or theme..." />
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-list" class="modal-list">
+        <button class="cmd-item" data-cmd-mode="glitch"><span>Mode: RGB Glitch</span><span class="meta">Particle</span></button>
+        <button class="cmd-item" data-cmd-mode="matrix"><span>Mode: Netrunner Matrix</span><span class="meta">Particle</span></button>
+        <button class="cmd-item" data-cmd-mode="circuit"><span>Mode: Neon Circuit</span><span class="meta">Particle</span></button>
+        <button class="cmd-item" data-cmd-mode="holo"><span>Mode: Holo Wireframe</span><span class="meta">Particle</span></button>
+        <button class="cmd-item" data-cmd-mode="emp"><span>Mode: EMP Surge</span><span class="meta">Particle</span></button>
+        <button class="cmd-item" data-cmd-mode="breach"><span>Mode: Full Breach</span><span class="meta">Particle</span></button>
+        <button class="cmd-item" data-cmd-pal="nightcity"><span>Palette: Night City</span><span class="meta">Color</span></button>
+        <button class="cmd-item" data-cmd-pal="netrunner"><span>Palette: Netrunner</span><span class="meta">Color</span></button>
+        <button class="cmd-item" data-cmd-pal="arasaka"><span>Palette: Arasaka</span><span class="meta">Color</span></button>
+        <button class="cmd-item" data-cmd-pal="synthwave"><span>Palette: Synthwave</span><span class="meta">Color</span></button>
+        <button class="cmd-item" data-cmd-action="theme"><span>Toggle Theme (Night City / Corpo Lab)</span><span class="meta">System</span></button>
+        <button class="cmd-item" data-cmd-action="sound"><span>Toggle Synth Audio SFX</span><span class="meta">Audio</span></button>
+        <button class="cmd-item" data-cmd-jump="#preview"><span>Jump: Live Playground</span><span class="meta">Section</span></button>
+        <button class="cmd-item" data-cmd-jump="#install"><span>Jump: Installation CLI</span><span class="meta">Docs</span></button>
+        <button class="cmd-item" data-cmd-jump="#usage"><span>Jump: React Usage</span><span class="meta">Docs</span></button>
+        <button class="cmd-item" data-cmd-jump="#props"><span>Jump: Props API</span><span class="meta">API</span></button>
+        <button class="cmd-item" data-cmd-jump="#variants"><span>Jump: Live Mini Variants</span><span class="meta">Showcase</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast chamfer-sm">COPIED TO CLIPBOARD</div>
+
+  <!-- =====================================================================
+       PURE VANILLA JS ENGINE: 6 MODES, CARET TRACKER, AUDIO & UI
+  ===================================================================== -->
+<script src="./text-buttons-cyber-ui-cyber-glitch-input-v2-77.js" defer></script>
+</body>
+</html>

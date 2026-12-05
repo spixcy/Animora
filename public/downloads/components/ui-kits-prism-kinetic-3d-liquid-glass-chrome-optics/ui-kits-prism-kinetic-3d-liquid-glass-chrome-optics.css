@@ -1,0 +1,718 @@
+/* ==========================================================================
+     1. DESIGN TOKENS & AMBIENT OBSIDIAN PALETTE
+     ========================================================================== */
+  :root {
+    --bg: #05060a;
+    --glass-bg: rgba(16, 18, 28, 0.46);
+    --glass-border: rgba(255, 255, 255, 0.13);
+    --text: #f5f7ff;
+    --muted: #8a90a8;
+    /* Dynamic theme aurora colors (shifted by Liquid Mercury Tabs) */
+    --a1: rgba(125, 249, 255, 0.18);
+    --a2: rgba(179, 136, 255, 0.16);
+    --a3: rgba(255, 121, 198, 0.14);
+    --a4: rgba(247, 227, 150, 0.11);
+    --accent: #7df9ff;
+    --accent-2: #ff79c6;
+    --chrome-grad: linear-gradient(125deg, #ffffff 0%, #7df9ff 26%, #b388ff 52%, #ff79c6 76%, #f7e396 100%);
+  }
+
+  body[data-theme="prism"] {
+    --a1: rgba(255, 121, 198, 0.20);
+    --a2: rgba(125, 249, 255, 0.18);
+    --a3: rgba(179, 136, 255, 0.18);
+    --a4: rgba(247, 227, 150, 0.14);
+    --accent: #ff79c6;
+    --accent-2: #7df9ff;
+  }
+
+  body[data-theme="gold"] {
+    --a1: rgba(247, 227, 150, 0.20);
+    --a2: rgba(255, 168, 107, 0.14);
+    --a3: rgba(179, 136, 255, 0.12);
+    --a4: rgba(255, 255, 255, 0.09);
+    --accent: #f7e396;
+    --accent-2: #ffb86c;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated Ambient Iridescent Aurora Blobs */
+  .aurora-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .aurora-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: 0.9;
+    transition: background 0.9s ease;
+    will-change: transform;
+  }
+
+  .blob-1 {
+    width: 48vw; height: 48vw; max-width: 620px; max-height: 620px;
+    top: -14%; left: -10%;
+    background: radial-gradient(circle, var(--a1), transparent 70%);
+    animation: driftA 18s ease-in-out infinite alternate;
+  }
+
+  .blob-2 {
+    width: 44vw; height: 44vw; max-width: 580px; max-height: 580px;
+    bottom: -16%; right: -8%;
+    background: radial-gradient(circle, var(--a2), transparent 70%);
+    animation: driftB 22s ease-in-out infinite alternate;
+  }
+
+  .blob-3 {
+    width: 36vw; height: 36vw; max-width: 460px; max-height: 460px;
+    top: 38%; right: 16%;
+    background: radial-gradient(circle, var(--a3), transparent 70%);
+    animation: driftC 20s ease-in-out infinite alternate;
+  }
+
+  .blob-4 {
+    width: 32vw; height: 32vw; max-width: 420px; max-height: 420px;
+    bottom: 12%; left: 18%;
+    background: radial-gradient(circle, var(--a4), transparent 70%);
+    animation: driftA 25s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes driftA {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(5vw, 4vh, 0) scale(1.12); }
+  }
+  @keyframes driftB {
+    0% { transform: translate3d(0, 0, 0) scale(1.05); }
+    100% { transform: translate3d(-6vw, -5vh, 0) scale(0.94); }
+  }
+  @keyframes driftC {
+    0% { transform: translate3d(0, 0, 0) scale(0.95); }
+    100% { transform: translate3d(-4vw, 6vh, 0) scale(1.1); }
+  }
+
+  /* Full-Screen High-DPI 3D Overlay VFX Canvas */
+  #vfx-3d {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+  }
+
+  #stage {
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 22px 86px;
+  }
+
+  /* ==========================================================================
+     2. HEADER & LUXURY HUD
+     ========================================================================== */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  }
+
+  .brand h1 {
+    font-size: clamp(1.75rem, 4.1vw, 3rem);
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    background: var(--chrome-grad);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: chromeShimmer 7s linear infinite;
+  }
+
+  @keyframes chromeShimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .brand p {
+    font-size: 0.74rem;
+    color: var(--muted);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .hud-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .hud-pill {
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    color: #c9d1e8;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hud-pill strong {
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .audio-chip {
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, transform 0.1s;
+  }
+
+  .audio-chip:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.13);
+    box-shadow: 0 0 22px rgba(125, 249, 255, 0.18);
+  }
+
+  .audio-chip:active { transform: scale(0.97); }
+  .audio-chip.off { color: var(--muted); border-color: rgba(255, 255, 255, 0.1); }
+
+  /* ==========================================================================
+     3. LIQUID GLASS 2.0 ASYMMETRIC BENTO GRID & SPOTLIGHT CARDS
+     ========================================================================== */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 22px;
+  }
+
+  .glass-card {
+    grid-column: span 6;
+    position: relative;
+    border-radius: 26px;
+    padding: 26px 24px 28px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 26px 64px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.25s ease;
+  }
+
+  /* Asymmetric Feature Spans */
+  .span-7 { grid-column: span 7; }
+  .span-5 { grid-column: span 5; }
+  .span-4 { grid-column: span 4; }
+  .span-8 { grid-column: span 8; }
+  .span-6 { grid-column: span 6; }
+
+  @media (max-width: 920px) {
+    .glass-card, .span-7, .span-5, .span-4, .span-8, .span-6 {
+      grid-column: span 12;
+    }
+  }
+
+  /* Mouse-tracking Radial Spotlight Glow */
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      380px circle at var(--mx, -400px) var(--my, -400px),
+      rgba(255, 255, 255, 0.11),
+      rgba(125, 249, 255, 0.04) 40%,
+      transparent 72%
+    );
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    z-index: 0;
+  }
+
+  .glass-card:hover::before { opacity: 1; }
+  .glass-card:hover { border-color: rgba(255, 255, 255, 0.26); }
+
+  .card-head { position: relative; z-index: 1; }
+  .card-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    color: var(--accent);
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+
+  .glass-card h2 {
+    font-size: 1.06rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 7px 0 6px;
+    color: #ffffff;
+  }
+
+  .glass-card p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.52;
+    margin-bottom: 18px;
+  }
+
+  .zone {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-height: 168px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    perspective: 950px;
+  }
+
+  /* ==========================================================================
+     4. MODULE 01: 3D SHATTER PRISM REACTOR
+     ========================================================================== */
+  #prism-widget {
+    width: 100%;
+    max-width: 340px;
+    height: 230px;
+    cursor: pointer;
+    touch-action: none;
+    border-radius: 18px;
+  }
+
+  .shape-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .shape-pill {
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    transition: all 0.2s ease;
+  }
+
+  .shape-pill:hover { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+  .shape-pill.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border-color: var(--accent);
+    box-shadow: 0 0 18px rgba(125, 249, 255, 0.22);
+  }
+
+  /* ==========================================================================
+     5. MODULE 02: CSS 3D IRIDESCENT FOIL PASS
+     ========================================================================== */
+  .holo-card {
+    width: 268px;
+    height: 160px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(34, 37, 56, 0.92) 0%, rgba(11, 12, 20, 0.96) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    box-shadow:
+      0 24px 50px rgba(0, 0, 0, 0.68),
+      inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    will-change: transform;
+  }
+
+  .holo-foil-clip {
+    position: absolute;
+    inset: 0;
+    border-radius: 19px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .holo-sheen {
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(125, 249, 255, 0.42) 60deg,
+      rgba(179, 136, 255, 0.44) 130deg,
+      rgba(255, 121, 198, 0.45) 200deg,
+      rgba(247, 227, 150, 0.38) 275deg,
+      transparent 360deg
+    );
+    mix-blend-mode: color-dodge;
+    opacity: 0.6;
+    will-change: transform;
+  }
+
+  .holo-edge {
+    position: absolute;
+    inset: 0;
+    border-radius: 19px;
+    border: 1.5px solid transparent;
+    background: linear-gradient(135deg, rgba(125,249,255,0.6), rgba(255,121,198,0.5), rgba(247,227,150,0.6)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .holo-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    color: #dbe4ff;
+    transform: translateZ(24px);
+  }
+
+  .holo-mid {
+    font-size: 1.25rem;
+    font-weight: 300;
+    letter-spacing: 0.24em;
+    color: #ffffff;
+    text-shadow: 0 4px 18px rgba(125, 249, 255, 0.35);
+    transform: translateZ(38px);
+  }
+
+  .holo-bot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.66rem;
+    color: #9ba3be;
+    letter-spacing: 0.16em;
+    transform: translateZ(18px);
+  }
+
+  /* ==========================================================================
+     6. MODULE 03: CHROME MAGNETIC DIAL
+     ========================================================================== */
+  .dial-wrap {
+    position: relative;
+    width: 146px;
+    height: 146px;
+    display: grid;
+    place-items: center;
+  }
+
+  .dial-arc-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    pointer-events: none;
+  }
+
+  .dial-outer {
+    width: 122px;
+    height: 122px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #1a1c26, #8f96ad, #ffffff, #383c4e, #b8c0d8, #14161f, #7a8198, #1a1c26
+    );
+    padding: 5px;
+    cursor: grab;
+    touch-action: none;
+    position: relative;
+    box-shadow:
+      0 16px 38px rgba(0, 0, 0, 0.72),
+      0 0 26px rgba(125, 249, 255, 0.16);
+  }
+
+  .dial-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #35394f, #0b0c12 74%);
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.22);
+    will-change: transform;
+  }
+
+  .dial-dot {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent), 0 0 22px var(--accent);
+  }
+
+  .dial-read {
+    font-size: 0.92rem;
+    letter-spacing: 0.14em;
+    color: #ffffff;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ==========================================================================
+     7. MODULE 04: LIQUID MERCURY TABS
+     ========================================================================== */
+  .merc-tabs {
+    width: 100%;
+    max-width: 320px;
+    display: flex;
+    position: relative;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    padding: 5px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+  }
+
+  .merc-pill {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    bottom: 5px;
+    width: calc(33.333% - 3.33px);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffffff 0%, #aeb7d0 42%, #ffffff 70%, #7df9ff 100%);
+    box-shadow:
+      0 0 24px rgba(255, 255, 255, 0.4),
+      inset 0 2px 3px rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .merc-btn {
+    flex: 1;
+    padding: 12px 6px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    transition: color 0.18s;
+  }
+
+  .merc-btn.active { color: #05060a; }
+
+  /* ==========================================================================
+     8. MODULE 05: LIQUID LENS CHROMATIC SLIDER
+     ========================================================================== */
+  .lens-shell {
+    width: 100%;
+    max-width: 320px;
+    padding: 18px 0;
+  }
+
+  .lens-track {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    position: relative;
+    cursor: ew-resize;
+    touch-action: none;
+  }
+
+  .lens-fill {
+    height: 100%;
+    width: 48%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7df9ff, #b388ff, #ff79c6, #f7e396);
+    box-shadow: 0 0 18px rgba(125, 249, 255, 0.45);
+  }
+
+  .lens-thumb-wrap {
+    position: absolute;
+    top: 50%;
+    left: 48%;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    pointer-events: none;
+    will-change: transform, left;
+  }
+
+  .lens-ghost {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .lens-ghost.cyan {
+    border: 2px solid #7df9ff;
+    background: rgba(125, 249, 255, 0.18);
+  }
+
+  .lens-ghost.magenta {
+    border: 2px solid #ff79c6;
+    background: rgba(255, 121, 198, 0.18);
+  }
+
+  .lens-thumb {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.85), rgba(255,255,255,0.16) 55%, rgba(125,249,255,0.22));
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, 0.55),
+      0 0 16px rgba(125, 249, 255, 0.45),
+      inset 0 2px 4px rgba(255, 255, 255, 0.9);
+  }
+
+  .lens-meta {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 320px;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+  }
+
+  .lens-meta strong {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ==========================================================================
+     9. MODULE 06: 3D GLASS KEYCAP MATRIX
+     ========================================================================== */
+  .keycap-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .glass-key {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(125, 249, 255, 0.12) 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    box-shadow:
+      0 8px 0 rgba(255, 255, 255, 0.14),
+      0 12px 24px rgba(0, 0, 0, 0.6),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.65);
+    will-change: transform, box-shadow;
+    transition: border-color 0.18s, background 0.18s;
+  }
+
+  .glass-key small {
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+
+  .glass-key.lit {
+    border-color: var(--accent);
+    background: linear-gradient(155deg, rgba(125, 249, 255, 0.34), rgba(255, 121, 198, 0.2));
+    box-shadow:
+      0 3px 0 rgba(125, 249, 255, 0.35),
+      0 0 28px rgba(125, 249, 255, 0.45),
+      inset 0 1.5px 3px rgba(255, 255, 255, 0.9);
+  }
+
+  .glass-key.ripple {
+    border-color: rgba(255, 255, 255, 0.65);
+    box-shadow:
+      0 8px 0 rgba(255, 255, 255, 0.22),
+      0 0 22px rgba(179, 136, 255, 0.35),
+      inset 0 1.5px 3px rgba(255, 255, 255, 0.8);
+  }
+
+  .footer-hint {
+    margin-top: 34px;
+    text-align: center;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }

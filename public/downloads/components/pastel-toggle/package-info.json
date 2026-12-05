@@ -1,0 +1,24 @@
+{
+  "id": "pastel-toggle",
+  "name": "Pastel Toggle",
+  "description": "A tiny accessible switch with smooth knob travel and label updates.",
+  "category": "Toggle Buttons",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "inline",
+  "events": [
+    "click (toggles aria-checked & label text)",
+    "Space / Enter keyboard toggle"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

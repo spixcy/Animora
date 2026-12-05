@@ -1,0 +1,57 @@
+{
+  "id": "cosy-3d-pack-of-animals-buttons-bird-3d",
+  "name": "Bird Is Here — 3D Interactive Sticker & VFX Docs",
+  "description": "Docs / Copy CSS, 3D Rig & Agent Prompt",
+  "category": "Cozy 3D Animals",
+  "dependencies": [
+    "Three.js r128",
+    "Tailwind CSS (Play CDN)",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [
+    {
+      "url": "https://cdn.tailwindcss.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.gstatic.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Nunito:wght@600;700;800;900&display=swap",
+      "source": "Referenced by original component source"
+    }
+  ],
+  "integrationMode": "iframe",
+  "events": [
+    "click (triggers 3D animal bounce, squash-and-stretch & splash VFX)",
+    "pointerenter / pointerleave (wakes napping companion & spring tilt)",
+    "resize (syncs Three.js WebGL renderer)"
+  ],
+  "customization": [
+    "--bg-cream",
+    "--card-cream",
+    "--bird-sky",
+    "--bird-slate",
+    "--beak-gold",
+    "--cheek-pink",
+    "--dark-brown",
+    "--soft-sky-disc"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

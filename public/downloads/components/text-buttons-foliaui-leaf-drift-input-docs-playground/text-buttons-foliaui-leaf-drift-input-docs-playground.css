@@ -1,0 +1,92 @@
+:root {
+      --bg-page: #faf9f5;
+      --bg-surface: #f3f1e8;
+      --text-primary: #14201a;
+      --dot-color: rgba(20, 83, 45, 0.14);
+    }
+
+    html.dark {
+      --bg-page: #090d0b;
+      --bg-surface: #101714;
+      --text-primary: #ecfdf5;
+      --dot-color: rgba(110, 231, 183, 0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Organic Dot-Grid Stage Background */
+    .canopy-dot-grid {
+      background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+    }
+
+    /* Glassmorphic Botanical Input Shell */
+    .folia-input-shell {
+      position: relative;
+      border-radius: 0.875rem;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(16, 185, 129, 0.24);
+      box-shadow: 0 14px 36px -10px rgba(6, 78, 59, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+
+    html.dark .folia-input-shell {
+      background: rgba(16, 23, 20, 0.78);
+      border: 1.5px solid rgba(52, 211, 153, 0.22);
+      box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(167, 243, 208, 0.08);
+    }
+
+    .folia-input-shell:focus-within {
+      border-color: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16), 0 18px 40px -10px rgba(16, 185, 129, 0.22);
+    }
+
+    /* Gentle Leaf Logo Sway */
+    @keyframes leafSway {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(5deg) translateY(-1.5px); }
+    }
+    .logo-leaf {
+      animation: leafSway 3.6s ease-in-out infinite;
+    }
+
+    /* Custom Botanical Range Sliders */
+    input[type="range"].folia-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(113, 128, 120, 0.3);
+      outline: none;
+    }
+    input[type="range"].folia-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #34d399, #059669);
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Syntax Highlighting Tokens */
+    .tok-kw { color: #c084fc; }
+    .tok-fn { color: #60a5fa; }
+    .tok-str { color: #34d399; }
+    .tok-num { color: #fbbf24; }
+    .tok-tag { color: #5eead4; }
+    .tok-attr { color: #a7f3d0; }
+    .tok-com { color: #6b7280; font-style: italic; }

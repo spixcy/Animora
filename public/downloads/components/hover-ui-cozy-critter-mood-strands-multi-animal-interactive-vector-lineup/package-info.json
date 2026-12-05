@@ -1,0 +1,47 @@
+{
+  "id": "hover-ui-cozy-critter-mood-strands-multi-animal-interactive-vector-lineup",
+  "name": "Cozy Critter Mood Strands — Multi-Animal Interactive Vector Lineup",
+  "description": "Cozy Critter Mood Strands 6 SPECIES • 1 STRAND EACH One interactive strand per animal • Hover or drag across any critter to morph color & expression • Click to pin",
+  "category": "Hover Effects",
+  "dependencies": [
+    "Tailwind CSS (Play CDN)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [
+    {
+      "url": "https://cdn.tailwindcss.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.gstatic.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap",
+      "source": "Referenced by original component source"
+    }
+  ],
+  "integrationMode": "iframe",
+  "events": [
+    "pointerenter / pointerleave (critter mood wave)",
+    "click (pin/set critter mood)",
+    "touchmove (mobile sweep interaction)"
+  ],
+  "customization": [
+    "--ink",
+    "--mood-fill",
+    "--mood-shade",
+    "--face-origin-y"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

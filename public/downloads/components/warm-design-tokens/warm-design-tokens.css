@@ -1,0 +1,15 @@
+:root {
+  --bg-page: #fffdf8;
+  --bg-cream: #fdf6e3;
+  --bg-ink: #1a1a12;
+  --sage-dark: #4e8550;
+  --accent-butter: #ffe66d;
+  --accent-matcha: #9ee37d;
+  --accent-blush: #ffb6c1;
+  --accent-sky: #aee5ff;
+  --shadow-card: 4px 4px 0 #1a1a12;
+}
+.animora-token-strip { display: flex; gap: 8px; flex-wrap: wrap; }
+.animora-token-strip span {
+  padding: 8px 12px; border-radius: 10px; border: 2px solid #1a1a12; font: 700 12px sans-serif;
+}

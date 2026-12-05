@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PRISM KINETIC 3D // Liquid Glass & Chrome Optics — Animora Component</title>
+  
+  <link rel="stylesheet" href="./ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.css" />
+</head>
+<body>
+<!-- Ambient Iridescent Aurora Blobs -->
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+    <div class="aurora-blob blob-4"></div>
+  </div>
+
+  <!-- Global High-DPI 3D Particle & Orbital Ring Canvas -->
+  <canvas id="vfx-3d"></canvas>
+
+  <div id="stage">
+    <header>
+      <div class="brand">
+        <h1>PRISM KINETIC 3D</h1>
+        <p>LIQUID GLASS 2.0 · REAL-TIME 3D SHATTER ENGINE · CHROME OPTICS</p>
+      </div>
+      <div class="hud-controls">
+        <div class="hud-pill">REFRACTION <strong id="shard-hud">0</strong></div>
+        <button class="audio-chip" id="sfx-chip" type="button">CRYSTAL AUDIO: ON</button>
+      </div>
+    </header>
+
+    <main class="bento-grid">
+      <!-- 01 / 3D GEOMETRY — Large Feature Card -->
+      <section class="glass-card span-7">
+        <div class="card-head">
+          <div class="card-tag">01 / 3D GEOMETRY</div>
+          <h2>Shatter Prism Reactor</h2>
+          <p>Orbit the real-time 3D crystal with your cursor. <strong>Click</strong> to shatter every facet outward along its 3D surface normal before spring physics magnetically reassemble the core.</p>
+        </div>
+        <div class="zone">
+          <canvas id="prism-widget" width="680" height="460"></canvas>
+          <div class="shape-pills" id="shape-pills">
+            <button class="shape-pill active" type="button" data-shape="ico">ICOSAHEDRON</button>
+            <button class="shape-pill" type="button" data-shape="oct">OCTAHEDRON</button>
+            <button class="shape-pill" type="button" data-shape="torus">CRYSTAL TORUS</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / CSS 3D OPTICS -->
+      <section class="glass-card span-5">
+        <div class="card-head">
+          <div class="card-tag">02 / CSS 3D OPTICS</div>
+          <h2>Iridescent Foil Pass</h2>
+          <p>True CSS 3D perspective with floating depth layers and mouse-tracked holographic dispersion. <strong>Click</strong> for a spring-eased 360° kinetic flip.</p>
+        </div>
+        <div class="zone">
+          <div class="holo-card" id="holo-card" role="button" tabindex="0" aria-label="Flip Prism Pass">
+            <div class="holo-foil-clip"><div class="holo-sheen" id="holo-sheen"></div></div>
+            <div class="holo-edge"></div>
+            <div class="holo-top"><span>AETHER // 01</span><span>◈ CHROME</span></div>
+            <div class="holo-mid">PRISM PASS</div>
+            <div class="holo-bot"><span>KINETIC TIER</span><span>∞ 2099</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 / INERTIA CONTROL -->
+      <section class="glass-card span-4">
+        <div class="card-head">
+          <div class="card-tag">03 / INERTIA CONTROL</div>
+          <h2>Chrome Magnetic Dial</h2>
+          <p>Drag in a circle to spin with weighted coasting inertia, 30° metallic detent ticks, and tangential 3D prism shards.</p>
+        </div>
+        <div class="zone">
+          <div class="dial-wrap">
+            <svg class="dial-arc-svg" viewBox="0 0 146 146">
+              <circle cx="73" cy="73" r="68" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2.5" />
+              <circle id="dial-arc" cx="73" cy="73" r="68" fill="none" stroke="var(--accent)" stroke-width="2.5"
+                stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="427.25" />
+            </svg>
+            <div class="dial-outer" id="dial-outer">
+              <div class="dial-inner" id="dial-inner">
+                <div class="dial-dot"></div>
+                <div class="dial-read" id="dial-read">0°</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 / METALLIC FLUID -->
+      <section class="glass-card span-8">
+        <div class="card-head">
+          <div class="card-tag">04 / METALLIC FLUID</div>
+          <h2>Liquid Mercury Tabs</h2>
+          <p>Underdamped liquid-chrome indicator stretches with velocity and squashes on landing—shifting the entire obsidian ambient lighting palette live.</p>
+        </div>
+        <div class="zone">
+          <div class="merc-tabs" id="merc-tabs">
+            <div class="merc-pill" id="merc-pill"></div>
+            <button class="merc-btn active" type="button" data-i="0" data-theme="aether">AETHER</button>
+            <button class="merc-btn" type="button" data-i="1" data-theme="prism">PRISM</button>
+            <button class="merc-btn" type="button" data-i="2" data-theme="gold">OBSIDIAN GOLD</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 / LIQUID LENS -->
+      <section class="glass-card span-6">
+        <div class="card-head">
+          <div class="card-tag">05 / LIQUID LENS</div>
+          <h2>Chromatic Refraction Slider</h2>
+          <p>Whip the magnifying liquid-glass thumb fast to split cyan/magenta chromatic aberration ghosts and emit pitch-mapped light motes.</p>
+        </div>
+        <div class="zone">
+          <div class="lens-shell">
+            <div class="lens-track" id="lens-track">
+              <div class="lens-fill" id="lens-fill"></div>
+              <div class="lens-thumb-wrap" id="lens-thumb-wrap">
+                <div class="lens-ghost cyan" id="lens-ghost-c"></div>
+                <div class="lens-ghost magenta" id="lens-ghost-m"></div>
+                <div class="lens-thumb"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lens-meta">
+            <span>DISPERSION INDEX</span>
+            <strong id="lens-readout">1.48 IOR</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 / TACTILE SPATIAL -->
+      <section class="glass-card span-6">
+        <div class="card-head">
+          <div class="card-tag">06 / TACTILE SPATIAL</div>
+          <h2>3D Glass Keycap Matrix</h2>
+          <p>Click or press keyboard keys <strong>1–4</strong> to depress the sculpted glass switches, ripple adjacent light, and play harmonic glass chords.</p>
+        </div>
+        <div class="zone">
+          <div class="keycap-row" id="keycap-row">
+            <button class="glass-key" type="button" data-k="0" data-freq="523.25"><span>I</span><small>C5</small></button>
+            <button class="glass-key" type="button" data-k="1" data-freq="659.25"><span>II</span><small>E5</small></button>
+            <button class="glass-key" type="button" data-k="2" data-freq="783.99"><span>III</span><small>G5</small></button>
+            <button class="glass-key" type="button" data-k="3" data-freq="987.77"><span>IV</span><small>B5</small></button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <p class="footer-hint">CLICK ANYWHERE ON THE OBSIDIAN BACKGROUND FOR FREE 3D ORBITAL REFRACTION RINGS</p>
+  </div>
+<script src="./ui-kits-prism-kinetic-3d-liquid-glass-chrome-optics.js" defer></script>
+</body>
+</html>

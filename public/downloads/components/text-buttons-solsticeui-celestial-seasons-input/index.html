@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Celestial Seasons Input — Animora Component</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./text-buttons-solsticeui-celestial-seasons-input.css" />
+</head>
+<body>
+<!-- =========================================================
+       1. STICKY GLASSMORPHIC TOP NAVBAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-ivory-200 dark:border-cosmos-800 bg-ivory-50/85 dark:bg-cosmos-950/80 backdrop-blur-md">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Menu + Brand + Nav -->
+      <div class="flex items-center gap-6">
+        <button id="mobile-menu-btn" class="lg:hidden p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-ivory-200/70 dark:hover:bg-cosmos-800" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+
+        <a href="#overview" class="flex items-center gap-2.5 group">
+          <span class="relative flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500/20 via-purple-500/15 to-cyan-500/20 border border-indigo-500/30 shadow-sm">
+            <!-- Sleek SVG Ringed Planet + Solstice Star Icon -->
+            <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-300" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="5" fill="currentColor" fill-opacity="0.85" />
+              <ellipse cx="12" cy="12" rx="10.2" ry="3.4" transform="rotate(-24 12 12)" stroke="currentColor" stroke-width="1.6" />
+              <path d="M19 3.5L19.6 5.4L21.5 6L19.6 6.6L19 8.5L18.4 6.6L16.5 6L18.4 5.4L19 3.5Z" fill="#38bdf8" />
+            </svg>
+          </span>
+          <span class="font-display font-bold tracking-tight text-base text-slate-900 dark:text-white">SolsticeUI</span>
+          <span class="text-[11px] font-mono font-medium px-1.5 py-0.5 rounded-md bg-indigo-500/12 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25">v2.4</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-5 text-sm font-medium">
+          <a href="#installation" class="text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors">Docs</a>
+          <a href="#preview" class="text-slate-950 dark:text-white font-semibold">Components</a>
+          <a href="#variants" class="text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors">Showcase</a>
+          <a href="#props" class="text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-colors">Props API</a>
+        </nav>
+      </div>
+
+      <!-- Right: ⌘K Search + Theme Toggle -->
+      <div class="flex items-center gap-2">
+        <button id="open-search-btn" class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm text-slate-500 dark:text-slate-400 bg-ivory-100 dark:bg-cosmos-900 border border-ivory-200 dark:border-cosmos-800 hover:border-indigo-500/40 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"></path>
+          </svg>
+          <span class="hidden sm:inline">Search docs...</span>
+          <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-cosmos-800 border border-ivory-200 dark:border-cosmos-700 rounded text-slate-500 dark:text-slate-300">⌘K</kbd>
+        </button>
+
+        <button id="theme-toggle-btn" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-ivory-200/70 dark:hover:bg-cosmos-800 border border-transparent hover:border-ivory-200 dark:hover:border-cosmos-700 transition-colors" title="Toggle Dark / Light Mode" aria-label="Toggle Theme">
+          <svg id="theme-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg id="theme-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. TWO-COLUMN RESPONSIVE DOCS LAYOUT
+  ========================================================== -->
+  <div class="max-w-[1380px] mx-auto px-4 sm:px-6 flex items-start gap-8">
+
+    <!-- LEFT SIDEBAR (Sticky on Desktop) -->
+    <aside class="hidden lg:block sticky top-14 w-64 shrink-0 h-[calc(100vh-3.5rem)] overflow-y-auto py-8 pr-5 border-r border-ivory-200/80 dark:border-cosmos-800/80">
+      <div class="space-y-7 text-sm">
+        <div>
+          <h4 class="font-semibold text-xs uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5 px-2">Getting Started</h4>
+          <ul class="space-y-1">
+            <li><a href="#overview" class="block px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-ivory-100 dark:hover:bg-cosmos-900 transition-colors">Overview</a></li>
+            <li><a href="#installation" class="block px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-ivory-100 dark:hover:bg-cosmos-900 transition-colors">Installation</a></li>
+            <li><a href="#usage" class="block px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-ivory-100 dark:hover:bg-cosmos-900 transition-colors">Quick Usage</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-xs uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5 px-2">Particle Presets</h4>
+          <ul class="space-y-1">
+            <li>
+              <button data-preset="planets" class="sidebar-preset-btn w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-lg font-medium bg-indigo-500/12 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25">
+                <span>Planets &amp; Moons</span>
+                <span class="text-xs">🪐</span>
+              </button>
+            </li>
+            <li>
+              <button data-preset="spring" class="sidebar-preset-btn w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-ivory-100 dark:hover:bg-cosmos-900 transition-colors">
+                <span>Spring Equinox</span>
+                <span class="text-xs">🌸</span>
+              </button>
+            </li>
+            <li>
+              <button data-preset="summer" class="sidebar-preset-btn w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-ivory-100 dark:hover:bg-cosmos-900 transition-colors">
+                <span>Summer Solstice</span>
+                <span class="text-xs">☀️</span>
+              </button>
+            </li>
+            <li>
+              <button data-preset="autumn" class="sidebar-preset-btn w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-ivory-100 dark:hover:bg-cosmos-900 transition-colors">
+                <span>Autumn Equinox</span>
+                <span class="text-xs">🍁</span>
+              </button>
+            </li>
+            <li>
+              <button data-preset="winter" class="sidebar-preset-btn w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-ivory-100 dark:hover:bg-cosmos-900 transition-colors">
+                <span>Winter Solstice</span>
+                <span class="text-xs">❄️</span>
+              </button>
+            </li>
+            <li>
+              <button data-preset="mix" class="sidebar-preset-btn w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-ivory-100 dark:hover:bg-cosmos-900 transition-colors">
+                <span>Cosmic Seasons Mix</span>
+                <span class="text-xs">✨</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-xs uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5 px-2">Reference</h4>
+          <ul class="space-y-1">
+            <li><a href="#props" class="block px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-ivory-100 dark:hover:bg-cosmos-900 transition-colors">Props API</a></li>
+            <li><a href="#variants" class="block px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-ivory-100 dark:hover:bg-cosmos-900 transition-colors">Live Variants</a></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE SIDEBAR DRAWER -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm"></div>
+      <div class="fixed top-0 left-0 bottom-0 w-72 bg-ivory-50 dark:bg-cosmos-950 border-r border-ivory-200 dark:border-cosmos-800 p-6 overflow-y-auto">
+        <div class="flex items-center justify-between mb-6">
+          <span class="font-display font-bold text-base">SolsticeUI</span>
+          <button id="close-mobile-drawer" class="p-1.5 rounded-lg hover:bg-ivory-200 dark:hover:bg-cosmos-800">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <div class="space-y-2 text-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 px-2 pb-1">Particle Presets</p>
+          <button data-preset="planets" class="mobile-preset-btn block w-full text-left px-3 py-2 rounded-lg bg-indigo-500/12 text-indigo-600 dark:text-indigo-300 font-medium">🪐 Planets &amp; Moons</button>
+          <button data-preset="spring" class="mobile-preset-btn block w-full text-left px-3 py-2 rounded-lg hover:bg-ivory-200/70 dark:hover:bg-cosmos-900">🌸 Spring Equinox</button>
+          <button data-preset="summer" class="mobile-preset-btn block w-full text-left px-3 py-2 rounded-lg hover:bg-ivory-200/70 dark:hover:bg-cosmos-900">☀️ Summer Solstice</button>
+          <button data-preset="autumn" class="mobile-preset-btn block w-full text-left px-3 py-2 rounded-lg hover:bg-ivory-200/70 dark:hover:bg-cosmos-900">🍁 Autumn Equinox</button>
+          <button data-preset="winter" class="mobile-preset-btn block w-full text-left px-3 py-2 rounded-lg hover:bg-ivory-200/70 dark:hover:bg-cosmos-900">❄️ Winter Solstice</button>
+          <button data-preset="mix" class="mobile-preset-btn block w-full text-left px-3 py-2 rounded-lg hover:bg-ivory-200/70 dark:hover:bg-cosmos-900">✨ Cosmic Seasons Mix</button>
+          <hr class="border-ivory-200 dark:border-cosmos-800 my-3" />
+          <a href="#installation" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-ivory-200/70 dark:hover:bg-cosmos-900">Installation</a>
+          <a href="#usage" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-ivory-200/70 dark:hover:bg-cosmos-900">Quick Usage</a>
+          <a href="#props" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-ivory-200/70 dark:hover:bg-cosmos-900">Props API</a>
+          <a href="#variants" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-ivory-200/70 dark:hover:bg-cosmos-900">Live Variants</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         MAIN CONTENT COLUMN
+    ========================================================== -->
+    <main class="flex-1 min-w-0 max-w-[920px] mx-auto py-8 sm:py-10 space-y-12">
+
+      <!-- Overview & Header -->
+      <section id="overview" class="scroll-mt-20 space-y-4">
+        <div class="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <span>Components</span>
+          <span>/</span>
+          <span class="text-slate-900 dark:text-slate-100 font-semibold">Celestial Seasons Input</span>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
+            Celestial Seasons Input
+          </h1>
+          <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+            A high-DPI, caret-tracking interactive text input that erupts with vector-drawn ringed planets, moons, cherry blossoms, solar flares, autumn maple leaves, and geometric snowflakes right from your blinking cursor.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="px-2.5 py-0.5 text-[11px] font-mono font-medium rounded-full bg-indigo-500/12 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25">60fps Canvas</span>
+            <span class="px-2.5 py-0.5 text-[11px] font-mono font-medium rounded-full bg-cyan-500/12 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">Exact Caret Tracking</span>
+            <span class="px-2.5 py-0.5 text-[11px] font-mono font-medium rounded-full bg-purple-500/12 text-purple-700 dark:text-purple-300 border border-purple-500/25">Web Audio Synth</span>
+            <span class="px-2.5 py-0.5 text-[11px] font-mono font-medium rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">Zero Deps</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. MAIN COMPONENT SHOWCASE CARD (Preview | Code)
+      ========================================================== -->
+      <section id="preview" class="scroll-mt-20">
+        <div class="rounded-2xl border border-ivory-200 dark:border-cosmos-800 bg-white dark:bg-cosmos-900/60 overflow-hidden shadow-sm">
+
+          <!-- Tab Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-ivory-200 dark:border-cosmos-800 bg-ivory-100/70 dark:bg-cosmos-900/90">
+            <div class="flex items-center gap-1 p-0.5 rounded-lg bg-ivory-200/80 dark:bg-cosmos-950">
+              <button id="tab-preview-btn" class="px-3 py-1 rounded-md text-xs font-semibold bg-white dark:bg-cosmos-800 text-slate-900 dark:text-white shadow-sm transition-all">Preview</button>
+              <button id="tab-code-btn" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Code</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="demo-type-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-cosmos-800 border border-ivory-200 dark:border-cosmos-700 hover:border-indigo-500/50 transition-colors">
+                <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Demo Type
+              </button>
+              <button data-copy-target="dynamic-code-block" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-cosmos-800 border border-ivory-200 dark:border-cosmos-700 hover:border-indigo-500/50 transition-colors">
+                <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
+                <span>Copy Code</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PREVIEW TAB PANEL -->
+          <div id="panel-preview" class="relative">
+            <!-- Contained Preview Box (440px) -->
+            <div id="hero-stage" class="relative h-[440px] w-full celestial-dot-grid overflow-hidden flex items-center justify-center p-4 sm:p-8 select-none cursor-crosshair">
+              <!-- Ambient Radial Glows (dynamically tinted per mode) -->
+              <div id="glow-orb-1" class="ambient-orb pointer-events-none absolute -top-24 -left-16 w-96 h-96 rounded-full bg-violet-500/20 blur-3xl"></div>
+              <div id="glow-orb-2" class="ambient-orb pointer-events-none absolute -bottom-24 -right-16 w-96 h-96 rounded-full bg-cyan-400/20 blur-3xl"></div>
+
+              <!-- High-DPI Full-Box Particle Canvas -->
+              <canvas id="hero-canvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
+
+              <!-- Top-Left Floating Status Pill -->
+              <div class="absolute top-3.5 left-3.5 z-30 pointer-events-none flex items-center gap-2 text-[11px] font-mono text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-cosmos-950/80 backdrop-blur-md px-3 py-1 rounded-full border border-ivory-200 dark:border-cosmos-800 shadow-sm">
+                <span id="hero-mode-badge" class="font-semibold text-indigo-600 dark:text-indigo-300">🪐 Planets &amp; Moons</span>
+                <span class="opacity-35">|</span>
+                <span>Active: <strong id="hero-particle-count">0</strong></span>
+              </div>
+
+              <!-- Centered Sleek Glassmorphic Input Container -->
+              <div class="relative z-10 w-[90%] max-w-[480px]">
+                <div class="solstice-input-shell px-4 py-3.5 flex items-center gap-3">
+                  <span id="hero-leading-icon" class="text-xl shrink-0 select-none" aria-hidden="true">🪐</span>
+                  <input
+                    id="hero-input"
+                    type="text"
+                    placeholder="Type to launch planets & stars..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    class="w-full bg-transparent outline-none text-base sm:text-lg font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                  />
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button id="hero-clear-btn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-500/10 transition-colors" title="Clear text" aria-label="Clear input">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                    <button id="hero-sound-btn" class="p-1.5 rounded-lg text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/15 transition-colors" title="Toggle Web Audio Synth" aria-label="Toggle sound">
+                      <svg id="icon-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+                      </svg>
+                      <svg id="icon-sound-off" class="w-4 h-4 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Hint Strip -->
+              <div class="absolute bottom-3 inset-x-3 z-30 pointer-events-none flex justify-center">
+                <div class="text-[11px] font-mono text-slate-600 dark:text-slate-400 bg-white/75 dark:bg-cosmos-950/75 backdrop-blur px-3 py-1 rounded-full border border-ivory-200/80 dark:border-cosmos-800/80 text-center truncate max-w-full">
+                  Type to spawn at caret • Space for Hero Planet/Burst • Backspace for Gravity Pull • Click canvas to pop
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CODE TAB PANEL (Dynamically reflects Playground Controls) -->
+          <div id="panel-code" class="hidden relative bg-[#090d1a] text-slate-100">
+            <button data-copy-target="dynamic-code-block" class="copy-btn absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-cosmos-800 hover:bg-cosmos-700 text-slate-100 border border-cosmos-700 transition-colors">
+              <span>Copy</span>
+            </button>
+            <pre id="dynamic-code-block" class="p-5 text-xs sm:text-[13px] font-mono leading-relaxed overflow-x-auto max-h-[440px]"></pre>
+          </div>
+
+          <!-- =========================================================
+               4. INTERACTIVE PLAYGROUND CONTROLS PANEL
+          ========================================================== -->
+          <div id="playground" class="border-t border-ivory-200 dark:border-cosmos-800 bg-ivory-100/60 dark:bg-cosmos-950/75 p-4 sm:p-5 space-y-4">
+            <!-- Mode Pills -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">Mode:</span>
+              <button data-mode="planets" class="mode-pill px-3 py-1 rounded-full text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-all">🪐 Planets &amp; Moons</button>
+              <button data-mode="spring" class="mode-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-cosmos-800 text-slate-700 dark:text-slate-200 border border-ivory-200 dark:border-cosmos-700 hover:border-indigo-500/50 transition-all">🌸 Spring</button>
+              <button data-mode="summer" class="mode-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-cosmos-800 text-slate-700 dark:text-slate-200 border border-ivory-200 dark:border-cosmos-700 hover:border-indigo-500/50 transition-all">☀️ Summer</button>
+              <button data-mode="autumn" class="mode-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-cosmos-800 text-slate-700 dark:text-slate-200 border border-ivory-200 dark:border-cosmos-700 hover:border-indigo-500/50 transition-all">🍁 Autumn</button>
+              <button data-mode="winter" class="mode-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-cosmos-800 text-slate-700 dark:text-slate-200 border border-ivory-200 dark:border-cosmos-700 hover:border-indigo-500/50 transition-all">❄️ Winter</button>
+              <button data-mode="mix" class="mode-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-cosmos-800 text-slate-700 dark:text-slate-200 border border-ivory-200 dark:border-cosmos-700 hover:border-indigo-500/50 transition-all">✨ Cosmic Mix</button>
+            </div>
+
+            <!-- Palette Swatches & Toggles -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">Palette:</span>
+                <button data-palette="cosmos" class="palette-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white dark:bg-cosmos-800 border-2 border-indigo-500 text-slate-900 dark:text-white transition-all">
+                  <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-indigo-600 via-purple-400 to-cyan-300"></span>
+                  Deep Cosmos
+                </button>
+                <button data-palette="aurora" class="palette-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white dark:bg-cosmos-800 border border-ivory-200 dark:border-cosmos-700 text-slate-600 dark:text-slate-300 transition-all">
+                  <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-emerald-400 via-cyan-400 to-violet-500"></span>
+                  Aurora Borealis
+                </button>
+                <button data-palette="solar" class="palette-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white dark:bg-cosmos-800 border border-ivory-200 dark:border-cosmos-700 text-slate-600 dark:text-slate-300 transition-all">
+                  <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-red-500 via-amber-400 to-yellow-200"></span>
+                  Solar Gold
+                </button>
+                <button data-palette="pastel" class="palette-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white dark:bg-cosmos-800 border border-ivory-200 dark:border-cosmos-700 text-slate-600 dark:text-slate-300 transition-all">
+                  <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-pink-400 via-lavender-300 to-sky-300"></span>
+                  Equinox Pastel
+                </button>
+              </div>
+
+              <!-- Toggle Switches -->
+              <div class="flex items-center gap-4 text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input id="toggle-trails" type="checkbox" checked class="accent-indigo-500 w-3.5 h-3.5 rounded cursor-pointer" />
+                  <span>Orbit Trails</span>
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input id="toggle-starfield" type="checkbox" checked class="accent-indigo-500 w-3.5 h-3.5 rounded cursor-pointer" />
+                  <span>Ambient Starfield</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Interactive Sliders -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-ivory-200/80 dark:border-cosmos-800">
+              <label class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-xs">
+                  <span class="font-medium text-slate-500 dark:text-slate-400">Burst Count</span>
+                  <span id="val-burst" class="font-mono font-semibold text-slate-900 dark:text-white">4 / key</span>
+                </div>
+                <input id="slider-burst" type="range" min="1" max="10" value="4" class="solstice-slider w-full" />
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-xs">
+                  <span class="font-medium text-slate-500 dark:text-slate-400">Gravity / Drift</span>
+                  <span id="val-gravity" class="font-mono font-semibold text-slate-900 dark:text-white">0.00</span>
+                </div>
+                <input id="slider-gravity" type="range" min="-1.0" max="1.0" step="0.05" value="0" class="solstice-slider w-full" />
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-xs">
+                  <span class="font-medium text-slate-500 dark:text-slate-400">Particle Scale</span>
+                  <span id="val-scale" class="font-mono font-semibold text-slate-900 dark:text-white">1.0x</span>
+                </div>
+                <input id="slider-scale" type="range" min="0.6" max="1.6" step="0.1" value="1.0" class="solstice-slider w-full" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. INSTALLATION SECTION
+      ========================================================== -->
+      <section id="installation" class="scroll-mt-20 space-y-4">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white border-b border-ivory-200 dark:border-cosmos-800 pb-2">Installation</h2>
+
+        <div class="rounded-xl border border-ivory-200 dark:border-cosmos-800 bg-[#090d1a] text-slate-100 overflow-hidden">
+          <div class="flex items-center justify-between px-3 py-2 border-b border-cosmos-800 bg-cosmos-900/90">
+            <div class="flex items-center gap-1 text-xs font-mono">
+              <button data-pm="npm" class="pm-tab px-2.5 py-1 rounded bg-cosmos-800 text-indigo-300 font-semibold">npm</button>
+              <button data-pm="pnpm" class="pm-tab px-2.5 py-1 rounded text-slate-400 hover:text-white">pnpm</button>
+              <button data-pm="yarn" class="pm-tab px-2.5 py-1 rounded text-slate-400 hover:text-white">yarn</button>
+              <button data-pm="bun" class="pm-tab px-2.5 py-1 rounded text-slate-400 hover:text-white">bun</button>
+            </div>
+            <button data-copy-target="install-cmd-text" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs text-slate-300 hover:bg-cosmos-800 transition-colors">
+              <span>Copy</span>
+            </button>
+          </div>
+          <div class="p-4 font-mono text-xs sm:text-sm overflow-x-auto">
+            <code id="install-cmd-text"><span class="text-indigo-400">npx</span> solstice-ui@latest add celestial-input</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           QUICK USAGE SECTION
+      ========================================================== -->
+      <section id="usage" class="scroll-mt-20 space-y-4">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white border-b border-ivory-200 dark:border-cosmos-800 pb-2">Quick Usage</h2>
+
+        <div class="relative rounded-xl border border-ivory-200 dark:border-cosmos-800 bg-[#090d1a] text-slate-100 overflow-hidden">
+          <button data-copy-target="usage-code-block" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-md text-xs font-medium bg-cosmos-800 hover:bg-cosmos-700 text-slate-100 border border-cosmos-700 transition-colors">
+            <span>Copy</span>
+          </button>
+          <pre id="usage-code-block" class="p-4 sm:p-5 text-xs sm:text-sm font-mono leading-relaxed overflow-x-auto"><code><span class="tok-kw">import</span> { CelestialSeasonsInput } <span class="tok-kw">from</span> <span class="tok-str">"@/components/solstice/celestial-input"</span>
+
+<span class="tok-kw">export default function</span> <span class="tok-fn">CosmosSearch</span>() {
+  <span class="tok-kw">return</span> (
+    &lt;<span class="tok-tag">CelestialSeasonsInput</span>
+      <span class="tok-attr">mode</span>=<span class="tok-str">"planets"</span>
+      <span class="tok-attr">palette</span>=<span class="tok-str">"cosmos"</span>
+      <span class="tok-attr">burstCount</span>={<span class="tok-num">4</span>}
+      <span class="tok-attr">orbitTrails</span>
+      <span class="tok-attr">caretTracking</span>
+      <span class="tok-attr">sound</span>
+      <span class="tok-attr">placeholder</span>=<span class="tok-str">"Type to launch planets &amp; stars..."</span>
+    /&gt;
+  )
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           LIVE MINI VARIANT BOXES (2-Column Grid)
+      ========================================================== -->
+      <section id="variants" class="scroll-mt-20 space-y-4">
+        <div class="border-b border-ivory-200 dark:border-cosmos-800 pb-2">
+          <h2 class="font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white">Live Mini Variants</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Each showcase card runs its own independent high-DPI canvas, exact caret tracker, and particle engine.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Variant 1: Orbital Search Bar -->
+          <div class="rounded-2xl border border-ivory-200 dark:border-cosmos-800 bg-white dark:bg-cosmos-900/60 overflow-hidden flex flex-col">
+            <div class="px-4 py-2.5 border-b border-ivory-200 dark:border-cosmos-800 bg-ivory-100/70 dark:bg-cosmos-900 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-900 dark:text-white">Orbital Search Bar</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">Planets + Trails</span>
+            </div>
+            <div id="orbital-stage" class="relative h-60 bg-[#070b18] celestial-dot-grid overflow-hidden flex items-center justify-center p-5">
+              <canvas id="orbital-canvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
+              <div class="relative z-10 w-full max-w-xs">
+                <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-cosmos-900/90 border border-indigo-500/35 focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-400/20 shadow-lg transition-all">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"></path>
+                  </svg>
+                  <input
+                    id="orbital-input"
+                    type="text"
+                    placeholder="Search constellations, exoplanets..."
+                    autocomplete="off"
+                    class="w-full bg-transparent outline-none text-sm text-white placeholder:text-slate-400"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Variant 2: Four-Seasons Journal Composer -->
+          <div class="rounded-2xl border border-ivory-200 dark:border-cosmos-800 bg-white dark:bg-cosmos-900/60 overflow-hidden flex flex-col">
+            <div class="px-4 py-2 border-b border-ivory-200 dark:border-cosmos-800 bg-ivory-100/70 dark:bg-cosmos-900 flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-900 dark:text-white">Four-Seasons Journal</span>
+              <div class="flex items-center gap-1">
+                <button data-mini-season="spring" class="mini-season-btn w-6 h-6 rounded-md text-xs flex items-center justify-center bg-pink-500/20 border border-pink-400/60 transition-all" title="Spring Equinox">🌸</button>
+                <button data-mini-season="summer" class="mini-season-btn w-6 h-6 rounded-md text-xs flex items-center justify-center hover:bg-amber-500/15 border border-transparent transition-all" title="Summer Solstice">☀️</button>
+                <button data-mini-season="autumn" class="mini-season-btn w-6 h-6 rounded-md text-xs flex items-center justify-center hover:bg-orange-500/15 border border-transparent transition-all" title="Autumn Equinox">🍁</button>
+                <button data-mini-season="winter" class="mini-season-btn w-6 h-6 rounded-md text-xs flex items-center justify-center hover:bg-sky-500/15 border border-transparent transition-all" title="Winter Solstice">❄️</button>
+              </div>
+            </div>
+            <div id="journal-stage" class="relative h-60 celestial-dot-grid overflow-hidden flex flex-col justify-end p-4">
+              <canvas id="journal-canvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
+              <div id="journal-toast" class="relative z-10 mb-2 self-end px-3 py-1 rounded-full bg-indigo-600 text-white text-[11px] font-medium shadow opacity-0 translate-y-2 transition-all duration-300">
+                Entry logged ✨
+              </div>
+              <form id="journal-form" class="relative z-10 rounded-xl bg-white/90 dark:bg-cosmos-950/90 border border-ivory-200 dark:border-cosmos-700 focus-within:border-indigo-500 p-3 shadow-lg transition-all">
+                <textarea
+                  id="journal-input"
+                  rows="2"
+                  placeholder="Write a seasonal reflection..."
+                  class="w-full bg-transparent resize-none outline-none text-sm text-slate-900 dark:text-white placeholder:text-slate-400"
+                ></textarea>
+                <div class="flex items-center justify-between pt-1.5 border-t border-ivory-200/80 dark:border-cosmos-800">
+                  <span id="journal-season-label" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Spring Equinox</span>
+                  <button type="submit" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition-colors">
+                    Log Entry
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PROPS API REFERENCE TABLE
+      ========================================================== -->
+      <section id="props" class="scroll-mt-20 space-y-4 pb-16">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white border-b border-ivory-200 dark:border-cosmos-800 pb-2">Props API</h2>
+
+        <div class="rounded-xl border border-ivory-200 dark:border-cosmos-800 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-ivory-100/80 dark:bg-cosmos-900 border-b border-ivory-200 dark:border-cosmos-800 text-xs uppercase font-semibold text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="px-4 py-3">Prop</th>
+                  <th class="px-4 py-3">Type</th>
+                  <th class="px-4 py-3">Default</th>
+                  <th class="px-4 py-3">Description</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-ivory-200 dark:divide-cosmos-800 bg-white dark:bg-cosmos-950/60 text-xs sm:text-sm">
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-indigo-600 dark:text-indigo-300">mode</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-ivory-100 dark:bg-cosmos-800 font-mono text-[11px]">'planets' | 'spring' | 'summer' | 'autumn' | 'winter' | 'mix'</span></td>
+                  <td class="px-4 py-3 font-mono text-slate-500">'planets'</td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Selects the celestial or seasonal vector particle preset.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-indigo-600 dark:text-indigo-300">palette</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-ivory-100 dark:bg-cosmos-800 font-mono text-[11px]">'cosmos' | 'aurora' | 'solar' | 'pastel'</span></td>
+                  <td class="px-4 py-3 font-mono text-slate-500">'cosmos'</td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Applies a curated color theme across particles and glows.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-indigo-600 dark:text-indigo-300">burstCount</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-ivory-100 dark:bg-cosmos-800 font-mono text-[11px]">number</span></td>
+                  <td class="px-4 py-3 font-mono text-slate-500">4</td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Number of particles spawned at the caret per keystroke (1–10).</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-indigo-600 dark:text-indigo-300">gravity</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-ivory-100 dark:bg-cosmos-800 font-mono text-[11px]">number</span></td>
+                  <td class="px-4 py-3 font-mono text-slate-500">0</td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Vertical drift force from -1.0 (float up) to +1.0 (fall down).</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-indigo-600 dark:text-indigo-300">scale</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-ivory-100 dark:bg-cosmos-800 font-mono text-[11px]">number</span></td>
+                  <td class="px-4 py-3 font-mono text-slate-500">1.0</td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Global size multiplier for rendered vector particles (0.6–1.6).</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-indigo-600 dark:text-indigo-300">orbitTrails</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-ivory-100 dark:bg-cosmos-800 font-mono text-[11px]">boolean</span></td>
+                  <td class="px-4 py-3 font-mono text-slate-500">true</td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Draws smooth fading glowing motion trails behind particles.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-indigo-600 dark:text-indigo-300">caretTracking</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-ivory-100 dark:bg-cosmos-800 font-mono text-[11px]">boolean</span></td>
+                  <td class="px-4 py-3 font-mono text-slate-500">true</td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Uses a mirror span to spawn particles at the exact cursor position.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-indigo-600 dark:text-indigo-300">sound</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-ivory-100 dark:bg-cosmos-800 font-mono text-[11px]">boolean</span></td>
+                  <td class="px-4 py-3 font-mono text-slate-500">true</td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Enables mode-matched procedural Web Audio synthesizer chimes.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-indigo-600 dark:text-indigo-300">onParticlePop</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-ivory-100 dark:bg-cosmos-800 font-mono text-[11px]">(p: Particle) =&gt; void</span></td>
+                  <td class="px-4 py-3 font-mono text-slate-500">undefined</td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Callback fired when a user clicks and pops a floating particle.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-semibold text-indigo-600 dark:text-indigo-300">className</td>
+                  <td class="px-4 py-3"><span class="px-1.5 py-0.5 rounded bg-ivory-100 dark:bg-cosmos-800 font-mono text-[11px]">string</span></td>
+                  <td class="px-4 py-3 font-mono text-slate-500">""</td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Optional Tailwind classes merged onto the outer stage wrapper.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       COMMAND PALETTE MODAL (⌘K / Ctrl+K)
+  ========================================================== -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-24 px-4">
+    <div id="search-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md rounded-xl border border-ivory-200 dark:border-cosmos-800 bg-white dark:bg-cosmos-950 shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-2.5 px-4 py-3 border-b border-ivory-200 dark:border-cosmos-800">
+        <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"></path></svg>
+        <input id="modal-search-input" type="text" placeholder="Jump to section or switch mode..." class="flex-1 bg-transparent outline-none text-sm text-slate-900 dark:text-white" />
+        <kbd class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-ivory-100 dark:bg-cosmos-800 text-slate-500 dark:text-slate-300">ESC</kbd>
+      </div>
+      <div class="p-2 max-h-72 overflow-y-auto text-sm space-y-1">
+        <button data-cmd-mode="planets" class="cmd-item w-full text-left px-3 py-2 rounded-lg hover:bg-ivory-100 dark:hover:bg-cosmos-900 flex justify-between"><span>🪐 Switch to Planets &amp; Moons</span><span class="text-xs opacity-50">Mode</span></button>
+        <button data-cmd-mode="spring" class="cmd-item w-full text-left px-3 py-2 rounded-lg hover:bg-ivory-100 dark:hover:bg-cosmos-900 flex justify-between"><span>🌸 Switch to Spring Equinox</span><span class="text-xs opacity-50">Mode</span></button>
+        <button data-cmd-mode="summer" class="cmd-item w-full text-left px-3 py-2 rounded-lg hover:bg-ivory-100 dark:hover:bg-cosmos-900 flex justify-between"><span>☀️ Switch to Summer Solstice</span><span class="text-xs opacity-50">Mode</span></button>
+        <button data-cmd-mode="autumn" class="cmd-item w-full text-left px-3 py-2 rounded-lg hover:bg-ivory-100 dark:hover:bg-cosmos-900 flex justify-between"><span>🍁 Switch to Autumn Equinox</span><span class="text-xs opacity-50">Mode</span></button>
+        <button data-cmd-mode="winter" class="cmd-item w-full text-left px-3 py-2 rounded-lg hover:bg-ivory-100 dark:hover:bg-cosmos-900 flex justify-between"><span>❄️ Switch to Winter Solstice</span><span class="text-xs opacity-50">Mode</span></button>
+        <button data-cmd-mode="mix" class="cmd-item w-full text-left px-3 py-2 rounded-lg hover:bg-ivory-100 dark:hover:bg-cosmos-900 flex justify-between"><span>✨ Switch to Cosmic Seasons Mix</span><span class="text-xs opacity-50">Mode</span></button>
+        <hr class="border-ivory-200 dark:border-cosmos-800 my-1" />
+        <button data-cmd-jump="#installation" class="cmd-item w-full text-left px-3 py-2 rounded-lg hover:bg-ivory-100 dark:hover:bg-cosmos-900 flex justify-between"><span>Installation CLI</span><span class="text-xs opacity-50">Docs</span></button>
+        <button data-cmd-jump="#variants" class="cmd-item w-full text-left px-3 py-2 rounded-lg hover:bg-ivory-100 dark:hover:bg-cosmos-900 flex justify-between"><span>Live Mini Variants</span><span class="text-xs opacity-50">Showcase</span></button>
+        <button data-cmd-jump="#props" class="cmd-item w-full text-left px-3 py-2 rounded-lg hover:bg-ivory-100 dark:hover:bg-cosmos-900 flex justify-between"><span>Props API Reference</span><span class="text-xs opacity-50">API</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SOLSTICEUI PARTICLE ENGINE, AUDIO SYNTH & DOCS LOGIC
+  ========================================================== -->
+<script src="./text-buttons-solsticeui-celestial-seasons-input.js" defer></script>
+</body>
+</html>

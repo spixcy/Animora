@@ -1,0 +1,65 @@
+.animora-tooltip__wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.animora-tooltip__trg {
+  margin: 0;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-family: ui-rounded,system-ui,sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #493021;
+  background: #f2e8d0;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #e2d2af;
+}
+
+.animora-tooltip__trg:focus-visible {
+  outline: 3px solid #487d4e;
+  outline-offset: 3px;
+}
+
+.animora-tooltip__tip {
+  position: absolute;
+  z-index: 10;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 12px;
+  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #493021;
+  color: #fff2d2;
+  font-family: ui-rounded,system-ui,sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%,8px);
+  transition: opacity .2s ease,transform .2s ease;
+}
+
+.animora-tooltip__wrap:hover .animora-tooltip__tip,
+.animora-tooltip__wrap:focus-within .animora-tooltip__tip {
+  opacity: 1;
+  transform: translate(-50%,0);
+}
+
+.animora-tooltip__arrow {
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  background: #493021;
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animora-tooltip__tip {
+    transition: none;
+  }
+}

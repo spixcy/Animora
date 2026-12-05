@@ -1,0 +1,47 @@
+.animora-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  margin: 0;
+  cursor: pointer;
+  font-family: ui-rounded,system-ui,sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #5b3825;
+  background: #dba96d;
+  border: 3px solid #815538;
+  border-radius: 8px;
+  padding: 10px 20px;
+  box-shadow: 0 5px 0 #b9874b;
+  transition: transform .2s ease,box-shadow .2s ease;
+}
+
+.animora-button:focus-visible {
+  outline: 3px solid #487d4e;
+  outline-offset: 3px;
+}
+
+.animora-button__ico {
+  width: 1.2em;
+  height: 1.2em;
+  object-fit: contain;
+  flex: none;
+}
+
+.animora-button:hover {
+  transform: rotate(-3deg) scale(1.03);
+}
+
+.animora-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b9874b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animora-button {
+    transition: none;
+  }
+}

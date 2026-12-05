@@ -1,0 +1,24 @@
+{
+  "id": "cozy-checkbox",
+  "name": "Cozy Checkbox",
+  "description": "A rounded accessible checkbox for gentle daily task lists.",
+  "category": "Inputs",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "inline",
+  "events": [
+    "click (toggles aria-checked)",
+    "Space keyboard toggle"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

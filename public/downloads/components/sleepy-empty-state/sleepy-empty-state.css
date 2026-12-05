@@ -1,0 +1,12 @@
+.animora-empty {
+  padding: 28px 20px;
+  text-align: center;
+  border: 2px dashed #c8b693;
+  border-radius: 20px;
+  background: #fdf6e3;
+  color: #422c1d;
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+.animora-empty-emoji { font-size: 36px; margin-bottom: 6px; }
+.animora-empty h3 { margin: 4px 0; font-size: 18px; }
+.animora-empty p { margin: 0; font-size: 13px; color: #6e5c4a; }

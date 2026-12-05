@@ -1,0 +1,23 @@
+{
+  "id": "weather-card",
+  "name": "Window Weather Tile",
+  "description": "A cozy weather tile with clearly labelled sample conditions for personal dashboards.",
+  "category": "Widgets",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "inline",
+  "events": [
+    "CSS hover/focus transitions"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

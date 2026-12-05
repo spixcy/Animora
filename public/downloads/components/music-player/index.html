@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini Music Player — Animora</title>
+  <link rel="stylesheet" href="./music-player.css" />
+</head>
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#fdf6e3;font-family:system-ui,sans-serif;">
+<div class="animora-player" data-animora-player>
+  <span class="animora-player-art" aria-hidden="true">🎧</span>
+  <div class="animora-player-meta">
+    <strong>Puddle Radio</strong>
+    <small>Soft morning · Demo</small>
+    <div class="animora-player-bar"><span data-player-bar></span></div>
+  </div>
+  <button type="button" data-player-btn aria-label="Toggle playback">▶</button>
+</div>
+<script src="./music-player.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding Cat Typing Companion — Interactive UI Component</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Refined Developer Gallery Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-page: #FAF9F6;
+      --surface: #FFFFFF;
+      --border-subtle: #E7E4EE;
+      --border-strong: #241D48;
+      --ink-primary: #1E183B;
+      --ink-secondary: #645E7D;
+      --ink-muted: #8E87A8;
+      --shadow-lavender: #C6C2FF;
+      --cat-outline: #3E2A20;
+      --cat-fur: #F4A261;
+      --cat-shade: #E08948;
+      --cat-stripe: #C86D3B;
+      --cat-cream: #FFF3E4;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* =========================================================================
+       DEVELOPER GALLERY CARDS & SAKUGA-INSPIRED CONTROLS
+       ========================================================================= */
+    .gallery-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 22px;
+      box-shadow: 0 1px 2px rgba(30, 24, 59, 0.04), 0 12px 32px -16px rgba(30, 24, 59, 0.08);
+    }
+
+    .preview-dot-canvas {
+      background-color: #FCFBF9;
+      background-image: radial-gradient(#E3DFEC 1.35px, transparent 1.35px);
+      background-size: 22px 22px;
+    }
+
+    .sakuga-pill {
+      background: #FFFFFF;
+      border: 1.5px solid #D7D2E6;
+      border-radius: 9999px;
+      color: var(--ink-primary);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  border-color 0.18s ease,
+                  box-shadow 0.18s ease,
+                  background-color 0.18s ease,
+                  color 0.18s ease;
+    }
+
+    .sakuga-pill:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 3px 0 0 var(--shadow-lavender);
+      transform: translateY(-1px);
+    }
+
+    .sakuga-pill:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 0 var(--shadow-lavender);
+    }
+
+    .sakuga-pill-primary {
+      background: var(--border-strong);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9999px;
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 0 var(--shadow-lavender);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.18s ease,
+                  background-color 0.18s ease;
+    }
+
+    .sakuga-pill-primary:hover {
+      background: #332963;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 0 var(--shadow-lavender);
+    }
+
+    .sakuga-pill-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 0 var(--shadow-lavender);
+    }
+
+    .copy-feedback-done {
+      background-color: #ECFDF5 !important;
+      border-color: #10B981 !important;
+      color: #047857 !important;
+      box-shadow: 0 3px 0 0 #A7F3D0 !important;
+    }
+
+    /* Segmented Tab Bar */
+    .segmented-tabs {
+      background: #F3F1F8;
+      border: 1px solid #E5E1F0;
+      border-radius: 14px;
+      padding: 4px;
+    }
+
+    .seg-tab-btn {
+      border-radius: 10px;
+      color: var(--ink-secondary);
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .seg-tab-btn:hover:not(.active) {
+      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .seg-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      box-shadow: 0 1px 3px rgba(30, 24, 59, 0.08), 0 0 0 1px rgba(30, 24, 59, 0.05);
+    }
+
+    /* Dark Code Container */
+    .code-viewport {
+      background: #18181B;
+      color: #E4E4E7;
+      border-radius: 14px;
+      border: 1px solid #27272A;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .code-scroll {
+      max-height: 360px;
+      overflow: auto;
+      transition: max-height 0.28s ease;
+      scrollbar-width: thin;
+      scrollbar-color: #3F3F46 #18181B;
+    }
+
+    .code-scroll.is-expanded {
+      max-height: 1700px;
+    }
+
+    .code-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .code-scroll::-webkit-scrollbar-track {
+      background: #18181B;
+    }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: #3F3F46;
+      border-radius: 9999px;
+    }
+
+    .prompt-viewport {
+      background: #FAF9F6;
+      border: 1px solid #E5E1F0;
+      border-radius: 14px;
+    }
+
+    .tab-panel {
+      animation: panelReveal 0.2s ease-out;
+    }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       LIVE WIDGET: TEXTING BOX & CODING CAT SVG ANIMATIONS
+       ========================================================================= */
+    .cat-textbox-shell {
+      position: relative;
+      background: #FFFFFF;
+      border: 2.5px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: 0 7px 0 0 var(--shadow-lavender), 0 14px 30px -12px rgba(36, 29, 72, 0.14);
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cat-textbox-shell:focus-within {
+      transform: translateY(-1px);
+      box-shadow: 0 9px 0 0 var(--shadow-lavender), 0 18px 34px -10px rgba(108, 99, 255, 0.18);
+    }
+
+    #cat-textarea {
+      resize: none;
+      scrollbar-width: none;
+    }
+    #cat-textarea::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-stage {
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
+    }
+
+    /* Anatomical Pivot Transform Origins */
+    #cat-body-group {
+      transform-origin: 160px 162px;
+      transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #cat-tail {
+      transform-origin: 215px 152px;
+      transition: transform 0.35s ease;
+    }
+
+    #cat-ear-left {
+      transform-origin: 118px 68px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #cat-ear-right {
+      transform-origin: 202px 68px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #cat-paw-left {
+      transform-origin: 120px 155px;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #cat-paw-right {
+      transform-origin: 200px 155px;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #cat-snort-bubble {
+      transform-origin: 166px 116px;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #screen-glow,
+    #screen-face-glow,
+    #cat-eyes-sleeping,
+    #cat-eyes-awake,
+    #cat-mouth-sleeping,
+    #cat-mouth-surprised,
+    #cat-mouth-typing,
+    #typing-motion-lines,
+    #code-sparks {
+      transition: opacity 0.18s ease;
+    }
+
+    /* --- 1. IDLE / SLEEPING STATE --- */
+    .cat-svg.state-sleeping #cat-body-group {
+      animation: catSleepBreathe 3.2s ease-in-out infinite;
+    }
+
+    .cat-svg.state-sleeping #cat-tail {
+      animation: tailSleepSway 4.2s ease-in-out infinite;
+    }
+
+    .cat-svg.state-sleeping #cat-ear-left {
+      transform: rotate(-10deg) translateY(3px);
+    }
+
+    .cat-svg.state-sleeping #cat-ear-right {
+      transform: rotate(10deg) translateY(3px);
+    }
+
+    .cat-svg.state-sleeping #cat-paw-left {
+      transform: translate(2px, 5px) rotate(-6deg);
+    }
+
+    .cat-svg.state-sleeping #cat-paw-right {
+      transform: translate(-2px, 5px) rotate(6deg);
+    }
+
+    .cat-svg.state-sleeping #cat-snort-bubble {
+      opacity: 1;
+      animation: sleepBubbleInflate 3.2s ease-in-out infinite;
+    }
+
+    .cat-svg.state-sleeping #snort-puffs {
+      animation: sleepPuffFade 3.2s ease-in-out infinite;
+    }
+
+    .cat-svg.state-sleeping #zzz-1 { animation: zzzFloat 2.8s ease-out infinite 0s; }
+    .cat-svg.state-sleeping #zzz-2 { animation: zzzFloat 2.8s ease-out infinite 0.92s; }
+    .cat-svg.state-sleeping #zzz-3 { animation: zzzFloat 2.8s ease-out infinite 1.84s; }
+
+    .cat-svg.state-sleeping #cat-eyes-sleeping,
+    .cat-svg.state-sleeping #cat-mouth-sleeping {
+      opacity: 1;
+    }
+
+    .cat-svg.state-sleeping #cat-eyes-awake,
+    .cat-svg.state-sleeping #cat-mouth-surprised,
+    .cat-svg.state-sleeping #cat-mouth-typing,
+    .cat-svg.state-sleeping #wake-marks,
+    .cat-svg.state-sleeping #screen-glow,
+    .cat-svg.state-sleeping #screen-face-glow,
+    .cat-svg.state-sleeping #typing-motion-lines,
+    .cat-svg.state-sleeping #code-sparks {
+      opacity: 0;
+    }
+
+    /* --- 2. WAKING UP STATE (280ms Transition) --- */
+    .cat-svg.state-waking #cat-body-group {
+      animation: catWakePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .cat-svg.state-waking #cat-tail {
+      transform: rotate(12deg);
+    }
+
+    .cat-svg.state-waking #cat-ear-left {
+      transform: rotate(9deg) translateY(-5px);
+    }
+
+    .cat-svg.state-waking #cat-ear-right {
+      transform: rotate(-9deg) translateY(-5px);
+    }
+
+    .cat-svg.state-waking #cat-paw-left {
+      transform: translateY(-7px) rotate(-10deg);
+    }
+
+    .cat-svg.state-waking #cat-paw-right {
+      transform: translateY(-7px) rotate(10deg);
+    }
+
+    .cat-svg.state-waking #cat-snort-bubble {
+      opacity: 0;
+      transform: scale(1.45);
+    }
+
+    .cat-svg.state-waking #bubble-pop-burst {
+      animation: popBurst 0.28s ease-out forwards;
+    }
+
+    .cat-svg.state-waking #wake-marks {
+      opacity: 1;
+      animation: wakeMarksPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .cat-svg.state-waking #screen-glow {
+      opacity: 0.72;
+    }
+
+    .cat-svg.state-waking #screen-face-glow {
+      opacity: 0.45;
+    }
+
+    .cat-svg.state-waking #cat-eyes-awake,
+    .cat-svg.state-waking #cat-mouth-surprised {
+      opacity: 1;
+    }
+
+    .cat-svg.state-waking #cat-eyes-sleeping,
+    .cat-svg.state-waking #cat-mouth-sleeping,
+    .cat-svg.state-waking #cat-mouth-typing,
+    .cat-svg.state-waking #zzz-group,
+    .cat-svg.state-waking #snort-puffs,
+    .cat-svg.state-waking #typing-motion-lines,
+    .cat-svg.state-waking #code-sparks {
+      opacity: 0;
+    }
+
+    /* --- 3. ACTIVE / TYPING STATE --- */
+    .cat-svg.state-typing #cat-body-group {
+      animation: catTypeBob var(--bob-speed, 0.46s) ease-in-out infinite;
+    }
+
+    .cat-svg.state-typing #cat-tail {
+      animation: tailHappyWag 1.15s ease-in-out infinite;
+    }
+
+    .cat-svg.state-typing #cat-ear-left {
+      animation: earTwitchLeft 2.4s ease-in-out infinite;
+    }
+
+    .cat-svg.state-typing #cat-ear-right {
+      animation: earTwitchRight 2.4s ease-in-out infinite 0.5s;
+    }
+
+    .cat-svg.state-typing #cat-paw-left {
+      animation: pawTapLeft var(--type-speed, 0.24s) ease-in-out infinite;
+    }
+
+    .cat-svg.state-typing #cat-paw-right {
+      animation: pawTapRight var(--type-speed, 0.24s) ease-in-out infinite;
+    }
+
+    .cat-svg.state-typing #cat-pupils {
+      animation: eyeScan 2.6s ease-in-out infinite;
+    }
+
+    .cat-svg.state-typing #screen-glow {
+      opacity: 0.9;
+      animation: screenPulse 1.6s ease-in-out infinite;
+    }
+
+    .cat-svg.state-typing #screen-face-glow {
+      opacity: 0.55;
+    }
+
+    .cat-svg.state-typing #typing-motion-lines {
+      opacity: 1;
+      animation: tapArcsPulse var(--type-speed, 0.24s) ease-in-out infinite;
+    }
+
+    .cat-svg.state-typing #code-sparks {
+      opacity: 1;
+      animation: sparksFloat 1.4s ease-in-out infinite;
+    }
+
+    .cat-svg.state-typing #cat-eyes-awake,
+    .cat-svg.state-typing #cat-mouth-typing {
+      opacity: 1;
+    }
+
+    .cat-svg.state-typing #cat-eyes-sleeping,
+    .cat-svg.state-typing #cat-mouth-sleeping,
+    .cat-svg.state-typing #cat-mouth-surprised,
+    .cat-svg.state-typing #cat-snort-bubble,
+    .cat-svg.state-typing #snort-puffs,
+    .cat-svg.state-typing #zzz-group,
+    .cat-svg.state-typing #wake-marks {
+      opacity: 0;
+    }
+
+    /* Periodic natural blinking while awake */
+    #cat-eyes-awake {
+      transform-origin: 160px 103px;
+      transition: transform 0.08s ease-in-out, opacity 0.14s ease;
+    }
+    .cat-svg.is-blinking #cat-eyes-awake {
+      transform: scaleY(0.12);
+    }
+
+    /* =========================================================================
+       KEYFRAMES
+       ========================================================================= */
+    @keyframes catSleepBreathe {
+      0%, 100% { transform: scaleX(1) scaleY(1) translateY(3px); }
+      50%      { transform: scaleX(1.024) scaleY(0.968) translateY(6px); }
+    }
+
+    @keyframes tailSleepSway {
+      0%, 100% { transform: rotate(-4deg); }
+      50%      { transform: rotate(5deg); }
+    }
+
+    @keyframes sleepBubbleInflate {
+      0%, 100% { transform: scale(0.42) rotate(-5deg); opacity: 0.72; }
+      48%      { transform: scale(1.08) rotate(4deg); opacity: 0.96; }
+      58%      { transform: scale(1.12) rotate(5deg); opacity: 0.98; }
+    }
+
+    @keyframes sleepPuffFade {
+      0%, 35%, 100% { opacity: 0; transform: translate(0px, 0px) scale(0.8); }
+      56%           { opacity: 0.85; transform: translate(6px, -3px) scale(1); }
+      82%           { opacity: 0; transform: translate(12px, -7px) scale(1.14); }
+    }
+
+    @keyframes zzzFloat {
+      0%   { opacity: 0; transform: translate(0px, 8px) scale(0.6) rotate(-8deg); }
+      25%  { opacity: 0.9; }
+      75%  { opacity: 0.75; }
+      100% { opacity: 0; transform: translate(16px, -28px) scale(1.15) rotate(10deg); }
+    }
+
+    @keyframes catWakePop {
+      0%   { transform: scaleX(1.03) scaleY(0.94) translateY(5px); }
+      45%  { transform: scaleX(0.96) scaleY(1.05) translateY(-7px); }
+      100% { transform: scaleX(1) scaleY(1) translateY(0px); }
+    }
+
+    @keyframes popBurst {
+      0%   { opacity: 1; transform: scale(0.4); }
+      70%  { opacity: 0.9; transform: scale(1.22); }
+      100% { opacity: 0; transform: scale(1.5); }
+    }
+
+    @keyframes wakeMarksPop {
+      0%   { opacity: 0; transform: scale(0.5) translateY(6px); }
+      50%  { opacity: 1; transform: scale(1.12) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0px); }
+    }
+
+    @keyframes catTypeBob {
+      0%, 100% { transform: translateY(0px) rotate(-0.7deg); }
+      50%      { transform: translateY(2px) rotate(0.9deg); }
+    }
+
+    @keyframes tailHappyWag {
+      0%, 100% { transform: rotate(-7deg); }
+      50%      { transform: rotate(13deg); }
+    }
+
+    @keyframes earTwitchLeft {
+      0%, 84%, 100% { transform: rotate(3deg) translateY(-1px); }
+      90%           { transform: rotate(10deg) translateY(-3px); }
+    }
+
+    @keyframes earTwitchRight {
+      0%, 82%, 100% { transform: rotate(-3deg) translateY(-1px); }
+      88%           { transform: rotate(-10deg) translateY(-3px); }
+    }
+
+    /* Alternating mechanical paw-tapping on laptop keyboard */
+    @keyframes pawTapLeft {
+      0%, 100% { transform: translate(0px, -6px) rotate(-8deg); }
+      50%      { transform: translate(3px, 2px) rotate(6deg); }
+    }
+
+    @keyframes pawTapRight {
+      0%, 100% { transform: translate(-3px, 2px) rotate(-6deg); }
+      50%      { transform: translate(0px, -6px) rotate(8deg); }
+    }
+
+    @keyframes eyeScan {
+      0%, 100% { transform: translateX(-1.4px) translateY(0.8px); }
+      50%      { transform: translateX(1.6px) translateY(0.8px); }
+    }
+
+    @keyframes screenPulse {
+      0%, 100% { opacity: 0.78; }
+      50%      { opacity: 0.96; }
+    }
+
+    @keyframes tapArcsPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.96); }
+      50%      { opacity: 0.95; transform: scale(1.04); }
+    }
+
+    @keyframes sparksFloat {
+      0%, 100% { transform: translateY(0px); opacity: 0.65; }
+      50%      { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* =========================================================================
+       ACCESSIBILITY: REDUCED MOTION
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      .cat-svg *,
+      .cat-textbox-shell {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+      }
+      .cat-svg.state-sleeping #zzz-1,
+      .cat-svg.state-sleeping #zzz-2 {
+        opacity: 0.75 !important;
+      }
+    }
+  </style>
+</head>
+<body class="px-4 py-8 sm:px-6 sm:py-12">
+
+  <!-- Main Centered Developer Component Gallery Container (max-width: 860px) -->
+  <div class="mx-auto w-full max-w-[860px] space-y-8">
+
+    <!-- =======================================================================
+         HEADER: TITLE, TAG, SUBTITLE & QUICK "COPY AI PROMPT" PILL
+         ======================================================================= -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h1 class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#1E183B]">
+            Coding Cat Typing Companion
+          </h1>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-[#F3F1F8] text-[#5B527A] border border-[#E5E1F0]">
+            &lt;cat-laptop-input&gt;
+          </span>
+        </div>
+        <p class="text-sm sm:text-[15px] text-[#645E7D] leading-relaxed max-w-2xl">
+          A cozy 2D animated cat perched on your text input—types away on its laptop while you write, and naps softly when idle.
+        </p>
+      </div>
+
+      <!-- Quick Copy AI Prompt Pill Button -->
+      <div class="shrink-0 self-start sm:self-center">
+        <button
+          type="button"
+          data-copy-key="aiPrompt"
+          class="sakuga-pill-primary px-4 py-2.5 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+        >
+          <svg class="copy-icon-default w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+          </svg>
+          <svg class="copy-icon-done w-4 h-4 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span class="copy-btn-label">Copy AI Prompt</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         SECTION 1 — LIVE INTERACTIVE PREVIEW CARD
+         ======================================================================= -->
+    <section aria-label="Live Interactive Preview" class="gallery-card overflow-hidden">
+
+      <!-- Preview Top Control Bar -->
+      <div class="px-4 py-3 sm:px-5 border-b border-[#ECE9F3] bg-white flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Live Status Badge -->
+        <div
+          id="status-badge"
+          role="status"
+          aria-live="polite"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FF] text-[#1E3A8A] border border-[#DBEAFE] transition-colors duration-200"
+        >
+          <!-- Moon Icon (Sleeping) -->
+          <svg id="status-icon-sleep" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <!-- Spark Icon (Waking Up) -->
+          <svg id="status-icon-wake" class="w-3.5 h-3.5 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+          </svg>
+          <!-- Laptop Icon (Typing) -->
+          <svg id="status-icon-type" class="w-3.5 h-3.5 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M2 20h20" />
+          </svg>
+          <span id="status-label">Sleeping...</span>
+        </div>
+
+        <!-- Interactive Controls: Play Demo & SFX Toggle -->
+        <div class="flex items-center gap-2">
+          <button
+            id="demo-btn"
+            type="button"
+            class="sakuga-pill px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg id="demo-icon-play" class="w-3.5 h-3.5 fill-current" viewBox="0 0 16 16">
+              <path d="M3.5 2.5L13.5 8L3.5 13.5V2.5Z" />
+            </svg>
+            <svg id="demo-icon-stop" class="w-3.5 h-3.5 fill-current hidden" viewBox="0 0 16 16">
+              <rect x="3" y="3" width="10" height="10" rx="1.5" />
+            </svg>
+            <span id="demo-label">Play Demo</span>
+          </button>
+
+          <button
+            id="sound-btn"
+            type="button"
+            aria-pressed="false"
+            class="sakuga-pill px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 text-[#645E7D] cursor-pointer"
+          >
+            <svg id="sound-icon-off" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <svg id="sound-icon-on" class="w-3.5 h-3.5 hidden text-[#1E183B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <span id="sound-label">SFX Off</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dot-Grid Interactive Stage (generous top padding so perched cat + laptop never clip) -->
+      <div class="preview-dot-canvas px-5 pt-48 pb-14 sm:px-8 sm:pt-52 sm:pb-16 flex flex-col items-center justify-center relative">
+
+        <!-- Centered Widget Unit (max-width: 420px) -->
+        <div class="relative w-full max-w-[420px]">
+
+          <!-- Perched 2D Illustrated SVG Ginger Tabby Cat + Silver Laptop -->
+          <div class="cat-stage absolute left-1/2 -translate-x-1/2 bottom-[calc(100%-24px)] w-[250px] sm:w-[270px] z-20">
+            <svg
+              id="cat-svg"
+              class="cat-svg state-sleeping w-full h-auto overflow-visible"
+              viewBox="0 0 320 195"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <!-- Soft cyan screen light aura radiating upward when awake/typing -->
+                <linearGradient id="laptopGlowGrad" x1="160" y1="158" x2="160" y2="78" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.52" />
+                  <stop offset="55%" stop-color="#BAE6FD" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0" />
+                </linearGradient>
+
+                <!-- Gentle cyan reflection on the cat's lower face & cheeks -->
+                <radialGradient id="faceScreenGlow" cx="50%" cy="85%" r="60%">
+                  <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Soft Grounding Shadow on Top Border of Text Box -->
+              <ellipse cx="160" cy="177" rx="76" ry="7.5" fill="#241D48" fill-opacity="0.09" />
+
+              <!-- Floating "z Z z" Strokes (Sleeping State) -->
+              <g id="zzz-group" stroke="#3E2A20" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <path id="zzz-1" d="M224 68 L236 68 L224 80 L236 80" opacity="0" />
+                <path id="zzz-2" d="M240 48 L254 48 L240 62 L254 62" opacity="0" />
+                <path id="zzz-3" d="M256 26 L272 26 L256 42 L272 42" opacity="0" />
+              </g>
+
+              <!-- Wake-Up Exclamation & Perk Marks -->
+              <g id="wake-marks" opacity="0">
+                <path d="M68 48 L73 74" stroke="#3E2A20" stroke-width="5.2" stroke-linecap="round" />
+                <circle cx="75" cy="86" r="3.4" fill="#3E2A20" />
+                <path d="M238 52 L248 44" stroke="#3E2A20" stroke-width="3.4" stroke-linecap="round" />
+                <path d="M246 66 L258 63" stroke="#3E2A20" stroke-width="3.4" stroke-linecap="round" />
+                <path d="M244 79 L254 83" stroke="#3E2A20" stroke-width="3.4" stroke-linecap="round" />
+              </g>
+
+              <!-- Soft Sleep Breath Puff Arcs -->
+              <g id="snort-puffs" opacity="0" stroke="#93C5FD" stroke-width="2.6" stroke-linecap="round">
+                <path d="M192 106 Q198 102 204 104" />
+                <path d="M196 114 Q203 113 208 116" />
+              </g>
+
+              <!-- Expressive Tabby Tail (Behind Body on Right Side) -->
+              <g id="cat-tail">
+                <path
+                  d="M214 152 C244 152, 266 132, 260 105 C257 93, 244 92, 242 103 C240 113, 248 124, 232 136 C225 141, 219 142, 213 142 Z"
+                  fill="#F4A261"
+                  stroke="#3E2A20"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                />
+                <!-- Cream Tail Tip -->
+                <path
+                  d="M258 106 C256 94, 245 93, 243 102 C242 107, 244 111, 246 114 C252 113, 256 110, 258 106 Z"
+                  fill="#FFF3E4"
+                />
+                <!-- Tabby Tail Stripes -->
+                <path d="M244 123 Q251 124 256 121" stroke="#C86D3B" stroke-width="3" stroke-linecap="round" />
+                <path d="M236 135 Q243 138 249 136" stroke="#C86D3B" stroke-width="3" stroke-linecap="round" />
+                <!-- Re-stroke tail outline cleanly over stripes -->
+                <path
+                  d="M214 152 C244 152, 266 132, 260 105 C257 93, 244 92, 242 103 C240 113, 248 124, 232 136 C225 141, 219 142, 213 142"
+                  fill="none"
+                  stroke="#3E2A20"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
+
+              <!-- ===============================================================
+                   GINGER TABBY CAT BODY, EARS, STRIPES & EXPRESSIVE FACE
+                   =============================================================== -->
+              <g id="cat-body-group">
+                <!-- Left Triangular Cat Ear -->
+                <g id="cat-ear-left">
+                  <path
+                    d="M106 82 L99 45 C98 39, 105 36, 111 40 L139 62 Z"
+                    fill="#F4A261"
+                    stroke="#3E2A20"
+                    stroke-width="4.2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M110 74 L106 50 L129 66 Z"
+                    fill="#F8B4B4"
+                  />
+                </g>
+
+                <!-- Right Triangular Cat Ear -->
+                <g id="cat-ear-right">
+                  <path
+                    d="M214 82 L221 45 C222 39, 215 36, 209 40 L181 62 Z"
+                    fill="#F4A261"
+                    stroke="#3E2A20"
+                    stroke-width="4.2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M210 74 L214 50 L191 66 Z"
+                    fill="#F8B4B4"
+                  />
+                </g>
+
+                <!-- Chubby Ginger Cat Head & Torso -->
+                <path
+                  d="M98 164
+                     C92 146 92 114 99 92
+                     C107 67 129 56 160 56
+                     C191 56 213 67 221 92
+                     C228 114 228 146 222 164
+                     Z"
+                  fill="#F4A261"
+                  stroke="#3E2A20"
+                  stroke-width="4.3"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Warm Apricot Shading Around Lower Sides -->
+                <path
+                  d="M104 156 C100 142 100 124 104 112 M216 156 C220 142 220 124 216 112"
+                  stroke="#E08948"
+                  stroke-width="5.5"
+                  stroke-linecap="round"
+                  opacity="0.55"
+                />
+
+                <!-- Soft Cream Belly Patch -->
+                <ellipse cx="160" cy="150" rx="34" ry="18" fill="#FFF3E4" opacity="0.92" />
+
+                <!-- Forehead Tabby Stripes (3 Cinnamon Strokes) -->
+                <g stroke="#C86D3B" stroke-width="4.2" stroke-linecap="round">
+                  <path d="M160 59 L160 73" />
+                  <path d="M148 61 Q150 67 151 72" />
+                  <path d="M172 61 Q170 67 169 72" />
+                </g>
+
+                <!-- Cheek Tabby Stripes (Left & Right) -->
+                <g stroke="#C86D3B" stroke-width="3.4" stroke-linecap="round">
+                  <path d="M100 107 L112 109" />
+                  <path d="M98 116 L110 117" />
+                  <path d="M220 107 L208 109" />
+                  <path d="M222 116 L210 117" />
+                </g>
+
+                <!-- Cream Muzzle Oval -->
+                <ellipse cx="160" cy="119" rx="22" ry="13.5" fill="#FFF3E4" />
+
+                <!-- Rosy Blush Cheeks with Tiny Anime Hash Marks -->
+                <g opacity="0.78">
+                  <ellipse cx="119" cy="116" rx="8" ry="4.6" fill="#F8A5A5" />
+                  <line x1="115" y1="117.5" x2="117" y2="114.5" stroke="#F07878" stroke-width="1.5" stroke-linecap="round" />
+                  <line x1="120" y1="117.5" x2="122" y2="114.5" stroke="#F07878" stroke-width="1.5" stroke-linecap="round" />
+
+                  <ellipse cx="201" cy="116" rx="8" ry="4.6" fill="#F8A5A5" />
+                  <line x1="197" y1="117.5" x2="199" y2="114.5" stroke="#F07878" stroke-width="1.5" stroke-linecap="round" />
+                  <line x1="202" y1="117.5" x2="204" y2="114.5" stroke="#F07878" stroke-width="1.5" stroke-linecap="round" />
+                </g>
+
+                <!-- Soft Cyan Screen Reflection on Face (Awake/Typing Only) -->
+                <ellipse id="screen-face-glow" cx="160" cy="126" rx="52" ry="26" fill="url(#faceScreenGlow)" opacity="0" />
+
+                <!-- Cute Pink Triangle Nose -->
+                <path
+                  d="M155 112.5 L165 112.5 L160 118.5 Z"
+                  fill="#F28B82"
+                  stroke="#3E2A20"
+                  stroke-width="2.6"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Mouth: Sleeping (Peaceful Tiny Open Oval) -->
+                <g id="cat-mouth-sleeping">
+                  <ellipse cx="160" cy="124.5" rx="4.2" ry="4.6" fill="#F29494" stroke="#3E2A20" stroke-width="2.8" />
+                </g>
+
+                <!-- Mouth: Surprised Wake-Up -->
+                <g id="cat-mouth-surprised" opacity="0">
+                  <ellipse cx="160" cy="125" rx="5" ry="5.8" fill="#F29494" stroke="#3E2A20" stroke-width="3" />
+                </g>
+
+                <!-- Mouth: Focused Cute "w" Cat Mouth (Typing) -->
+                <g id="cat-mouth-typing" opacity="0">
+                  <path
+                    d="M151 122.5 Q155.5 127 160 121.5 Q164.5 127 169 122.5"
+                    stroke="#3E2A20"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+
+                <!-- Eyes: Sleeping (Peaceful Closed Curves + Tiny Lash) -->
+                <g id="cat-eyes-sleeping" stroke="#3E2A20" stroke-width="3.8" stroke-linecap="round">
+                  <path d="M122 104 Q130 109.5 138 104" />
+                  <path d="M182 104 Q190 109.5 198 104" />
+                </g>
+
+                <!-- Eyes: Awake (Bright Dark Eyes with Catchlights + Subtle Scan) -->
+                <g id="cat-eyes-awake" opacity="0">
+                  <g id="cat-pupils">
+                    <circle cx="130" cy="103" r="5.6" fill="#3E2A20" />
+                    <circle cx="128.2" cy="101" r="1.9" fill="#FFFFFF" />
+                    <circle cx="132" cy="105" r="0.9" fill="#FFFFFF" opacity="0.85" />
+
+                    <circle cx="190" cy="103" r="5.6" fill="#3E2A20" />
+                    <circle cx="188.2" cy="101" r="1.9" fill="#FFFFFF" />
+                    <circle cx="192" cy="105" r="0.9" fill="#FFFFFF" opacity="0.85" />
+                  </g>
+                </g>
+
+                <!-- Translucent Sky-Blue Sleep Bubble -->
+                <g id="cat-snort-bubble">
+                  <path
+                    d="M165 115 C168 105 164 88 178 82 C190 77 202 89 196 103 C191 114 174 118 165 115 Z"
+                    fill="#BAE6FD"
+                    fill-opacity="0.8"
+                    stroke="#3E2A20"
+                    stroke-width="3.2"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M175 91 C177 87 182 86 185 88" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.92" />
+                  <circle cx="174" cy="97" r="1.7" fill="#FFFFFF" opacity="0.92" />
+                </g>
+
+                <!-- Quick Bubble Pop Burst (Wake-Up) -->
+                <g id="bubble-pop-burst" opacity="0" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round" style="transform-origin: 182px 98px;">
+                  <line x1="182" y1="81" x2="182" y2="73" />
+                  <line x1="196" y1="89" x2="203" y2="83" />
+                  <line x1="198" y1="105" x2="206" y2="108" />
+                  <line x1="170" y1="87" x2="164" y2="81" />
+                </g>
+              </g>
+
+              <!-- Soft Cyan Screen Light Cone Radiating Upward (Awake / Typing Only) -->
+              <path
+                id="screen-glow"
+                d="M114 134 L94 84 L226 84 L206 134 Z"
+                fill="url(#laptopGlowGrad)"
+                opacity="0"
+              />
+
+              <!-- ===============================================================
+                   CUTE CREAM-TIPPED PAWS (ALTERNATING TAP OVER KEYBOARD DECK)
+                   =============================================================== -->
+              <!-- Left Paw -->
+              <g id="cat-paw-left">
+                <ellipse cx="116" cy="156" rx="16.5" ry="11.5" fill="#FFF3E4" stroke="#3E2A20" stroke-width="3.8" />
+                <path d="M111 160 L111 165 M118 161 L118 166" stroke="#3E2A20" stroke-width="2.2" stroke-linecap="round" />
+              </g>
+
+              <!-- Right Paw -->
+              <g id="cat-paw-right">
+                <ellipse cx="204" cy="156" rx="16.5" ry="11.5" fill="#FFF3E4" stroke="#3E2A20" stroke-width="3.8" />
+                <path d="M202 161 L202 166 M209 160 L209 165" stroke="#3E2A20" stroke-width="2.2" stroke-linecap="round" />
+              </g>
+
+              <!-- ===============================================================
+                   SILVER / COOL-SLATE LAPTOP RESTING ON TOP EDGE OF TEXTAREA
+                   =============================================================== -->
+              <g id="laptop-group">
+                <!-- Laptop Base / Keyboard Deck -->
+                <path
+                  d="M96 167 L224 167 L232 175 C233 176.5 232 178 229 178 L91 178 C88 178 87 176.5 88 175 Z"
+                  fill="#E8ECF4"
+                  stroke="#3E2A20"
+                  stroke-width="3.6"
+                  stroke-linejoin="round"
+                />
+                <!-- Subtle Lower Rim Bevel -->
+                <line x1="93" y1="175" x2="227" y2="175" stroke="#B8C1D6" stroke-width="2.2" stroke-linecap="round" />
+
+                <!-- Angled Open Laptop Lid (Sleek Back Facing Viewer) -->
+                <path
+                  d="M114 123 L206 123 C210 123 213 126 214 130 L220 167 L100 167 L106 130 C107 126 110 123 114 123 Z"
+                  fill="#DCE1EC"
+                  stroke="#3E2A20"
+                  stroke-width="3.8"
+                  stroke-linejoin="round"
+                />
+                <!-- Top Specular Lid Highlight -->
+                <line x1="115" y1="127" x2="205" y2="127" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.85" />
+                <!-- Lower Lid Bevel Shading -->
+                <path d="M103 161 L217 161 L218 165 L102 165 Z" fill="#CBD2E3" />
+
+                <!-- Minimal Cat-Paw Emblem on Back of Laptop Lid -->
+                <g fill="#9AA6BF" opacity="0.9">
+                  <ellipse cx="160" cy="148" rx="5.5" ry="4.4" />
+                  <circle cx="153.5" cy="142.5" r="2.2" />
+                  <circle cx="158" cy="139.5" r="2.2" />
+                  <circle cx="162.5" cy="139.5" r="2.2" />
+                  <circle cx="166.5" cy="142.5" r="2.2" />
+                </g>
+              </g>
+
+              <!-- Comic Tap-Motion Arcs Near Paws (Typing State) -->
+              <g id="typing-motion-lines" opacity="0" stroke="#3E2A20" stroke-width="2.6" stroke-linecap="round" style="transform-origin: 160px 152px;">
+                <path d="M84 146 Q79 152 83 159" />
+                <path d="M76 150 Q73 154 76 159" />
+                <path d="M236 146 Q241 152 237 159" />
+                <path d="M244 150 Q247 154 244 159" />
+              </g>
+
+              <!-- Subtle Floating Code Sparks Above Laptop While Typing -->
+              <g id="code-sparks" opacity="0" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M84 112 L79 116 L84 120" />
+                <path d="M236 112 L241 116 L236 120" />
+                <circle cx="92" cy="96" r="2.2" fill="#7DD3FC" stroke="none" />
+                <circle cx="229" cy="98" r="2" fill="#7DD3FC" stroke="none" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Crisp Rounded Texting Area -->
+          <div class="cat-textbox-shell w-full p-2.5">
+            <label for="cat-textarea" class="sr-only">Type something to wake the coding cat</label>
+            <textarea
+              id="cat-textarea"
+              rows="2"
+              maxlength="240"
+              placeholder="Type something to wake the coding cat..."
+              class="w-full bg-transparent px-3 py-2 text-sm sm:text-[15px] font-medium text-[#1E183B] placeholder-[#8E87A8] focus:outline-none leading-relaxed"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview Bottom Hint Bar -->
+      <div class="px-4 py-2.5 sm:px-5 border-t border-[#ECE9F3] bg-white flex flex-wrap items-center justify-between gap-2 text-xs text-[#8E87A8]">
+        <span>Pause typing for <strong class="text-[#1E183B] font-semibold">1.8s</strong> or click outside to watch it drift back to sleep.</span>
+        <span class="font-mono text-[11px] text-[#645E7D]">Zero dependencies · Pure SVG + CSS</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2 — "USE IN YOUR PROJECT" 4-TAB EMBED & COPY HUB
+         ======================================================================= -->
+    <section aria-label="Use in your project" class="gallery-card overflow-hidden">
+
+      <!-- Section Header + 4-Tab Segmented Bar -->
+      <div class="px-4 pt-5 pb-4 sm:px-6 border-b border-[#ECE9F3] flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold tracking-tight text-[#1E183B]">
+              Use in your project
+            </h2>
+            <p class="text-xs sm:text-sm text-[#645E7D] mt-0.5">
+              Hand the ready-made prompt to your AI coding agent, or drop the exact source code straight into your codebase.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4-Tab Segmented Control -->
+        <div class="segmented-tabs grid grid-cols-2 sm:inline-flex sm:self-start gap-1" role="tablist" aria-label="Embed options">
+          <button
+            type="button"
+            role="tab"
+            id="tab-ai-prompt"
+            aria-selected="true"
+            aria-controls="panel-ai-prompt"
+            data-tab-target="panel-ai-prompt"
+            class="seg-tab-btn active px-3.5 py-2 text-xs sm:text-[13px] font-semibold cursor-pointer text-center"
+          >
+            AI Prompt
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-html-code"
+            aria-selected="false"
+            aria-controls="panel-html-code"
+            data-tab-target="panel-html-code"
+            class="seg-tab-btn px-3.5 py-2 text-xs sm:text-[13px] font-semibold cursor-pointer text-center"
+          >
+            Source Code (HTML/CSS/JS)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-react-code"
+            aria-selected="false"
+            aria-controls="panel-react-code"
+            data-tab-target="panel-react-code"
+            class="seg-tab-btn px-3.5 py-2 text-xs sm:text-[13px] font-semibold cursor-pointer text-center"
+          >
+            React / Tailwind
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-props-states"
+            aria-selected="false"
+            aria-controls="panel-props-states"
+            data-tab-target="panel-props-states"
+            class="seg-tab-btn px-3.5 py-2 text-xs sm:text-[13px] font-semibold cursor-pointer text-center"
+          >
+            Props &amp; States
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Panels Container -->
+      <div class="p-4 sm:p-6">
+
+        <!-- ===================================================================
+             TAB 1: AI PROMPT (DEFAULT ACTIVE)
+             =================================================================== -->
+        <div id="panel-ai-prompt" role="tabpanel" aria-labelledby="tab-ai-prompt" class="tab-panel space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#8B5CF6]"></span>
+              <span class="text-xs sm:text-sm font-semibold text-[#1E183B]">
+                Paste into Cursor, v0, Claude, or ChatGPT
+              </span>
+            </div>
+            <button
+              type="button"
+              data-copy-key="aiPrompt"
+              class="sakuga-pill-primary px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <svg class="copy-icon-default w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg class="copy-icon-done w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span class="copy-btn-label">Copy Prompt</span>
+            </button>
+          </div>
+
+          <div class="prompt-viewport p-4">
+            <pre id="ai-prompt-display" class="code-scroll text-xs leading-relaxed text-[#332B52] whitespace-pre-wrap font-mono"></pre>
+          </div>
+          <div class="flex justify-end">
+            <button
+              type="button"
+              data-expand-target="ai-prompt-display"
+              class="text-xs font-semibold text-[#5B527A] hover:text-[#1E183B] inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>Expand full prompt</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             TAB 2: SOURCE CODE (HTML/CSS/JS)
+             =================================================================== -->
+        <div id="panel-html-code" role="tabpanel" aria-labelledby="tab-html-code" class="tab-panel hidden space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[#F3F1F8] border border-[#E5E1F0] text-xs font-mono font-medium text-[#1E183B]">
+                cat-laptop-input.html
+              </span>
+              <span class="text-xs text-[#645E7D] hidden sm:inline">Zero-dependency standalone widget</span>
+            </div>
+            <button
+              type="button"
+              data-copy-key="htmlSource"
+              class="sakuga-pill-primary px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <svg class="copy-icon-default w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg class="copy-icon-done w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span class="copy-btn-label">Copy Code</span>
+            </button>
+          </div>
+
+          <div class="code-viewport">
+            <pre id="html-source-display" class="code-scroll p-4 text-xs leading-relaxed font-mono whitespace-pre"></pre>
+          </div>
+          <div class="flex justify-end">
+            <button
+              type="button"
+              data-expand-target="html-source-display"
+              class="text-xs font-semibold text-[#5B527A] hover:text-[#1E183B] inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>Expand code</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             TAB 3: REACT / TAILWIND
+             =================================================================== -->
+        <div id="panel-react-code" role="tabpanel" aria-labelledby="tab-react-code" class="tab-panel hidden space-y-5">
+
+          <!-- Quick Usage Snippet -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#645E7D]">Quick Usage</span>
+              <button
+                type="button"
+                data-copy-key="reactUsage"
+                class="sakuga-pill px-3 py-1 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <svg class="copy-icon-default w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg class="copy-icon-done w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span class="copy-btn-label">Copy Usage</span>
+              </button>
+            </div>
+            <div class="code-viewport">
+              <pre id="react-usage-display" class="p-4 text-xs leading-relaxed font-mono overflow-x-auto whitespace-pre"></pre>
+            </div>
+          </div>
+
+          <!-- Full React Component -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-[#F3F1F8] border border-[#E5E1F0] text-xs font-mono font-medium text-[#1E183B]">
+                  CatLaptopInput.tsx
+                </span>
+                <span class="text-xs text-[#645E7D] hidden sm:inline">Self-contained React + TypeScript + Tailwind</span>
+              </div>
+              <button
+                type="button"
+                data-copy-key="reactSource"
+                class="sakuga-pill-primary px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <svg class="copy-icon-default w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg class="copy-icon-done w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span class="copy-btn-label">Copy React Code</span>
+              </button>
+            </div>
+
+            <div class="code-viewport">
+              <pre id="react-source-display" class="code-scroll p-4 text-xs leading-relaxed font-mono whitespace-pre"></pre>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="button"
+                data-expand-target="react-source-display"
+                class="text-xs font-semibold text-[#5B527A] hover:text-[#1E183B] inline-flex items-center gap-1 cursor-pointer"
+              >
+                <span>Expand code</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             TAB 4: PROPS & STATES REFERENCE
+             =================================================================== -->
+        <div id="panel-props-states" role="tabpanel" aria-labelledby="tab-props-states" class="tab-panel hidden space-y-6">
+
+          <!-- Component Props Table -->
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold text-[#1E183B]">Component Props</h3>
+            <div class="border border-[#ECE9F3] rounded-2xl overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+                  <thead>
+                    <tr class="bg-[#FAF9F6] border-b border-[#ECE9F3] text-[#645E7D] font-semibold">
+                      <th class="py-2.5 px-4">Prop</th>
+                      <th class="py-2.5 px-4">Type</th>
+                      <th class="py-2.5 px-4">Default</th>
+                      <th class="py-2.5 px-4">Description</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#F2EFF8] text-[#332B52]">
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">sleepDelay</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">number</td>
+                      <td class="py-3 px-4 font-mono">1800</td>
+                      <td class="py-3 px-4">Inactivity duration (ms) after the last keystroke before the coding cat naps again.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">placeholder</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">string</td>
+                      <td class="py-3 px-4 font-mono">"Type something to wake the coding cat..."</td>
+                      <td class="py-3 px-4">Placeholder text rendered inside the rounded texting area.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">enableSfx</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">boolean</td>
+                      <td class="py-3 px-4 font-mono">false</td>
+                      <td class="py-3 px-4">Enables Web Audio API tactile mechanical key clacks, wake chime, and soft sleeping purr/breath.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">position</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">'left' | 'center' | 'right'</td>
+                      <td class="py-3 px-4 font-mono">'center'</td>
+                      <td class="py-3 px-4">Horizontal alignment of the perched cat and laptop along the top border of the textarea.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">onStateChange</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">(state) =&gt; void</td>
+                      <td class="py-3 px-4 font-mono">undefined</td>
+                      <td class="py-3 px-4">Callback fired whenever state transitions between <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">'sleeping'</code>, <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">'waking'</code>, and <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">'typing'</code>.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-State Animation Machine Table -->
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold text-[#1E183B]">4-State Animation Machine</h3>
+            <div class="border border-[#ECE9F3] rounded-2xl overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+                  <thead>
+                    <tr class="bg-[#FAF9F6] border-b border-[#ECE9F3] text-[#645E7D] font-semibold">
+                      <th class="py-2.5 px-4">State</th>
+                      <th class="py-2.5 px-4">Trigger</th>
+                      <th class="py-2.5 px-4">Timing</th>
+                      <th class="py-2.5 px-4">Visual Behavior</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#F2EFF8] text-[#332B52]">
+                    <tr>
+                      <td class="py-3 px-4 font-semibold text-[#1E183B] whitespace-nowrap">1. Idle / Sleeping</td>
+                      <td class="py-3 px-4">Initial load, empty value, or inactivity timeout</td>
+                      <td class="py-3 px-4 font-mono whitespace-nowrap">3.2s loop</td>
+                      <td class="py-3 px-4">Closed curved eyelashes, gentle breathing rise/fall, inflating sky-blue sleep bubble, floating <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">zZz</code>, dimmed laptop glow.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-semibold text-[#1E183B] whitespace-nowrap">2. Wake-Up</td>
+                      <td class="py-3 px-4">First <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">input</code> event from sleep</td>
+                      <td class="py-3 px-4 font-mono whitespace-nowrap">280ms</td>
+                      <td class="py-3 px-4">Sleep bubble pops, <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">!</code> perk marks flash, triangular ears perk sharply upward, eyes pop open, laptop screen illuminates.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-semibold text-[#1E183B] whitespace-nowrap">3. Active / Typing</td>
+                      <td class="py-3 px-4">Continuous typing inside the textarea</td>
+                      <td class="py-3 px-4 font-mono whitespace-nowrap">0.15s–0.27s</td>
+                      <td class="py-3 px-4">Alternating left-right paw tapping synced to typing cadence, glowing cyan screen reflection on face, wagging tail, eye scanning &amp; blinking.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-semibold text-[#1E183B] whitespace-nowrap">4. Wind-Down</td>
+                      <td class="py-3 px-4">Inactivity debounce expires or textarea <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">blur</code></td>
+                      <td class="py-3 px-4 font-mono whitespace-nowrap">1800ms debounce</td>
+                      <td class="py-3 px-4">Paws settle calmly, laptop screen glow dims, ears relax outward, and the peaceful sleeping loop resumes.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * CODING CAT TYPING COMPANION — LIVE INTERACTION, WEB AUDIO & EMBED HUB
+     * =========================================================================
+     */
+    (function () {
+      'use strict';
+
+      // --- Live Preview DOM Elements ---
+      const catSvg          = document.getElementById('cat-svg');
+      const textarea        = document.getElementById('cat-textarea');
+      const statusBadge     = document.getElementById('status-badge');
+      const statusLabel     = document.getElementById('status-label');
+      const statusIconSleep = document.getElementById('status-icon-sleep');
+      const statusIconWake  = document.getElementById('status-icon-wake');
+      const statusIconType  = document.getElementById('status-icon-type');
+      const demoBtn         = document.getElementById('demo-btn');
+      const demoLabel       = document.getElementById('demo-label');
+      const demoIconPlay    = document.getElementById('demo-icon-play');
+      const demoIconStop    = document.getElementById('demo-icon-stop');
+      const soundBtn        = document.getElementById('sound-btn');
+      const soundLabel      = document.getElementById('sound-label');
+      const soundIconOff    = document.getElementById('sound-icon-off');
+      const soundIconOn     = document.getElementById('sound-icon-on');
+
+      // --- Timing Constants ---
+      const SLEEP_DELAY_MS    = 1800;
+      const WAKE_DURATION_MS  = 280;
+      const PURR_INTERVAL_MS  = 3200;
+
+      // --- Live State ---
+      let currentState      = 'sleeping'; // 'sleeping' | 'waking' | 'typing'
+      let sleepTimer        = null;
+      let wakeTimer         = null;
+      let blinkTimer        = null;
+      let purrSoundTimer    = null;
+      let lastKeystrokeTime = 0;
+      let isSoundEnabled    = false;
+      let isDemoRunning     = false;
+      let demoTimeouts      = [];
+
+      // =======================================================================
+      // 1. WEB AUDIO API SYNTHESIZER (Mechanical Key Clacks, Wake Chime, Purr)
+      // =======================================================================
+      let audioCtx = null;
+
+      function initAudioContext() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (err) {
+          // Ignore blocked audio context
+        }
+      }
+
+      /**
+       * Cozy tactile mechanical keyboard clack/thock sound:
+       * combines a short bandpass-filtered transient burst + soft woody sine thock.
+       */
+      function playKeyClack() {
+        if (!isSoundEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+
+          // 1. Crisp keycap transient click
+          const clickDur = 0.028 + Math.random() * 0.012;
+          const len = Math.floor(audioCtx.sampleRate * clickDur);
+          const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+          }
+          const noiseSrc = audioCtx.createBufferSource();
+          noiseSrc.buffer = buf;
+
+          const bp = audioCtx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 2100 + Math.random() * 650;
+          bp.Q.value = 1.4;
+
+          const noiseGain = audioCtx.createGain();
+          noiseGain.gain.setValueAtTime(0.06, now);
+          noiseGain.gain.exponentialRampToValueAtTime(0.001, now + clickDur);
+
+          noiseSrc.connect(bp);
+          bp.connect(noiseGain);
+          noiseGain.connect(audioCtx.destination);
+          noiseSrc.start(now);
+
+          // 2. Subtle woody mechanical switch thock
+          const osc = audioCtx.createOscillator();
+          const oscGain = audioCtx.createGain();
+          osc.type = 'triangle';
+          const baseFreq = 260 + Math.random() * 75;
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(115, now + 0.032);
+          oscGain.gain.setValueAtTime(0.045, now);
+          oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
+          osc.connect(oscGain);
+          oscGain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.04);
+        } catch (err) {}
+      }
+
+      function playWakeChime() {
+        if (!isSoundEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(840, now + 0.085);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } catch (err) {}
+      }
+
+      function playSoftPurr() {
+        if (!isSoundEnabled || !audioCtx || currentState !== 'sleeping') return;
+        try {
+          const now = audioCtx.currentTime;
+          const dur = 0.28;
+          const len = Math.floor(audioCtx.sampleRate * dur);
+          const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            const env = Math.sin((i / len) * Math.PI);
+            const purrMod = 0.65 + 0.35 * Math.sin((i / audioCtx.sampleRate) * 2 * Math.PI * 26);
+            data[i] = (Math.random() * 2 - 1) * env * purrMod;
+          }
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf;
+
+          const lp = audioCtx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(310, now);
+          lp.frequency.exponentialRampToValueAtTime(175, now + dur);
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.032, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          src.connect(lp);
+          lp.connect(gain);
+          gain.connect(audioCtx.destination);
+          src.start(now);
+        } catch (err) {}
+      }
+
+      function startPurrAudioLoop() {
+        stopPurrAudioLoop();
+        purrSoundTimer = setInterval(() => {
+          if (currentState === 'sleeping' && isSoundEnabled) playSoftPurr();
+        }, PURR_INTERVAL_MS);
+      }
+
+      function stopPurrAudioLoop() {
+        if (purrSoundTimer) {
+          clearInterval(purrSoundTimer);
+          purrSoundTimer = null;
+        }
+      }
+
+      // =======================================================================
+      // 2. LIVE CODING CAT STATE MACHINE
+      // =======================================================================
+      function setCatState(nextState) {
+        if (currentState === nextState) return;
+        currentState = nextState;
+
+        catSvg.classList.remove('state-sleeping', 'state-waking', 'state-typing');
+        catSvg.classList.add('state-' + nextState);
+
+        statusIconSleep.classList.add('hidden');
+        statusIconWake.classList.add('hidden');
+        statusIconType.classList.add('hidden');
+
+        if (nextState === 'sleeping') {
+          statusLabel.textContent = 'Sleeping...';
+          statusIconSleep.classList.remove('hidden');
+          statusBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FF] text-[#1E3A8A] border border-[#DBEAFE] transition-colors duration-200';
+          stopNaturalBlinking();
+          startPurrAudioLoop();
+        } else if (nextState === 'waking') {
+          statusLabel.textContent = 'Waking up!';
+          statusIconWake.classList.remove('hidden');
+          statusBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FEFCE8] text-[#854D0E] border border-[#FEF08A] transition-colors duration-200';
+          stopPurrAudioLoop();
+          playWakeChime();
+        } else if (nextState === 'typing') {
+          statusLabel.textContent = 'Typing...';
+          statusIconType.classList.remove('hidden');
+          statusBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0] transition-colors duration-200';
+          stopPurrAudioLoop();
+          scheduleNaturalBlink();
+        }
+      }
+
+      function updateTypingCadence() {
+        const now = performance.now();
+        const delta = now - lastKeystrokeTime;
+        lastKeystrokeTime = now;
+
+        let typeDur = 0.27;
+        let bobDur = 0.52;
+        if (delta < 130) {
+          typeDur = 0.15;
+          bobDur = 0.34;
+        } else if (delta < 240) {
+          typeDur = 0.21;
+          bobDur = 0.44;
+        }
+        catSvg.style.setProperty('--type-speed', typeDur + 's');
+        catSvg.style.setProperty('--bob-speed', bobDur + 's');
+      }
+
+      function scheduleNaturalBlink() {
+        stopNaturalBlinking();
+        blinkTimer = setTimeout(() => {
+          if (currentState === 'typing') {
+            catSvg.classList.add('is-blinking');
+            setTimeout(() => {
+              catSvg.classList.remove('is-blinking');
+              if (currentState === 'typing') scheduleNaturalBlink();
+            }, 120);
+          }
+        }, 2300 + Math.random() * 2500);
+      }
+
+      function stopNaturalBlinking() {
+        if (blinkTimer) {
+          clearTimeout(blinkTimer);
+          blinkTimer = null;
+        }
+        catSvg.classList.remove('is-blinking');
+      }
+
+      function handleTypingActivity() {
+        const hasText = textarea.value.trim().length > 0;
+        clearTimeout(sleepTimer);
+
+        if (!hasText) {
+          clearTimeout(wakeTimer);
+          setCatState('sleeping');
+          return;
+        }
+
+        updateTypingCadence();
+        playKeyClack();
+
+        if (currentState === 'sleeping') {
+          setCatState('waking');
+          clearTimeout(wakeTimer);
+          wakeTimer = setTimeout(() => {
+            if (textarea.value.trim().length > 0) setCatState('typing');
+          }, WAKE_DURATION_MS);
+        }
+
+        sleepTimer = setTimeout(() => {
+          clearTimeout(wakeTimer);
+          setCatState('sleeping');
+        }, SLEEP_DELAY_MS);
+      }
+
+      // =======================================================================
+      // 3. PLAY DEMO AUTOMATION
+      // =======================================================================
+      const DEMO_SENTENCE = 'git commit -m "ship cozy cat typing companion"';
+
+      function stopDemo() {
+        isDemoRunning = false;
+        demoTimeouts.forEach(clearTimeout);
+        demoTimeouts = [];
+        demoLabel.textContent = 'Play Demo';
+        demoIconPlay.classList.remove('hidden');
+        demoIconStop.classList.add('hidden');
+      }
+
+      function toggleDemo() {
+        if (isDemoRunning) {
+          stopDemo();
+          return;
+        }
+        isDemoRunning = true;
+        demoLabel.textContent = 'Stop Demo';
+        demoIconPlay.classList.add('hidden');
+        demoIconStop.classList.remove('hidden');
+
+        clearTimeout(sleepTimer);
+        clearTimeout(wakeTimer);
+        textarea.value = '';
+        setCatState('sleeping');
+
+        let elapsed = 550;
+        for (let i = 0; i < DEMO_SENTENCE.length; i++) {
+          const ch = DEMO_SENTENCE[i];
+          elapsed += (ch === '"' || ch === '-') ? 175 : (52 + Math.random() * 52);
+          demoTimeouts.push(setTimeout(() => {
+            if (!isDemoRunning) return;
+            textarea.value += ch;
+            handleTypingActivity();
+          }, elapsed));
+        }
+
+        demoTimeouts.push(setTimeout(() => {
+          stopDemo();
+        }, elapsed + SLEEP_DELAY_MS + 1500));
+      }
+
+      // --- Preview Event Listeners ---
+      textarea.addEventListener('input', () => {
+        if (isDemoRunning) stopDemo();
+        handleTypingActivity();
+      });
+
+      textarea.addEventListener('keydown', () => {
+        if (isDemoRunning) stopDemo();
+        if (textarea.value.trim().length > 0) {
+          updateTypingCadence();
+        }
+      });
+
+      textarea.addEventListener('blur', () => {
+        if (isDemoRunning) return;
+        clearTimeout(sleepTimer);
+        clearTimeout(wakeTimer);
+        setCatState('sleeping');
+      });
+
+      demoBtn.addEventListener('click', toggleDemo);
+
+      soundBtn.addEventListener('click', () => {
+        isSoundEnabled = !isSoundEnabled;
+        soundBtn.setAttribute('aria-pressed', String(isSoundEnabled));
+        if (isSoundEnabled) {
+          initAudioContext();
+          soundLabel.textContent = 'SFX On';
+          soundBtn.classList.remove('text-[#645E7D]');
+          soundBtn.classList.add('text-[#1E183B]');
+          soundIconOff.classList.add('hidden');
+          soundIconOn.classList.remove('hidden');
+          playWakeChime();
+          if (currentState === 'sleeping') startPurrAudioLoop();
+        } else {
+          soundLabel.textContent = 'SFX Off';
+          soundBtn.classList.add('text-[#645E7D]');
+          soundBtn.classList.remove('text-[#1E183B]');
+          soundIconOff.classList.remove('hidden');
+          soundIconOn.classList.add('hidden');
+          stopPurrAudioLoop();
+        }
+      });
+
+      // =======================================================================
+      // 4. COPYABLE PAYLOADS (AI PROMPT, STANDALONE HTML, REACT/TAILWIND)
+      // =======================================================================
+      const SHARED_CAT_SVG = `<svg class="cat-svg state-sleeping" viewBox="0 0 320 195" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="laptopGlowGrad" x1="160" y1="158" x2="160" y2="78" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="160" cy="177" rx="76" ry="7.5" fill="#241D48" fill-opacity="0.09" />
+      <g id="zzz-group" stroke="#3E2A20" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path id="zzz-1" d="M224 68 L236 68 L224 80 L236 80" opacity="0" />
+        <path id="zzz-2" d="M240 48 L254 48 L240 62 L254 62" opacity="0" />
+        <path id="zzz-3" d="M256 26 L272 26 L256 42 L272 42" opacity="0" />
+      </g>
+      <g id="wake-marks" opacity="0">
+        <path d="M68 48 L73 74" stroke="#3E2A20" stroke-width="5.2" stroke-linecap="round" />
+        <circle cx="75" cy="86" r="3.4" fill="#3E2A20" />
+      </g>
+      <g id="cat-tail">
+        <path d="M214 152 C244 152 266 132 260 105 C257 93 244 92 242 103 C240 113 248 124 232 136 C225 141 219 142 213 142 Z" fill="#F4A261" stroke="#3E2A20" stroke-width="4" stroke-linejoin="round" />
+      </g>
+      <g id="cat-body-group">
+        <g id="cat-ear-left">
+          <path d="M106 82 L99 45 C98 39 105 36 111 40 L139 62 Z" fill="#F4A261" stroke="#3E2A20" stroke-width="4.2" stroke-linejoin="round" />
+          <path d="M110 74 L106 50 L129 66 Z" fill="#F8B4B4" />
+        </g>
+        <g id="cat-ear-right">
+          <path d="M214 82 L221 45 C222 39 215 36 209 40 L181 62 Z" fill="#F4A261" stroke="#3E2A20" stroke-width="4.2" stroke-linejoin="round" />
+          <path d="M210 74 L214 50 L191 66 Z" fill="#F8B4B4" />
+        </g>
+        <path d="M98 164 C92 146 92 114 99 92 C107 67 129 56 160 56 C191 56 213 67 221 92 C228 114 228 146 222 164 Z" fill="#F4A261" stroke="#3E2A20" stroke-width="4.3" stroke-linejoin="round" />
+        <g stroke="#C86D3B" stroke-width="4.2" stroke-linecap="round">
+          <path d="M160 59 L160 73" /><path d="M148 61 L151 72" /><path d="M172 61 L169 72" />
+        </g>
+        <ellipse cx="160" cy="119" rx="22" ry="13.5" fill="#FFF3E4" />
+        <ellipse cx="119" cy="116" rx="8" ry="4.6" fill="#F8A5A5" opacity="0.78" />
+        <ellipse cx="201" cy="116" rx="8" ry="4.6" fill="#F8A5A5" opacity="0.78" />
+        <path d="M155 112.5 L165 112.5 L160 118.5 Z" fill="#F28B82" stroke="#3E2A20" stroke-width="2.6" stroke-linejoin="round" />
+        <g id="cat-mouth-sleeping"><ellipse cx="160" cy="124.5" rx="4.2" ry="4.6" fill="#F29494" stroke="#3E2A20" stroke-width="2.8" /></g>
+        <g id="cat-mouth-typing" opacity="0"><path d="M151 122.5 Q155.5 127 160 121.5 Q164.5 127 169 122.5" stroke="#3E2A20" stroke-width="3.2" stroke-linecap="round" /></g>
+        <g id="cat-eyes-sleeping" stroke="#3E2A20" stroke-width="3.8" stroke-linecap="round">
+          <path d="M122 104 Q130 109.5 138 104" /><path d="M182 104 Q190 109.5 198 104" />
+        </g>
+        <g id="cat-eyes-awake" opacity="0">
+          <circle cx="130" cy="103" r="5.6" fill="#3E2A20" /><circle cx="128.2" cy="101" r="1.9" fill="#FFFFFF" />
+          <circle cx="190" cy="103" r="5.6" fill="#3E2A20" /><circle cx="188.2" cy="101" r="1.9" fill="#FFFFFF" />
+        </g>
+        <g id="cat-snort-bubble">
+          <path d="M165 115 C168 105 164 88 178 82 C190 77 202 89 196 103 C191 114 174 118 165 115 Z" fill="#BAE6FD" fill-opacity="0.8" stroke="#3E2A20" stroke-width="3.2" stroke-linejoin="round" />
+        </g>
+      </g>
+      <path id="screen-glow" d="M114 134 L94 84 L226 84 L206 134 Z" fill="url(#laptopGlowGrad)" opacity="0" />
+      <g id="cat-paw-left"><ellipse cx="116" cy="156" rx="16.5" ry="11.5" fill="#FFF3E4" stroke="#3E2A20" stroke-width="3.8" /></g>
+      <g id="cat-paw-right"><ellipse cx="204" cy="156" rx="16.5" ry="11.5" fill="#FFF3E4" stroke="#3E2A20" stroke-width="3.8" /></g>
+      <g id="laptop-group">
+        <path d="M96 167 L224 167 L232 175 C233 176.5 232 178 229 178 L91 178 C88 178 87 176.5 88 175 Z" fill="#E8ECF4" stroke="#3E2A20" stroke-width="3.6" stroke-linejoin="round" />
+        <path d="M114 123 L206 123 C210 123 213 126 214 130 L220 167 L100 167 L106 130 C107 126 110 123 114 123 Z" fill="#DCE1EC" stroke="#3E2A20" stroke-width="3.8" stroke-linejoin="round" />
+        <g fill="#9AA6BF" opacity="0.9">
+          <ellipse cx="160" cy="148" rx="5.5" ry="4.4" />
+          <circle cx="153.5" cy="142.5" r="2.2" /><circle cx="158" cy="139.5" r="2.2" /><circle cx="162.5" cy="139.5" r="2.2" /><circle cx="166.5" cy="142.5" r="2.2" />
+        </g>
+      </g>
+    </svg>`;
+
+      const PAYLOADS = {
+        aiPrompt: `Implement a self-contained "Coding Cat Typing Companion" (<cat-laptop-input>) text input component with a cozy 2D illustrated ginger tabby cat typing on a silver laptop perched atop a rounded textarea, driven by a 4-state animation machine.
+
+## 1. Visual Design & Palette
+- Rounded textarea shell (max-width: 420px, border: 2.5px solid #241D48, border-radius: 22px, box-shadow: 0 7px 0 0 #C6C2FF) with generous top spacing (~165px) so the cat & laptop sit cleanly perched on its top border.
+- Perched Inline SVG (viewBox="0 0 320 195", width ~260px) positioned with \`position: absolute; bottom: calc(100% - 24px); left: 50%; transform: translateX(-50%); pointer-events: none;\`.
+- Warm Ginger Tabby Cat Palette:
+  - Thick hand-drawn espresso outlines: #3E2A20 (stroke-width: 3.6–4.3)
+  - Apricot ginger fur: #F4A261 with #E08948 shading and #C86D3B forehead & cheek stripes
+  - Cream muzzle, belly & paw tips: #FFF3E4; peach inner ears: #F8B4B4; pink nose: #F28B82
+  - Silver/cool-slate laptop: #DCE1EC lid with paw-print emblem, #E8ECF4 base deck, and #7DD3FC / #BAE6FD screen glow radiating upward ONLY when awake/typing.
+
+## 2. 4-State Animation Machine
+1. **Idle / Sleeping (default, empty input, or on blur)**:
+   - Closed curved eyelashes, 3.2s breathing rise/fall on \`#cat-body-group\`, inflating sky-blue sleep bubble, 3 staggered floating \`z Z z\` strokes, dimmed laptop screen glow.
+2. **Wake-Up (280ms transition on first keystroke from sleep)**:
+   - Sleep bubble pops, exclamation mark flashes, ears perk upward, paws lift in readiness, laptop screen illuminates.
+3. **Active / Typing (continuous typing)**:
+   - Alternating left-right paw tapping (\`pawTapLeft\` / \`pawTapRight\`) over the keyboard deck synced dynamically to typing speed (\`--type-speed\`), glowing cyan screen reflection on cheeks, happy tail wag, periodic natural eye blinking.
+4. **Wind-Down (1800ms debounce after last keystroke or on blur)**:
+   - Smoothly returns to Sleeping state.
+
+## 3. Inline SVG Structure to Embed
+${SHARED_CAT_SVG}
+
+## 4. Requirements
+- Zero external animation dependencies; respect \`prefers-reduced-motion\`.
+- Expose props/options: \`sleepDelay\` (1800ms), \`placeholder\`, \`enableSfx\` (muted-by-default Web Audio tactile mechanical key clacks, wake chime, and soft sleeping purr), \`position\` ('left' | 'center' | 'right'), and \`onStateChange\`.`,
+
+        htmlSource: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding Cat Typing Companion</title>
+  <style>
+    .cat-widget {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 165px auto 24px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .cat-stage {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% - 24px);
+      transform: translateX(-50%);
+      width: 260px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+    }
+    .cat-svg { width: 100%; height: auto; overflow: visible; }
+    .cat-box {
+      background: #FFFFFF;
+      border: 2.5px solid #241D48;
+      border-radius: 22px;
+      box-shadow: 0 7px 0 0 #C6C2FF, 0 12px 26px -10px rgba(36, 29, 72, 0.14);
+      padding: 10px 14px;
+    }
+    .cat-textarea {
+      width: 100%;
+      border: 0;
+      outline: none;
+      resize: none;
+      background: transparent;
+      font: 500 15px/1.5 inherit;
+      color: #1E183B;
+    }
+    .cat-textarea::placeholder { color: #8E87A8; }
+
+    #cat-body-group { transform-origin: 160px 162px; transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+    #cat-tail { transform-origin: 215px 152px; }
+    #cat-ear-left { transform-origin: 118px 68px; transition: transform 0.28s ease; }
+    #cat-ear-right { transform-origin: 202px 68px; transition: transform 0.28s ease; }
+    #cat-paw-left { transform-origin: 120px 155px; transition: transform 0.24s ease; }
+    #cat-paw-right { transform-origin: 200px 155px; transition: transform 0.24s ease; }
+    #cat-snort-bubble { transform-origin: 166px 116px; transition: opacity 0.2s ease; }
+
+    .state-sleeping #cat-body-group { animation: catSleep 3.2s ease-in-out infinite; }
+    .state-sleeping #cat-snort-bubble { opacity: 1; animation: bubbleInflate 3.2s ease-in-out infinite; }
+    .state-sleeping #zzz-1 { animation: zzzFloat 2.8s ease-out infinite 0s; }
+    .state-sleeping #zzz-2 { animation: zzzFloat 2.8s ease-out infinite 0.9s; }
+    .state-sleeping #zzz-3 { animation: zzzFloat 2.8s ease-out infinite 1.8s; }
+    .state-sleeping #cat-eyes-awake, .state-sleeping #cat-mouth-typing, .state-sleeping #wake-marks, .state-sleeping #screen-glow { opacity: 0; }
+    .state-sleeping #cat-eyes-sleeping, .state-sleeping #cat-mouth-sleeping { opacity: 1; }
+
+    .state-waking #cat-body-group { animation: catWakePop 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+    .state-waking #wake-marks, .state-waking #cat-eyes-awake, .state-waking #screen-glow { opacity: 1; }
+    .state-waking #cat-eyes-sleeping, .state-waking #cat-mouth-sleeping, .state-waking #cat-snort-bubble, .state-waking #zzz-group { opacity: 0; }
+
+    .state-typing #cat-body-group { animation: catTypeBob 0.46s ease-in-out infinite; }
+    .state-typing #cat-tail { animation: tailWag 1.15s ease-in-out infinite; }
+    .state-typing #cat-paw-left { animation: pawTapL var(--type-speed, 0.24s) ease-in-out infinite; }
+    .state-typing #cat-paw-right { animation: pawTapR var(--type-speed, 0.24s) ease-in-out infinite; }
+    .state-typing #cat-eyes-awake, .state-typing #cat-mouth-typing, .state-typing #screen-glow { opacity: 1; }
+    .state-typing #cat-eyes-sleeping, .state-typing #cat-mouth-sleeping, .state-typing #cat-snort-bubble, .state-typing #zzz-group, .state-typing #wake-marks { opacity: 0; }
+
+    @keyframes catSleep { 0%,100% { transform: translateY(3px); } 50% { transform: scale(1.02,0.97) translateY(6px); } }
+    @keyframes bubbleInflate { 0%,100% { transform: scale(0.42); opacity: 0.7; } 50% { transform: scale(1.08); opacity: 0.96; } }
+    @keyframes zzzFloat { 0% { opacity: 0; transform: translate(0,8px) scale(0.6); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: translate(16px,-28px) scale(1.15); } }
+    @keyframes catWakePop { 0% { transform: translateY(5px); } 45% { transform: translateY(-7px) scale(0.96,1.05); } 100% { transform: translateY(0); } }
+    @keyframes catTypeBob { 0%,100% { transform: translateY(0) rotate(-0.7deg); } 50% { transform: translateY(2px) rotate(0.9deg); } }
+    @keyframes tailWag { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(13deg); } }
+    @keyframes pawTapL { 0%,100% { transform: translate(0,-6px) rotate(-8deg); } 50% { transform: translate(3px,2px) rotate(6deg); } }
+    @keyframes pawTapR { 0%,100% { transform: translate(-3px,2px) rotate(-6deg); } 50% { transform: translate(0,-6px) rotate(8deg); } }
+  </style>
+</head>
+<body>
+  <div class="cat-widget">
+    <div class="cat-stage">
+      ${SHARED_CAT_SVG}
+    </div>
+    <div class="cat-box">
+      <textarea id="catInput" class="cat-textarea" rows="2" placeholder="Type something to wake the coding cat..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById('catInput');
+    const svg = document.querySelector('.cat-svg');
+    let state = 'sleeping', sleepTimer = null, wakeTimer = null, lastKey = 0;
+
+    function setState(next) {
+      if (state === next) return;
+      state = next;
+      svg.classList.remove('state-sleeping', 'state-waking', 'state-typing');
+      svg.classList.add('state-' + next);
+    }
+
+    input.addEventListener('input', () => {
+      clearTimeout(sleepTimer);
+      if (!input.value.trim()) { clearTimeout(wakeTimer); setState('sleeping'); return; }
+
+      const delta = performance.now() - lastKey;
+      lastKey = performance.now();
+      svg.style.setProperty('--type-speed', delta < 130 ? '0.15s' : '0.24s');
+
+      if (state === 'sleeping') {
+        setState('waking');
+        wakeTimer = setTimeout(() => setState('typing'), 280);
+      }
+      sleepTimer = setTimeout(() => { clearTimeout(wakeTimer); setState('sleeping'); }, 1800);
+    });
+
+    input.addEventListener('blur', () => {
+      clearTimeout(sleepTimer);
+      clearTimeout(wakeTimer);
+      setState('sleeping');
+    });
+  </scr` + `ipt>
+</body>
+</html>`,
+
+        reactUsage: `import { CatLaptopInput } from "./CatLaptopInput";
+
+<CatLaptopInput
+  sleepDelay={1800}
+  placeholder="Type something to wake the coding cat..."
+  enableSfx={true}
+  onStateChange={(state) => console.log("Cat state:", state)}
+/>`,
+
+        reactSource: `import React, { useEffect, useRef, useState } from "react";
+
+export type CatState = "sleeping" | "waking" | "typing";
+
+export interface CatLaptopInputProps {
+  value?: string;
+  onChange?: (value: string) => void;
+  placeholder?: string;
+  sleepDelay?: number;
+  enableSfx?: boolean;
+  position?: "left" | "center" | "right";
+  onStateChange?: (state: CatState) => void;
+}
+
+export function CatLaptopInput({
+  value,
+  onChange,
+  placeholder = "Type something to wake the coding cat...",
+  sleepDelay = 1800,
+  enableSfx = false,
+  position = "center",
+  onStateChange,
+}: CatLaptopInputProps) {
+  const [internalText, setInternalText] = useState("");
+  const [catState, setCatState] = useState<CatState>("sleeping");
+  const [typeSpeed, setTypeSpeed] = useState("0.24s");
+
+  const sleepTimerRef = useRef<number | null>(null);
+  const wakeTimerRef = useRef<number | null>(null);
+  const lastKeyRef = useRef<number>(0);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+
+  const text = value !== undefined ? value : internalText;
+
+  const updateState = (next: CatState) => {
+    setCatState((prev) => {
+      if (prev !== next) onStateChange?.(next);
+      return next;
+    });
+  };
+
+  const playKeyClack = () => {
+    if (!enableSfx || typeof window === "undefined") return;
+    try {
+      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!audioCtxRef.current && Ctx) audioCtxRef.current = new Ctx();
+      const ctx = audioCtxRef.current;
+      if (!ctx) return;
+      if (ctx.state === "suspended") ctx.resume();
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(270 + Math.random() * 70, now);
+      osc.frequency.exponentialRampToValueAtTime(115, now + 0.032);
+      gain.gain.setValueAtTime(0.045, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.04);
+    } catch {}
+  };
+
+  useEffect(() => {
+    return () => {
+      if (sleepTimerRef.current) window.clearTimeout(sleepTimerRef.current);
+      if (wakeTimerRef.current) window.clearTimeout(wakeTimerRef.current);
+    };
+  }, []);
+
+  const handleInput = (nextVal: string) => {
+    if (value === undefined) setInternalText(nextVal);
+    onChange?.(nextVal);
+
+    if (sleepTimerRef.current) window.clearTimeout(sleepTimerRef.current);
+
+    if (!nextVal.trim()) {
+      if (wakeTimerRef.current) window.clearTimeout(wakeTimerRef.current);
+      updateState("sleeping");
+      return;
+    }
+
+    const now = performance.now();
+    setTypeSpeed(now - lastKeyRef.current < 130 ? "0.15s" : "0.24s");
+    lastKeyRef.current = now;
+    playKeyClack();
+
+    if (catState === "sleeping") {
+      updateState("waking");
+      wakeTimerRef.current = window.setTimeout(() => updateState("typing"), 280);
+    }
+
+    sleepTimerRef.current = window.setTimeout(() => {
+      if (wakeTimerRef.current) window.clearTimeout(wakeTimerRef.current);
+      updateState("sleeping");
+    }, sleepDelay);
+  };
+
+  const handleBlur = () => {
+    if (sleepTimerRef.current) window.clearTimeout(sleepTimerRef.current);
+    if (wakeTimerRef.current) window.clearTimeout(wakeTimerRef.current);
+    updateState("sleeping");
+  };
+
+  const posClass =
+    position === "left"
+      ? "left-4"
+      : position === "right"
+      ? "right-4"
+      : "left-1/2 -translate-x-1/2";
+
+  return (
+    <div className="relative w-full max-w-[420px] mt-44 mx-auto">
+      <style>{\`
+        @keyframes catSleep { 0%,100%{transform:translateY(3px)} 50%{transform:scale(1.02,0.97) translateY(6px)} }
+        @keyframes bubbleInflate { 0%,100%{transform:scale(0.42);opacity:.72} 50%{transform:scale(1.08);opacity:.96} }
+        @keyframes zzzFloat { 0%{opacity:0;transform:translate(0,8px) scale(.6)} 30%{opacity:.9} 100%{opacity:0;transform:translate(16px,-28px) scale(1.15)} }
+        @keyframes catWakePop { 0%{transform:translateY(5px)} 45%{transform:translateY(-7px) scale(.96,1.05)} 100%{transform:translateY(0)} }
+        @keyframes catTypeBob { 0%,100%{transform:translateY(0) rotate(-.7deg)} 50%{transform:translateY(2px) rotate(.9deg)} }
+        @keyframes tailWag { 0%,100%{transform:rotate(-7deg)} 50%{transform:rotate(13deg)} }
+        @keyframes pawTapL { 0%,100%{transform:translate(0,-6px) rotate(-8deg)} 50%{transform:translate(3px,2px) rotate(6deg)} }
+        @keyframes pawTapR { 0%,100%{transform:translate(-3px,2px) rotate(-6deg)} 50%{transform:translate(0,-6px) rotate(8deg)} }
+      \`}</style>
+
+      {/* Perched Coding Cat & Laptop SVG */}
+      <div className={\`pointer-events-none select-none absolute bottom-[calc(100%-24px)] w-[260px] z-20 \${posClass}\`}>
+        <svg viewBox="0 0 320 195" fill="none" className="w-full h-auto overflow-visible" aria-hidden="true">
+          <defs>
+            <linearGradient id="reactLaptopGlow" x1="160" y1="158" x2="160" y2="78" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#7DD3FC" stopOpacity="0.52" />
+              <stop offset="100%" stopColor="#BAE6FD" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          <ellipse cx="160" cy="177" rx="76" ry="7.5" fill="#241D48" fillOpacity="0.09" />
+
+          {catState === "sleeping" && (
+            <g stroke="#3E2A20" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M224 68 L236 68 L224 80 L236 80" style={{ animation: "zzzFloat 2.8s ease-out infinite 0s" }} />
+              <path d="M240 48 L254 48 L240 62 L254 62" style={{ animation: "zzzFloat 2.8s ease-out infinite 0.9s" }} />
+              <path d="M256 26 L272 26 L256 42 L272 42" style={{ animation: "zzzFloat 2.8s ease-out infinite 1.8s" }} />
+            </g>
+          )}
+
+          {catState === "waking" && (
+            <g>
+              <path d="M68 48 L73 74" stroke="#3E2A20" strokeWidth="5.2" strokeLinecap="round" />
+              <circle cx="75" cy="86" r="3.4" fill="#3E2A20" />
+            </g>
+          )}
+
+          <g style={{ transformOrigin: "215px 152px", animation: catState === "typing" ? "tailWag 1.15s ease-in-out infinite" : "none" }}>
+            <path d="M214 152 C244 152 266 132 260 105 C257 93 244 92 242 103 C240 113 248 124 232 136 C225 141 219 142 213 142 Z" fill="#F4A261" stroke="#3E2A20" strokeWidth="4" strokeLinejoin="round" />
+          </g>
+
+          <g
+            style={{
+              transformOrigin: "160px 162px",
+              animation:
+                catState === "sleeping"
+                  ? "catSleep 3.2s ease-in-out infinite"
+                  : catState === "waking"
+                  ? "catWakePop 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards"
+                  : "catTypeBob 0.46s ease-in-out infinite",
+            }}
+          >
+            <path d="M106 82 L99 45 C98 39 105 36 111 40 L139 62 Z" fill="#F4A261" stroke="#3E2A20" strokeWidth="4.2" strokeLinejoin="round" />
+            <path d="M110 74 L106 50 L129 66 Z" fill="#F8B4B4" />
+            <path d="M214 82 L221 45 C222 39 215 36 209 40 L181 62 Z" fill="#F4A261" stroke="#3E2A20" strokeWidth="4.2" strokeLinejoin="round" />
+            <path d="M210 74 L214 50 L191 66 Z" fill="#F8B4B4" />
+            <path d="M98 164 C92 146 92 114 99 92 C107 67 129 56 160 56 C191 56 213 67 221 92 C228 114 228 146 222 164 Z" fill="#F4A261" stroke="#3E2A20" strokeWidth="4.3" strokeLinejoin="round" />
+            <g stroke="#C86D3B" strokeWidth="4.2" strokeLinecap="round">
+              <path d="M160 59 L160 73" /><path d="M148 61 L151 72" /><path d="M172 61 L169 72" />
+            </g>
+            <ellipse cx="160" cy="119" rx="22" ry="13.5" fill="#FFF3E4" />
+            <ellipse cx="119" cy="116" rx="8" ry="4.6" fill="#F8A5A5" opacity="0.78" />
+            <ellipse cx="201" cy="116" rx="8" ry="4.6" fill="#F8A5A5" opacity="0.78" />
+            <path d="M155 112.5 L165 112.5 L160 118.5 Z" fill="#F28B82" stroke="#3E2A20" strokeWidth="2.6" strokeLinejoin="round" />
+
+            {catState === "sleeping" ? (
+              <>
+                <g stroke="#3E2A20" strokeWidth="3.8" strokeLinecap="round">
+                  <path d="M122 104 Q130 109.5 138 104" />
+                  <path d="M182 104 Q190 109.5 198 104" />
+                </g>
+                <ellipse cx="160" cy="124.5" rx="4.2" ry="4.6" fill="#F29494" stroke="#3E2A20" strokeWidth="2.8" />
+                <g style={{ transformOrigin: "166px 116px", animation: "bubbleInflate 3.2s ease-in-out infinite" }}>
+                  <path d="M165 115 C168 105 164 88 178 82 C190 77 202 89 196 103 C191 114 174 118 165 115 Z" fill="#BAE6FD" fillOpacity="0.8" stroke="#3E2A20" strokeWidth="3.2" strokeLinejoin="round" />
+                </g>
+              </>
+            ) : (
+              <>
+                <circle cx="130" cy="103" r="5.6" fill="#3E2A20" />
+                <circle cx="128.2" cy="101" r="1.9" fill="#FFFFFF" />
+                <circle cx="190" cy="103" r="5.6" fill="#3E2A20" />
+                <circle cx="188.2" cy="101" r="1.9" fill="#FFFFFF" />
+                <path d="M151 122.5 Q155.5 127 160 121.5 Q164.5 127 169 122.5" stroke="#3E2A20" strokeWidth="3.2" strokeLinecap="round" />
+              </>
+            )}
+          </g>
+
+          {catState !== "sleeping" && (
+            <path d="M114 134 L94 84 L226 84 L206 134 Z" fill="url(#reactLaptopGlow)" />
+          )}
+
+          {/* Alternating Tapping Paws */}
+          <g style={{ transformOrigin: "120px 155px", animation: catState === "typing" ? \`pawTapL \${typeSpeed} ease-in-out infinite\` : "none" }}>
+            <ellipse cx="116" cy="156" rx="16.5" ry="11.5" fill="#FFF3E4" stroke="#3E2A20" strokeWidth="3.8" />
+          </g>
+          <g style={{ transformOrigin: "200px 155px", animation: catState === "typing" ? \`pawTapR \${typeSpeed} ease-in-out infinite\` : "none" }}>
+            <ellipse cx="204" cy="156" rx="16.5" ry="11.5" fill="#FFF3E4" stroke="#3E2A20" strokeWidth="3.8" />
+          </g>
+
+          {/* Silver Laptop */}
+          <path d="M96 167 L224 167 L232 175 C233 176.5 232 178 229 178 L91 178 C88 178 87 176.5 88 175 Z" fill="#E8ECF4" stroke="#3E2A20" strokeWidth="3.6" strokeLinejoin="round" />
+          <path d="M114 123 L206 123 C210 123 213 126 214 130 L220 167 L100 167 L106 130 C107 126 110 123 114 123 Z" fill="#DCE1EC" stroke="#3E2A20" strokeWidth="3.8" strokeLinejoin="round" />
+          <g fill="#9AA6BF" opacity="0.9">
+            <ellipse cx="160" cy="148" rx="5.5" ry="4.4" />
+            <circle cx="153.5" cy="142.5" r="2.2" />
+            <circle cx="158" cy="139.5" r="2.2" />
+            <circle cx="162.5" cy="139.5" r="2.2" />
+            <circle cx="166.5" cy="142.5" r="2.2" />
+          </g>
+        </svg>
+      </div>
+
+      {/* Rounded Texting Area */}
+      <div className="bg-white border-[2.5px] border-[#241D48] rounded-[22px] shadow-[0_7px_0_0_#C6C2FF] p-2.5">
+        <textarea
+          rows={2}
+          value={text}
+          onChange={(e) => handleInput(e.target.value)}
+          onBlur={handleBlur}
+          placeholder={placeholder}
+          className="w-full resize-none bg-transparent px-3 py-2 text-[15px] font-medium text-[#1E183B] placeholder-[#8E87A8] focus:outline-none"
+        />
+      </div>
+    </div>
+  );
+}`
+      };
+
+      // Populate code & prompt viewports cleanly via textContent
+      document.getElementById('ai-prompt-display').textContent = PAYLOADS.aiPrompt;
+      document.getElementById('html-source-display').textContent = PAYLOADS.htmlSource;
+      document.getElementById('react-usage-display').textContent = PAYLOADS.reactUsage;
+      document.getElementById('react-source-display').textContent = PAYLOADS.reactSource;
+
+      // =======================================================================
+      // 5. SEGMENTED TABS, EXPAND/COLLAPSE & RELIABLE IFRAME-SAFE COPY
+      // =======================================================================
+      const tabButtons = document.querySelectorAll('[data-tab-target]');
+      const tabPanels  = document.querySelectorAll('[role="tabpanel"]');
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-tab-target');
+          tabButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          tabPanels.forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== targetId);
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-expand-target]').forEach((btn) => {
+        const targetEl = document.getElementById(btn.getAttribute('data-expand-target'));
+        const labelSpan = btn.querySelector('span');
+        const chevron = btn.querySelector('svg');
+        const collapsedText = labelSpan.textContent;
+
+        btn.addEventListener('click', () => {
+          if (!targetEl) return;
+          const expanded = targetEl.classList.toggle('is-expanded');
+          labelSpan.textContent = expanded ? 'Collapse' : collapsedText;
+          if (chevron) chevron.style.transform = expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      });
+
+      async function copyTextReliably(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (err) {
+            // Fall through to execCommand fallback
+          }
+        }
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.top = '-9999px';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          temp.setSelectionRange(0, temp.value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(temp);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      document.querySelectorAll('[data-copy-key]').forEach((btn) => {
+        let resetTimer = null;
+        const labelEl = btn.querySelector('.copy-btn-label');
+        const iconDefault = btn.querySelector('.copy-icon-default');
+        const iconDone = btn.querySelector('.copy-icon-done');
+        const originalLabel = labelEl ? labelEl.textContent : 'Copy';
+
+        btn.addEventListener('click', async () => {
+          const key = btn.getAttribute('data-copy-key');
+          const text = PAYLOADS[key];
+          if (!text) return;
+
+          const ok = await copyTextReliably(text);
+          if (ok) {
+            btn.classList.add('copy-feedback-done');
+            if (labelEl) labelEl.textContent = 'Copied!';
+            if (iconDefault) iconDefault.classList.add('hidden');
+            if (iconDone) iconDone.classList.remove('hidden');
+
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+              btn.classList.remove('copy-feedback-done');
+              if (labelEl) labelEl.textContent = originalLabel;
+              if (iconDefault) iconDefault.classList.remove('hidden');
+              if (iconDone) iconDone.classList.add('hidden');
+            }, 2000);
+          }
+        });
+      });
+
+      // Clean up timers on pagehide
+      window.addEventListener('pagehide', () => {
+        clearTimeout(sleepTimer);
+        clearTimeout(wakeTimer);
+        clearTimeout(blinkTimer);
+        stopPurrAudioLoop();
+        stopDemo();
+      });
+    })();
+  </script>
+</body>
+</html>

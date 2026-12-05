@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2D Animated Fox Day/Night UI Toggle Switch — Animora Component</title>
+  
+  <link rel="stylesheet" href="./toggle-buttons-2d-animated-fox-day-night-ui-toggle-switch.css" />
+</head>
+<body>
+<!-- Smooth cross-fading full-page backgrounds -->
+  <div class="bg-layer bg-day" aria-hidden="true"></div>
+  <div class="bg-layer bg-night" aria-hidden="true"></div>
+
+  <main class="showcase-shell">
+    <!-- Header -->
+    <header class="page-header">
+      <h1 class="page-title">2D Animated Fox Day/Night Toggle</h1>
+      <p class="page-subtitle">
+        Smooth 60fps high-DPI Canvas storybook fox with a unified flexing spine, rotary gallop, cursor-tracking eyes, and stride-synced Web Audio.
+      </p>
+    </header>
+
+    <!-- Hero Showcase Card -->
+    <section class="hero-card" aria-label="Hero Fox Day/Night Toggle">
+      <div class="status-pill" id="statusPill" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText">Sleeping · Day</span>
+      </div>
+
+      <div class="hero-stage">
+        <div class="ambient-glow" aria-hidden="true"></div>
+        <div class="hero-scale-wrapper" id="heroScaleWrapper">
+          <div id="heroToggleMount"></div>
+        </div>
+      </div>
+
+      <p class="interaction-hint">
+        Hover while sleeping for a peek · Try <strong>0.4x Slow-Mo</strong> to inspect the smooth gallop cycle · Space / Enter to toggle
+      </p>
+    </section>
+
+    <!-- Interactive Control Bar -->
+    <section class="control-bar" aria-label="Showcase Controls">
+      <!-- Sound Toggle -->
+      <button type="button" class="ctrl-btn is-active" id="btnSound" aria-pressed="true" title="Toggle synthesized Web Audio sound effects">
+        <svg id="iconSound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span id="labelSound">Sound ON</span>
+      </button>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Speed Selector -->
+      <div class="ctrl-group" role="group" aria-label="Animation Speed">
+        <button type="button" class="ctrl-btn is-active" data-speed="1">1x Normal</button>
+        <button type="button" class="ctrl-btn" data-speed="2.5">0.4x Slow-Mo</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Size Presets -->
+      <div class="ctrl-group" role="group" aria-label="Toggle Size">
+        <button type="button" class="ctrl-btn" data-size="0.52">Standard UI</button>
+        <button type="button" class="ctrl-btn" data-size="0.78">Medium</button>
+        <button type="button" class="ctrl-btn is-active" data-size="1">Showcase Hero</button>
+      </div>
+
+      <div class="ctrl-divider" aria-hidden="true"></div>
+
+      <!-- Fox Yip Action -->
+      <button type="button" class="ctrl-btn ctrl-btn--accent" id="btnFoxYip">
+        Fox Yip!
+      </button>
+    </section>
+
+    <!-- Synced Live UI Usage Preview Card -->
+    <section class="preview-card" aria-label="Woodland Studio Settings Preview">
+      <div class="preview-header">
+        <span>Woodland Studio Settings</span>
+        <span class="preview-pill" id="previewBadge">Sunlit Woodland</span>
+      </div>
+
+      <div class="preview-row">
+        <div class="preview-row-text">
+          <h3>Starlit Midnight Appearance</h3>
+          <p>Compact toggle powered by the exact same 60fps Canvas fox engine, synced live.</p>
+        </div>
+        <div id="compactToggleMount"></div>
+      </div>
+
+      <div class="mock-widgets">
+        <div class="mock-info-card">
+          <h4 id="cardTitle">Sunlit Parchment Workspace</h4>
+          <p id="cardBody">Warm cream surfaces and sage woodland tones keep daytime focus calm while the fox naps.</p>
+        </div>
+        <div class="mock-actions">
+          <div class="mock-pills">
+            <span class="mini-tag" id="tagFox">Fox: Sleeping</span>
+            <span class="mini-tag" id="tagTrail">Trail: Sunlit</span>
+          </div>
+          <button type="button" class="mock-cta" id="btnPreviewToggle">Run to Night Mode</button>
+        </div>
+      </div>
+    </section>
+  </main>
+<script src="./toggle-buttons-2d-animated-fox-day-night-ui-toggle-switch.js" defer></script>
+</body>
+</html>

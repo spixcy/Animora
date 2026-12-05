@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Froggy Typing Companion — Interactive UI Component</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Refined Developer Gallery Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-page: #FAF9F6;
+      --surface: #FFFFFF;
+      --border-subtle: #E7E4EE;
+      --border-strong: #241D48;
+      --ink-primary: #1E183B;
+      --ink-secondary: #645E7D;
+      --ink-muted: #8E87A8;
+      --shadow-lavender: #C6C2FF;
+      --frog-outline: #364D31;
+      --frog-body: #9AD489;
+      --frog-belly: #ECF8DA;
+      --lily-green: #6CB85B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* =========================================================================
+       SAKUGA-STYLE GALLERY CARDS & CONTROLS
+       ========================================================================= */
+    .gallery-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 22px;
+      box-shadow: 0 1px 2px rgba(30, 24, 59, 0.04), 0 12px 32px -16px rgba(30, 24, 59, 0.08);
+    }
+
+    .preview-dot-canvas {
+      background-color: #FCFBF9;
+      background-image: radial-gradient(#E3DFEC 1.35px, transparent 1.35px);
+      background-size: 22px 22px;
+    }
+
+    /* Crisp Sakuga-inspired pill buttons */
+    .sakuga-pill {
+      background: #FFFFFF;
+      border: 1.5px solid #D7D2E6;
+      border-radius: 9999px;
+      color: var(--ink-primary);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  border-color 0.18s ease,
+                  box-shadow 0.18s ease,
+                  background-color 0.18s ease,
+                  color 0.18s ease;
+    }
+
+    .sakuga-pill:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 3px 0 0 var(--shadow-lavender);
+      transform: translateY(-1px);
+    }
+
+    .sakuga-pill:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 0 var(--shadow-lavender);
+    }
+
+    .sakuga-pill-primary {
+      background: var(--border-strong);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9999px;
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 0 var(--shadow-lavender);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.18s ease,
+                  background-color 0.18s ease;
+    }
+
+    .sakuga-pill-primary:hover {
+      background: #332963;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 0 var(--shadow-lavender);
+    }
+
+    .sakuga-pill-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 0 var(--shadow-lavender);
+    }
+
+    .copy-feedback-done {
+      background-color: #ECFDF5 !important;
+      border-color: #10B981 !important;
+      color: #047857 !important;
+      box-shadow: 0 3px 0 0 #A7F3D0 !important;
+    }
+
+    /* Segmented Tab Bar */
+    .segmented-tabs {
+      background: #F3F1F8;
+      border: 1px solid #E5E1F0;
+      border-radius: 14px;
+      padding: 4px;
+    }
+
+    .seg-tab-btn {
+      border-radius: 10px;
+      color: var(--ink-secondary);
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .seg-tab-btn:hover:not(.active) {
+      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .seg-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      box-shadow: 0 1px 3px rgba(30, 24, 59, 0.08), 0 0 0 1px rgba(30, 24, 59, 0.05);
+    }
+
+    /* Dark Code Container */
+    .code-viewport {
+      background: #18181B;
+      color: #E4E4E7;
+      border-radius: 14px;
+      border: 1px solid #27272A;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .code-scroll {
+      max-height: 360px;
+      overflow: auto;
+      transition: max-height 0.28s ease;
+      scrollbar-width: thin;
+      scrollbar-color: #3F3F46 #18181B;
+    }
+
+    .code-scroll.is-expanded {
+      max-height: 1800px;
+    }
+
+    .code-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .code-scroll::-webkit-scrollbar-track {
+      background: #18181B;
+    }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: #3F3F46;
+      border-radius: 9999px;
+    }
+
+    /* Prompt Box */
+    .prompt-viewport {
+      background: #FAF9F6;
+      border: 1px solid #E5E1F0;
+      border-radius: 14px;
+    }
+
+    /* Tab panel reveal */
+    .tab-panel {
+      animation: panelReveal 0.2s ease-out;
+    }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       LIVE WIDGET: TEXTING BOX & 2D FROGGY SVG RIG ANIMATIONS
+       ========================================================================= */
+    .froggy-textbox-shell {
+      position: relative;
+      background: #FFFFFF;
+      border: 2.5px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: 0 7px 0 0 var(--shadow-lavender), 0 14px 30px -12px rgba(36, 29, 72, 0.14);
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .froggy-textbox-shell:focus-within {
+      transform: translateY(-1px);
+      box-shadow: 0 9px 0 0 var(--shadow-lavender), 0 18px 34px -10px rgba(108, 99, 255, 0.18);
+    }
+
+    #froggy-textarea {
+      resize: none;
+      scrollbar-width: none;
+    }
+    #froggy-textarea::-webkit-scrollbar {
+      display: none;
+    }
+
+    .froggy-stage {
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
+    }
+
+    /* Anatomical Transform Origins (verified against viewBox 0 0 320 220) */
+    #lily-pad-group {
+      transform-origin: 160px 190px;
+      transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #frog-shadow {
+      transform-origin: 160px 184px;
+      transition: transform 0.34s ease, opacity 0.34s ease;
+    }
+
+    #frog-rig {
+      transform-origin: 160px 178px;
+      transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+    }
+
+    #frog-leg-left {
+      transform-origin: 122px 164px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #frog-leg-right {
+      transform-origin: 198px 164px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #frog-arm-left {
+      transform-origin: 124px 146px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #frog-arm-right {
+      transform-origin: 196px 146px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #sleep-bubble-group {
+      transform-origin: 165px 124px;
+      transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #bubble-pop-burst {
+      transform-origin: 184px 104px;
+    }
+
+    #frog-eyes-awake {
+      transform-origin: 160px 102px;
+    }
+
+    #frog-face-sleeping,
+    #frog-face-awake,
+    #frog-mouth-surprised,
+    #frog-mouth-happy {
+      transition: opacity 0.14s ease;
+    }
+
+    /* --- 1. IDLE / SLEEPING STATE --- */
+    .froggy-svg.state-sleeping #frog-rig {
+      animation: frogBreathe 3.2s ease-in-out infinite;
+    }
+
+    .froggy-svg.state-sleeping #lily-pad-group {
+      animation: lilyIdleFloat 3.2s ease-in-out infinite;
+    }
+
+    .froggy-svg.state-sleeping #frog-shadow {
+      animation: shadowBreathe 3.2s ease-in-out infinite;
+    }
+
+    .froggy-svg.state-sleeping #sleep-bubble-group {
+      opacity: 1;
+      animation: sleepBubbleInflate 3.2s ease-in-out infinite;
+    }
+
+    .froggy-svg.state-sleeping #zzz-group {
+      opacity: 1;
+    }
+    .froggy-svg.state-sleeping #zzz-1 { animation: zzzFloat 2.8s ease-out infinite 0s; }
+    .froggy-svg.state-sleeping #zzz-2 { animation: zzzFloat 2.8s ease-out infinite 0.9s; }
+    .froggy-svg.state-sleeping #zzz-3 { animation: zzzFloat 2.8s ease-out infinite 1.8s; }
+
+    .froggy-svg.state-sleeping #frog-face-sleeping { opacity: 1; }
+    .froggy-svg.state-sleeping #frog-face-awake,
+    .froggy-svg.state-sleeping #wake-marks,
+    .froggy-svg.state-sleeping #bubble-pop-burst,
+    .froggy-svg.state-sleeping #hop-motion-lines {
+      opacity: 0;
+    }
+
+    /* --- 2. WAKE-UP TRANSITION STATE (280ms) --- */
+    .froggy-svg.state-waking #frog-rig {
+      animation: frogWakePerk 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .froggy-svg.state-waking #lily-pad-group {
+      animation: lilyWakeDip 0.28s ease-out forwards;
+    }
+
+    .froggy-svg.state-waking #frog-arm-left {
+      transform: translate(-4px, -4px) rotate(32deg);
+    }
+
+    .froggy-svg.state-waking #frog-arm-right {
+      transform: translate(4px, -4px) rotate(-32deg);
+    }
+
+    .froggy-svg.state-waking #bubble-pop-burst {
+      animation: popBurst 0.28s ease-out forwards;
+    }
+
+    .froggy-svg.state-waking #wake-marks {
+      opacity: 1;
+      animation: wakeMarksPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .froggy-svg.state-waking #frog-face-awake,
+    .froggy-svg.state-waking #frog-mouth-surprised {
+      opacity: 1;
+    }
+
+    .froggy-svg.state-waking #frog-face-sleeping,
+    .froggy-svg.state-waking #frog-mouth-happy,
+    .froggy-svg.state-waking #zzz-group,
+    .froggy-svg.state-waking #hop-motion-lines {
+      opacity: 0;
+    }
+
+    /* --- 3. ACTIVE / JUMPING STATE (Synced Squash-and-Stretch Hop Cycle) --- */
+    .froggy-svg.state-jumping #frog-rig {
+      animation: frogHop var(--hop-speed, 0.48s) linear infinite;
+    }
+
+    .froggy-svg.state-jumping #frog-leg-left {
+      animation: frogLegKickLeft var(--hop-speed, 0.48s) linear infinite;
+    }
+
+    .froggy-svg.state-jumping #frog-leg-right {
+      animation: frogLegKickRight var(--hop-speed, 0.48s) linear infinite;
+    }
+
+    .froggy-svg.state-jumping #frog-arm-left {
+      animation: frogArmCheerLeft var(--hop-speed, 0.48s) linear infinite;
+    }
+
+    .froggy-svg.state-jumping #frog-arm-right {
+      animation: frogArmCheerRight var(--hop-speed, 0.48s) linear infinite;
+    }
+
+    .froggy-svg.state-jumping #frog-shadow {
+      animation: frogShadowHop var(--hop-speed, 0.48s) linear infinite;
+    }
+
+    .froggy-svg.state-jumping #lily-pad-group {
+      animation: lilyPadBounce var(--hop-speed, 0.48s) linear infinite;
+    }
+
+    .froggy-svg.state-jumping #hop-motion-lines {
+      opacity: 1;
+      animation: hopMotionFlash var(--hop-speed, 0.48s) linear infinite;
+    }
+
+    .froggy-svg.state-jumping #frog-face-awake,
+    .froggy-svg.state-jumping #frog-mouth-happy {
+      opacity: 1;
+    }
+
+    .froggy-svg.state-jumping #frog-face-sleeping,
+    .froggy-svg.state-jumping #frog-mouth-surprised,
+    .froggy-svg.state-jumping #zzz-group,
+    .froggy-svg.state-jumping #wake-marks,
+    .froggy-svg.state-jumping #bubble-pop-burst {
+      opacity: 0;
+    }
+
+    /* Natural eye blink while awake */
+    .froggy-svg.is-blinking #frog-eyes-awake {
+      transform: scaleY(0.1);
+      transition: transform 0.08s ease-in-out;
+    }
+
+    /* =========================================================================
+       2D CARTOON KEYFRAMES (Per-segment physics easing for silky motion)
+       ========================================================================= */
+    @keyframes frogBreathe {
+      0%, 100% { transform: scaleX(1) scaleY(1) translateY(0px); }
+      50%      { transform: scaleX(1.03) scaleY(0.96) translateY(2px); }
+    }
+
+    @keyframes lilyIdleFloat {
+      0%, 100% { transform: translateY(0px) scaleX(1); }
+      50%      { transform: translateY(1.2px) scaleX(1.01); }
+    }
+
+    @keyframes shadowBreathe {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.04); opacity: 1; }
+    }
+
+    @keyframes sleepBubbleInflate {
+      0%, 100% { transform: scale(0.42) rotate(-4deg); opacity: 0.72; }
+      48%      { transform: scale(1.08) rotate(3deg); opacity: 0.96; }
+      58%      { transform: scale(1.12) rotate(4deg); opacity: 0.98; }
+    }
+
+    @keyframes zzzFloat {
+      0%   { opacity: 0; transform: translate(0px, 8px) scale(0.6) rotate(-8deg); }
+      25%  { opacity: 0.92; }
+      75%  { opacity: 0.78; }
+      100% { opacity: 0; transform: translate(18px, -30px) scale(1.15) rotate(10deg); }
+    }
+
+    @keyframes frogWakePerk {
+      0%   { transform: scaleX(1.10) scaleY(0.88) translateY(3px); }
+      55%  { transform: scaleX(0.96) scaleY(1.05) translateY(-6px); }
+      100% { transform: scaleX(1) scaleY(1) translateY(0px); }
+    }
+
+    @keyframes lilyWakeDip {
+      0%   { transform: translateY(2.5px) scaleX(1.025); }
+      60%  { transform: translateY(-1px) scaleX(0.99); }
+      100% { transform: translateY(0px) scaleX(1); }
+    }
+
+    @keyframes popBurst {
+      0%   { opacity: 1; transform: scale(0.35); }
+      65%  { opacity: 0.95; transform: scale(1.25); }
+      100% { opacity: 0; transform: scale(1.55); }
+    }
+
+    @keyframes wakeMarksPop {
+      0%   { opacity: 0; transform: scale(0.5) translateY(6px); }
+      55%  { opacity: 1; transform: scale(1.12) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0px); }
+    }
+
+    /* Master Squash-and-Stretch Hop Arc */
+    @keyframes frogHop {
+      0% {
+        transform: translateY(4px) scaleX(1.13) scaleY(0.85) rotate(0deg);
+        animation-timing-function: cubic-bezier(0.2, 0.85, 0.35, 1);
+      }
+      20% {
+        transform: translateY(-14px) scaleX(0.88) scaleY(1.14) rotate(-1deg);
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      48% {
+        transform: translateY(-40px) scaleX(0.96) scaleY(1.04) rotate(-2deg);
+        animation-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+      }
+      78% {
+        transform: translateY(-10px) scaleX(0.91) scaleY(1.10) rotate(1.5deg);
+        animation-timing-function: ease-out;
+      }
+      92% {
+        transform: translateY(5px) scaleX(1.15) scaleY(0.84) rotate(0deg);
+        animation-timing-function: ease-in-out;
+      }
+      100% {
+        transform: translateY(4px) scaleX(1.13) scaleY(0.85) rotate(0deg);
+      }
+    }
+
+    /* Synchronized Hind Legs: Unfold & Kick Downward at Takeoff/Apex, Tuck on Landing */
+    @keyframes frogLegKickLeft {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg) scaleY(1); }
+      20%      { transform: translate(-3px, 12px) rotate(-22deg) scaleY(1.16); }
+      48%      { transform: translate(-5px, 15px) rotate(-28deg) scaleY(1.20); }
+      75%      { transform: translate(-2px, 8px) rotate(-14deg) scaleY(1.08); }
+      92%      { transform: translate(0px, 0px) rotate(3deg) scaleY(0.96); }
+    }
+
+    @keyframes frogLegKickRight {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg) scaleY(1); }
+      20%      { transform: translate(3px, 12px) rotate(22deg) scaleY(1.16); }
+      48%      { transform: translate(5px, 15px) rotate(28deg) scaleY(1.20); }
+      75%      { transform: translate(2px, 8px) rotate(14deg) scaleY(1.08); }
+      92%      { transform: translate(0px, 0px) rotate(-3deg) scaleY(0.96); }
+    }
+
+    /* Synchronized Front Arms: Raise Excitedly During Hop */
+    @keyframes frogArmCheerLeft {
+      0%, 100% { transform: translate(0px, 1px) rotate(-6deg); }
+      20%      { transform: translate(-5px, -8px) rotate(48deg); }
+      48%      { transform: translate(-6px, -11px) rotate(60deg); }
+      68%      { transform: translate(-4px, -7px) rotate(44deg); }
+      92%      { transform: translate(0px, 2px) rotate(-8deg); }
+    }
+
+    @keyframes frogArmCheerRight {
+      0%, 100% { transform: translate(0px, 1px) rotate(6deg); }
+      20%      { transform: translate(5px, -8px) rotate(-48deg); }
+      48%      { transform: translate(6px, -11px) rotate(-60deg); }
+      68%      { transform: translate(4px, -7px) rotate(-44deg); }
+      92%      { transform: translate(0px, 2px) rotate(8deg); }
+    }
+
+    /* Synchronized Grounding Shadow */
+    @keyframes frogShadowHop {
+      0%, 100% { transform: scale(1.08); opacity: 1; }
+      20%      { transform: scale(0.80); opacity: 0.72; }
+      48%      { transform: scale(0.55); opacity: 0.40; }
+      78%      { transform: scale(0.84); opacity: 0.76; }
+      92%      { transform: scale(1.12); opacity: 1; }
+    }
+
+    /* Synchronized Lily Pad Spring Dip on Takeoff & Landing */
+    @keyframes lilyPadBounce {
+      0%, 100% { transform: translateY(3px) scaleX(1.03); }
+      20%      { transform: translateY(-1.5px) scaleX(0.99); }
+      48%      { transform: translateY(0px) scaleX(1); }
+      78%      { transform: translateY(0.5px) scaleX(1); }
+      92%      { transform: translateY(3.2px) scaleX(1.035); }
+    }
+
+    /* Synchronized Comic Takeoff/Landing Motion Arcs & Water Sparkles */
+    @keyframes hopMotionFlash {
+      0%   { opacity: 0.25; transform: translateY(2px) scale(0.96); }
+      18%  { opacity: 0.95; transform: translateY(-3px) scale(1.03); }
+      45%  { opacity: 0.15; transform: translateY(-6px) scale(1.05); }
+      82%  { opacity: 0.2;  transform: translateY(0px) scale(0.98); }
+      93%  { opacity: 0.95; transform: translateY(2px) scale(1.04); }
+      100% { opacity: 0.25; transform: translateY(2px) scale(0.96); }
+    }
+  </style>
+</head>
+<body class="px-4 py-8 sm:px-6 sm:py-12">
+
+  <!-- Main Centered Developer Component Gallery Container (max-width: 860px) -->
+  <div class="mx-auto w-full max-w-[860px] space-y-8">
+
+    <!-- =======================================================================
+         HEADER: TITLE, SUBTITLE & QUICK "COPY AI PROMPT" PILL
+         ======================================================================= -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h1 class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#1E183B]">
+            Froggy Typing Companion
+          </h1>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-[#F3F1F8] text-[#5B527A] border border-[#E5E1F0]">
+            &lt;froggy-input&gt;
+          </span>
+        </div>
+        <p class="text-sm sm:text-[15px] text-[#645E7D] leading-relaxed max-w-2xl">
+          A lively 2D animated frog perched on a lily pad above your text input—hops joyfully while you type, naps peacefully when idle.
+        </p>
+      </div>
+
+      <!-- Quick Copy AI Prompt Pill Button -->
+      <div class="shrink-0 self-start sm:self-center">
+        <button
+          type="button"
+          data-copy-key="aiPrompt"
+          class="sakuga-pill-primary px-4 py-2.5 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+        >
+          <svg class="copy-icon-default w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+          </svg>
+          <svg class="copy-icon-done w-4 h-4 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span class="copy-btn-label">Copy AI Prompt</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         SECTION 1 — LIVE INTERACTIVE PREVIEW CARD
+         ======================================================================= -->
+    <section aria-label="Live Interactive Preview" class="gallery-card overflow-hidden">
+
+      <!-- Preview Top Control Bar -->
+      <div class="px-4 py-3 sm:px-5 border-b border-[#ECE9F3] bg-white flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Live Status Badge -->
+        <div
+          id="status-badge"
+          role="status"
+          aria-live="polite"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FF] text-[#1E3A8A] border border-[#DBEAFE] transition-colors duration-200"
+        >
+          <!-- Moon Icon (Sleeping) -->
+          <svg id="status-icon-sleep" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <!-- Spark / Alert Icon (Waking up!) -->
+          <svg id="status-icon-wake" class="w-3.5 h-3.5 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+          <!-- Sparkle Hop Icon (Hopping...) -->
+          <svg id="status-icon-hop" class="w-3.5 h-3.5 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8L5.5 9.5l4.7-1.7L12 3z" />
+            <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
+          </svg>
+          <span id="status-label">Sleeping...</span>
+        </div>
+
+        <!-- Preview Interactive Controls: Play Demo & SFX Toggle -->
+        <div class="flex items-center gap-2">
+          <button
+            id="demo-btn"
+            type="button"
+            class="sakuga-pill px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg id="demo-icon-play" class="w-3.5 h-3.5 fill-current" viewBox="0 0 16 16">
+              <path d="M3.5 2.5L13.5 8L3.5 13.5V2.5Z" />
+            </svg>
+            <svg id="demo-icon-stop" class="w-3.5 h-3.5 fill-current hidden" viewBox="0 0 16 16">
+              <rect x="3" y="3" width="10" height="10" rx="1.5" />
+            </svg>
+            <span id="demo-label">Play Demo</span>
+          </button>
+
+          <button
+            id="sound-btn"
+            type="button"
+            aria-pressed="false"
+            class="sakuga-pill px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 text-[#645E7D] cursor-pointer"
+          >
+            <svg id="sound-icon-off" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <svg id="sound-icon-on" class="w-3.5 h-3.5 hidden text-[#1E183B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <span id="sound-label">SFX Off</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dot-Grid Interactive Stage (Generous top headroom so jump apex never clips) -->
+      <div class="preview-dot-canvas px-5 pt-52 pb-14 sm:px-8 sm:pt-56 sm:pb-16 flex flex-col items-center justify-center relative">
+
+        <!-- Centered Widget Unit (max-width: 420px) -->
+        <div class="relative w-full max-w-[420px]">
+
+          <!-- Perched 2D Vector SVG Froggy on Lily Pad -->
+          <div class="froggy-stage absolute left-1/2 -translate-x-1/2 bottom-[calc(100%-22px)] w-[252px] sm:w-[266px] z-20">
+            <svg
+              id="froggy-svg"
+              class="froggy-svg state-sleeping w-full h-auto overflow-visible"
+              viewBox="0 0 320 220"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <!-- Soft grounding shadow of the lily pad on top border of text box -->
+              <ellipse cx="160" cy="204" rx="76" ry="7" fill="#241D48" fill-opacity="0.10" />
+
+              <!-- NOTCHED LEAF-GREEN LILY PAD -->
+              <g id="lily-pad-group">
+                <!-- Lily pad base shape with classic right-side notch -->
+                <path
+                  d="M238 186
+                     C230 175 198 168 160 168
+                     C114 168 78 177 78 190
+                     C78 203 114 212 160 212
+                     C198 212 231 205 239 194
+                     L206 190
+                     Z"
+                  fill="#6CB85B"
+                  stroke="#364D31"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <!-- Subtle bright upper rim highlight -->
+                <path
+                  d="M90 185 C106 175 148 172 192 175"
+                  stroke="#84CC72"
+                  stroke-width="3.6"
+                  stroke-linecap="round"
+                  opacity="0.85"
+                />
+                <!-- Delicate leaf vein lines -->
+                <g stroke="#4F9442" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+                  <path d="M160 190 Q125 186 96 191" />
+                  <path d="M160 190 Q138 179 118 177" />
+                  <path d="M160 190 Q145 201 126 204" />
+                  <path d="M160 190 Q180 180 202 178" />
+                  <path d="M160 190 Q182 200 204 202" />
+                </g>
+              </g>
+
+              <!-- DYNAMIC GROUNDING SHADOW UNDER FROG -->
+              <ellipse id="frog-shadow" cx="160" cy="184" rx="46" ry="9" fill="#241D48" fill-opacity="0.14" />
+
+              <!-- COMIC HOP MOTION ARCS & WATER SPARKLES (Active Jumping State) -->
+              <g id="hop-motion-lines" opacity="0">
+                <!-- Left & right motion arcs -->
+                <g stroke="#364D31" stroke-width="3" stroke-linecap="round">
+                  <path d="M74 150 Q66 134 73 118" />
+                  <path d="M64 146 Q59 136 63 126" />
+                  <path d="M246 150 Q254 134 247 118" />
+                  <path d="M256 146 Q261 136 257 126" />
+                  <!-- Under-frog takeoff bounce lines -->
+                  <path d="M148 176 Q146 168 148 162" stroke-width="2.4" opacity="0.7" />
+                  <path d="M172 176 Q174 168 172 162" stroke-width="2.4" opacity="0.7" />
+                </g>
+                <!-- Tiny playful water-drop & mint sparkle accents near lily pad -->
+                <path d="M84 174 C80 168 74 169 75 174 C76 178 82 178 84 174 Z" fill="#CFEFFF" stroke="#364D31" stroke-width="2.2" />
+                <path d="M236 173 C240 167 246 168 245 173 C244 177 238 177 236 173 Z" fill="#CFEFFF" stroke="#364D31" stroke-width="2.2" />
+                <circle cx="96" cy="108" r="3" fill="#9AD489" stroke="#364D31" stroke-width="2" />
+                <circle cx="226" cy="106" r="2.6" fill="#CFEFFF" stroke="#364D31" stroke-width="2" />
+              </g>
+
+              <!-- FLOATING "z Z z" LETTERS (Sleeping State) -->
+              <g id="zzz-group" stroke="#364D31" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                <path id="zzz-1" d="M222 86 L234 86 L222 98 L234 98" opacity="0" />
+                <path id="zzz-2" d="M238 64 L252 64 L238 78 L252 78" opacity="0" />
+                <path id="zzz-3" d="M256 42 L272 42 L256 58 L272 58" opacity="0" />
+              </g>
+
+              <!-- WAKE-UP EXCLAMATION & PERK SPARKLES (280ms Waking State) -->
+              <g id="wake-marks" opacity="0">
+                <path d="M74 62 L80 90" stroke="#364D31" stroke-width="6" stroke-linecap="round" />
+                <circle cx="82" cy="103" r="3.8" fill="#364D31" />
+                <path d="M236 68 L248 58" stroke="#364D31" stroke-width="3.8" stroke-linecap="round" />
+                <path d="M244 82 L258 78" stroke="#364D31" stroke-width="3.8" stroke-linecap="round" />
+                <path d="M243 96 L254 100" stroke="#364D31" stroke-width="3.8" stroke-linecap="round" />
+              </g>
+
+              <!-- BUBBLE POP BURST (Triggers on Wake-Up) -->
+              <g id="bubble-pop-burst" opacity="0" stroke="#7DD3FC" stroke-width="3.2" stroke-linecap="round">
+                <line x1="184" y1="86" x2="184" y2="76" />
+                <line x1="198" y1="94" x2="206" y2="87" />
+                <line x1="200" y1="110" x2="209" y2="114" />
+                <line x1="170" y1="92" x2="162" y2="85" />
+              </g>
+
+              <!-- ===============================================================
+                   MASTER 2D FROG RIG (Jump Arc + Squash & Stretch)
+                   =============================================================== -->
+              <g id="frog-rig">
+
+                <!-- LEFT HIND LEG + WEBBED FOOT -->
+                <g id="frog-leg-left">
+                  <!-- Folded chunky thigh -->
+                  <path
+                    d="M124 152
+                       C102 146 92 162 100 175
+                       C106 184 122 184 132 177"
+                    fill="#82C272"
+                    stroke="#364D31"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Cute 3-toed webbed foot -->
+                  <path
+                    d="M116 177
+                       C106 176 96 178 96 183
+                       C96 187 104 187 109 185
+                       C108 189 114 190 118 186
+                       C121 189 128 187 126 181
+                       Z"
+                    fill="#9AD489"
+                    stroke="#364D31"
+                    stroke-width="3.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+
+                <!-- RIGHT HIND LEG + WEBBED FOOT -->
+                <g id="frog-leg-right">
+                  <!-- Folded chunky thigh -->
+                  <path
+                    d="M196 152
+                       C218 146 228 162 220 175
+                       C214 184 198 184 188 177"
+                    fill="#82C272"
+                    stroke="#364D31"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Cute 3-toed webbed foot -->
+                  <path
+                    d="M204 177
+                       C214 176 224 178 224 183
+                       C224 187 216 187 211 185
+                       C212 189 206 190 202 186
+                       C199 189 192 187 194 181
+                       Z"
+                    fill="#9AD489"
+                    stroke="#364D31"
+                    stroke-width="3.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+
+                <!-- CHUBBY FROG TORSO, UNIFIED HEAD & ICONIC ROUND EYE DOMES -->
+                <g id="frog-torso">
+                  <!-- Unified smooth silhouette: eye domes + chubby cheeks + pear torso -->
+                  <path
+                    d="M108 118
+                       C103 102 110 82 128 82
+                       C140 82 147 90 150 96
+                       C156 94 164 94 170 96
+                       C173 90 180 82 192 82
+                       C210 82 217 102 212 118
+                       C219 130 218 156 206 170
+                       C195 182 178 184 160 184
+                       C142 184 125 182 114 170
+                       C102 156 101 130 108 118
+                       Z"
+                    fill="#9AD489"
+                    stroke="#364D31"
+                    stroke-width="4.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+
+                  <!-- Subtle lower body shading crescent -->
+                  <path
+                    d="M116 168 C130 181 190 181 204 168 C196 176 180 181 160 181 C140 181 124 176 116 168 Z"
+                    fill="#82C272"
+                    opacity="0.85"
+                  />
+
+                  <!-- Cream / Pastel-Lime Oval Belly Patch -->
+                  <ellipse
+                    cx="160"
+                    cy="158"
+                    rx="33"
+                    ry="19"
+                    fill="#ECF8DA"
+                  />
+                  <!-- Subtle upper-head soft highlight -->
+                  <path
+                    d="M122 89 C125 86 131 86 134 88"
+                    stroke="#BCE6AE"
+                    stroke-width="2.8"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M186 88 C189 86 195 86 198 89"
+                    stroke="#BCE6AE"
+                    stroke-width="2.8"
+                    stroke-linecap="round"
+                  />
+                </g>
+
+                <!-- LEFT FRONT ARM WITH TINY 3-TOED HAND -->
+                <g id="frog-arm-left">
+                  <path
+                    d="M122 146
+                       C114 156 116 170 126 174
+                       C130 176 134 174 134 170
+                       C136 173 140 172 139 167
+                       C141 167 142 163 138 160
+                       C134 157 132 152 132 146"
+                    fill="#9AD489"
+                    stroke="#364D31"
+                    stroke-width="3.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+
+                <!-- RIGHT FRONT ARM WITH TINY 3-TOED HAND -->
+                <g id="frog-arm-right">
+                  <path
+                    d="M198 146
+                       C206 156 204 170 194 174
+                       C190 176 186 174 186 170
+                       C184 173 180 172 181 167
+                       C179 167 178 163 182 160
+                       C186 157 188 152 188 146"
+                    fill="#9AD489"
+                    stroke="#364D31"
+                    stroke-width="3.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+
+                <!-- =============================================================
+                     SLEEPING FACE (Closed Eyelids, Blush, Tiny Mouth & Bubble)
+                     ============================================================= -->
+                <g id="frog-face-sleeping">
+                  <!-- Relaxed downward curved eyelids -->
+                  <g stroke="#364D31" stroke-width="4" stroke-linecap="round">
+                    <path d="M118 104 Q128 112 138 104" />
+                    <path d="M182 104 Q192 112 202 104" />
+                  </g>
+
+                  <!-- Rosy Pink Blush Cheeks with cute hatch lines -->
+                  <g opacity="0.82">
+                    <ellipse cx="120" cy="122" rx="9" ry="5.2" fill="#F7A7B4" />
+                    <line x1="116" y1="123.5" x2="118.5" y2="120" stroke="#EA7B90" stroke-width="1.6" stroke-linecap="round" />
+                    <line x1="121.5" y1="123.5" x2="124" y2="120" stroke="#EA7B90" stroke-width="1.6" stroke-linecap="round" />
+
+                    <ellipse cx="200" cy="122" rx="9" ry="5.2" fill="#F7A7B4" />
+                    <line x1="196" y1="123.5" x2="198.5" y2="120" stroke="#EA7B90" stroke-width="1.6" stroke-linecap="round" />
+                    <line x1="201.5" y1="123.5" x2="204" y2="120" stroke="#EA7B90" stroke-width="1.6" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Tiny nostril dots -->
+                  <circle cx="155" cy="114" r="1.4" fill="#364D31" opacity="0.7" />
+                  <circle cx="165" cy="114" r="1.4" fill="#364D31" opacity="0.7" />
+
+                  <!-- Peaceful tiny sleeping mouth -->
+                  <path
+                    d="M153 123 Q156.5 120.5 160 123 Q163.5 120.5 167 123"
+                    stroke="#364D31"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+
+                  <!-- Softly Inflating Translucent Sleep Bubble -->
+                  <g id="sleep-bubble-group">
+                    <path
+                      d="M165 123
+                         C169 113 166 95 180 88
+                         C194 82 207 95 200 110
+                         C194 121 175 125 165 123 Z"
+                      fill="#CFEFFF"
+                      fill-opacity="0.80"
+                      stroke="#364D31"
+                      stroke-width="3.2"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M177 98 C179 94 185 93 188 95"
+                      stroke="#FFFFFF"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      opacity="0.92"
+                    />
+                    <circle cx="176" cy="105" r="1.9" fill="#FFFFFF" opacity="0.92" />
+                  </g>
+                </g>
+
+                <!-- =============================================================
+                     AWAKE / JUMPING FACE (Glossy Eyes, Sparkles, Happy Smile)
+                     ============================================================= -->
+                <g id="frog-face-awake" opacity="0">
+                  <!-- Big Glossy Dark Eyes inside Eye Domes (supports blinking) -->
+                  <g id="frog-eyes-awake">
+                    <!-- White outer eye sclera rim for crisp kawaii contrast -->
+                    <circle cx="128" cy="102" r="13.5" fill="#FFFFFF" stroke="#364D31" stroke-width="3.4" />
+                    <circle cx="129" cy="102" r="9.6" fill="#263622" />
+                    <circle cx="125.5" cy="98.2" r="3.4" fill="#FFFFFF" />
+                    <circle cx="132.5" cy="105.5" r="1.6" fill="#FFFFFF" />
+
+                    <circle cx="192" cy="102" r="13.5" fill="#FFFFFF" stroke="#364D31" stroke-width="3.4" />
+                    <circle cx="191" cy="102" r="9.6" fill="#263622" />
+                    <circle cx="187.5" cy="98.2" r="3.4" fill="#FFFFFF" />
+                    <circle cx="194.5" cy="105.5" r="1.6" fill="#FFFFFF" />
+                  </g>
+
+                  <!-- Rosy Pink Blush Cheeks -->
+                  <g opacity="0.88">
+                    <ellipse cx="120" cy="122" rx="9.5" ry="5.4" fill="#F7A7B4" />
+                    <line x1="116" y1="123.5" x2="118.5" y2="120" stroke="#EA7B90" stroke-width="1.6" stroke-linecap="round" />
+                    <line x1="121.5" y1="123.5" x2="124" y2="120" stroke="#EA7B90" stroke-width="1.6" stroke-linecap="round" />
+
+                    <ellipse cx="200" cy="122" rx="9.5" ry="5.4" fill="#F7A7B4" />
+                    <line x1="196" y1="123.5" x2="198.5" y2="120" stroke="#EA7B90" stroke-width="1.6" stroke-linecap="round" />
+                    <line x1="201.5" y1="123.5" x2="204" y2="120" stroke="#EA7B90" stroke-width="1.6" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Tiny nostril dots -->
+                  <circle cx="155" cy="113" r="1.4" fill="#364D31" opacity="0.7" />
+                  <circle cx="165" cy="113" r="1.4" fill="#364D31" opacity="0.7" />
+
+                  <!-- Surprised Wake-Up Mouth ("O" shape) -->
+                  <g id="frog-mouth-surprised" opacity="0">
+                    <ellipse cx="160" cy="125" rx="6.5" ry="7.8" fill="#F48C9C" stroke="#364D31" stroke-width="3.4" />
+                  </g>
+
+                  <!-- Cheerful Open-Mouth Smile (Hopping State) -->
+                  <g id="frog-mouth-happy" opacity="0">
+                    <path
+                      d="M147 121 Q160 137 173 121 Q160 124 147 121 Z"
+                      fill="#364D31"
+                      stroke="#364D31"
+                      stroke-width="3.2"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M153 127 Q160 124 167 127 Q160 134 153 127 Z"
+                      fill="#F48C9C"
+                    />
+                  </g>
+                </g>
+
+              </g>
+            </svg>
+          </div>
+
+          <!-- Crisp Rounded Texting Area -->
+          <div class="froggy-textbox-shell w-full p-2.5">
+            <label for="froggy-textarea" class="sr-only">Type something to make Froggy hop</label>
+            <textarea
+              id="froggy-textarea"
+              rows="2"
+              maxlength="240"
+              placeholder="Type something to make Froggy hop..."
+              class="w-full bg-transparent px-3 py-2 text-sm sm:text-[15px] font-medium text-[#1E183B] placeholder-[#8E87A8] focus:outline-none leading-relaxed"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview Bottom Hint Bar -->
+      <div class="px-4 py-2.5 sm:px-5 border-t border-[#ECE9F3] bg-white flex flex-wrap items-center justify-between gap-2 text-xs text-[#8E87A8]">
+        <span>Pause typing for <strong class="text-[#1E183B] font-semibold">1.8s</strong> or click outside to watch Froggy nap on the lily pad.</span>
+        <span class="font-mono text-[11px] text-[#645E7D]">Zero dependencies · Pure 2D SVG + CSS</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2 — SAKUGA-STYLE "USE IN YOUR PROJECT" EMBED & COPY HUB
+         ======================================================================= -->
+    <section aria-label="Use in your project" class="gallery-card overflow-hidden">
+
+      <!-- Section Header + 4-Tab Segmented Bar -->
+      <div class="px-4 pt-5 pb-4 sm:px-6 border-b border-[#ECE9F3] flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold tracking-tight text-[#1E183B]">
+              Use in your project
+            </h2>
+            <p class="text-xs sm:text-sm text-[#645E7D] mt-0.5">
+              Hand the ready-made prompt to your AI coding agent, or drop the exact source code straight into your codebase.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4-Tab Segmented Control -->
+        <div class="segmented-tabs grid grid-cols-2 sm:inline-flex sm:self-start gap-1" role="tablist" aria-label="Embed options">
+          <button
+            type="button"
+            role="tab"
+            id="tab-ai-prompt"
+            aria-selected="true"
+            aria-controls="panel-ai-prompt"
+            data-tab-target="panel-ai-prompt"
+            class="seg-tab-btn active px-3.5 py-2 text-xs sm:text-[13px] font-semibold cursor-pointer text-center"
+          >
+            AI Prompt
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-html-code"
+            aria-selected="false"
+            aria-controls="panel-html-code"
+            data-tab-target="panel-html-code"
+            class="seg-tab-btn px-3.5 py-2 text-xs sm:text-[13px] font-semibold cursor-pointer text-center"
+          >
+            Source Code (HTML/CSS/JS)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-react-code"
+            aria-selected="false"
+            aria-controls="panel-react-code"
+            data-tab-target="panel-react-code"
+            class="seg-tab-btn px-3.5 py-2 text-xs sm:text-[13px] font-semibold cursor-pointer text-center"
+          >
+            React / Tailwind
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-props-states"
+            aria-selected="false"
+            aria-controls="panel-props-states"
+            data-tab-target="panel-props-states"
+            class="seg-tab-btn px-3.5 py-2 text-xs sm:text-[13px] font-semibold cursor-pointer text-center"
+          >
+            Props &amp; States
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Panels Container -->
+      <div class="p-4 sm:p-6">
+
+        <!-- ===================================================================
+             TAB 1: AI PROMPT (DEFAULT ACTIVE)
+             =================================================================== -->
+        <div id="panel-ai-prompt" role="tabpanel" aria-labelledby="tab-ai-prompt" class="tab-panel space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#6CB85B]"></span>
+              <span class="text-xs sm:text-sm font-semibold text-[#1E183B]">
+                Paste into Cursor, v0, Claude, or ChatGPT
+              </span>
+            </div>
+            <button
+              type="button"
+              data-copy-key="aiPrompt"
+              class="sakuga-pill-primary px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <svg class="copy-icon-default w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg class="copy-icon-done w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span class="copy-btn-label">Copy Prompt</span>
+            </button>
+          </div>
+
+          <div class="prompt-viewport p-4">
+            <pre id="ai-prompt-display" class="code-scroll text-xs leading-relaxed text-[#332B52] whitespace-pre-wrap font-mono"></pre>
+          </div>
+          <div class="flex justify-end">
+            <button
+              type="button"
+              data-expand-target="ai-prompt-display"
+              class="text-xs font-semibold text-[#5B527A] hover:text-[#1E183B] inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>Expand full prompt</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             TAB 2: SOURCE CODE (HTML/CSS/JS)
+             =================================================================== -->
+        <div id="panel-html-code" role="tabpanel" aria-labelledby="tab-html-code" class="tab-panel hidden space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[#F3F1F8] border border-[#E5E1F0] text-xs font-mono font-medium text-[#1E183B]">
+                froggy-input.html
+              </span>
+              <span class="text-xs text-[#645E7D] hidden sm:inline">Zero-dependency standalone widget</span>
+            </div>
+            <button
+              type="button"
+              data-copy-key="htmlSource"
+              class="sakuga-pill-primary px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <svg class="copy-icon-default w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg class="copy-icon-done w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span class="copy-btn-label">Copy Code</span>
+            </button>
+          </div>
+
+          <div class="code-viewport">
+            <pre id="html-source-display" class="code-scroll p-4 text-xs leading-relaxed font-mono whitespace-pre"></pre>
+          </div>
+          <div class="flex justify-end">
+            <button
+              type="button"
+              data-expand-target="html-source-display"
+              class="text-xs font-semibold text-[#5B527A] hover:text-[#1E183B] inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>Expand code</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             TAB 3: REACT / TAILWIND
+             =================================================================== -->
+        <div id="panel-react-code" role="tabpanel" aria-labelledby="tab-react-code" class="tab-panel hidden space-y-5">
+
+          <!-- Quick Usage Snippet -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#645E7D]">Quick Usage</span>
+              <button
+                type="button"
+                data-copy-key="reactUsage"
+                class="sakuga-pill px-3 py-1 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <svg class="copy-icon-default w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg class="copy-icon-done w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span class="copy-btn-label">Copy Usage</span>
+              </button>
+            </div>
+            <div class="code-viewport">
+              <pre id="react-usage-display" class="p-4 text-xs leading-relaxed font-mono overflow-x-auto whitespace-pre"></pre>
+            </div>
+          </div>
+
+          <!-- Full React Component -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-[#F3F1F8] border border-[#E5E1F0] text-xs font-mono font-medium text-[#1E183B]">
+                  FroggyInput.tsx
+                </span>
+                <span class="text-xs text-[#645E7D] hidden sm:inline">Self-contained React + TypeScript + Tailwind</span>
+              </div>
+              <button
+                type="button"
+                data-copy-key="reactSource"
+                class="sakuga-pill-primary px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <svg class="copy-icon-default w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg class="copy-icon-done w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span class="copy-btn-label">Copy React Code</span>
+              </button>
+            </div>
+
+            <div class="code-viewport">
+              <pre id="react-source-display" class="code-scroll p-4 text-xs leading-relaxed font-mono whitespace-pre"></pre>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="button"
+                data-expand-target="react-source-display"
+                class="text-xs font-semibold text-[#5B527A] hover:text-[#1E183B] inline-flex items-center gap-1 cursor-pointer"
+              >
+                <span>Expand code</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             TAB 4: PROPS & STATES REFERENCE
+             =================================================================== -->
+        <div id="panel-props-states" role="tabpanel" aria-labelledby="tab-props-states" class="tab-panel hidden space-y-6">
+
+          <!-- Part 1: Component Props Table -->
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold text-[#1E183B]">Component Props</h3>
+            <div class="border border-[#ECE9F3] rounded-2xl overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+                  <thead>
+                    <tr class="bg-[#FAF9F6] border-b border-[#ECE9F3] text-[#645E7D] font-semibold">
+                      <th class="py-2.5 px-4">Prop</th>
+                      <th class="py-2.5 px-4">Type</th>
+                      <th class="py-2.5 px-4">Default</th>
+                      <th class="py-2.5 px-4">Description</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#F2EFF8] text-[#332B52]">
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">sleepDelay</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">number</td>
+                      <td class="py-3 px-4 font-mono">1800</td>
+                      <td class="py-3 px-4">Inactivity duration (ms) after the last keystroke before Froggy settles back to sleep.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">placeholder</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">string</td>
+                      <td class="py-3 px-4 font-mono">"Type something..."</td>
+                      <td class="py-3 px-4">Placeholder text rendered inside the rounded texting area.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">enableSfx</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">boolean</td>
+                      <td class="py-3 px-4 font-mono">false</td>
+                      <td class="py-3 px-4">Enables Web Audio API playful hop boing/water-plop, wake bubble pop, and soft sleeping ribbit puffs.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">position</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">'left' | 'center' | 'right'</td>
+                      <td class="py-3 px-4 font-mono">'center'</td>
+                      <td class="py-3 px-4">Horizontal alignment of Froggy and the lily pad along the top border of the textarea.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-mono font-medium text-[#1E183B]">onStateChange</td>
+                      <td class="py-3 px-4 font-mono text-[#6D28D9]">(state) =&gt; void</td>
+                      <td class="py-3 px-4 font-mono">undefined</td>
+                      <td class="py-3 px-4">Callback fired whenever state transitions between <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">'sleeping'</code>, <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">'waking'</code>, and <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">'jumping'</code>.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Part 2: 4-Row State Machine Table -->
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold text-[#1E183B]">4-State Animation Machine</h3>
+            <div class="border border-[#ECE9F3] rounded-2xl overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+                  <thead>
+                    <tr class="bg-[#FAF9F6] border-b border-[#ECE9F3] text-[#645E7D] font-semibold">
+                      <th class="py-2.5 px-4">State</th>
+                      <th class="py-2.5 px-4">Trigger</th>
+                      <th class="py-2.5 px-4">Timing</th>
+                      <th class="py-2.5 px-4">Visual Behavior</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#F2EFF8] text-[#332B52]">
+                    <tr>
+                      <td class="py-3 px-4 font-semibold text-[#1E183B] whitespace-nowrap">1. Idle / Sleeping</td>
+                      <td class="py-3 px-4">Initial load, empty value, or inactivity timeout</td>
+                      <td class="py-3 px-4 font-mono whitespace-nowrap">3.2s loop</td>
+                      <td class="py-3 px-4">Closed curved eyelids, smooth breathing scale/float, gently bobbing lily pad, inflating sleep bubble, and staggered <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">zZz</code>.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-semibold text-[#1E183B] whitespace-nowrap">2. Wake-Up</td>
+                      <td class="py-3 px-4">First <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">input</code> event from sleep</td>
+                      <td class="py-3 px-4 font-mono whitespace-nowrap">280ms</td>
+                      <td class="py-3 px-4">Sleep bubble pops with burst sparks, <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">!</code> perk marks flash, eyes snap wide open, and Froggy does an anticipation crouch-and-perk.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-semibold text-[#1E183B] whitespace-nowrap">3. Active / Jumping</td>
+                      <td class="py-3 px-4">Continuous typing inside the textarea</td>
+                      <td class="py-3 px-4 font-mono whitespace-nowrap">0.38s–0.58s</td>
+                      <td class="py-3 px-4">Full squash-and-stretch hop arc with kicking hind legs, cheering arms, shrinking shadow, flexing lily pad, and comic motion lines.</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 font-semibold text-[#1E183B] whitespace-nowrap">4. Wind-Down</td>
+                      <td class="py-3 px-4">Inactivity debounce expires or textarea <code class="px-1 py-0.5 bg-[#F3F1F8] rounded">blur</code></td>
+                      <td class="py-3 px-4 font-mono whitespace-nowrap">1800ms debounce</td>
+                      <td class="py-3 px-4">Smoothly settles onto the lily pad via spring transitions, closes eyes, and resumes the peaceful breathing &amp; bubble loop.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * FROGGY TYPING COMPANION — LIVE INTERACTION, WEB AUDIO & EMBED HUB
+     * =========================================================================
+     */
+    (function () {
+      'use strict';
+
+      // --- Live Preview DOM Elements ---
+      const froggySvg       = document.getElementById('froggy-svg');
+      const textarea        = document.getElementById('froggy-textarea');
+      const statusBadge     = document.getElementById('status-badge');
+      const statusLabel     = document.getElementById('status-label');
+      const statusIconSleep = document.getElementById('status-icon-sleep');
+      const statusIconWake  = document.getElementById('status-icon-wake');
+      const statusIconHop   = document.getElementById('status-icon-hop');
+      const demoBtn         = document.getElementById('demo-btn');
+      const demoLabel       = document.getElementById('demo-label');
+      const demoIconPlay    = document.getElementById('demo-icon-play');
+      const demoIconStop    = document.getElementById('demo-icon-stop');
+      const soundBtn        = document.getElementById('sound-btn');
+      const soundLabel      = document.getElementById('sound-label');
+      const soundIconOff    = document.getElementById('sound-icon-off');
+      const soundIconOn     = document.getElementById('sound-icon-on');
+
+      // --- Timing Constants ---
+      const SLEEP_DELAY_MS     = 1800;
+      const WAKE_DURATION_MS   = 280;
+      const RIBBIT_INTERVAL_MS = 3200;
+
+      // --- Live State ---
+      let currentState      = 'sleeping'; // 'sleeping' | 'waking' | 'jumping'
+      let sleepTimer        = null;
+      let wakeTimer         = null;
+      let blinkTimer        = null;
+      let ribbitSoundTimer  = null;
+      let lastKeystrokeTime = 0;
+      let lastHopSfxTime    = 0;
+      let isSoundEnabled    = false;
+      let isDemoRunning     = false;
+      let demoTimeouts      = [];
+
+      // =======================================================================
+      // 1. WEB AUDIO API SYNTHESIZER (Playful Boing/Plop, Wake Pop, Soft Ribbit)
+      // =======================================================================
+      let audioCtx = null;
+
+      function initAudioContext() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (err) {
+          // Ignore blocked audio context
+        }
+      }
+
+      /** Soft playful frog boing / water-plop on typing hops (lightly rate-limited) */
+      function playHopBoing() {
+        if (!isSoundEnabled || !audioCtx) return;
+        const nowMs = performance.now();
+        if (nowMs - lastHopSfxTime < 150) return;
+        lastHopSfxTime = nowMs;
+
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const baseFreq = 250 + Math.random() * 55;
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.95, now + 0.085);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.35, now + 0.13);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.06, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } catch (err) {}
+      }
+
+      /** Crisp upward bubble pop when waking up */
+      function playBubblePop() {
+        if (!isSoundEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(360, now);
+          osc.frequency.exponentialRampToValueAtTime(840, now + 0.075);
+          gain.gain.setValueAtTime(0.075, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } catch (err) {}
+      }
+
+      /** Gentle soft sleeping ribbit / breath puff */
+      function playSoftRibbit() {
+        if (!isSoundEnabled || !audioCtx || currentState !== 'sleeping') return;
+        try {
+          const now = audioCtx.currentTime;
+          const duration = 0.22;
+          const len = Math.floor(audioCtx.sampleRate * duration);
+          const buffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+          }
+          const src = audioCtx.createBufferSource();
+          src.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(340, now);
+          filter.frequency.exponentialRampToValueAtTime(220, now + duration);
+          filter.Q.value = 2.2;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.032, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          src.start(now);
+        } catch (err) {}
+      }
+
+      function startRibbitAudioLoop() {
+        stopRibbitAudioLoop();
+        ribbitSoundTimer = setInterval(() => {
+          if (currentState === 'sleeping' && isSoundEnabled) playSoftRibbit();
+        }, RIBBIT_INTERVAL_MS);
+      }
+
+      function stopRibbitAudioLoop() {
+        if (ribbitSoundTimer) {
+          clearInterval(ribbitSoundTimer);
+          ribbitSoundTimer = null;
+        }
+      }
+
+      // =======================================================================
+      // 2. LIVE FROGGY STATE MACHINE
+      // =======================================================================
+      function setFroggyState(nextState) {
+        if (currentState === nextState) return;
+        currentState = nextState;
+
+        froggySvg.classList.remove('state-sleeping', 'state-waking', 'state-jumping');
+        froggySvg.classList.add('state-' + nextState);
+
+        statusIconSleep.classList.add('hidden');
+        statusIconWake.classList.add('hidden');
+        statusIconHop.classList.add('hidden');
+
+        if (nextState === 'sleeping') {
+          statusLabel.textContent = 'Sleeping...';
+          statusIconSleep.classList.remove('hidden');
+          statusBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FF] text-[#1E3A8A] border border-[#DBEAFE] transition-colors duration-200';
+          stopNaturalBlinking();
+          startRibbitAudioLoop();
+        } else if (nextState === 'waking') {
+          statusLabel.textContent = 'Waking up!';
+          statusIconWake.classList.remove('hidden');
+          statusBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FEFCE8] text-[#854D0E] border border-[#FEF08A] transition-colors duration-200';
+          stopRibbitAudioLoop();
+          playBubblePop();
+        } else if (nextState === 'jumping') {
+          statusLabel.textContent = 'Hopping...';
+          statusIconHop.classList.remove('hidden');
+          statusBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0] transition-colors duration-200';
+          stopRibbitAudioLoop();
+          scheduleNaturalBlink();
+        }
+      }
+
+      /** Dynamically adjusts hop cadence based on typing speed */
+      function updateHopCadence() {
+        const now = performance.now();
+        const delta = now - lastKeystrokeTime;
+        lastKeystrokeTime = now;
+
+        let hopDur = 0.58;
+        if (delta < 120) {
+          hopDur = 0.38;
+        } else if (delta < 240) {
+          hopDur = 0.48;
+        }
+        froggySvg.style.setProperty('--hop-speed', hopDur + 's');
+      }
+
+      function scheduleNaturalBlink() {
+        stopNaturalBlinking();
+        blinkTimer = setTimeout(() => {
+          if (currentState === 'jumping') {
+            froggySvg.classList.add('is-blinking');
+            setTimeout(() => {
+              froggySvg.classList.remove('is-blinking');
+              if (currentState === 'jumping') scheduleNaturalBlink();
+            }, 120);
+          }
+        }, 2300 + Math.random() * 2400);
+      }
+
+      function stopNaturalBlinking() {
+        if (blinkTimer) {
+          clearTimeout(blinkTimer);
+          blinkTimer = null;
+        }
+        froggySvg.classList.remove('is-blinking');
+      }
+
+      function handleTypingActivity() {
+        const hasText = textarea.value.trim().length > 0;
+        clearTimeout(sleepTimer);
+
+        if (!hasText) {
+          clearTimeout(wakeTimer);
+          setFroggyState('sleeping');
+          return;
+        }
+
+        updateHopCadence();
+
+        if (currentState === 'sleeping') {
+          setFroggyState('waking');
+          clearTimeout(wakeTimer);
+          wakeTimer = setTimeout(() => {
+            if (textarea.value.trim().length > 0) {
+              setFroggyState('jumping');
+              playHopBoing();
+            }
+          }, WAKE_DURATION_MS);
+        } else if (currentState === 'jumping') {
+          playHopBoing();
+        }
+
+        sleepTimer = setTimeout(() => {
+          clearTimeout(wakeTimer);
+          setFroggyState('sleeping');
+        }, SLEEP_DELAY_MS);
+      }
+
+      // =======================================================================
+      // 3. PLAY DEMO AUTOMATION
+      // =======================================================================
+      const DEMO_SENTENCE = 'Ribbit! Watch this happy little froggy bounce while you type!';
+
+      function stopDemo() {
+        isDemoRunning = false;
+        demoTimeouts.forEach(clearTimeout);
+        demoTimeouts = [];
+        demoLabel.textContent = 'Play Demo';
+        demoIconPlay.classList.remove('hidden');
+        demoIconStop.classList.add('hidden');
+      }
+
+      function toggleDemo() {
+        if (isDemoRunning) {
+          stopDemo();
+          return;
+        }
+        isDemoRunning = true;
+        demoLabel.textContent = 'Stop Demo';
+        demoIconPlay.classList.add('hidden');
+        demoIconStop.classList.remove('hidden');
+
+        clearTimeout(sleepTimer);
+        clearTimeout(wakeTimer);
+        textarea.value = '';
+        setFroggyState('sleeping');
+
+        let elapsed = 520;
+        for (let i = 0; i < DEMO_SENTENCE.length; i++) {
+          const ch = DEMO_SENTENCE[i];
+          elapsed += (ch === '!' || ch === ',') ? 210 : (55 + Math.random() * 48);
+          demoTimeouts.push(setTimeout(() => {
+            if (!isDemoRunning) return;
+            textarea.value += ch;
+            handleTypingActivity();
+          }, elapsed));
+        }
+
+        demoTimeouts.push(setTimeout(() => {
+          stopDemo();
+        }, elapsed + SLEEP_DELAY_MS + 1500));
+      }
+
+      // --- Preview Event Listeners ---
+      textarea.addEventListener('input', () => {
+        if (isDemoRunning) stopDemo();
+        handleTypingActivity();
+      });
+
+      textarea.addEventListener('keydown', () => {
+        if (isDemoRunning) stopDemo();
+        if (textarea.value.trim().length > 0) {
+          updateHopCadence();
+        }
+      });
+
+      textarea.addEventListener('blur', () => {
+        if (isDemoRunning) return;
+        clearTimeout(sleepTimer);
+        clearTimeout(wakeTimer);
+        setFroggyState('sleeping');
+      });
+
+      demoBtn.addEventListener('click', toggleDemo);
+
+      soundBtn.addEventListener('click', () => {
+        isSoundEnabled = !isSoundEnabled;
+        soundBtn.setAttribute('aria-pressed', String(isSoundEnabled));
+        if (isSoundEnabled) {
+          initAudioContext();
+          soundLabel.textContent = 'SFX On';
+          soundBtn.classList.remove('text-[#645E7D]');
+          soundBtn.classList.add('text-[#1E183B]');
+          soundIconOff.classList.add('hidden');
+          soundIconOn.classList.remove('hidden');
+          playBubblePop();
+          if (currentState === 'sleeping') startRibbitAudioLoop();
+        } else {
+          soundLabel.textContent = 'SFX Off';
+          soundBtn.classList.add('text-[#645E7D]');
+          soundBtn.classList.remove('text-[#1E183B]');
+          soundIconOff.classList.remove('hidden');
+          soundIconOn.classList.add('hidden');
+          stopRibbitAudioLoop();
+        }
+      });
+
+      // =======================================================================
+      // 4. COPYABLE PAYLOADS (AI PROMPT, STANDALONE HTML, REACT/TAILWIND)
+      // =======================================================================
+      const SHARED_FROGGY_SVG = `<svg class="froggy-svg state-sleeping" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="160" cy="204" rx="76" ry="7" fill="#241D48" fill-opacity="0.10" />
+      <g id="lily-pad-group">
+        <path d="M238 186 C230 175 198 168 160 168 C114 168 78 177 78 190 C78 203 114 212 160 212 C198 212 231 205 239 194 L206 190 Z" fill="#6CB85B" stroke="#364D31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M90 185 C106 175 148 172 192 175" stroke="#84CC72" stroke-width="3.6" stroke-linecap="round" opacity="0.85" />
+        <g stroke="#4F9442" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+          <path d="M160 190 Q125 186 96 191" /><path d="M160 190 Q138 179 118 177" /><path d="M160 190 Q180 180 202 178" />
+        </g>
+      </g>
+      <ellipse id="frog-shadow" cx="160" cy="184" rx="46" ry="9" fill="#241D48" fill-opacity="0.14" />
+      <g id="hop-motion-lines" opacity="0">
+        <g stroke="#364D31" stroke-width="3" stroke-linecap="round">
+          <path d="M74 150 Q66 134 73 118" /><path d="M246 150 Q254 134 247 118" />
+        </g>
+        <path d="M84 174 C80 168 74 169 75 174 C76 178 82 178 84 174 Z" fill="#CFEFFF" stroke="#364D31" stroke-width="2.2" />
+        <path d="M236 173 C240 167 246 168 245 173 C244 177 238 177 236 173 Z" fill="#CFEFFF" stroke="#364D31" stroke-width="2.2" />
+      </g>
+      <g id="zzz-group" stroke="#364D31" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <path id="zzz-1" d="M222 86 L234 86 L222 98 L234 98" opacity="0" />
+        <path id="zzz-2" d="M238 64 L252 64 L238 78 L252 78" opacity="0" />
+        <path id="zzz-3" d="M256 42 L272 42 L256 58 L272 58" opacity="0" />
+      </g>
+      <g id="wake-marks" opacity="0">
+        <path d="M74 62 L80 90" stroke="#364D31" stroke-width="6" stroke-linecap="round" />
+        <circle cx="82" cy="103" r="3.8" fill="#364D31" />
+        <path d="M236 68 L248 58" stroke="#364D31" stroke-width="3.8" stroke-linecap="round" />
+        <path d="M244 82 L258 78" stroke="#364D31" stroke-width="3.8" stroke-linecap="round" />
+      </g>
+      <g id="frog-rig">
+        <g id="frog-leg-left">
+          <path d="M124 152 C102 146 92 162 100 175 C106 184 122 184 132 177" fill="#82C272" stroke="#364D31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M116 177 C106 176 96 178 96 183 C96 187 104 187 109 185 C108 189 114 190 118 186 C121 189 128 187 126 181 Z" fill="#9AD489" stroke="#364D31" stroke-width="3.8" stroke-linejoin="round" />
+        </g>
+        <g id="frog-leg-right">
+          <path d="M196 152 C218 146 228 162 220 175 C214 184 198 184 188 177" fill="#82C272" stroke="#364D31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M204 177 C214 176 224 178 224 183 C224 187 216 187 211 185 C212 189 206 190 202 186 C199 189 192 187 194 181 Z" fill="#9AD489" stroke="#364D31" stroke-width="3.8" stroke-linejoin="round" />
+        </g>
+        <g id="frog-torso">
+          <path d="M108 118 C103 102 110 82 128 82 C140 82 147 90 150 96 C156 94 164 94 170 96 C173 90 180 82 192 82 C210 82 217 102 212 118 C219 130 218 156 206 170 C195 182 178 184 160 184 C142 184 125 182 114 170 C102 156 101 130 108 118 Z" fill="#9AD489" stroke="#364D31" stroke-width="4.2" stroke-linejoin="round" />
+          <ellipse cx="160" cy="158" rx="33" ry="19" fill="#ECF8DA" />
+        </g>
+        <g id="frog-arm-left">
+          <path d="M122 146 C114 156 116 170 126 174 C130 176 134 174 134 170 C136 173 140 172 139 167 C141 167 142 163 138 160 C134 157 132 152 132 146" fill="#9AD489" stroke="#364D31" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="frog-arm-right">
+          <path d="M198 146 C206 156 204 170 194 174 C190 176 186 174 186 170 C184 173 180 172 181 167 C179 167 178 163 182 160 C186 157 188 152 188 146" fill="#9AD489" stroke="#364D31" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="frog-face-sleeping">
+          <g stroke="#364D31" stroke-width="4" stroke-linecap="round">
+            <path d="M118 104 Q128 112 138 104" /><path d="M182 104 Q192 112 202 104" />
+          </g>
+          <ellipse cx="120" cy="122" rx="9" ry="5.2" fill="#F7A7B4" opacity="0.82" />
+          <ellipse cx="200" cy="122" rx="9" ry="5.2" fill="#F7A7B4" opacity="0.82" />
+          <path d="M153 123 Q156.5 120.5 160 123 Q163.5 120.5 167 123" stroke="#364D31" stroke-width="3.2" stroke-linecap="round" />
+          <g id="sleep-bubble-group">
+            <path d="M165 123 C169 113 166 95 180 88 C194 82 207 95 200 110 C194 121 175 125 165 123 Z" fill="#CFEFFF" fill-opacity="0.80" stroke="#364D31" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M177 98 C179 94 185 93 188 95" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.92" />
+          </g>
+        </g>
+        <g id="frog-face-awake" opacity="0">
+          <circle cx="128" cy="102" r="13.5" fill="#FFFFFF" stroke="#364D31" stroke-width="3.4" />
+          <circle cx="129" cy="102" r="9.6" fill="#263622" />
+          <circle cx="125.5" cy="98.2" r="3.4" fill="#FFFFFF" />
+          <circle cx="192" cy="102" r="13.5" fill="#FFFFFF" stroke="#364D31" stroke-width="3.4" />
+          <circle cx="191" cy="102" r="9.6" fill="#263622" />
+          <circle cx="187.5" cy="98.2" r="3.4" fill="#FFFFFF" />
+          <ellipse cx="120" cy="122" rx="9.5" ry="5.4" fill="#F7A7B4" opacity="0.88" />
+          <ellipse cx="200" cy="122" rx="9.5" ry="5.4" fill="#F7A7B4" opacity="0.88" />
+          <path d="M147 121 Q160 137 173 121 Q160 124 147 121 Z" fill="#364D31" stroke="#364D31" stroke-width="3.2" stroke-linejoin="round" />
+          <path d="M153 127 Q160 124 167 127 Q160 134 153 127 Z" fill="#F48C9C" />
+        </g>
+      </g>
+    </svg>`;
+
+      const PAYLOADS = {
+        aiPrompt: `Implement a self-contained "Froggy Typing Companion" text input component in my project with the exact 2D vector style, rigged SVG character, and 4-state jumping/sleeping animation machine specified below.
+
+## 1. Visual Design & 2D Art Direction
+- Layout: A compact, rounded <textarea> (max-width: 420px, border: 2.5px solid #241D48, border-radius: 22px, box-shadow: 0 7px 0 0 #C6C2FF) with generous top headroom (~190px) so the frog's jump apex never clips.
+- Perched Character: Position an inline 2D SVG Froggy (viewBox="0 0 320 220", width ~260px, overflow: visible) with \`position: absolute; bottom: calc(100% - 22px); left: 50%; transform: translateX(-50%); pointer-events: none;\` so the notched lily pad sits cleanly across the top border of the textarea.
+- Color Palette:
+  - Thick clean dark-olive outlines: #364D31 (stroke-width: 3.8–4.4, round caps & joins)
+  - Soft sage/mint frog body: #9AD489 with lower shading #82C272
+  - Pastel-lime oval belly: #ECF8DA
+  - Rosy pink blush cheeks: #F7A7B4
+  - Glossy dark eyes: #263622 with crisp white highlights inside #FFFFFF sclera
+  - Notched leaf-green lily pad: #6CB85B with #84CC72 rim highlight and #4F9442 veins
+  - Translucent sleep bubble: #CFEFFF (80% opacity) and floating z Z z strokes (#364D31)
+
+## 2. 4-State 2D Animation Machine
+1. **Idle / Sleeping (default, empty input, or on blur)**:
+   - Closed curved eyelids, smooth 3.2s breathing loop on \`#frog-rig\` (\`scaleX(1.03) scaleY(0.96) translateY(2px)\`), gentle lily pad float, inflating sleep bubble, and 3 staggered floating \`z Z z\` strokes.
+2. **Wake-Up Transition (280ms on first keystroke from sleep)**:
+   - Sleep bubble pops, \`zZz\` hides, \`!\` wake marks pop in, eyes snap open, and Froggy performs a snappy crouch-and-perk anticipation bounce.
+3. **Active / Jumping (while typing)**:
+   - Synchronized 2D cartoon squash-and-stretch hop cycle (\`--hop-speed\`: 0.38s fast, 0.48s medium, 0.58s steady):
+     - \`#frog-rig\`: crouch squash (0%) -> takeoff stretch (20%) -> apex hang at \`translateY(-40px)\` (48%) -> descent stretch (78%) -> landing squash (92%).
+     - \`#frog-leg-left\` & \`#frog-leg-right\`: unfold & kick downward during 20%–75%, tuck neatly on landing.
+     - \`#frog-arm-left\` & \`#frog-arm-right\`: lift cheerfully outward/upward at 20%–65%.
+     - \`#frog-shadow\`: shrinks to \`scale(0.55)\` and dims to \`opacity: 0.4\` at apex, expands on landing.
+     - \`#lily-pad-group\`: dips softly (\`translateY(3px) scaleX(1.03)\`) on takeoff & landing impact.
+     - \`#hop-motion-lines\`: comic arcs & water sparkles pulse on takeoff/landing.
+4. **Wind-Down (1800ms debounce after last keystroke, or on textarea blur)**:
+   - Smoothly settles back onto the lily pad and resumes the sleeping loop.
+
+## 3. Inline SVG Structure to Embed
+${SHARED_FROGGY_SVG}
+
+## 4. Requirements
+- Match my project's stack (React/TypeScript/Tailwind or vanilla HTML/CSS/JS) with zero external animation dependencies.
+- Expose configurable props/options: \`sleepDelay\` (default 1800ms), \`placeholder\`, \`enableSfx\` (muted-by-default Web Audio hop boing, wake pop & soft sleeping ribbit), \`position\` ('left' | 'center' | 'right'), and \`onStateChange\`.`,
+
+        htmlSource: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Froggy Typing Companion</title>
+  <style>
+    .froggy-widget {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 195px auto 24px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .froggy-stage {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% - 22px);
+      transform: translateX(-50%);
+      width: 260px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+    }
+    .froggy-svg { width: 100%; height: auto; overflow: visible; }
+    .froggy-box {
+      background: #FFFFFF;
+      border: 2.5px solid #241D48;
+      border-radius: 22px;
+      box-shadow: 0 7px 0 0 #C6C2FF, 0 12px 26px -10px rgba(36, 29, 72, 0.14);
+      padding: 10px 14px;
+    }
+    .froggy-textarea {
+      width: 100%;
+      border: 0;
+      outline: none;
+      resize: none;
+      background: transparent;
+      font: 500 15px/1.5 inherit;
+      color: #1E183B;
+    }
+    .froggy-textarea::placeholder { color: #8E87A8; }
+
+    /* Transform origins */
+    #lily-pad-group { transform-origin: 160px 190px; transition: transform 0.35s ease; }
+    #frog-shadow { transform-origin: 160px 184px; transition: transform 0.34s ease, opacity 0.34s ease; }
+    #frog-rig { transform-origin: 160px 178px; transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+    #frog-leg-left { transform-origin: 122px 164px; transition: transform 0.3s ease; }
+    #frog-leg-right { transform-origin: 198px 164px; transition: transform 0.3s ease; }
+    #frog-arm-left { transform-origin: 124px 146px; transition: transform 0.28s ease; }
+    #frog-arm-right { transform-origin: 196px 146px; transition: transform 0.28s ease; }
+    #sleep-bubble-group { transform-origin: 165px 124px; transition: opacity 0.18s ease; }
+
+    /* Sleeping State */
+    .state-sleeping #frog-rig { animation: frogBreathe 3.2s ease-in-out infinite; }
+    .state-sleeping #lily-pad-group { animation: lilyFloat 3.2s ease-in-out infinite; }
+    .state-sleeping #sleep-bubble-group { opacity: 1; animation: bubbleInflate 3.2s ease-in-out infinite; }
+    .state-sleeping #zzz-1 { animation: zzzFloat 2.8s ease-out infinite 0s; }
+    .state-sleeping #zzz-2 { animation: zzzFloat 2.8s ease-out infinite 0.9s; }
+    .state-sleeping #zzz-3 { animation: zzzFloat 2.8s ease-out infinite 1.8s; }
+    .state-sleeping #frog-face-awake, .state-sleeping #wake-marks, .state-sleeping #hop-motion-lines { opacity: 0; }
+    .state-sleeping #frog-face-sleeping { opacity: 1; }
+
+    /* Waking State */
+    .state-waking #frog-rig { animation: frogWake 0.28s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+    .state-waking #wake-marks, .state-waking #frog-face-awake { opacity: 1; }
+    .state-waking #frog-face-sleeping, .state-waking #zzz-group, .state-waking #hop-motion-lines { opacity: 0; }
+
+    /* Jumping State */
+    .state-jumping #frog-rig { animation: frogHop var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #frog-leg-left { animation: legLeft var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #frog-leg-right { animation: legRight var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #frog-arm-left { animation: armLeft var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #frog-arm-right { animation: armRight var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #frog-shadow { animation: shadowHop var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #lily-pad-group { animation: lilyBounce var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #hop-motion-lines { opacity: 1; animation: motionFlash var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #frog-face-awake { opacity: 1; }
+    .state-jumping #frog-face-sleeping, .state-jumping #zzz-group, .state-jumping #wake-marks { opacity: 0; }
+
+    @keyframes frogBreathe { 0%,100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.03,0.96) translateY(2px); } }
+    @keyframes lilyFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(1.2px) scaleX(1.01); } }
+    @keyframes bubbleInflate { 0%,100% { transform: scale(0.42); opacity: 0.72; } 50% { transform: scale(1.1); opacity: 0.96; } }
+    @keyframes zzzFloat { 0% { opacity: 0; transform: translate(0,8px) scale(0.6); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: translate(18px,-30px) scale(1.15); } }
+    @keyframes frogWake { 0% { transform: scale(1.1,0.88) translateY(3px); } 55% { transform: scale(0.96,1.05) translateY(-6px); } 100% { transform: scale(1) translateY(0); } }
+    @keyframes frogHop {
+      0% { transform: translateY(4px) scale(1.13,0.85); }
+      20% { transform: translateY(-14px) scale(0.88,1.14); }
+      48% { transform: translateY(-40px) scale(0.96,1.04) rotate(-2deg); }
+      78% { transform: translateY(-10px) scale(0.91,1.10) rotate(1.5deg); }
+      92% { transform: translateY(5px) scale(1.15,0.84); }
+      100% { transform: translateY(4px) scale(1.13,0.85); }
+    }
+    @keyframes legLeft { 0%,100% { transform: none; } 20%,48% { transform: translate(-4px,14px) rotate(-26deg) scaleY(1.18); } 92% { transform: rotate(3deg); } }
+    @keyframes legRight { 0%,100% { transform: none; } 20%,48% { transform: translate(4px,14px) rotate(26deg) scaleY(1.18); } 92% { transform: rotate(-3deg); } }
+    @keyframes armLeft { 0%,100% { transform: rotate(-6deg); } 20%,48% { transform: translate(-6px,-10px) rotate(58deg); } 92% { transform: rotate(-8deg); } }
+    @keyframes armRight { 0%,100% { transform: rotate(6deg); } 20%,48% { transform: translate(6px,-10px) rotate(-58deg); } 92% { transform: rotate(8deg); } }
+    @keyframes shadowHop { 0%,100% { transform: scale(1.08); opacity: 1; } 48% { transform: scale(0.55); opacity: 0.4; } 92% { transform: scale(1.12); opacity: 1; } }
+    @keyframes lilyBounce { 0%,100% { transform: translateY(3px) scaleX(1.03); } 20%,48% { transform: translateY(0) scaleX(1); } 92% { transform: translateY(3px) scaleX(1.03); } }
+    @keyframes motionFlash { 0%,45%,100% { opacity: 0.2; } 18%,92% { opacity: 0.95; } }
+  </style>
+</head>
+<body>
+  <div class="froggy-widget">
+    <div class="froggy-stage">
+      ${SHARED_FROGGY_SVG}
+    </div>
+    <div class="froggy-box">
+      <textarea id="froggyInput" class="froggy-textarea" rows="2" placeholder="Type something to make Froggy hop..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById('froggyInput');
+    const svg = document.querySelector('.froggy-svg');
+    let state = 'sleeping', sleepTimer = null, wakeTimer = null, lastKey = 0;
+
+    function setState(next) {
+      if (state === next) return;
+      state = next;
+      svg.classList.remove('state-sleeping', 'state-waking', 'state-jumping');
+      svg.classList.add('state-' + next);
+    }
+
+    input.addEventListener('input', () => {
+      const hasText = input.value.trim().length > 0;
+      clearTimeout(sleepTimer);
+      if (!hasText) { clearTimeout(wakeTimer); setState('sleeping'); return; }
+
+      const delta = performance.now() - lastKey;
+      lastKey = performance.now();
+      svg.style.setProperty('--hop-speed', delta < 120 ? '0.38s' : delta < 240 ? '0.48s' : '0.58s');
+
+      if (state === 'sleeping') {
+        setState('waking');
+        wakeTimer = setTimeout(() => setState('jumping'), 280);
+      }
+      sleepTimer = setTimeout(() => { clearTimeout(wakeTimer); setState('sleeping'); }, 1800);
+    });
+
+    input.addEventListener('blur', () => {
+      clearTimeout(sleepTimer);
+      clearTimeout(wakeTimer);
+      setState('sleeping');
+    });
+  </scr` + `ipt>
+</body>
+</html>`,
+
+        reactUsage: `import { FroggyInput } from "./FroggyInput";
+
+<FroggyInput
+  sleepDelay={1800}
+  placeholder="Type something to make Froggy hop..."
+  enableSfx={true}
+/>`,
+
+        reactSource: `import React, { useEffect, useRef, useState } from "react";
+
+export type FroggyState = "sleeping" | "waking" | "jumping";
+
+export interface FroggyInputProps {
+  value?: string;
+  onChange?: (value: string) => void;
+  placeholder?: string;
+  sleepDelay?: number;
+  enableSfx?: boolean;
+  position?: "left" | "center" | "right";
+  onStateChange?: (state: FroggyState) => void;
+}
+
+export function FroggyInput({
+  value,
+  onChange,
+  placeholder = "Type something to make Froggy hop...",
+  sleepDelay = 1800,
+  enableSfx = false,
+  position = "center",
+  onStateChange,
+}: FroggyInputProps) {
+  const [internalText, setInternalText] = useState("");
+  const [froggyState, setFroggyState] = useState<FroggyState>("sleeping");
+  const [hopSpeed, setHopSpeed] = useState("0.48s");
+
+  const sleepTimerRef = useRef<number | null>(null);
+  const wakeTimerRef = useRef<number | null>(null);
+  const lastKeyRef = useRef<number>(0);
+  const lastSfxRef = useRef<number>(0);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+
+  const text = value !== undefined ? value : internalText;
+
+  const updateState = (next: FroggyState) => {
+    setFroggyState((prev) => {
+      if (prev !== next) onStateChange?.(next);
+      return next;
+    });
+  };
+
+  const playHopSfx = () => {
+    if (!enableSfx || typeof window === "undefined") return;
+    const nowMs = performance.now();
+    if (nowMs - lastSfxRef.current < 150) return;
+    lastSfxRef.current = nowMs;
+    try {
+      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!audioCtxRef.current && Ctx) audioCtxRef.current = new Ctx();
+      const ctx = audioCtxRef.current;
+      if (!ctx) return;
+      if (ctx.state === "suspended") ctx.resume();
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(260, now);
+      osc.frequency.exponentialRampToValueAtTime(510, now + 0.085);
+      gain.gain.setValueAtTime(0.055, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    } catch {}
+  };
+
+  useEffect(() => {
+    return () => {
+      if (sleepTimerRef.current) window.clearTimeout(sleepTimerRef.current);
+      if (wakeTimerRef.current) window.clearTimeout(wakeTimerRef.current);
+    };
+  }, []);
+
+  const handleInput = (nextVal: string) => {
+    if (value === undefined) setInternalText(nextVal);
+    onChange?.(nextVal);
+
+    if (sleepTimerRef.current) window.clearTimeout(sleepTimerRef.current);
+
+    if (!nextVal.trim()) {
+      if (wakeTimerRef.current) window.clearTimeout(wakeTimerRef.current);
+      updateState("sleeping");
+      return;
+    }
+
+    const now = performance.now();
+    const delta = now - lastKeyRef.current;
+    lastKeyRef.current = now;
+    setHopSpeed(delta < 120 ? "0.38s" : delta < 240 ? "0.48s" : "0.58s");
+    playHopSfx();
+
+    if (froggyState === "sleeping") {
+      updateState("waking");
+      wakeTimerRef.current = window.setTimeout(() => updateState("jumping"), 280);
+    }
+
+    sleepTimerRef.current = window.setTimeout(() => {
+      if (wakeTimerRef.current) window.clearTimeout(wakeTimerRef.current);
+      updateState("sleeping");
+    }, sleepDelay);
+  };
+
+  const handleBlur = () => {
+    if (sleepTimerRef.current) window.clearTimeout(sleepTimerRef.current);
+    if (wakeTimerRef.current) window.clearTimeout(wakeTimerRef.current);
+    updateState("sleeping");
+  };
+
+  const posClass =
+    position === "left"
+      ? "left-4"
+      : position === "right"
+      ? "right-4"
+      : "left-1/2 -translate-x-1/2";
+
+  return (
+    <div className="relative w-full max-w-[420px] mt-48 mx-auto">
+      <style>{\`
+        @keyframes frogBreathe { 0%,100%{transform:scale(1) translateY(0)} 50%{transform:scale(1.03,0.96) translateY(2px)} }
+        @keyframes bubbleInflate { 0%,100%{transform:scale(0.42);opacity:.72} 50%{transform:scale(1.1);opacity:.96} }
+        @keyframes zzzFloat { 0%{opacity:0;transform:translate(0,8px) scale(.6)} 30%{opacity:.9} 100%{opacity:0;transform:translate(18px,-30px) scale(1.15)} }
+        @keyframes frogWake { 0%{transform:scale(1.1,0.88) translateY(3px)} 55%{transform:scale(.96,1.05) translateY(-6px)} 100%{transform:scale(1) translateY(0)} }
+        @keyframes frogHop { 0%{transform:translateY(4px) scale(1.13,0.85)} 20%{transform:translateY(-14px) scale(.88,1.14)} 48%{transform:translateY(-40px) scale(.96,1.04) rotate(-2deg)} 78%{transform:translateY(-10px) scale(.91,1.10) rotate(1.5deg)} 92%{transform:translateY(5px) scale(1.15,0.84)} 100%{transform:translateY(4px) scale(1.13,0.85)} }
+        @keyframes legLeft { 0%,100%{transform:none} 20%,48%{transform:translate(-4px,14px) rotate(-26deg) scaleY(1.18)} 92%{transform:rotate(3deg)} }
+        @keyframes legRight { 0%,100%{transform:none} 20%,48%{transform:translate(4px,14px) rotate(26deg) scaleY(1.18)} 92%{transform:rotate(-3deg)} }
+        @keyframes armLeft { 0%,100%{transform:rotate(-6deg)} 20%,48%{transform:translate(-6px,-10px) rotate(58deg)} 92%{transform:rotate(-8deg)} }
+        @keyframes armRight { 0%,100%{transform:rotate(6deg)} 20%,48%{transform:translate(6px,-10px) rotate(-58deg)} 92%{transform:rotate(8deg)} }
+        @keyframes shadowHop { 0%,100%{transform:scale(1.08);opacity:1} 48%{transform:scale(0.55);opacity:0.4} 92%{transform:scale(1.12);opacity:1} }
+        @keyframes lilyBounce { 0%,100%{transform:translateY(3px) scaleX(1.03)} 20%,48%{transform:translateY(0) scaleX(1)} 92%{transform:translateY(3px) scaleX(1.03)} }
+      \`}</style>
+
+      {/* Perched Froggy SVG */}
+      <div className={\`pointer-events-none select-none absolute bottom-[calc(100%-22px)] w-[260px] z-20 \${posClass}\`}>
+        <svg viewBox="0 0 320 220" fill="none" className="w-full h-auto overflow-visible" aria-hidden="true">
+          <ellipse cx="160" cy="204" rx="76" ry="7" fill="#241D48" fillOpacity="0.10" />
+
+          {/* Notched Lily Pad */}
+          <g
+            style={{
+              transformOrigin: "160px 190px",
+              animation: froggyState === "jumping" ? \`lilyBounce \${hopSpeed} linear infinite\` : "none",
+            }}
+          >
+            <path d="M238 186 C230 175 198 168 160 168 C114 168 78 177 78 190 C78 203 114 212 160 212 C198 212 231 205 239 194 L206 190 Z" fill="#6CB85B" stroke="#364D31" strokeWidth="4" strokeLinejoin="round" />
+            <path d="M90 185 C106 175 148 172 192 175" stroke="#84CC72" strokeWidth="3.6" strokeLinecap="round" opacity="0.85" />
+          </g>
+
+          {/* Grounding Shadow */}
+          <ellipse
+            cx="160"
+            cy="184"
+            rx="46"
+            ry="9"
+            fill="#241D48"
+            fillOpacity="0.14"
+            style={{
+              transformOrigin: "160px 184px",
+              animation: froggyState === "jumping" ? \`shadowHop \${hopSpeed} linear infinite\` : "none",
+            }}
+          />
+
+          {froggyState === "sleeping" && (
+            <g stroke="#364D31" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M222 86 L234 86 L222 98 L234 98" style={{ animation: "zzzFloat 2.8s ease-out infinite 0s" }} />
+              <path d="M238 64 L252 64 L238 78 L252 78" style={{ animation: "zzzFloat 2.8s ease-out infinite 0.9s" }} />
+              <path d="M256 42 L272 42 L256 58 L272 58" style={{ animation: "zzzFloat 2.8s ease-out infinite 1.8s" }} />
+            </g>
+          )}
+
+          {froggyState === "waking" && (
+            <g>
+              <path d="M74 62 L80 90" stroke="#364D31" strokeWidth="6" strokeLinecap="round" />
+              <circle cx="82" cy="103" r="3.8" fill="#364D31" />
+            </g>
+          )}
+
+          {/* Master Frog Rig */}
+          <g
+            style={{
+              transformOrigin: "160px 178px",
+              animation:
+                froggyState === "sleeping"
+                  ? "frogBreathe 3.2s ease-in-out infinite"
+                  : froggyState === "waking"
+                  ? "frogWake 0.28s cubic-bezier(0.34,1.56,0.64,1) forwards"
+                  : \`frogHop \${hopSpeed} linear infinite\`,
+            }}
+          >
+            <g style={{ transformOrigin: "122px 164px", animation: froggyState === "jumping" ? \`legLeft \${hopSpeed} linear infinite\` : "none" }}>
+              <path d="M124 152 C102 146 92 162 100 175 C106 184 122 184 132 177" fill="#82C272" stroke="#364D31" strokeWidth="4" strokeLinecap="round" />
+              <path d="M116 177 C106 176 96 178 96 183 C96 187 104 187 109 185 C108 189 114 190 118 186 C121 189 128 187 126 181 Z" fill="#9AD489" stroke="#364D31" strokeWidth="3.8" strokeLinejoin="round" />
+            </g>
+            <g style={{ transformOrigin: "198px 164px", animation: froggyState === "jumping" ? \`legRight \${hopSpeed} linear infinite\` : "none" }}>
+              <path d="M196 152 C218 146 228 162 220 175 C214 184 198 184 188 177" fill="#82C272" stroke="#364D31" strokeWidth="4" strokeLinecap="round" />
+              <path d="M204 177 C214 176 224 178 224 183 C224 187 216 187 211 185 C212 189 206 190 202 186 C199 189 192 187 194 181 Z" fill="#9AD489" stroke="#364D31" strokeWidth="3.8" strokeLinejoin="round" />
+            </g>
+
+            <path d="M108 118 C103 102 110 82 128 82 C140 82 147 90 150 96 C156 94 164 94 170 96 C173 90 180 82 192 82 C210 82 217 102 212 118 C219 130 218 156 206 170 C195 182 178 184 160 184 C142 184 125 182 114 170 C102 156 101 130 108 118 Z" fill="#9AD489" stroke="#364D31" strokeWidth="4.2" strokeLinejoin="round" />
+            <ellipse cx="160" cy="158" rx="33" ry="19" fill="#ECF8DA" />
+
+            <g style={{ transformOrigin: "124px 146px", animation: froggyState === "jumping" ? \`armLeft \${hopSpeed} linear infinite\` : "none" }}>
+              <path d="M122 146 C114 156 116 170 126 174 C130 176 134 174 134 170 C136 173 140 172 139 167 C141 167 142 163 138 160 C134 157 132 152 132 146" fill="#9AD489" stroke="#364D31" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+            <g style={{ transformOrigin: "196px 146px", animation: froggyState === "jumping" ? \`armRight \${hopSpeed} linear infinite\` : "none" }}>
+              <path d="M198 146 C206 156 204 170 194 174 C190 176 186 174 186 170 C184 173 180 172 181 167 C179 167 178 163 182 160 C186 157 188 152 188 146" fill="#9AD489" stroke="#364D31" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+
+            <ellipse cx="120" cy="122" rx="9" ry="5.2" fill="#F7A7B4" opacity="0.85" />
+            <ellipse cx="200" cy="122" rx="9" ry="5.2" fill="#F7A7B4" opacity="0.85" />
+
+            {froggyState === "sleeping" ? (
+              <>
+                <g stroke="#364D31" strokeWidth="4" strokeLinecap="round">
+                  <path d="M118 104 Q128 112 138 104" />
+                  <path d="M182 104 Q192 112 202 104" />
+                </g>
+                <path d="M153 123 Q156.5 120.5 160 123 Q163.5 120.5 167 123" stroke="#364D31" strokeWidth="3.2" strokeLinecap="round" />
+                <g style={{ transformOrigin: "165px 124px", animation: "bubbleInflate 3.2s ease-in-out infinite" }}>
+                  <path d="M165 123 C169 113 166 95 180 88 C194 82 207 95 200 110 C194 121 175 125 165 123 Z" fill="#CFEFFF" fillOpacity="0.80" stroke="#364D31" strokeWidth="3.2" strokeLinejoin="round" />
+                </g>
+              </>
+            ) : (
+              <>
+                <circle cx="128" cy="102" r="13.5" fill="#FFFFFF" stroke="#364D31" strokeWidth="3.4" />
+                <circle cx="129" cy="102" r="9.6" fill="#263622" />
+                <circle cx="125.5" cy="98.2" r="3.4" fill="#FFFFFF" />
+                <circle cx="192" cy="102" r="13.5" fill="#FFFFFF" stroke="#364D31" strokeWidth="3.4" />
+                <circle cx="191" cy="102" r="9.6" fill="#263622" />
+                <circle cx="187.5" cy="98.2" r="3.4" fill="#FFFFFF" />
+                {froggyState === "waking" ? (
+                  <ellipse cx="160" cy="125" rx="6.5" ry="7.8" fill="#F48C9C" stroke="#364D31" strokeWidth="3.4" />
+                ) : (
+                  <>
+                    <path d="M147 121 Q160 137 173 121 Q160 124 147 121 Z" fill="#364D31" stroke="#364D31" strokeWidth="3.2" strokeLinejoin="round" />
+                    <path d="M153 127 Q160 124 167 127 Q160 134 153 127 Z" fill="#F48C9C" />
+                  </>
+                )}
+              </>
+            )}
+          </g>
+        </svg>
+      </div>
+
+      {/* Rounded Texting Area */}
+      <div className="bg-white border-[2.5px] border-[#241D48] rounded-[22px] shadow-[0_7px_0_0_#C6C2FF] p-2.5">
+        <textarea
+          rows={2}
+          value={text}
+          onChange={(e) => handleInput(e.target.value)}
+          onBlur={handleBlur}
+          placeholder={placeholder}
+          className="w-full resize-none bg-transparent px-3 py-2 text-[15px] font-medium text-[#1E183B] placeholder-[#8E87A8] focus:outline-none"
+        />
+      </div>
+    </div>
+  );
+}`
+      };
+
+      // Populate code & prompt viewports cleanly via textContent
+      document.getElementById('ai-prompt-display').textContent = PAYLOADS.aiPrompt;
+      document.getElementById('html-source-display').textContent = PAYLOADS.htmlSource;
+      document.getElementById('react-usage-display').textContent = PAYLOADS.reactUsage;
+      document.getElementById('react-source-display').textContent = PAYLOADS.reactSource;
+
+      // =======================================================================
+      // 5. SEGMENTED TABS, EXPAND/COLLAPSE & RELIABLE IFRAME-SAFE COPY
+      // =======================================================================
+      const tabButtons = document.querySelectorAll('[data-tab-target]');
+      const tabPanels  = document.querySelectorAll('[role="tabpanel"]');
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-tab-target');
+          tabButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          tabPanels.forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== targetId);
+          });
+        });
+      });
+
+      // Expand / Collapse toggles for long code & prompt blocks
+      document.querySelectorAll('[data-expand-target]').forEach((btn) => {
+        const targetEl = document.getElementById(btn.getAttribute('data-expand-target'));
+        const labelSpan = btn.querySelector('span');
+        const chevron = btn.querySelector('svg');
+        const collapsedText = labelSpan.textContent;
+
+        btn.addEventListener('click', () => {
+          if (!targetEl) return;
+          const expanded = targetEl.classList.toggle('is-expanded');
+          labelSpan.textContent = expanded ? 'Collapse' : collapsedText;
+          if (chevron) chevron.style.transform = expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      });
+
+      /**
+       * Copies text reliably inside sandboxed iframes (navigator.clipboard + execCommand fallback).
+       */
+      async function copyTextReliably(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (err) {
+            // Fall through to execCommand fallback
+          }
+        }
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.top = '-9999px';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          temp.setSelectionRange(0, temp.value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(temp);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      document.querySelectorAll('[data-copy-key]').forEach((btn) => {
+        let resetTimer = null;
+        const labelEl = btn.querySelector('.copy-btn-label');
+        const iconDefault = btn.querySelector('.copy-icon-default');
+        const iconDone = btn.querySelector('.copy-icon-done');
+        const originalLabel = labelEl ? labelEl.textContent : 'Copy';
+
+        btn.addEventListener('click', async () => {
+          const key = btn.getAttribute('data-copy-key');
+          const text = PAYLOADS[key];
+          if (!text) return;
+
+          const ok = await copyTextReliably(text);
+          if (ok) {
+            btn.classList.add('copy-feedback-done');
+            if (labelEl) labelEl.textContent = 'Copied!';
+            if (iconDefault) iconDefault.classList.add('hidden');
+            if (iconDone) iconDone.classList.remove('hidden');
+
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+              btn.classList.remove('copy-feedback-done');
+              if (labelEl) labelEl.textContent = originalLabel;
+              if (iconDefault) iconDefault.classList.remove('hidden');
+              if (iconDone) iconDone.classList.add('hidden');
+            }, 2000);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

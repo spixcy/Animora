@@ -1,0 +1,56 @@
+{
+  "id": "cosy-3d-pack-of-animals-buttons-hamster-3d",
+  "name": "Guinea Pig — 3D Interactive Mascot & Cartoon-VFX Docs",
+  "description": "Docs / Copy CSS, SVG & Agent Prompt",
+  "category": "Cozy 3D Animals",
+  "dependencies": [
+    "Three.js r128",
+    "Tailwind CSS (Play CDN)",
+    "Web Audio API"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [
+    {
+      "url": "https://cdn.tailwindcss.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.gstatic.com",
+      "source": "Referenced by original component source"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Nunito:wght@600;700;800;900&display=swap",
+      "source": "Referenced by original component source"
+    }
+  ],
+  "integrationMode": "iframe",
+  "events": [
+    "click (triggers 3D animal bounce, squash-and-stretch & splash VFX)",
+    "pointerenter / pointerleave (wakes napping companion & spring tilt)",
+    "resize (syncs Three.js WebGL renderer)"
+  ],
+  "customization": [
+    "--fur-cream",
+    "--bg-cream",
+    "--patch-caramel",
+    "--accent-peach",
+    "--dark-brown",
+    "--soft-teal",
+    "--teal-deep"
+  ],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

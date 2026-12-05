@@ -1,0 +1,23 @@
+{
+  "id": "search-field",
+  "name": "Rounded Search Field",
+  "description": "A gentle pill-shaped search input with soft focus ring.",
+  "category": "Inputs",
+  "dependencies": [
+    "Standalone (zero external packages)"
+  ],
+  "frameworks": [
+    "Vanilla HTML/CSS/JS"
+  ],
+  "externalAssets": [],
+  "integrationMode": "inline",
+  "events": [
+    "CSS :hover / :active / :focus-visible pseudo-classes (zero JS required)"
+  ],
+  "customization": [],
+  "accessibility": [
+    "Use keyboard-accessible controls provided by the source",
+    "Respect prefers-reduced-motion when present"
+  ],
+  "source": "https://animora-psi-neon.vercel.app/"
+}

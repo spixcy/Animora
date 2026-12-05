@@ -1,0 +1,684 @@
+:root {
+            --bg-cream: #FAF9F5;
+            --ink-navy: #231F42;
+            --periwinkle: #B8B5E8;
+            --periwinkle-soft: #ECEBFA;
+            --bunny-cream: #FFFBF7;
+            --bunny-pink: #FFB5C2;
+            --bunny-coral: #F792A8;
+            --star-gold: #F5D77F;
+            --mint-dot: #8CD49B;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg-cream);
+            color: var(--ink-navy);
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-body {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Subtle polka-dot paper grain background */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(184, 181, 232, 0.30) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Transparent WebGL overlay aligned seamlessly over the UI */
+        #webglCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 25;
+            display: block;
+        }
+
+        /* 2D Sakuga VFX layer (dashed hop dots, lavender puffs, paws, stars, exclamation wedges, zZz) */
+        #vfxLayer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 30;
+            overflow: hidden;
+        }
+
+        /* =========================================================
+           3D SEGMENTED PILL NAVIGATION BAR
+           ========================================================= */
+        .pill-stage {
+            position: relative;
+            z-index: 15;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 16px 16px 0;
+        }
+
+        .pill-nav-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            /* Balanced top headroom for Mimi & her tall floppy ears perched on top */
+            margin-top: 96px;
+            transition: max-width 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Extruded 3D periwinkle shadow base */
+        .pill-shadow-base {
+            position: absolute;
+            inset: 0;
+            transform: translate(7px, 9px);
+            background: var(--periwinkle);
+            border-radius: 26px;
+            z-index: 0;
+            transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .pill-nav-wrapper:hover .pill-shadow-base {
+            transform: translate(8px, 11px);
+        }
+
+        /* Decorative anime motion speed lines on bottom-right of pill */
+        .pill-speed-lines {
+            position: absolute;
+            right: -18px;
+            bottom: -18px;
+            width: 110px;
+            height: 44px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .pill-nav {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(var(--nav-cols, 3), minmax(0, 1fr));
+            background: #FFFFFF;
+            border: 3.5px solid var(--ink-navy);
+            border-radius: 24px;
+            overflow: visible;
+        }
+
+        .pill-segment {
+            position: relative;
+            appearance: none;
+            border: none;
+            background: #FFFFFF;
+            color: var(--ink-navy);
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(0.95rem, 2.5vw, 1.32rem);
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            padding: 21px 10px;
+            min-width: 0;
+            cursor: pointer;
+            outline: none;
+            user-select: none;
+            transition:
+                transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.22s ease,
+                box-shadow 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .pill-segment:focus-visible {
+            box-shadow: inset 0 0 0 3px var(--bunny-pink);
+        }
+
+        .pill-segment .seg-icon {
+            flex-shrink: 0;
+            font-size: 1.05em;
+            line-height: 1;
+            transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .pill-segment .seg-label {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 100%;
+        }
+
+        /* Single-row border radii and dividers */
+        .pill-nav:not(.is-multirow) .pill-segment:first-child {
+            border-radius: 20px 0 0 20px;
+        }
+        .pill-nav:not(.is-multirow) .pill-segment:last-child {
+            border-radius: 0 20px 20px 0;
+        }
+        .pill-nav:not(.is-multirow) .pill-segment:only-child {
+            border-radius: 20px;
+        }
+        .pill-nav:not(.is-multirow) .pill-segment:not(:last-child) {
+            border-right: 3.5px solid var(--ink-navy);
+        }
+
+        /* Multi-row responsive pill grid (when 5-8 items on narrow screens) */
+        .pill-nav.is-multirow {
+            gap: 6px;
+            padding: 6px;
+            background: #F4F3FC;
+        }
+        .pill-nav.is-multirow .pill-segment {
+            border: 2.5px solid var(--ink-navy);
+            border-radius: 15px;
+            padding: 14px 8px;
+            font-size: clamp(0.84rem, 3.1vw, 1rem);
+        }
+
+        /* Playful hover elevation & soft rosy-lavender tint */
+        .pill-segment:hover:not(.is-active) {
+            background-color: #FFF7FA;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 0 -1px rgba(184, 181, 232, 0.85);
+            z-index: 3;
+        }
+
+        .pill-segment:hover .seg-icon {
+            transform: scale(1.14) rotate(-6deg);
+        }
+
+        /* Elevated active segment matching the 3D sticker aesthetic */
+        .pill-segment.is-active {
+            background: linear-gradient(180deg, #FFFFFF 0%, var(--periwinkle-soft) 100%);
+            font-weight: 700;
+            transform: translateY(-9px);
+            border: 3.5px solid var(--ink-navy);
+            border-radius: 20px !important;
+            z-index: 6;
+            box-shadow: 0 9px 0 -2px var(--periwinkle), 0 9px 0 1px var(--ink-navy);
+        }
+
+        .pill-nav.is-multirow .pill-segment.is-active {
+            transform: translateY(-6px);
+            border-radius: 15px !important;
+            box-shadow: 0 6px 0 -1px var(--periwinkle), 0 6px 0 1px var(--ink-navy);
+        }
+
+        /* Cute golden-cream active pill indicator bar (matching reference artwork) */
+        .pill-segment.is-active::after {
+            content: "";
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 4px;
+            border-radius: 999px;
+            background: var(--star-gold);
+            border: 1.5px solid var(--ink-navy);
+            opacity: 0.95;
+        }
+
+        /* Physical bunny-hop landing spring squash & stretch keyframe animation */
+        .pill-segment.is-pressed {
+            animation: bunnyButtonPress 0.42s cubic-bezier(0.22, 1.45, 0.36, 1);
+        }
+
+        .pill-segment.is-tap-press {
+            animation: bunnyTapPress 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes bunnyButtonPress {
+            0%   { transform: translateY(-6px) scale(1, 1); }
+            26%  { transform: translateY(7px) scale(1.045, 0.87); }
+            58%  { transform: translateY(-13px) scale(0.97, 1.055); }
+            82%  { transform: translateY(-7.5px) scale(1.015, 0.985); }
+            100% { transform: translateY(-9px) scale(1, 1); }
+        }
+
+        @keyframes bunnyTapPress {
+            0%   { transform: translateY(0) scale(1, 1); }
+            40%  { transform: translateY(4px) scale(1.03, 0.93); }
+            100% { transform: translateY(-2px) scale(1, 1); }
+        }
+
+        /* =========================================================
+           AMBIENT BACKGROUND DECORATIONS (STARS & LAVENDER PAWS)
+           ========================================================= */
+        .ambient-star {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatTwinkle var(--dur, 4.6s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes floatTwinkle {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.84; }
+            50% { transform: translateY(-10px) rotate(12deg) scale(1.1); opacity: 1; }
+        }
+
+        .ambient-paw {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.72;
+            animation: pawDrift var(--dur, 7.2s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes pawDrift {
+            0%, 100% { transform: translate(0, 0) rotate(var(--rot, -10deg)) scale(1); opacity: 0.56; }
+            50% { transform: translate(var(--dx, 7px), -14px) rotate(calc(var(--rot, -10deg) + 8deg)) scale(1.07); opacity: 0.88; }
+        }
+
+        /* =========================================================
+           2D SAKUGA BUNNY VFX PARTICLES
+           ========================================================= */
+        .zzz-particle {
+            position: fixed;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: var(--ink-navy);
+            opacity: 0;
+            pointer-events: none;
+            text-shadow: 2px 2px 0 #FFFFFF, -1px -1px 0 #FFFFFF;
+            animation: zzzFloat 2.1s ease-out forwards;
+        }
+
+        @keyframes zzzFloat {
+            0%   { opacity: 0; transform: translate(0, 0) scale(0.55) rotate(-10deg); }
+            22%  { opacity: 0.92; transform: translate(8px, -16px) scale(1) rotate(4deg); }
+            100% { opacity: 0; transform: translate(26px, -58px) scale(1.18) rotate(14deg); }
+        }
+
+        /* Dashed lavender hop-arc trail dots left behind during mid-air leap */
+        .hop-trail-dot {
+            position: fixed;
+            width: 10px;
+            height: 5px;
+            border-radius: 999px;
+            background: #B8B5E8;
+            border: 1.5px solid rgba(35, 31, 66, 0.28);
+            pointer-events: none;
+            animation: trailFade 0.55s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0%   { opacity: 0.95; transform: translate(-50%, -50%) rotate(var(--ang, 0deg)) scale(1.05); }
+            100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--ang, 0deg)) scale(0.45); }
+        }
+
+        /* Yellow anime exclamation wedges (matching reference illustration!) */
+        .alert-wedges {
+            position: fixed;
+            pointer-events: none;
+            animation: alertPop 0.44s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+        }
+
+        @keyframes alertPop {
+            0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-12deg); }
+            35%  { opacity: 1; transform: translate(-50%, -62%) scale(1.12) rotate(0deg); }
+            100% { opacity: 0; transform: translate(-50%, -80%) scale(0.95) rotate(8deg); }
+        }
+
+        /* Lavender takeoff & landing dust/splash droplets */
+        .vfx-burst {
+            position: fixed;
+            pointer-events: none;
+            animation: burstFly var(--dur, 0.60s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstFly {
+            0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.35) rotate(0deg); }
+            68%  { opacity: 1; }
+            100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.05) rotate(var(--rot)); }
+        }
+
+        .hover-sparkle {
+            position: fixed;
+            pointer-events: none;
+            animation: hoverSpark 0.55s ease-out forwards;
+        }
+
+        @keyframes hoverSpark {
+            0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(0deg); }
+            35%  { opacity: 1; transform: translate(-50%, -65%) scale(1.05) rotate(25deg); }
+            100% { opacity: 0; transform: translate(-50%, -115%) scale(0.4) rotate(65deg); }
+        }
+
+        /* =========================================================
+           COMPACT INTERNAL DEMO PANEL CARD (HIDDEN BY DEFAULT)
+           ========================================================= */
+        .demo-panel-card {
+            width: 100%;
+            max-width: 560px;
+            background: #FFFFFF;
+            border: 3px solid var(--ink-navy);
+            border-radius: 20px;
+            box-shadow: 5px 5px 0 var(--periwinkle);
+            overflow: hidden;
+            transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .demo-panel-card.is-hidden {
+            display: none;
+        }
+
+        /* =========================================================
+           COZY BUNNY BUTTON STUDIO (COLLAPSIBLE BUILDER PANEL)
+           ========================================================= */
+        .studio-section {
+            position: relative;
+            z-index: 16;
+            width: 100%;
+            max-width: 740px;
+            margin: 22px auto 0;
+            padding: 0 16px;
+        }
+
+        .studio-shell {
+            background: #FFFFFF;
+            border: 3px solid var(--ink-navy);
+            border-radius: 22px;
+            box-shadow: 6px 6px 0 var(--periwinkle);
+            overflow: hidden;
+            transition: box-shadow 0.25s ease;
+        }
+
+        .studio-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 18px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF7FA 100%);
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.2s ease;
+        }
+
+        .studio-header:hover {
+            background: #FFEDF3;
+        }
+
+        .studio-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bunny-pink);
+            color: var(--ink-navy);
+            border: 2px solid var(--ink-navy);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            padding: 3px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .studio-body {
+            display: none;
+            border-top: 2.5px solid var(--ink-navy);
+            background: #FAF9F5;
+            padding: 16px;
+        }
+
+        .studio-shell.is-open .studio-body {
+            display: block;
+        }
+
+        .studio-chevron {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .studio-shell.is-open .studio-chevron {
+            transform: rotate(180deg);
+        }
+
+        .cute-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 7px 12px;
+            border-radius: 12px;
+            border: 2.2px solid var(--ink-navy);
+            box-shadow: 2.5px 2.5px 0 var(--ink-navy);
+            cursor: pointer;
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease;
+            user-select: none;
+        }
+
+        .cute-btn:hover:not(:disabled) {
+            transform: translateY(-1.5px);
+        }
+
+        .cute-btn:active:not(:disabled) {
+            transform: translateY(1.5px);
+            box-shadow: 1px 1px 0 var(--ink-navy);
+        }
+
+        .cute-btn:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .cute-input {
+            width: 100%;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 0.86rem;
+            color: var(--ink-navy);
+            background: #FFFFFF;
+            border: 2.2px solid var(--ink-navy);
+            border-radius: 12px;
+            padding: 7px 11px;
+            outline: none;
+            transition: box-shadow 0.16s ease, border-color 0.16s ease;
+        }
+
+        .cute-input:focus {
+            box-shadow: 0 0 0 3px rgba(255, 181, 194, 0.45);
+        }
+
+        .studio-item-row {
+            background: #FFFFFF;
+            border: 2.2px solid var(--ink-navy);
+            border-radius: 14px;
+            padding: 10px 12px;
+            box-shadow: 3px 3px 0 var(--periwinkle);
+            transition: transform 0.18s ease, background-color 0.18s ease;
+        }
+
+        .studio-item-row.is-current {
+            background: #FFF7FA;
+            box-shadow: 3px 3px 0 var(--bunny-pink);
+        }
+
+        .preset-chip {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            border: 1.8px solid var(--ink-navy);
+            color: var(--ink-navy);
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .preset-chip:hover {
+            background: #FFEDF3;
+            transform: translateY(-1px);
+        }
+
+        /* =========================================================
+           SAKUGA-VFX DOCS DRAWER
+           ========================================================= */
+        .docs-dock {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 740px;
+            z-index: 40;
+        }
+
+        .docs-shell {
+            background: #FFFFFF;
+            border: 3px solid var(--ink-navy);
+            border-radius: 22px;
+            box-shadow: 0 7px 0 var(--periwinkle), 0 12px 28px rgba(35, 31, 66, 0.12);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .docs-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 18px;
+            background: #FFFFFF;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.2s ease;
+        }
+
+        .docs-header:hover {
+            background: #F8F7FE;
+        }
+
+        .docs-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--ink-navy);
+            color: var(--star-gold);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            padding: 4px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .docs-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            border-top: 0 solid var(--ink-navy);
+        }
+
+        .docs-shell.is-open .docs-body {
+            max-height: 455px;
+            border-top: 2.5px solid var(--ink-navy);
+        }
+
+        .docs-chevron {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .docs-shell.is-open .docs-chevron {
+            transform: rotate(180deg);
+        }
+
+        .docs-tab {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 11px;
+            border-radius: 11px;
+            border: 2px solid transparent;
+            color: #5C577D;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .docs-tab:hover {
+            background: var(--periwinkle-soft);
+            color: var(--ink-navy);
+        }
+
+        .docs-tab.is-active {
+            background: var(--periwinkle-soft);
+            border-color: var(--ink-navy);
+            color: var(--ink-navy);
+            box-shadow: 2px 2px 0 var(--periwinkle);
+        }
+
+        .code-viewport {
+            background: #1B1834;
+            color: #F3F1FF;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            line-height: 1.55;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 2px solid var(--ink-navy);
+            max-height: 235px;
+            overflow: auto;
+            white-space: pre;
+            user-select: text;
+        }
+
+        .code-viewport::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .code-viewport::-webkit-scrollbar-thumb {
+            background: #48427A;
+            border-radius: 999px;
+        }
+        .code-viewport::-webkit-scrollbar-track {
+            background: #141127;
+        }
+
+        /* Reduced motion accessibility mode */
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-star,
+            .ambient-paw {
+                animation: none !important;
+            }
+            .pill-segment,
+            .pill-segment.is-pressed,
+            .pill-segment.is-tap-press {
+                animation: none !important;
+                transition: background-color 0.15s ease, transform 0.15s ease !important;
+            }
+        }

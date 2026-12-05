@@ -1,0 +1,93 @@
+.froggy-widget {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 195px auto 24px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .froggy-stage {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% - 22px);
+      transform: translateX(-50%);
+      width: 260px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+    }
+    .froggy-svg { width: 100%; height: auto; overflow: visible; }
+    .froggy-box {
+      background: #FFFFFF;
+      border: 2.5px solid #241D48;
+      border-radius: 22px;
+      box-shadow: 0 7px 0 0 #C6C2FF, 0 12px 26px -10px rgba(36, 29, 72, 0.14);
+      padding: 10px 14px;
+    }
+    .froggy-textarea {
+      width: 100%;
+      border: 0;
+      outline: none;
+      resize: none;
+      background: transparent;
+      font: 500 15px/1.5 inherit;
+      color: #1E183B;
+    }
+    .froggy-textarea::placeholder { color: #8E87A8; }
+
+    /* Transform origins */
+    #lily-pad-group { transform-origin: 160px 190px; transition: transform 0.35s ease; }
+    #frog-shadow { transform-origin: 160px 184px; transition: transform 0.34s ease, opacity 0.34s ease; }
+    #frog-rig { transform-origin: 160px 178px; transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+    #frog-leg-left { transform-origin: 122px 164px; transition: transform 0.3s ease; }
+    #frog-leg-right { transform-origin: 198px 164px; transition: transform 0.3s ease; }
+    #frog-arm-left { transform-origin: 124px 146px; transition: transform 0.28s ease; }
+    #frog-arm-right { transform-origin: 196px 146px; transition: transform 0.28s ease; }
+    #sleep-bubble-group { transform-origin: 165px 124px; transition: opacity 0.18s ease; }
+
+    /* Sleeping State */
+    .state-sleeping #frog-rig { animation: frogBreathe 3.2s ease-in-out infinite; }
+    .state-sleeping #lily-pad-group { animation: lilyFloat 3.2s ease-in-out infinite; }
+    .state-sleeping #sleep-bubble-group { opacity: 1; animation: bubbleInflate 3.2s ease-in-out infinite; }
+    .state-sleeping #zzz-1 { animation: zzzFloat 2.8s ease-out infinite 0s; }
+    .state-sleeping #zzz-2 { animation: zzzFloat 2.8s ease-out infinite 0.9s; }
+    .state-sleeping #zzz-3 { animation: zzzFloat 2.8s ease-out infinite 1.8s; }
+    .state-sleeping #frog-face-awake, .state-sleeping #wake-marks, .state-sleeping #hop-motion-lines { opacity: 0; }
+    .state-sleeping #frog-face-sleeping { opacity: 1; }
+
+    /* Waking State */
+    .state-waking #frog-rig { animation: frogWake 0.28s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+    .state-waking #wake-marks, .state-waking #frog-face-awake { opacity: 1; }
+    .state-waking #frog-face-sleeping, .state-waking #zzz-group, .state-waking #hop-motion-lines { opacity: 0; }
+
+    /* Jumping State */
+    .state-jumping #frog-rig { animation: frogHop var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #frog-leg-left { animation: legLeft var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #frog-leg-right { animation: legRight var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #frog-arm-left { animation: armLeft var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #frog-arm-right { animation: armRight var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #frog-shadow { animation: shadowHop var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #lily-pad-group { animation: lilyBounce var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #hop-motion-lines { opacity: 1; animation: motionFlash var(--hop-speed, 0.48s) linear infinite; }
+    .state-jumping #frog-face-awake { opacity: 1; }
+    .state-jumping #frog-face-sleeping, .state-jumping #zzz-group, .state-jumping #wake-marks { opacity: 0; }
+
+    @keyframes frogBreathe { 0%,100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.03,0.96) translateY(2px); } }
+    @keyframes lilyFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(1.2px) scaleX(1.01); } }
+    @keyframes bubbleInflate { 0%,100% { transform: scale(0.42); opacity: 0.72; } 50% { transform: scale(1.1); opacity: 0.96; } }
+    @keyframes zzzFloat { 0% { opacity: 0; transform: translate(0,8px) scale(0.6); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: translate(18px,-30px) scale(1.15); } }
+    @keyframes frogWake { 0% { transform: scale(1.1,0.88) translateY(3px); } 55% { transform: scale(0.96,1.05) translateY(-6px); } 100% { transform: scale(1) translateY(0); } }
+    @keyframes frogHop {
+      0% { transform: translateY(4px) scale(1.13,0.85); }
+      20% { transform: translateY(-14px) scale(0.88,1.14); }
+      48% { transform: translateY(-40px) scale(0.96,1.04) rotate(-2deg); }
+      78% { transform: translateY(-10px) scale(0.91,1.10) rotate(1.5deg); }
+      92% { transform: translateY(5px) scale(1.15,0.84); }
+      100% { transform: translateY(4px) scale(1.13,0.85); }
+    }
+    @keyframes legLeft { 0%,100% { transform: none; } 20%,48% { transform: translate(-4px,14px) rotate(-26deg) scaleY(1.18); } 92% { transform: rotate(3deg); } }
+    @keyframes legRight { 0%,100% { transform: none; } 20%,48% { transform: translate(4px,14px) rotate(26deg) scaleY(1.18); } 92% { transform: rotate(-3deg); } }
+    @keyframes armLeft { 0%,100% { transform: rotate(-6deg); } 20%,48% { transform: translate(-6px,-10px) rotate(58deg); } 92% { transform: rotate(-8deg); } }
+    @keyframes armRight { 0%,100% { transform: rotate(6deg); } 20%,48% { transform: translate(6px,-10px) rotate(-58deg); } 92% { transform: rotate(8deg); } }
+    @keyframes shadowHop { 0%,100% { transform: scale(1.08); opacity: 1; } 48% { transform: scale(0.55); opacity: 0.4; } 92% { transform: scale(1.12); opacity: 1; } }
+    @keyframes lilyBounce { 0%,100% { transform: translateY(3px) scaleX(1.03); } 20%,48% { transform: translateY(0) scaleX(1); } 92% { transform: translateY(3px) scaleX(1.03); } }
+    @keyframes motionFlash { 0%,45%,100% { opacity: 0.2; } 18%,92% { opacity: 0.95; } }

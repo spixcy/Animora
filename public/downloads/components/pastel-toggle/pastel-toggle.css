@@ -1,0 +1,59 @@
+.animora-toggle__wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-family: ui-rounded,system-ui,sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #493021;
+}
+
+.animora-toggle__track {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 53px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: #e6d9bd;
+  border-radius: 14px;
+  transition: background 200ms ease;
+}
+
+.animora-toggle__track[aria-checked="true"] {
+  background: #91b875;
+}
+
+.animora-toggle__track:focus-visible {
+  outline: 3px solid #487d4e;
+  outline-offset: 3px;
+}
+
+.animora-toggle__knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.25);
+  transition: transform 200ms ease;
+}
+
+.animora-toggle__track[aria-checked="true"] .animora-toggle__knob {
+  transform: translateX(25px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animora-toggle__track {
+    transition: none;
+  }
+  .animora-toggle__knob {
+    transition: none;
+  }
+}
