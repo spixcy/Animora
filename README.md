@@ -2,6 +2,19 @@
 
 # 🐸 Animora — Cozy UI Shop & Interactive Component Studio
 
+<img width="2720" height="1530" alt="main main" src="https://github.com/user-attachments/assets/1916e4db-768a-4128-a77b-bab33a88c6f2" />
+
+
+
+
+
+
+
+
+
+
+
+
 **A handcrafted digital boutique of tactile UI components, 3D Three.js character interactions, animated day/night toggles, typing companions, and full interactive UI kits.**
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-spixcy%2FAnimora-1a1a12?style=for-the-badge&logo=github&logoColor=ffe66d)](https://github.com/spixcy/Animora)
